@@ -220,11 +220,11 @@ export default function PageSurvey({ lang, session, profile }) {
       </div>
 
       <div className="panel survey-card">
-        <h1 className="survey-q">
+        <h1 className="survey-q step-anim" key={`q${step}`}>
           {questions[step]}
         </h1>
 
-        <div className="option-list">
+        <div className="option-list step-anim" key={`o${step}`}>
           {step===0 && <>
             {Q1.map(opt => <OptionBtn key={opt.id} label={opt[lang]} selected={q1===opt.id} onClick={() => setQ1(opt.id)}/>)}
             {q1==="sonstiges" && <textarea className="textarea" value={q1Other} onChange={e=>setQ1Other(e.target.value)} placeholder={de?"Kurz in eigenen Worten – bitte keine persönlichen Details.":"Briefly in your own words — no personal details please."} rows={2}/>}

@@ -6,7 +6,11 @@ export default function PageStart({ lang }) {
 
   return (
     <section className="hero">
-      <h1 className="hero-title">UNBROKEN</h1>
+      <h1 className="hero-title" aria-label="UNBROKEN">
+        {"UNBROKEN".split("").map((ch, i) => (
+          <span key={i} className="hero-char" aria-hidden="true" style={{ "--i": i }}><span>{ch}</span></span>
+        ))}
+      </h1>
 
       <div className="hero-grid">
         <p className="hero-lead">
