@@ -2,23 +2,11 @@ import WaitlistForm from "../WaitlistForm";
 import TrainingsplanView from "../TrainingsplanView";
 import AdminContent from "../AdminContent";
 
-const P = { text:"#EEEAE0", dim:"#A9AD9C", accent:"#C9A227", panel:"#2A2F22", border:"#3D4530" };
-
 function CountdownBox({ value, label }) {
   return (
-    <div style={{
-      background:P.panel, border:`1px solid ${P.border}`, borderRadius:6,
-      padding:"18px 12px", textAlign:"center", minWidth:78, flex:"1 1 78px", maxWidth:120,
-    }}>
-      <div style={{
-        fontFamily:"Oswald, sans-serif", fontWeight:700,
-        fontSize:"clamp(26px, 5vw, 38px)", lineHeight:1,
-        color:P.dim, opacity:0.45, marginBottom:6,
-      }}>{value}</div>
-      <div style={{
-        fontFamily:"Oswald, sans-serif", fontSize:10, letterSpacing:"0.12em",
-        color:P.dim, opacity:0.6,
-      }}>{label}</div>
+    <div className="countdown-box">
+      <div className="countdown-value">{value}</div>
+      <div className="countdown-label">{label}</div>
     </div>
   );
 }
@@ -31,38 +19,31 @@ function ComingSoonPage({ lang }) {
     : [["--","DAYS"],["--","HOURS"],["--","MINUTES"]];
 
   return (
-    <div style={{ maxWidth:600, width:"100%" }}>
-      <div style={{
-        fontFamily:"Oswald, sans-serif", fontWeight:700, letterSpacing:"0.06em",
-        fontSize:"clamp(40px, 8vw, 64px)", lineHeight:1, color:P.accent,
-      }}>COMING</div>
-      <div style={{
-        fontFamily:"Oswald, sans-serif", fontWeight:700, letterSpacing:"0.06em",
-        fontSize:"clamp(40px, 8vw, 64px)", lineHeight:1, color:P.text, marginBottom:24,
-      }}>SOON.</div>
+    <div className="soon">
+      <div>
+        <h1 className="t-display soon-title">
+          <span>COMING</span>
+          <span>SOON.</span>
+        </h1>
 
-      <div style={{ width:56, height:3, background:P.accent, marginBottom:28 }}/>
+        <div className="rule" style={{ marginTop:32 }}/>
 
-      <div style={{ fontSize:15, color:P.dim, lineHeight:1.7, marginBottom:32, maxWidth:460 }}>
-        {de
-          ? "Der Trainingsplan wird gerade fertiggestellt. Sobald das Startdatum feststeht, läuft hier der Countdown bis zum Launch."
-          : "The training plan is being finalised. Once the launch date is set, the countdown will run right here."}
+        <p className="t-lead soon-text">
+          {de
+            ? "Der Trainingsplan wird gerade fertiggestellt. Sobald das Startdatum feststeht, läuft hier der Countdown bis zum Launch."
+            : "The training plan is being finalised. Once the launch date is set, the countdown will run right here."}
+        </p>
+
+        <div className="countdown">
+          {units.map(([v,l]) => <CountdownBox key={l} value={v} label={l} />)}
+        </div>
+
+        <div className="status-line">
+          {de ? "COUNTDOWN GEHT BALD LIVE" : "COUNTDOWN GOES LIVE SOON"}
+        </div>
       </div>
 
-      <div style={{ display:"flex", gap:10, marginBottom:16, flexWrap:"wrap" }}>
-        {units.map(([v,l]) => <CountdownBox key={l} value={v} label={l} />)}
-      </div>
-
-      <div style={{
-        display:"inline-block", padding:"8px 16px", borderRadius:4,
-        border:`1px solid ${P.border}`, background:"rgba(201,162,39,0.06)",
-        fontFamily:"Oswald, sans-serif", fontSize:11, letterSpacing:"0.1em", color:P.accent,
-        marginBottom:32,
-      }}>
-        {de ? "COUNTDOWN GEHT BALD LIVE" : "COUNTDOWN GOES LIVE SOON"}
-      </div>
-
-      <div style={{ borderTop:`1px solid ${P.border}`, paddingTop:32, marginTop:8 }}>
+      <div className="soon-form">
         <WaitlistForm lang={lang} compact />
       </div>
     </div>
@@ -75,71 +56,68 @@ function AdminModule({ lang, profile }) {
 
   return (
     <div style={{ width:"100%" }}>
-      <div style={{
-        background:"rgba(201,162,39,0.08)", border:`1px solid #C9A227`,
-        borderRadius:6, padding:"12px 16px", marginBottom:24,
-      }}>
-        <div style={{ fontFamily:"Oswald, sans-serif", fontSize:11, color:"#C9A227", letterSpacing:"0.12em", marginBottom:4 }}>
+      <div className="admin-banner">
+        <div className="t-label">
           ADMIN – BAUKASTEN
         </div>
-        <div style={{ fontSize:12, color:P.dim, lineHeight:1.6 }}>
+        <p>
           {de
             ? "Testbereich für die App-Struktur. Normale Nutzer sehen nur die Coming-Soon-Seite mit Warteliste."
             : "Testing area for app structure. Regular users see only the Coming Soon page with waitlist."}
-        </div>
+        </p>
       </div>
 
-      <div style={{
-        fontFamily:"Oswald, sans-serif", fontWeight:700, letterSpacing:"0.05em",
-        fontSize:"clamp(28px,5vw,40px)", color:P.text, marginBottom:20,
-      }}>
-        {de ? "STRUKTURPLANUNG" : "STRUCTURE PLANNING"}
+      <div className="page-head">
+        <h1 className="t-h1">
+          {de ? "STRUKTURPLANUNG" : "STRUCTURE PLANNING"}
+        </h1>
+        <div className="rule" />
       </div>
 
-      <div style={{ display:"flex", flexDirection:"column", gap:16 }}>
-        <div style={{ background:P.panel, border:`1px solid ${P.border}`, borderRadius:6, padding:20 }}>
-          <div style={{ fontFamily:"Oswald, sans-serif", fontSize:13, color:P.accent, marginBottom:16, letterSpacing:"0.06em" }}>
+      <div className="admin-stack">
+        <section className="panel">
+          <div className="admin-card-title">
             📋 TRAININGSPLAN — CONTENT-PAKET V3
           </div>
           <TrainingsplanView lang={lang} profile={profile} />
-        </div>
+        </section>
 
-        <div style={{ background:P.panel, border:`1px solid ${P.border}`, borderRadius:6, padding:20 }}>
+        <section className="panel">
           <AdminContent lang={lang} />
-        </div>
+        </section>
 
-        <div style={{ background:P.panel, border:`1px solid ${P.border}`, borderRadius:6, padding:20 }}>
-          <div style={{ fontFamily:"Oswald, sans-serif", fontSize:13, color:P.accent, marginBottom:8, letterSpacing:"0.06em" }}>
+        <section className="panel">
+          <div className="admin-card-title">
             📊 MEIN RÜCKBLICK (TIER 2+)
           </div>
-          <div style={{ fontSize:12, color:P.dim, lineHeight:1.7 }}>
+          <div className="admin-card-text">
             {de
               ? "Statistiken: Compliance (% Sessions gemacht), Streak (aktuelle Tage), Trends (Leistung über Zeit)."
               : "Stats: compliance (% sessions completed), streak (current days), trends (performance over time)."}
           </div>
-        </div>
+        </section>
 
-        <div style={{ background:P.panel, border:`1px solid ${P.border}`, borderRadius:6, padding:20 }}>
-          <div style={{ fontFamily:"Oswald, sans-serif", fontSize:13, color:P.accent, marginBottom:8, letterSpacing:"0.06em" }}>
+        <section className="panel">
+          <div className="admin-card-title">
             ⚙️ EINSTELLUNGEN
           </div>
-          <div style={{ fontSize:12, color:P.dim, lineHeight:1.7 }}>
+          <div className="admin-card-text">
             {de
               ? "Sprache, Benachrichtigungen, Account-Settings. (Sprache ist schon im separaten /settings-Bereich.)"
               : "Language, notifications, account settings. (Language is already in the separate /settings area.)"}
           </div>
-        </div>
+        </section>
       </div>
 
-      <div style={{ marginTop:32, padding:20, background:"rgba(201,162,39,0.06)", borderRadius:6, border:`1px solid ${P.border}` }}>
-        <div style={{ fontFamily:"Oswald, sans-serif", fontSize:12, color:P.accent, marginBottom:8, letterSpacing:"0.06em" }}>
+      <div className="admin-banner" style={{ marginTop:32, marginBottom:0 }}>
+        <div className="t-label">
           HINWEIS
         </div>
-        <div style={{ fontSize:12, color:P.dim, lineHeight:1.7 }}>
+        <p>
           {de
             ? "Trainingspläne (30x), Mental-Module (15x), Wenn-Dann-Regeln (28x) und Textbausteine sind als Content-Paket v3 eingebaut. Tag-für-Tag-Freischaltung, Logging und Regel-Engine folgen als nächste Schritte."
             : "Training plans (30x), mental modules (15x), if-then rules (28x) and text blocks are built in as Content Package v3. Day-by-day unlocking, logging and the rules engine are the next steps."}
-        </div>
+        </p>
       </div>
     </div>
   );

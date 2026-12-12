@@ -1,8 +1,6 @@
 import { useState, useEffect } from "react";
 import { supabase } from "./supabase";
 
-const P = { text:"#EEEAE0", dim:"#A9AD9C", accent:"#C9A227", panel:"#2A2F22", border:"#3D4530", bar:"#8FA06B" };
-
 const COUNTRIES_DE = ["Deutschland","Österreich","Schweiz","Anderes Land"];
 const COUNTRIES_EN = ["Germany","Austria","Switzerland","Other country"];
 
@@ -69,28 +67,23 @@ export default function WaitlistForm({ lang, session, compact }) {
 
   // ── Erfolgs-Ansicht ────────────────────────────────────────────────────────
   if (position) return (
-    <div style={{ maxWidth:520, width:"100%" }}>
-      <div style={{ fontFamily:"Oswald,sans-serif", fontWeight:700, letterSpacing:"0.05em",
-                    fontSize: compact ? "clamp(22px,4vw,30px)" : "clamp(30px,6vw,44px)",
-                    color:P.text, lineHeight:1.05, marginBottom:20 }}>
+    <div style={{ maxWidth: compact ? 520 : 640, width:"100%" }}>
+      <div className={`t-h1 wl-success-title${compact ? " is-compact" : ""}`}>
         {de ? "DU BIST DRIN." : "YOU'RE IN."}
       </div>
 
-      <div style={{ display:"flex", alignItems:"baseline", gap:12, marginBottom:8 }}>
-        <span style={{ fontFamily:"Oswald,sans-serif", fontWeight:700,
-                       fontSize:"clamp(52px,12vw,88px)", color:P.accent, lineHeight:1 }}>
-          #{position}
-        </span>
+      <div className="wl-position">
+        <strong>#{position}</strong>
         {total && (
-          <span style={{ fontSize:13, color:P.dim }}>
+          <span>
             {de ? `von ${total} auf der Liste` : `of ${total} on the list`}
           </span>
         )}
       </div>
 
-      <div style={{ width:56, height:3, background:P.accent, margin:"20px 0 24px" }}/>
+      <div className="rule" style={{ margin:"28px 0 24px" }}/>
 
-      <p style={{ fontSize:15, lineHeight:1.8, color:P.dim, margin:0 }}>
+      <p className="t-body">
         {de
           ? "Wir melden uns, sobald es losgeht. Je früher deine Position, desto früher bekommst du Zugang."
           : "We'll reach out the moment it starts. The earlier your spot, the earlier you get access."}
@@ -100,87 +93,69 @@ export default function WaitlistForm({ lang, session, compact }) {
 
   // ── Formular ───────────────────────────────────────────────────────────────
   return (
-    <div style={{ maxWidth:520, width:"100%" }}>
+    <div style={{ maxWidth: compact ? 520 : 640, width:"100%" }}>
       {!compact && (
-        <div style={{ fontFamily:"Oswald,sans-serif", fontWeight:700, letterSpacing:"0.05em",
-                      fontSize:"clamp(30px,6vw,44px)", color:P.text, lineHeight:1.05, marginBottom:16 }}>
-          {de ? "WARTELISTE" : "WAITLIST"}
+        <div className="page-head" style={{ marginBottom:24 }}>
+          <h1 className="t-h1">{de ? "WARTELISTE" : "WAITLIST"}</h1>
+          <div className="rule" />
         </div>
       )}
 
-      <p style={{ fontSize:15, lineHeight:1.8, color:P.dim, marginBottom:8 }}>
+      <p className={compact ? "t-body" : "t-lead"}>
         {de
           ? "Trag dich ein und sichere dir deinen Platz. Kein Spam, keine Weitergabe – nur eine Nachricht, wenn es losgeht."
           : "Sign up and secure your spot. No spam, no sharing — just one message when it launches."}
       </p>
 
       {total !== null && total > 0 && (
-        <p style={{ fontSize:13, color:P.accent, marginBottom:28, fontFamily:"Oswald,sans-serif", letterSpacing:"0.06em" }}>
+        <p className="wl-count">
           {de ? `${total} BEREITS DABEI` : `${total} ALREADY IN`}
         </p>
       )}
 
-      <div style={{ background:P.panel, border:`1px solid ${P.border}`, borderRadius:6, padding:24,
-                    display:"flex", flexDirection:"column", gap:16 }}>
-        <div>
-          <label style={{ display:"block", fontSize:12, color:P.dim, marginBottom:6 }}>
-            {de ? "E-Mail" : "Email"}
-          </label>
+      <form className="panel wl-form" onSubmit={e => { e.preventDefault(); submit(); }}>
+        <label className="field">
+          <span className="field-label">{de ? "E-Mail" : "Email"}</span>
           <input
+            className="input"
             type="email" value={email} inputMode="email" autoComplete="email"
             onChange={e => setEmail(e.target.value)}
-            onKeyDown={e => e.key === "Enter" && submit()}
             placeholder="deine@email.com"
-            style={{ width:"100%", background:"#1B1E15", border:`1px solid ${P.border}`,
-                     borderRadius:4, padding:"12px 14px", color:P.text,
-                     fontFamily:"Inter,sans-serif", fontSize:15 }}
           />
-        </div>
+        </label>
 
-        <div>
-          <label style={{ display:"block", fontSize:12, color:P.dim, marginBottom:6 }}>
-            {de ? "Land (optional)" : "Country (optional)"}
-          </label>
-          <div style={{ display:"flex", flexWrap:"wrap", gap:8 }}>
+        <div className="field">
+          <span className="field-label">{de ? "Land (optional)" : "Country (optional)"}</span>
+          <div className="wl-chips">
             {(de ? COUNTRIES_DE : COUNTRIES_EN).map((c, i) => {
               const val = ["DE","AT","CH","OTHER"][i];
               const on  = country === val;
               return (
-                <button key={val} onClick={() => setCountry(on ? "" : val)} style={{
-                  padding:"8px 14px", borderRadius:4, cursor:"pointer",
-                  border:`1px solid ${on ? P.accent : P.border}`,
-                  background: on ? "rgba(201,162,39,0.14)" : "transparent",
-                  color: on ? P.accent : P.dim,
-                  fontFamily:"Inter,sans-serif", fontSize:13,
-                }}>{c}</button>
+                <button type="button" key={val} onClick={() => setCountry(on ? "" : val)}
+                        className={`chip${on ? " is-on" : ""}`} aria-pressed={on}>
+                  {c}
+                </button>
               );
             })}
           </div>
         </div>
 
         {error && (
-          <div style={{ fontSize:13, color:"#E05252", padding:"10px 12px",
-                        background:"rgba(224,82,82,0.1)", borderRadius:4 }}>
+          <div className="notice notice-error">
             {error}
           </div>
         )}
 
-        <button onClick={submit} disabled={!valid || loading} style={{
-          background:P.accent, border:"none", color:"#1B1E15",
-          padding:"14px 0", borderRadius:4, fontSize:14, fontWeight:700,
-          fontFamily:"Inter,sans-serif", letterSpacing:"0.04em",
-          cursor: valid && !loading ? "pointer" : "default",
-          opacity: valid && !loading ? 1 : 0.4,
-        }}>
+        <button type="submit" className="btn btn-primary btn-block" disabled={!valid || loading}>
           {loading ? "…" : (de ? "PLATZ SICHERN" : "SECURE MY SPOT")}
         </button>
 
-        <p style={{ fontSize:11, color:P.dim, lineHeight:1.6, margin:0 }}>
+        <p className="wl-fine">
           {de
             ? "Deine Adresse wird ausschließlich für die Benachrichtigung zum Start verwendet."
             : "Your address is used solely to notify you at launch."}
         </p>
-      </div>
+      </form>
     </div>
   );
 }

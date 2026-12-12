@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../supabase";
 
-const P = { text:"#EEEAE0", dim:"#A9AD9C", accent:"#C9A227", panel:"#2A2F22", border:"#3D4530", bar:"#8FA06B" };
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbwjNHBJN0rwqb3mjLvfHEUp58B9vNO0-B7Y1GyFNIImbc8uVeu2PI0tuXT60PhbXJe75Q/exec";
 
 const CAT_RULES = [
@@ -79,8 +78,9 @@ const QUOTES = {
 
 function OptionBtn({ label, selected, onClick }) {
   return (
-    <button onClick={onClick} style={{ textAlign:"left", padding:"12px 14px", borderRadius:4, width:"100%", border:`1px solid ${selected?P.accent:P.border}`, background:selected?"rgba(201,162,39,0.12)":"transparent", color:P.text, fontFamily:"Inter, sans-serif", fontSize:14, cursor:"pointer", marginBottom:8 }}>
-      {label}
+    <button type="button" onClick={onClick} className={`option${selected ? " is-on" : ""}`} aria-pressed={selected}>
+      <span className="option-dot" />
+      <span className="option-title">{label}</span>
     </button>
   );
 }
@@ -172,25 +172,25 @@ export default function PageSurvey({ lang, session, profile }) {
   ];
 
   if (alreadyDone === null && !done) return (
-    <div style={{ color:P.dim, fontSize:13 }}>…</div>
+    <div className="loading-dots">…</div>
   );
 
   if (alreadyDone && !done) return (
-    <div style={{ maxWidth:480 }}>
-      <div style={{ fontFamily:"Oswald, sans-serif", fontSize:32, color:P.text, marginBottom:12 }}>
-        {de?"Schon erledigt.":"Already done."}
+    <div className="narrow">
+      <div className="page-head" style={{ marginBottom:32 }}>
+        <h1 className="t-h1">{de?"Schon erledigt.":"Already done."}</h1>
+        <div className="rule" />
       </div>
-      <div style={{ width:40, height:2, background:P.accent, marginBottom:20 }}/>
-      <div style={{ fontSize:14, color:P.dim, marginBottom:28, lineHeight:1.7 }}>
+      <p className="t-lead" style={{ marginBottom:36 }}>
         {de
           ? "Die Umfrage kann pro Konto und Gerät nur einmal ausgefüllt werden. So bleiben die Ergebnisse aussagekräftig."
           : "The survey can only be filled out once per account and device. That keeps the results meaningful."}
-      </div>
-      <div style={{ display:"flex", gap:10, flexWrap:"wrap" }}>
-        <button onClick={() => navigate(de?"/ergebnisse":"/results")} style={{ background:P.accent, border:"none", color:"#1B1E15", padding:"12px 22px", borderRadius:4, fontSize:14, fontWeight:700, fontFamily:"Inter, sans-serif", cursor:"pointer" }}>
+      </p>
+      <div className="btn-row">
+        <button className="btn btn-primary" onClick={() => navigate(de?"/ergebnisse":"/results")}>
           {de?"Ergebnisse ansehen":"View results"}
         </button>
-        <button onClick={() => navigate("/plan")} style={{ background:"transparent", border:`1px solid ${P.border}`, color:P.dim, padding:"12px 22px", borderRadius:4, fontSize:14, fontFamily:"Inter, sans-serif", cursor:"pointer" }}>
+        <button className="btn btn-ghost" onClick={() => navigate("/plan")}>
           {de?"Zu meinem Plan":"Go to my plan"}
         </button>
       </div>
@@ -198,53 +198,59 @@ export default function PageSurvey({ lang, session, profile }) {
   );
 
   if (done) return (
-    <div style={{ maxWidth:480 }}>
-      <div style={{ fontFamily:"Oswald, sans-serif", fontSize:32, color:P.text, marginBottom:12 }}>{de?"Danke.":"Thanks."}</div>
-      <div style={{ fontSize:14, color:P.dim, marginBottom:24, lineHeight:1.6 }}>
-        {de?"Deine Antwort wurde anonym gespeichert.":"Your answer was recorded anonymously."}
+    <div className="narrow">
+      <div className="page-head" style={{ marginBottom:32 }}>
+        <h1 className="t-h1">{de?"Danke.":"Thanks."}</h1>
+        <div className="rule" />
       </div>
-      <button onClick={() => navigate("/plan")} style={{ background:P.accent, border:"none", color:"#1B1E15", padding:"12px 24px", borderRadius:4, fontSize:14, fontWeight:700, fontFamily:"Inter, sans-serif", cursor:"pointer" }}>
+      <p className="t-lead" style={{ marginBottom:36 }}>
+        {de?"Deine Antwort wurde anonym gespeichert.":"Your answer was recorded anonymously."}
+      </p>
+      <button className="btn btn-primary" onClick={() => navigate("/plan")}>
         {de?"→ Mein Plan":"→ My Plan"}
       </button>
     </div>
   );
 
   return (
-    <div style={{ maxWidth:480 }}>
+    <div style={{ maxWidth:640, width:"100%", margin:"0 auto" }}>
       {/* Progress */}
-      <div style={{ display:"flex", gap:6, marginBottom:20 }}>
-        {[0,1,2,3,4,5].map(i => <div key={i} style={{ height:3, flex:1, borderRadius:2, background:i<=step?P.accent:P.border }}/>)}
+      <div className="progress">
+        {[0,1,2,3,4,5].map(i => <span key={i} className={i<=step ? "is-on" : ""}/>)}
       </div>
 
-      <div style={{ background:P.panel, border:`1px solid ${P.border}`, borderRadius:6, padding:24 }}>
-        <div style={{ fontFamily:"Oswald, sans-serif", fontSize:18, fontWeight:600, marginBottom:16, lineHeight:1.3, color:P.text }}>
+      <div className="panel survey-card">
+        <h1 className="survey-q">
           {questions[step]}
+        </h1>
+
+        <div className="option-list">
+          {step===0 && <>
+            {Q1.map(opt => <OptionBtn key={opt.id} label={opt[lang]} selected={q1===opt.id} onClick={() => setQ1(opt.id)}/>)}
+            {q1==="sonstiges" && <textarea className="textarea" value={q1Other} onChange={e=>setQ1Other(e.target.value)} placeholder={de?"Kurz in eigenen Worten – bitte keine persönlichen Details.":"Briefly in your own words — no personal details please."} rows={2}/>}
+          </>}
+          {step===1 && Q2.map(opt => <OptionBtn key={opt.id} label={opt[lang]} selected={q2===opt.id} onClick={() => setQ2(opt.id)}/>)}
+          {step===2 && Q3.map(opt => <OptionBtn key={opt.id} label={opt[lang]} selected={q3===opt.id} onClick={() => setQ3(opt.id)}/>)}
+          {step===3 && Q4.map(opt => <OptionBtn key={opt.id} label={opt[lang]} selected={q4===opt.id} onClick={() => setQ4(opt.id)}/>)}
+          {step===4 && <>
+            <textarea className="textarea" value={q5} onChange={e=>{setQ5(e.target.value);if(e.target.value.trim())setQ5None(false);}} placeholder={de?"Freiwillig – keine persönlichen Details.":"Optional — no personal details."} rows={3} disabled={q5None}/>
+            <OptionBtn label={de?"Hat mir bisher nichts geholfen":"Nothing has helped me so far"} selected={q5None} onClick={() => {setQ5None(v=>!v);setQ5("");}}/>
+          </>}
+          {step===5 && Q6.map(opt => <OptionBtn key={opt.id} label={opt[lang]} selected={age===opt.id} onClick={() => setAge(opt.id)}/>)}
         </div>
 
-        {step===0 && <>
-          {Q1.map(opt => <OptionBtn key={opt.id} label={opt[lang]} selected={q1===opt.id} onClick={() => setQ1(opt.id)}/>)}
-          {q1 && q1!=="sonstiges" && QUOTES[q1] && <div style={{ fontStyle:"italic", color:P.accent, fontSize:13, marginTop:4 }}>"{QUOTES[q1][lang]}"</div>}
-          {q1==="sonstiges" && <textarea value={q1Other} onChange={e=>setQ1Other(e.target.value)} placeholder={de?"Kurz in eigenen Worten – bitte keine persönlichen Details.":"Briefly in your own words — no personal details please."} style={{ width:"100%", background:"#1B1E15", border:`1px solid ${P.border}`, borderRadius:4, padding:10, color:P.text, fontFamily:"Inter, sans-serif", fontSize:14, resize:"vertical", boxSizing:"border-box" }} rows={2}/>}
-        </>}
-        {step===1 && Q2.map(opt => <OptionBtn key={opt.id} label={opt[lang]} selected={q2===opt.id} onClick={() => setQ2(opt.id)}/>)}
-        {step===2 && Q3.map(opt => <OptionBtn key={opt.id} label={opt[lang]} selected={q3===opt.id} onClick={() => setQ3(opt.id)}/>)}
-        {step===3 && Q4.map(opt => <OptionBtn key={opt.id} label={opt[lang]} selected={q4===opt.id} onClick={() => setQ4(opt.id)}/>)}
-        {step===4 && <>
-          <textarea value={q5} onChange={e=>{setQ5(e.target.value);if(e.target.value.trim())setQ5None(false);}} placeholder={de?"Freiwillig – keine persönlichen Details.":"Optional — no personal details."} style={{ width:"100%", background:"#1B1E15", border:`1px solid ${P.border}`, borderRadius:4, padding:10, color:P.text, fontFamily:"Inter, sans-serif", fontSize:14, resize:"vertical", boxSizing:"border-box", marginBottom:8 }} rows={3} disabled={q5None}/>
-          <OptionBtn label={de?"Hat mir bisher nichts geholfen":"Nothing has helped me so far"} selected={q5None} onClick={() => {setQ5None(v=>!v);setQ5("");}}/>
-        </>}
-        {step===5 && Q6.map(opt => <OptionBtn key={opt.id} label={opt[lang]} selected={age===opt.id} onClick={() => setAge(opt.id)}/>)}
+        {step===0 && q1 && q1!=="sonstiges" && QUOTES[q1] && <div className="survey-quote">"{QUOTES[q1][lang]}"</div>}
 
-        <div style={{ display:"flex", justifyContent:"space-between", marginTop:20 }}>
-          <button onClick={() => setStep(s=>Math.max(0,s-1))} disabled={step===0} style={{ background:"transparent", border:`1px solid ${P.border}`, color:P.dim, padding:"10px 18px", borderRadius:4, fontSize:14, fontFamily:"Inter, sans-serif", cursor:step===0?"default":"pointer", opacity:step===0?0.3:1 }}>
+        <div className="survey-nav">
+          <button className="btn btn-ghost" onClick={() => setStep(s=>Math.max(0,s-1))} disabled={step===0}>
             {de?"Zurück":"Back"}
           </button>
           {step<5 ? (
-            <button onClick={() => canAdvance()&&setStep(s=>s+1)} disabled={!canAdvance()} style={{ background:P.accent, border:"none", color:"#1B1E15", padding:"10px 22px", borderRadius:4, fontSize:14, fontWeight:700, fontFamily:"Inter, sans-serif", cursor:canAdvance()?"pointer":"default", opacity:canAdvance()?1:0.4 }}>
+            <button className="btn btn-primary" onClick={() => canAdvance()&&setStep(s=>s+1)} disabled={!canAdvance()}>
               {de?"Weiter":"Next"}
             </button>
           ) : (
-            <button onClick={handleSubmit} disabled={!canAdvance()||submitting} style={{ background:P.accent, border:"none", color:"#1B1E15", padding:"10px 22px", borderRadius:4, fontSize:14, fontWeight:700, fontFamily:"Inter, sans-serif", cursor:canAdvance()&&!submitting?"pointer":"default", opacity:canAdvance()&&!submitting?1:0.4 }}>
+            <button className="btn btn-primary" onClick={handleSubmit} disabled={!canAdvance()||submitting}>
               {submitting?"...":(de?"Absenden":"Submit")}
             </button>
           )}
