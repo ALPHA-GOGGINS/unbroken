@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react";
 import { Routes, Route, NavLink, useNavigate, useLocation } from "react-router-dom";
 import { supabase } from "./supabase";
 import CinematicIntro from "./CinematicIntro";
@@ -91,10 +91,72 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
   const tagline = lang==="de" ? "Disziplin. Kein Puder." : "Discipline. No Sugarcoat.";
   const adminHint = lang==="de" ? "Baukasten unter ›Mein Bereich›" : "Builder in 'My Area'";
 
+  // ---- Gleitender Unterstrich in der Desktop-Navigation ----
+  // Position wird aus dem echten Link gemessen (statt fester Pixel-Offsets),
+  // folgt beim Hovern der Maus und springt danach zur aktiven Seite zurück.
+  const navRef = useRef(null);
+  const [ink, setInk] = useState({ x:0, w:0, on:false });
+
+  const moveInk = useCallback((el) => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const target = el || nav.querySelector("a.active");
+    if (!target) { setInk(i => ({ ...i, on:false })); return; }
+    setInk({ x: target.offsetLeft + 12, w: target.offsetWidth - 24, on:true });
+  }, []);
+
+  useLayoutEffect(() => { moveInk(); }, [location.pathname, lang, moveInk]);
+
+  useEffect(() => {
+    const again = () => moveInk();
+    window.addEventListener("resize", again);
+    document.fonts?.ready?.then(again);
+    return () => window.removeEventListener("resize", again);
+  }, [moveInk]);
+
+  // ---- Einblend-Animationen beim Scrollen ----
+  useEffect(() => {
+    const root = document.querySelector(".ub-page");
+    if (!root || !("IntersectionObserver" in window)) return;
+    const SEL = ".page-head, .panel, .tier, .manifest-item, .hero-grid > *, .hero-foot, "
+              + ".concept-main > *, .concept-aside, .countdown-box, .status-line, .soon-form, "
+              + ".progress, .soon-text, .wl-count";
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        el.classList.add("rv-in");
+        io.unobserve(el);
+        // Nach dem Einblenden Verzögerung entfernen, damit Hover sofort reagiert
+        setTimeout(() => el.style.setProperty("--rv-delay", "0ms"), 1200);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+
+    const scan = () => {
+      // Alles beobachten, was noch nicht eingeblendet ist (auch nach erneutem
+      // Effekt-Lauf, z. B. durch StrictMode) – observe() ist idempotent.
+      const pending = [...root.querySelectorAll(SEL)].filter(el => !el.classList.contains("rv-in"));
+      const groups = new Map();
+      pending.forEach(el => {
+        if (!el.classList.contains("rv")) {
+          const n = groups.get(el.parentElement) || 0;
+          groups.set(el.parentElement, n + 1);
+          el.style.setProperty("--rv-delay", `${Math.min(n, 6) * 70}ms`);
+          el.classList.add("rv");
+        }
+        io.observe(el);
+      });
+    };
+    scan();
+    const mo = new MutationObserver(scan);
+    mo.observe(root, { childList:true, subtree:true });
+    return () => { io.disconnect(); mo.disconnect(); };
+  }, [location.pathname]);
+
   const linkClass = (item) => ({ isActive }) =>
     [isActive ? "active" : "", item.highlight ? "is-highlight" : ""].filter(Boolean).join(" ");
 
-  const AuthButton = ({ block }) => session ? (
+  const authButton = (block) => session ? (
     <button className={`btn btn-ghost btn-sm${block ? " btn-block" : ""}`} onClick={() => supabase.auth.signOut()}>
       {lang==="de"?"Abmelden":"Sign out"}
     </button>
@@ -116,12 +178,15 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
               <span className="ub-brand-tag">{tagline}</span>
             </NavLink>
 
-            <nav className="ub-topnav" aria-label="Hauptnavigation">
+            <nav className="ub-topnav" aria-label="Hauptnavigation" ref={navRef} onMouseLeave={() => moveInk()}>
               {navItems.map(item => (
-                <NavLink key={item.path} to={item.path} end={!!item.exact} className={linkClass(item)}>
+                <NavLink key={item.path} to={item.path} end={!!item.exact} className={linkClass(item)}
+                         onMouseEnter={e => moveInk(e.currentTarget)} onFocus={e => moveInk(e.currentTarget)}>
                   {item.label}
                 </NavLink>
               ))}
+              <span className="ub-ink" aria-hidden="true"
+                    style={{ width: ink.w, transform:`translateX(${ink.x}px)`, opacity: ink.on ? 1 : 0 }} />
             </nav>
 
             <div className="ub-header-actions">
@@ -131,7 +196,7 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
               <NavLink to={settingsPath} className={({ isActive }) => `ub-footer-link${isActive ? " active" : ""}`}>
                 {settingsLabel}
               </NavLink>
-              <AuthButton />
+              {authButton(false)}
             </div>
 
             <button className="ub-burger" onClick={() => setMenu(m => !m)} aria-label="Menü" aria-expanded={menuOpen}>
@@ -156,8 +221,8 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
           </div>
 
           <nav className="ub-drawer-nav">
-            {navItems.map(item => (
-              <NavLink key={item.path} to={item.path} end={!!item.exact} className={linkClass(item)}>
+            {navItems.map((item, i) => (
+              <NavLink key={item.path} to={item.path} end={!!item.exact} className={linkClass(item)} style={{ "--i": i }}>
                 {item.label}
               </NavLink>
             ))}
@@ -175,7 +240,7 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
 
           <div className="ub-drawer-foot">
             <SocialLinks />
-            <AuthButton block />
+            {authButton(true)}
           </div>
         </aside>
 

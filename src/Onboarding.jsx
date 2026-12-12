@@ -150,10 +150,10 @@ export default function Onboarding({ user, onDone }) {
         </div>
 
         <div className="panel survey-card">
-          <h1 className="survey-q">
+          <h1 className="survey-q step-anim" key={`q${step}${lang}`}>
             {current.question}
           </h1>
-          <div className="option-list">
+          <div className="option-list step-anim" key={`o${step}${lang}`}>
             {current.options.map(opt => (
               <OptionButton
                 key={opt.id} label={opt.label} sub={opt.sub}
