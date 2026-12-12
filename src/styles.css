@@ -1382,3 +1382,12 @@ body, #root, .ub-shell { background: transparent; }
 .admin-banner { border-left-color: var(--text); }
 .notice-success { color: var(--text); }
 .ub-footer-copy { font-size: 11px; letter-spacing: 0.16em; }
+
+/* Header: alles muss in eine Zeile passen. Unterhalb von 1360px
+   entfällt der Slogan neben dem Logo, die Abstände werden enger. */
+.ub-header-actions { flex-shrink: 0; white-space: nowrap; }
+@media (min-width: 1100px) and (max-width: 1359px) {
+  .ub-brand-tag      { display: none; }
+  .ub-header-inner   { gap: 20px; }
+  .ub-topnav a       { padding: 8px 9px; }
+}

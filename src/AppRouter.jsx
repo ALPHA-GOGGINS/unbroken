@@ -89,7 +89,6 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
   const settingsPath = lang==="de" ? "/einstellungen" : "/settings";
   const settingsLabel = lang==="de" ? "Einstellungen" : "Settings";
   const tagline = lang==="de" ? "Disziplin. Kein Puder." : "Discipline. No Sugarcoat.";
-  const adminHint = lang==="de" ? "Baukasten unter ›Mein Bereich›" : "Builder in 'My Area'";
 
   // ---- Gleitender Unterstrich in der Desktop-Navigation ----
   // Position wird aus dem echten Link gemessen (statt fester Pixel-Offsets),
@@ -190,9 +189,6 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
             </nav>
 
             <div className="ub-header-actions">
-              {profile?.is_admin && (
-                <span className="ub-admin-pill"><b>ADMIN</b>{adminHint}</span>
-              )}
               <NavLink to={settingsPath} className={({ isActive }) => `ub-footer-link${isActive ? " active" : ""}`}>
                 {settingsLabel}
               </NavLink>
@@ -230,13 +226,6 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
               {settingsLabel}
             </NavLink>
           </nav>
-
-          {profile?.is_admin && (
-            <div className="ub-drawer-admin">
-              <div className="t-label">ADMIN</div>
-              <div>{adminHint}</div>
-            </div>
-          )}
 
           <div className="ub-drawer-foot">
             <SocialLinks />
