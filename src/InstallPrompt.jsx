@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 
-const P = { bg:"#20241C", panel:"#2A2F22", border:"#3D4530",
-            text:"#EEEAE0", dim:"#A9AD9C", accent:"#C9A227" };
+const P = { bg:"#111111", panel:"#161616", border:"#2A2A2A",
+            text:"#F4F2EE", dim:"#8F8D88", accent:"#F4F2EE" };
 
 const SEEN_KEY = "ub_install_seen";
 
@@ -25,18 +25,18 @@ function isInstalled() {
 function PhoneShare() {
   return (
     <svg viewBox="0 0 150 250" style={{ width:"100%", maxWidth:130, display:"block" }}>
-      <rect x="6" y="4" width="138" height="242" rx="20" fill="#14160F" stroke={P.border} strokeWidth="2"/>
+      <rect x="6" y="4" width="138" height="242" rx="20" fill="#050505" stroke={P.border} strokeWidth="2"/>
       <rect x="12" y="10" width="126" height="230" rx="16" fill={P.bg}/>
-      <rect x="58" y="14" width="34" height="6" rx="3" fill="#14160F"/>
+      <rect x="58" y="14" width="34" height="6" rx="3" fill="#050505"/>
       {/* Inhalt angedeutet */}
       <rect x="26" y="40" width="60" height="7" rx="3" fill={P.dim} opacity="0.35"/>
       <rect x="26" y="54" width="90" height="5" rx="2" fill={P.dim} opacity="0.2"/>
       <rect x="26" y="66" width="76" height="5" rx="2" fill={P.dim} opacity="0.2"/>
       {/* Browser-Leiste unten */}
-      <rect x="12" y="196" width="126" height="44" rx="0" fill="#2A2D24"/>
+      <rect x="12" y="196" width="126" height="44" rx="0" fill="#1A1A1A"/>
       <rect x="24" y="210" width="40" height="8" rx="4" fill={P.dim} opacity="0.3"/>
       {/* Teilen-Symbol hervorgehoben */}
-      <circle cx="104" cy="216" r="15" fill="rgba(201,162,39,0.18)" stroke={P.accent} strokeWidth="2"/>
+      <circle cx="104" cy="216" r="15" fill="rgba(255,255,255,0.18)" stroke={P.accent} strokeWidth="2"/>
       <path d="M104 209 L104 221 M100 212 L104 208 L108 212" stroke={P.accent} strokeWidth="2"
             strokeLinecap="round" strokeLinejoin="round" fill="none"/>
       <rect x="99" y="219" width="10" height="7" rx="1.5" stroke={P.accent} strokeWidth="1.6" fill="none"/>
@@ -48,16 +48,16 @@ function PhoneShare() {
 function PhoneAdd() {
   return (
     <svg viewBox="0 0 150 250" style={{ width:"100%", maxWidth:130, display:"block" }}>
-      <rect x="6" y="4" width="138" height="242" rx="20" fill="#14160F" stroke={P.border} strokeWidth="2"/>
+      <rect x="6" y="4" width="138" height="242" rx="20" fill="#050505" stroke={P.border} strokeWidth="2"/>
       <rect x="12" y="10" width="126" height="230" rx="16" fill={P.bg}/>
-      <rect x="58" y="14" width="34" height="6" rx="3" fill="#14160F"/>
+      <rect x="58" y="14" width="34" height="6" rx="3" fill="#050505"/>
       {/* Aufgeklapptes Menü */}
-      <rect x="20" y="96" width="110" height="140" rx="12" fill="#2A2D24"/>
+      <rect x="20" y="96" width="110" height="140" rx="12" fill="#1A1A1A"/>
       <rect x="32" y="110" width="56" height="6" rx="3" fill={P.dim} opacity="0.3"/>
       <rect x="32" y="130" width="70" height="6" rx="3" fill={P.dim} opacity="0.25"/>
       {/* Hervorgehobene Zeile */}
       <rect x="26" y="148" width="98" height="30" rx="7"
-            fill="rgba(201,162,39,0.15)" stroke={P.accent} strokeWidth="1.6"/>
+            fill="rgba(255,255,255,0.15)" stroke={P.accent} strokeWidth="1.6"/>
       <rect x="34" y="158" width="52" height="6" rx="3" fill={P.accent}/>
       <rect x="34" y="168" width="34" height="4" rx="2" fill={P.accent} opacity="0.5"/>
       <rect x="100" y="156" width="14" height="14" rx="3" stroke={P.accent} strokeWidth="1.6" fill="none"/>
@@ -126,7 +126,7 @@ export default function InstallPrompt({ lang, onClose }) {
         {/* Android / Desktop mit nativem Prompt */}
         {deferred && (
           <button onClick={installNative} style={{
-            width:"100%", background:P.accent, border:"none", color:"#1B1E15",
+            width:"100%", background:P.accent, border:"none", color:"#0A0A0A",
             padding:"15px 0", borderRadius:4, fontSize:15, fontWeight:700,
             fontFamily:"Inter,sans-serif", letterSpacing:"0.04em",
             cursor:"pointer", marginBottom:16,
@@ -137,7 +137,7 @@ export default function InstallPrompt({ lang, onClose }) {
 
         {/* iOS in fremdem Browser */}
         {iOSChrome && (
-          <div style={{ background:"rgba(201,162,39,0.08)", border:`1px solid ${P.accent}`,
+          <div style={{ background:"rgba(255,255,255,0.08)", border:`1px solid ${P.accent}`,
                         borderRadius:6, padding:"14px 16px", marginBottom:24 }}>
             <div style={{ fontSize:14, color:P.text, lineHeight:1.6 }}>
               {de

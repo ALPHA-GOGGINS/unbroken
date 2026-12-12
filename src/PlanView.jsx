@@ -4,8 +4,8 @@ import CalendarView from "./CalendarView";
 import InstallPrompt, { shouldShowInstall } from "./InstallPrompt";
 
 const P = {
-  bg:"#20241C", panel:"#2A2F22", border:"#3D4530",
-  text:"#EEEAE0", dim:"#A9AD9C", accent:"#C9A227", bar:"#8FA06B",
+  bg:"#111111", panel:"#161616", border:"#2A2A2A",
+  text:"#F4F2EE", dim:"#8F8D88", accent:"#F4F2EE", bar:"#8FA06B",
 };
 
 function getLocalDate() {
@@ -61,11 +61,11 @@ const EXERCISES = {
 };
 
 const CAT_STYLE = {
-  push:   { label:"PUSH",   color:"#C9A227" },
+  push:   { label:"PUSH",   color:"#F4F2EE" },
   pull:   { label:"PULL",   color:"#8FA06B" },
   legs:   { label:"LEGS",   color:"#7A9BB5" },
   core:   { label:"CORE",   color:"#B57A7A" },
-  cardio: { label:"CARDIO", color:"#A9AD9C" },
+  cardio: { label:"CARDIO", color:"#8F8D88" },
 };
 
 const SPLITS = {
@@ -131,9 +131,9 @@ function ExerciseCard({ id, checked, onToggle, toneKey, lang }) {
   const name  = lang==="en" ? ex.en : ex.de;
   const instr = getSetInstruction(toneKey, ex.cat, lang);
   return (
-    <div onClick={onToggle} style={{display:"flex",alignItems:"flex-start",gap:12,padding:"12px 14px",borderRadius:4,cursor:"pointer",border:`1px solid ${checked?P.accent:P.border}`,background:checked?"rgba(201,162,39,0.06)":"transparent",marginBottom:8}}>
+    <div onClick={onToggle} style={{display:"flex",alignItems:"flex-start",gap:12,padding:"12px 14px",borderRadius:4,cursor:"pointer",border:`1px solid ${checked?P.accent:P.border}`,background:checked?"rgba(255,255,255,0.06)":"transparent",marginBottom:8}}>
       <div style={{width:20,height:20,borderRadius:4,flexShrink:0,marginTop:1,border:`2px solid ${checked?P.accent:P.border}`,background:checked?P.accent:"transparent",display:"flex",alignItems:"center",justifyContent:"center"}}>
-        {checked && <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#1B1E15" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>}
+        {checked && <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#0A0A0A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>}
       </div>
       <div style={{flex:1}}>
         <div style={{display:"flex",gap:8,marginBottom:2}}>
@@ -350,11 +350,11 @@ export default function PlanView({ profile, lang, isAdmin }) {
       {/* Linke Spalte – Plan */}
       <div>
         {isAdmin && (
-          <div style={{background:"rgba(201,162,39,0.08)",border:`1px solid ${P.accent}`,borderRadius:6,padding:14,marginBottom:16}}>
+          <div style={{background:"rgba(255,255,255,0.08)",border:`1px solid ${P.accent}`,borderRadius:6,padding:14,marginBottom:16}}>
             <div style={{fontFamily:"Oswald, sans-serif",fontSize:11,color:P.accent,letterSpacing:"0.1em",marginBottom:10}}>ADMIN – ALLE PLÄNE</div>
             <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
               {["3","4","5","6"].map(d => (
-                <button key={d} onClick={() => { setAdminDays(d); setActiveDay(Object.keys(SPLITS[d].days)[0]); }} style={{background:adminDays===d?P.accent:"transparent",color:adminDays===d?"#1B1E15":P.dim,border:`1px solid ${adminDays===d?P.accent:P.border}`,borderRadius:4,padding:"5px 12px",fontSize:11,fontFamily:"Oswald, sans-serif",cursor:"pointer"}}>
+                <button key={d} onClick={() => { setAdminDays(d); setActiveDay(Object.keys(SPLITS[d].days)[0]); }} style={{background:adminDays===d?P.accent:"transparent",color:adminDays===d?"#0A0A0A":P.dim,border:`1px solid ${adminDays===d?P.accent:P.border}`,borderRadius:4,padding:"5px 12px",fontSize:11,fontFamily:"Oswald, sans-serif",cursor:"pointer"}}>
                   {d} {lang==="de"?"Tage":"days"}
                 </button>
               ))}
@@ -368,7 +368,7 @@ export default function PlanView({ profile, lang, isAdmin }) {
           <div style={{fontSize:13,color:P.dim,lineHeight:1.5,marginBottom:14}}>{getToneText(toneOverride,lang).intro}</div>
           <div style={{display:"flex",gap:6}}>
             {["standard","hardcore"].map(t => (
-              <button key={t} onClick={() => handleToneChange(t)} style={{background:toneOverride===t?"rgba(201,162,39,0.15)":"transparent",color:toneOverride===t?P.accent:P.dim,border:`1px solid ${toneOverride===t?P.accent:P.border}`,borderRadius:4,padding:"5px 12px",fontSize:11,fontFamily:"Oswald, sans-serif",cursor:"pointer"}}>
+              <button key={t} onClick={() => handleToneChange(t)} style={{background:toneOverride===t?"rgba(255,255,255,0.15)":"transparent",color:toneOverride===t?P.accent:P.dim,border:`1px solid ${toneOverride===t?P.accent:P.border}`,borderRadius:4,padding:"5px 12px",fontSize:11,fontFamily:"Oswald, sans-serif",cursor:"pointer"}}>
                 {t==="standard"?"STANDARD":(lang==="de"?"KNALLHART":"HARDCORE")}
               </button>
             ))}
@@ -377,7 +377,7 @@ export default function PlanView({ profile, lang, isAdmin }) {
 
         <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:16}}>
           {activeDayNames.map((dayName,i) => (
-            <button key={dayName} onClick={() => setActiveDay(dayName)} style={{background:activeDay===dayName?"rgba(201,162,39,0.15)":"transparent",color:activeDay===dayName?P.accent:P.dim,border:`1px solid ${activeDay===dayName?P.accent:P.border}`,borderRadius:4,padding:"6px 12px",fontSize:11,fontFamily:"Oswald, sans-serif",cursor:"pointer",position:"relative"}}>
+            <button key={dayName} onClick={() => setActiveDay(dayName)} style={{background:activeDay===dayName?"rgba(255,255,255,0.15)":"transparent",color:activeDay===dayName?P.accent:P.dim,border:`1px solid ${activeDay===dayName?P.accent:P.border}`,borderRadius:4,padding:"6px 12px",fontSize:11,fontFamily:"Oswald, sans-serif",cursor:"pointer",position:"relative"}}>
               {lang==="de"?`TAG ${i+1}`:`DAY ${i+1}`}
               {allDayDone[dayName] && <span style={{position:"absolute",top:-4,right:-4,width:8,height:8,borderRadius:"50%",background:P.bar}}/>}
             </button>

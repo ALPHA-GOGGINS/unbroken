@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import { supabase } from "./supabase";
 
 const P = {
-  bg:"#20241C", panel:"#2A2F22", border:"#3D4530",
-  text:"#EEEAE0", dim:"#A9AD9C", accent:"#C9A227", bar:"#8FA06B",
+  bg:"#111111", panel:"#161616", border:"#2A2A2A",
+  text:"#F4F2EE", dim:"#8F8D88", accent:"#F4F2EE", bar:"#8FA06B",
 };
 
 const WEEKDAYS_DE      = ["Mo","Di","Mi","Do","Fr","Sa","So"];
@@ -46,7 +46,7 @@ function TrainingDaySetup({ lang, onSave, daysPerWeek }) {
             padding:"8px 14px", borderRadius:4,
             cursor: selected.length>=daysPerWeek && !selected.includes(k) ? "default" : "pointer",
             border:`1px solid ${selected.includes(k)?P.accent:P.border}`,
-            background: selected.includes(k)?"rgba(201,162,39,0.15)":"transparent",
+            background: selected.includes(k)?"rgba(255,255,255,0.15)":"transparent",
             color: selected.includes(k)?P.accent:selected.length>=daysPerWeek?P.dim:P.text,
             fontFamily:"Inter, sans-serif",fontSize:13,
             opacity: selected.length>=daysPerWeek && !selected.includes(k) ? 0.4 : 1,
@@ -56,7 +56,7 @@ function TrainingDaySetup({ lang, onSave, daysPerWeek }) {
       <button
         onClick={() => selected.length===daysPerWeek && onSave(selected)}
         disabled={selected.length!==daysPerWeek}
-        style={{width:"100%",background:P.accent,border:"none",color:"#1B1E15",padding:"12px 0",borderRadius:4,fontSize:14,fontWeight:700,fontFamily:"Inter, sans-serif",cursor:selected.length===daysPerWeek?"pointer":"default",opacity:selected.length===daysPerWeek?1:0.4}}
+        style={{width:"100%",background:P.accent,border:"none",color:"#0A0A0A",padding:"12px 0",borderRadius:4,fontSize:14,fontWeight:700,fontFamily:"Inter, sans-serif",cursor:selected.length===daysPerWeek?"pointer":"default",opacity:selected.length===daysPerWeek?1:0.4}}
       >
         {lang==="de"?"Speichern":"Save"}
       </button>
@@ -108,7 +108,7 @@ function MonthCalendar({ lang, userId, trainingDays, year, month, liveDoneDates 
           const isTod = ds===today;
           return (
             <div key={d} style={{aspectRatio:"1",borderRadius:4,display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,fontWeight:isTod?700:400,
-              background:isDone?"rgba(143,160,107,0.35)":isTr?"rgba(201,162,39,0.08)":"transparent",
+              background:isDone?"rgba(143,160,107,0.35)":isTr?"rgba(255,255,255,0.08)":"transparent",
               border:isTod?`1px solid ${P.accent}`:isTr&&!isDone?`1px solid ${P.border}`:"none",
               color:isDone?P.bar:isTod?P.accent:isTr?P.text:P.dim}}>
               {d}
@@ -122,7 +122,7 @@ function MonthCalendar({ lang, userId, trainingDays, year, month, liveDoneDates 
           {lang==="de"?"Abgeschlossen":"Done"}
         </div>
         <div style={{display:"flex",alignItems:"center",gap:4}}>
-          <div style={{width:10,height:10,borderRadius:2,background:"rgba(201,162,39,0.08)",border:`1px solid ${P.border}`}}/>
+          <div style={{width:10,height:10,borderRadius:2,background:"rgba(255,255,255,0.08)",border:`1px solid ${P.border}`}}/>
           {lang==="de"?"Geplant":"Planned"}
         </div>
       </div>

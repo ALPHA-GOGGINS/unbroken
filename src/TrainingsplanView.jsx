@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { supabase } from "./supabase";
 
-const P = { text:"#EEEAE0", dim:"#A9AD9C", accent:"#C9A227", panel:"#2A2F22", border:"#3D4530", bg:"#20241C" };
+const P = { text:"#F4F2EE", dim:"#8F8D88", accent:"#F4F2EE", panel:"#161616", border:"#2A2A2A", bg:"#111111" };
 
 const EQUIPMENT_OPTIONS = [
   { id: "gym", de: "Gym", en: "Gym" },
@@ -25,7 +25,7 @@ function Segmented({ options, value, onChange, getLabel }) {
             padding:"7px 13px", borderRadius:4, fontSize:12, fontWeight:600,
             fontFamily:"Inter, sans-serif", cursor:"pointer",
             background: active ? P.accent : "transparent",
-            color: active ? "#1B1E15" : P.dim,
+            color: active ? "#0A0A0A" : P.dim,
             border:`1px solid ${active ? P.accent : P.border}`,
           }}>
             {getLabel(opt)}

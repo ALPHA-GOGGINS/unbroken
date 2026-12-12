@@ -5,8 +5,8 @@ import { supabase } from "./supabase";
 // Die Daten kommen aus Supabase (RLS: Admin hat Tier 3 und darf alles lesen).
 
 const P = {
-  text:"#EEEAE0", dim:"#A9AD9C", accent:"#C9A227", panel:"#2A2F22",
-  border:"#3D4530", bg:"#1B1E15", ok:"#8FA06B", bad:"#E05252",
+  text:"#F4F2EE", dim:"#8F8D88", accent:"#F4F2EE", panel:"#161616",
+  border:"#2A2A2A", bg:"#0A0A0A", ok:"#8FA06B", bad:"#E05252",
 };
 
 // Soll-Werte laut Content-Paket v3 (README)
@@ -108,7 +108,7 @@ export default function AdminContent({ lang }) {
             <button key={t.id} onClick={() => setTab(t.id)} style={{
               padding:"7px 12px", borderRadius:4, cursor:"pointer", fontSize:12,
               fontFamily:"Inter, sans-serif", border:`1px solid ${on ? P.accent : P.border}`,
-              background: on ? "rgba(201,162,39,0.14)" : "transparent", color: on ? P.accent : P.dim,
+              background: on ? "rgba(255,255,255,0.14)" : "transparent", color: on ? P.accent : P.dim,
             }}>{de ? t.de : t.en}</button>
           );
         })}
