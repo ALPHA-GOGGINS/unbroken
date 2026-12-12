@@ -13,10 +13,10 @@ import PageWaitlist  from "./pages/PageWaitlist";
 import PagePricing   from "./pages/PagePricing";
 import PageSettings  from "./pages/PageSettings";
 
-// Hier die echten Links eintragen
+// Social-Media-Links
 const SOCIAL = {
-  youtube: "https://www.youtube.com/",
-  discord: "https://discord.gg/",
+  youtube: "https://www.youtube.com/@UNBROKEN-t4h",
+  discord: "https://discord.gg/gdCeKhA5xe",
 };
 
 function SocialLinks() {
