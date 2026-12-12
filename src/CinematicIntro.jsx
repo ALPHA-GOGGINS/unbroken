@@ -16,42 +16,20 @@ export default function CinematicIntro({ onDone }) {
     return () => timers.forEach(clearTimeout);
   }, []);
 
-  const handleClick = () => { setLeaving(true); setTimeout(onDone, 600); };
+  const handleClick = () => { setLeaving(true); setTimeout(onDone, 700); };
 
   return (
-    <div style={{
-      position:"fixed", inset:0, background:"#0D0F0A", zIndex:999,
-      display:"flex", alignItems:"center", justifyContent:"center",
-      flexDirection:"column", gap:16,
-      transform: leaving ? "translateY(-100vh)" : "translateY(0)",
-      transition: leaving ? "transform 0.6s cubic-bezier(0.7,0,0.3,1)" : "none",
-    }}>
-      <div style={{ position:"absolute", top:0, left:0, right:0, height:3, background:"rgba(201,162,39,0.25)", animation:"scanline 1.5s linear infinite", pointerEvents:"none" }}/>
-      <style>{`@keyframes scanline{0%{transform:translateY(-100%)}100%{transform:translateY(100vh)}} @keyframes arrowBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}`}</style>
+    <div className={`intro${leaving ? " is-leaving" : ""}`}>
       {lines.map((line, i) => (
-        <div key={i} style={{
-          fontFamily:"Oswald, sans-serif", fontSize:i===2?42:22, fontWeight:700, letterSpacing:"0.12em",
-          color: i===2 ? "#C9A227" : "#EEEAE0",
-          opacity: phase>i ? 1 : 0,
-          transform: phase>i ? "translateY(0)" : "translateY(12px)",
-          transition:"opacity 0.5s ease, transform 0.5s ease",
-        }}>{line}</div>
+        <div key={i} className={`intro-line${i === 2 ? " is-final" : ""}${phase > i ? " is-on" : ""}`}>
+          {line}
+        </div>
       ))}
-      <button onClick={handleClick} style={{
-        marginTop:32, background:"transparent", border:"1px solid #C9A227",
-        borderRadius:"50%", width:48, height:48,
-        display:"flex", alignItems:"center", justifyContent:"center",
-        cursor: ready ? "pointer" : "default",
-        opacity: ready ? 1 : 0,
-        transform: ready ? "translateY(0)" : "translateY(10px)",
-        transition:"opacity 0.5s ease, transform 0.5s ease",
-        animation: ready ? "arrowBounce 1s ease-in-out infinite" : "none",
-      }}>
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-          <path d="M10 3 L10 17 M4 11 L10 17 L16 11" stroke="#C9A227" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <button className={`intro-btn${ready ? " is-on" : ""}`} onClick={handleClick} aria-label="Weiter">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 3 L10 17 M4 11 L10 17 L16 11" stroke="#C9A227" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       </button>
     </div>
   );
 }
-

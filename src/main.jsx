@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import { supabase } from "./supabase";
 import AppRouter from "./AppRouter";
 import Onboarding from "./Onboarding";
+import "./styles.css";
 
 const SHOW_INTRO = !sessionStorage.getItem("introSeen");
 
@@ -43,23 +44,23 @@ function Root() {
 
   if (session === undefined || (session && profile === undefined)) {
     return (
-      <div style={{ minHeight:"100vh", background:"#20241C", display:"flex", alignItems:"center", justifyContent:"center" }}>
-        <div style={{ color:"#C9A227", fontFamily:"Oswald, sans-serif", fontSize:24, letterSpacing:"0.1em" }}>UNBROKEN</div>
+      <div className="ub-fullscreen">
+        <div className="ub-splash-logo">UNBROKEN</div>
       </div>
     );
   }
 
   if (session && profile?.__error) {
     return (
-      <div style={{ minHeight:"100vh", background:"#20241C", display:"flex", alignItems:"center", justifyContent:"center", padding:24 }}>
-        <div style={{ maxWidth:420, textAlign:"center", color:"#EEEAE0", fontFamily:"Inter, sans-serif" }}>
-          <div style={{ fontFamily:"Oswald, sans-serif", fontSize:22, letterSpacing:"0.06em", color:"#C9A227", marginBottom:12 }}>
+      <div className="ub-fullscreen">
+        <div style={{ maxWidth:440, textAlign:"center" }}>
+          <div className="t-label" style={{ fontSize:14, marginBottom:16 }}>
             VERBINDUNG FEHLGESCHLAGEN
           </div>
-          <p style={{ fontSize:14, lineHeight:1.7, color:"#A9AD9C", marginBottom:24 }}>
+          <p className="t-body" style={{ margin:"0 auto 32px" }}>
             Dein Profil konnte gerade nicht geladen werden. Bitte lade die Seite neu.
           </p>
-          <button onClick={() => window.location.reload()} style={{ background:"#C9A227", border:"none", color:"#1B1E15", padding:"13px 26px", borderRadius:4, fontWeight:700, cursor:"pointer" }}>
+          <button className="btn btn-primary" onClick={() => window.location.reload()}>
             NEU LADEN
           </button>
         </div>

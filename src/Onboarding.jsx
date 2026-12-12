@@ -1,11 +1,6 @@
 import { useState } from "react";
 import { supabase } from "./supabase";
 
-const P = {
-  bg: "#20241C", panel: "#2A2F22", border: "#3D4530",
-  text: "#EEEAE0", dim: "#A9AD9C", accent: "#C9A227",
-};
-
 const STEPS = {
   de: [
     {
@@ -91,14 +86,12 @@ const STEPS = {
 
 function OptionButton({ label, sub, selected, onClick }) {
   return (
-    <button onClick={onClick} style={{
-      textAlign: "left", padding: "12px 14px", borderRadius: 4, width: "100%",
-      border: `1px solid ${selected ? P.accent : P.border}`,
-      background: selected ? "rgba(201,162,39,0.12)" : "transparent",
-      color: P.text, fontFamily: "Inter, sans-serif", fontSize: 14, cursor: "pointer",
-    }}>
-      <div style={{ fontWeight: 600 }}>{label}</div>
-      {sub && <div style={{ fontSize: 12, color: P.dim, marginTop: 2 }}>{sub}</div>}
+    <button type="button" onClick={onClick} className={`option${selected ? " is-on" : ""}`} aria-pressed={selected}>
+      <span className="option-dot" />
+      <span>
+        <span className="option-title">{label}</span>
+        {sub && <span className="option-sub">{sub}</span>}
+      </span>
     </button>
   );
 }
@@ -133,39 +126,34 @@ export default function Onboarding({ user, onDone }) {
   };
 
   return (
-    <div style={{ minHeight: "100vh", background: P.bg, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
-      <div style={{ width: "100%", maxWidth: 480 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-          <div style={{ fontFamily: "Oswald, sans-serif", fontWeight: 700, fontSize: 24, color: P.text, letterSpacing: "0.04em" }}>
+    <div className="ub-fullscreen">
+      <div className="onb">
+        <div className="onb-top">
+          <div className="ub-logo">
             UNBROKEN
           </div>
-          <div style={{ display: "flex", gap: 4 }}>
+          <div className="onb-lang">
             {["de", "en"].map(l => (
-              <button key={l} onClick={() => setLang(l)} style={{
-                background: lang === l ? P.accent : "transparent",
-                color: lang === l ? "#1B1E15" : P.dim,
-                border: `1px solid ${P.border}`,
-                borderRadius: 4, padding: "4px 8px", fontSize: 12, fontWeight: 600, cursor: "pointer",
-              }}>{l.toUpperCase()}</button>
+              <button key={l} onClick={() => setLang(l)} className={lang === l ? "is-on" : ""}>{l.toUpperCase()}</button>
             ))}
           </div>
         </div>
 
-        <div style={{ color: P.dim, fontSize: 13, marginBottom: 20 }}>
+        <div className="onb-step">
           {lang === "de" ? `Schritt ${step + 1} von ${steps.length} — Lass uns dein Profil erstellen.` : `Step ${step + 1} of ${steps.length} — Let's build your profile.`}
         </div>
 
-        <div style={{ display: "flex", gap: 6, marginBottom: 20 }}>
+        <div className="progress">
           {steps.map((_, i) => (
-            <div key={i} style={{ height: 3, flex: 1, borderRadius: 2, background: i <= step ? P.accent : P.border }} />
+            <span key={i} className={i <= step ? "is-on" : ""} />
           ))}
         </div>
 
-        <div style={{ background: P.panel, border: `1px solid ${P.border}`, borderRadius: 6, padding: 24 }}>
-          <div style={{ fontFamily: "Oswald, sans-serif", fontSize: "clamp(20px, 4vw, 26px)", fontWeight: 700, letterSpacing: "0.05em", marginBottom: 20, lineHeight: 1.3, color: P.text }}>
+        <div className="panel survey-card">
+          <h1 className="survey-q">
             {current.question}
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          </h1>
+          <div className="option-list">
             {current.options.map(opt => (
               <OptionButton
                 key={opt.id} label={opt.label} sub={opt.sub}
@@ -175,18 +163,18 @@ export default function Onboarding({ user, onDone }) {
             ))}
           </div>
 
-          <div style={{ display: "flex", justifyContent: "space-between", marginTop: 20 }}>
+          <div className="survey-nav">
             <button
+              className="btn btn-ghost"
               onClick={() => setStep(s => Math.max(0, s - 1))}
               disabled={step === 0}
-              style={{ background: "transparent", border: `1px solid ${P.border}`, color: P.dim, padding: "10px 18px", borderRadius: 4, fontSize: 14, fontFamily: "Inter, sans-serif", cursor: step === 0 ? "default" : "pointer", opacity: step === 0 ? 0.3 : 1 }}
             >
               {lang === "de" ? "Zurück" : "Back"}
             </button>
             <button
+              className="btn btn-primary"
               onClick={next}
               disabled={!selected || saving}
-              style={{ background: P.accent, border: "none", color: "#1B1E15", padding: "10px 22px", borderRadius: 4, fontSize: 14, fontWeight: 700, fontFamily: "Inter, sans-serif", cursor: selected ? "pointer" : "default", opacity: selected && !saving ? 1 : 0.4 }}
             >
               {saving ? "…" : step < steps.length - 1 ? (lang === "de" ? "Weiter" : "Next") : (lang === "de" ? "Los geht's" : "Let's go")}
             </button>

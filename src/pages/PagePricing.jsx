@@ -1,15 +1,10 @@
 import { useNavigate } from "react-router-dom";
 import { TIERS, featuresForTier } from "../tiers";
 
-const P = {
-  text: "#EEEAE0", dim: "#A9AD9C", accent: "#C9A227",
-  panel: "#2A2F22", border: "#3D4530", bg: "#20241C",
-};
-
 function Check() {
   return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0, marginTop: 2 }}>
-      <path d="M2.5 7.2 5.6 10.3 11.5 3.7" stroke={P.accent} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M2.5 7.2 5.6 10.3 11.5 3.7" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -20,57 +15,38 @@ function TierCard({ tier, lang, highlight, onWaitlist }) {
   const inherited = tier.level > 1;
 
   return (
-    <div style={{
-      background: P.panel, border: `1px solid ${highlight ? P.accent : P.border}`,
-      borderRadius: 8, padding: 28, display: "flex", flexDirection: "column",
-      flex: "1 1 280px", minWidth: 260, maxWidth: 340, position: "relative",
-    }}>
-      <div style={{
-        position: "absolute", top: -12, left: 24, padding: "4px 12px",
-        borderRadius: 4, background: "#3D3420", border: `1px solid ${P.accent}`,
-        fontFamily: "Oswald, sans-serif", fontSize: 10, letterSpacing: "0.1em", color: P.accent,
-      }}>
-        {de ? "COMING SOON" : "COMING SOON"}
+    <article className={`tier${highlight ? " is-featured" : ""}`}>
+      <div className="tier-top">
+        <span className="tier-level">TIER {tier.level}</span>
+        <span className="tier-badge">{de ? "COMING SOON" : "COMING SOON"}</span>
+      </div>
+      <div className="tier-name">{tier.name}</div>
+      <div className="tier-price">
+        <strong>{de ? tier.price : tier.priceEn}</strong>
+        <span>{tier.period[lang]}</span>
       </div>
 
-      <div style={{ fontFamily: "Oswald, sans-serif", fontSize: 12, letterSpacing: "0.14em", color: P.dim, marginTop: 8 }}>
-        TIER {tier.level}
-      </div>
-      <div style={{ fontFamily: "Oswald, sans-serif", fontWeight: 700, fontSize: 28, color: P.text, marginBottom: 8 }}>
-        {tier.name}
-      </div>
-      <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 20 }}>
-        <span style={{ fontFamily: "Oswald, sans-serif", fontWeight: 700, fontSize: 32, color: P.accent }}>
-          {de ? tier.price : tier.priceEn}
-        </span>
-        <span style={{ fontSize: 13, color: P.dim }}>{tier.period[lang]}</span>
-      </div>
-
-      <div style={{ width: 40, height: 2, background: P.border, marginBottom: 20 }} />
+      <div className="tier-divider" />
 
       {inherited && (
-        <div style={{ fontSize: 13, color: P.accent, marginBottom: 12, fontStyle: "italic" }}>
+        <div className="tier-inherit">
           {de ? `Alles aus Tier ${tier.level - 1}` : `Everything in Tier ${tier.level - 1}`}
         </div>
       )}
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 28, flex: 1 }}>
+      <ul className="tier-features">
         {features.map((f) => (
-          <div key={f.id} style={{ display: "flex", gap: 10 }}>
+          <li key={f.id}>
             <Check />
-            <span style={{ fontSize: 14, lineHeight: 1.5, color: P.text }}>{f[lang]}</span>
-          </div>
+            <span>{f[lang]}</span>
+          </li>
         ))}
-      </div>
+      </ul>
 
-      <button onClick={onWaitlist} style={{
-        background: "transparent", border: `1px solid ${P.accent}`, color: P.accent,
-        padding: "13px 0", borderRadius: 4, fontSize: 14, fontWeight: 600,
-        fontFamily: "Inter, sans-serif", letterSpacing: "0.03em", cursor: "pointer", width: "100%",
-      }}>
+      <button className={`btn btn-block ${highlight ? "btn-primary" : "btn-outline"}`} onClick={onWaitlist}>
         {de ? "AUF DIE WARTELISTE" : "JOIN THE WAITLIST"}
       </button>
-    </div>
+    </article>
   );
 }
 
@@ -80,23 +56,18 @@ export default function PagePricing({ lang }) {
   const goWaitlist = () => navigate(de ? "/warteliste" : "/waitlist");
 
   return (
-    <div style={{ width: "100%", maxWidth: 1080 }}>
-      <div style={{
-        fontFamily: "Oswald, sans-serif", fontWeight: 700, letterSpacing: "0.05em",
-        fontSize: "clamp(30px,6vw,48px)", color: P.text, lineHeight: 1.05, marginBottom: 16,
-      }}>
-        {de ? "DEIN LEVEL." : "YOUR LEVEL."}
+    <div>
+      <div className="page-head">
+        <h1 className="t-h1">{de ? "DEIN LEVEL." : "YOUR LEVEL."}</h1>
+        <p className="t-lead">
+          {de
+            ? "Drei Stufen, ein Ziel: dranbleiben. Alle Tiers sind aktuell noch nicht buchbar — trag dich auf die Warteliste ein und du bekommst als Erster Zugang, sobald es losgeht."
+            : "Three tiers, one goal: staying consistent. None of these are bookable yet — join the waitlist and be first in line the moment it launches."}
+        </p>
+        <div className="rule" />
       </div>
 
-      <p style={{ fontSize: 15, lineHeight: 1.8, color: P.dim, maxWidth: 620, marginBottom: 12 }}>
-        {de
-          ? "Drei Stufen, ein Ziel: dranbleiben. Alle Tiers sind aktuell noch nicht buchbar — trag dich auf die Warteliste ein und du bekommst als Erster Zugang, sobald es losgeht."
-          : "Three tiers, one goal: staying consistent. None of these are bookable yet — join the waitlist and be first in line the moment it launches."}
-      </p>
-
-      <div style={{ width: 56, height: 3, background: P.accent, marginBottom: 36 }} />
-
-      <div style={{ display: "flex", gap: 20, flexWrap: "wrap", alignItems: "stretch" }}>
+      <div className="pricing-grid">
         {TIERS.map((tier) => (
           <TierCard
             key={tier.key}
@@ -108,11 +79,11 @@ export default function PagePricing({ lang }) {
         ))}
       </div>
 
-      <div style={{ marginTop: 40, fontSize: 12, color: P.dim, lineHeight: 1.7, maxWidth: 620 }}>
+      <p className="pricing-note">
         {de
           ? "Preise und Funktionsumfang können sich bis zum Launch noch ändern."
           : "Prices and features may still change before launch."}
-      </div>
+      </p>
     </div>
   );
 }

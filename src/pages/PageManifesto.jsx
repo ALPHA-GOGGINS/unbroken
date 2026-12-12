@@ -1,5 +1,3 @@
-const P = { text:"#EEEAE0", dim:"#A9AD9C", accent:"#C9A227" };
-
 const ITEMS_DE = [
   "Wir verkaufen keine Motivation. Motivation kommt und geht – Disziplin bleibt.",
   "Wer selbst durch etwas gegangen ist, versteht es besser als jeder Außenstehende.",
@@ -18,21 +16,19 @@ const ITEMS_EN = [
 export default function PageManifesto({ lang }) {
   const items = lang === "de" ? ITEMS_DE : ITEMS_EN;
   return (
-    <div style={{ maxWidth:600 }}>
-      <div style={{ fontFamily:"Oswald, sans-serif", fontSize:32, fontWeight:700, color:"#EEEAE0", marginBottom:32 }}>
-        {lang==="de"?"MANIFEST":"MANIFESTO"}
+    <div style={{ maxWidth:960 }}>
+      <div className="page-head">
+        <h1 className="t-h1">{lang==="de"?"MANIFEST":"MANIFESTO"}</h1>
+        <div className="rule" />
       </div>
-      <div style={{ display:"flex", flexDirection:"column", gap:24 }}>
+      <ol className="manifest-list">
         {items.map((line, i) => (
-          <div key={i} style={{ display:"flex", gap:16 }}>
-            <span style={{ fontFamily:"Oswald, sans-serif", fontSize:13, color:P.accent, letterSpacing:"0.08em", flexShrink:0, paddingTop:2 }}>
-              {String(i+1).padStart(2,"0")}
-            </span>
-            <span style={{ fontSize:16, lineHeight:1.7, color:P.text }}>{line}</span>
-          </div>
+          <li key={i} className="manifest-item">
+            <span className="manifest-num">{String(i+1).padStart(2,"0")}</span>
+            <span className="manifest-text">{line}</span>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   );
 }
-

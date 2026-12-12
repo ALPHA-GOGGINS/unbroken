@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 
-const P = { text:"#EEEAE0", dim:"#A9AD9C", accent:"#C9A227", panel:"#2A2F22", border:"#3D4530", bar:"#8FA06B" };
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbwjNHBJN0rwqb3mjLvfHEUp58B9vNO0-B7Y1GyFNIImbc8uVeu2PI0tuXT60PhbXJe75Q/exec";
 
 const CAT_EN = {
@@ -35,23 +34,23 @@ function computePct(counts, prefix, lang) {
 
 function ResultBlock({ title, rows, empty }) {
   return (
-    <div style={{ marginBottom:24 }}>
-      <div style={{ fontFamily:"Oswald, sans-serif", fontSize:13, color:P.accent, letterSpacing:"0.08em", marginBottom:12 }}>{title}</div>
-      {rows.length===0 ? <div style={{ fontSize:12, color:P.dim }}>{empty}</div> : (
-        <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
+    <section className="panel result-block">
+      <div className="t-label">{title}</div>
+      {rows.length===0 ? <div className="t-small">{empty}</div> : (
+        <div className="result-rows">
           {rows.map(r => (
-            <div key={r.name}>
-              <div style={{ display:"flex", justifyContent:"space-between", fontSize:12, marginBottom:3 }}>
-                <span style={{ color:P.text }}>{r.name}</span><span style={{ color:P.dim }}>{r.pct}%</span>
+            <div key={r.name} className="result-row">
+              <div className="result-row-head">
+                <span>{r.name}</span><span>{r.pct}%</span>
               </div>
-              <div style={{ background:P.border, borderRadius:3, height:6 }}>
-                <div style={{ background:P.bar, width:`${r.pct}%`, height:6, borderRadius:3 }}/>
+              <div className="result-track">
+                <div className="result-bar" style={{ width:`${r.pct}%` }}/>
               </div>
             </div>
           ))}
         </div>
       )}
-    </div>
+    </section>
   );
 }
 
@@ -65,22 +64,22 @@ export default function PageResults({ lang }) {
   }, []);
 
   return (
-    <div style={{ maxWidth:600 }}>
-      <div style={{ fontFamily:"Oswald, sans-serif", fontSize:32, fontWeight:700, color:P.text, marginBottom:8 }}>
-        {de?"AKTUELLE AUSWERTUNG":"CURRENT RESULTS"}
+    <div>
+      <div className="page-head">
+        <h1 className="t-h1">{de?"AKTUELLE AUSWERTUNG":"CURRENT RESULTS"}</h1>
+        <p className="t-lead">
+          {de?"Diese Zahlen stammen direkt aus den bisher eingegangenen Antworten.":"These numbers come directly from the responses collected so far."}
+        </p>
+        <div className="rule" />
       </div>
-      <div style={{ fontSize:14, color:P.dim, marginBottom:32, lineHeight:1.6 }}>
-        {de?"Diese Zahlen stammen direkt aus den bisher eingegangenen Antworten.":"These numbers come directly from the responses collected so far."}
-      </div>
-      {loading ? <div style={{ color:P.dim }}>…</div> : (
-        <>
+      {loading ? <div className="loading-dots">…</div> : (
+        <div className="results-grid">
           <ResultBlock title={de?"GRÖSSTES HINDERNIS":"BIGGEST OBSTACLE"} rows={computePct(counts,"hindernis:",lang)} empty={de?"Noch keine Antworten.":"No answers yet."} />
           <ResultBlock title={de?"KONSISTENZ":"CONSISTENCY"} rows={computePct(counts,"konsistenz:",lang)} empty={de?"Noch keine Antworten.":"No answers yet."} />
           <ResultBlock title={de?"AKTUELLE METHODE":"CURRENT METHOD"} rows={computePct(counts,"methode:",lang)} empty={de?"Noch keine Antworten.":"No answers yet."} />
           <ResultBlock title={de?"WAS WÜRDE HELFEN":"WHAT WOULD HELP"} rows={computePct(counts,"hilfewunsch:",lang)} empty={de?"Noch keine Antworten.":"No answers yet."} />
-        </>
+        </div>
       )}
     </div>
   );
 }
-
