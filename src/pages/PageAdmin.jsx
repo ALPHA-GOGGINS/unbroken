@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-const P = { text:"#EEEAE0", dim:"#A9AD9C", accent:"#C9A227" };
+const P = { text:"#F4F2EE", dim:"#8F8D88", accent:"#F4F2EE" };
 
 export default function PageAdmin({ session, profile, lang }) {
   const navigate = useNavigate();

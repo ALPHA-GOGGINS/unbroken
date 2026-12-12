@@ -27,7 +27,7 @@ export default function CinematicIntro({ onDone }) {
       ))}
       <button className={`intro-btn${ready ? " is-on" : ""}`} onClick={handleClick} aria-label="Weiter">
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M10 3 L10 17 M4 11 L10 17 L16 11" stroke="#C9A227" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M10 3 L10 17 M4 11 L10 17 L16 11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       </button>
     </div>
