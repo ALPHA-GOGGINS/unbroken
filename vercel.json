@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/(concept|konzept|manifest|manifesto|survey|umfrage|results|ergebnisse|login|plan|admin|waitlist|warteliste|preise|pricing|einstellungen|settings|impressum|legal-notice|datenschutz|privacy)(/.*)?",
+      "source": "/(concept|konzept|manifest|manifesto|survey|umfrage|results|ergebnisse|login|plan|admin|waitlist|warteliste|preise|pricing|einstellungen|settings|kontakt|contact|impressum|legal-notice|datenschutz|privacy)(/.*)?",
       "destination": "/index.html"
     }
   ],

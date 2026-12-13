@@ -13,6 +13,7 @@ import PageLogin     from "./pages/PageLogin";
 import PageWaitlist  from "./pages/PageWaitlist";
 import PagePricing   from "./pages/PagePricing";
 import PageSettings  from "./pages/PageSettings";
+import PageContact   from "./pages/PageContact";
 
 // Social-Media-Links
 const SOCIAL = {
@@ -41,7 +42,7 @@ function SocialLinks() {
 const ALIASES = [
   ["/konzept", "/concept"], ["/umfrage", "/survey"], ["/ergebnisse", "/results"],
   ["/manifest", "/manifesto"], ["/preise", "/pricing"], ["/warteliste", "/waitlist"],
-  ["/einstellungen", "/settings"],
+  ["/einstellungen", "/settings"], ["/kontakt", "/contact"],
 ];
 const pathForLang = (path, lang) => {
   const clean = path.length > 1 ? path.replace(/\/+$/, "") : path;
@@ -113,6 +114,8 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
 
   const settingsPath = lang==="de" ? "/einstellungen" : "/settings";
   const settingsLabel = lang==="de" ? "Einstellungen" : "Settings";
+  const contactPath  = lang==="de" ? "/kontakt" : "/contact";
+  const contactLabel = lang==="de" ? "Kontakt" : "Contact";
   const tagline = lang==="de" ? "Disziplin. Kein Puder." : "Discipline. No Sugarcoat.";
 
   // ---- Gleitender Unterstrich in der Desktop-Navigation ----
@@ -253,6 +256,9 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
             <NavLink to={settingsPath} className={() => `is-secondary${isOn(settingsPath) ? " active" : ""}`}>
               {settingsLabel}
             </NavLink>
+            <NavLink to={contactPath} className={() => `is-secondary is-tight${isOn(contactPath) ? " active" : ""}`}>
+              {contactLabel}
+            </NavLink>
           </nav>
 
           <div className="ub-drawer-foot">
@@ -282,6 +288,8 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
                 <Route path="/waitlist"   element={<PageWaitlist lang={lang} session={session} />} />
                 <Route path="/einstellungen" element={<PageSettings lang={lang} setLang={setLang} session={session} />} />
                 <Route path="/settings"      element={<PageSettings lang={lang} setLang={setLang} session={session} />} />
+                <Route path="/kontakt"       element={<PageContact  lang={lang} session={session} />} />
+                <Route path="/contact"       element={<PageContact  lang={lang} session={session} />} />
                 <Route path="*"              element={<PageNotFound    lang={lang} />} />
               </Routes>
             </div>
@@ -294,6 +302,9 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
               © {new Date().getFullYear()} UNBROKEN
             </div>
             <div className="ub-footer-right">
+              <NavLink to={contactPath} className={() => `ub-footer-link${isOn(contactPath) ? " active" : ""}`}>
+                {contactLabel}
+              </NavLink>
               <NavLink to={settingsPath} className={() => `ub-footer-link${isOn(settingsPath) ? " active" : ""}`}>
                 {settingsLabel}
               </NavLink>

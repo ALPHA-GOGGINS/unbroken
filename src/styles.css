@@ -935,6 +935,11 @@ button:disabled { cursor: not-allowed; }
 }
 .wl-form { margin-top: 28px; display: flex; flex-direction: column; gap: 20px; }
 .wl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.contact-row { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 640px) { .contact-row { grid-template-columns: 1fr 1fr; } }
+.contact-count { align-self: flex-end; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.contact-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ub-drawer-nav a.is-secondary.is-tight { margin-top: 0; }
 .wl-fine { font-size: 12px; line-height: 1.6; color: var(--muted); }
 
 .wl-success-title { font-size: clamp(32px, 5vw, 48px); }
