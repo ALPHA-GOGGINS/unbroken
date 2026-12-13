@@ -36,6 +36,18 @@ function SocialLinks() {
   );
 }
 
+// Deutsche und englische Adresse derselben Seite
+const ALIASES = [
+  ["/konzept", "/concept"], ["/umfrage", "/survey"], ["/ergebnisse", "/results"],
+  ["/manifest", "/manifesto"], ["/preise", "/pricing"], ["/warteliste", "/waitlist"],
+  ["/einstellungen", "/settings"],
+];
+const pathForLang = (path, lang) => {
+  const clean = path.length > 1 ? path.replace(/\/+$/, "") : path;
+  const pair = ALIASES.find(([de, en]) => clean === de || clean === en);
+  return pair ? (lang === "de" ? pair[0] : pair[1]) : clean;
+};
+
 function PageNotFound({ lang }) {
   const de = lang === "de";
   const navigate = useNavigate();
@@ -65,6 +77,14 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
   const location  = useLocation();
 
   useEffect(() => { setMenu(false); window.scrollTo(0, 0); }, [location.pathname]);
+
+  // Adresse immer in der aktiven Sprache halten (z. B. /settings -> /einstellungen),
+  // damit Navigation und Aktiv-Markierung in beiden Sprachen gleich funktionieren.
+  const current = pathForLang(location.pathname, lang);
+  useEffect(() => {
+    if (current !== location.pathname) navigate(current + location.search + location.hash, { replace:true });
+  }, [current, location.pathname, location.search, location.hash, navigate]);
+  const isOn = (path) => current === path;
 
   const navItems = lang === "de"
     ? [
@@ -152,8 +172,8 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
     return () => { io.disconnect(); mo.disconnect(); };
   }, [location.pathname]);
 
-  const linkClass = (item) => ({ isActive }) =>
-    [isActive ? "active" : "", item.highlight ? "is-highlight" : ""].filter(Boolean).join(" ");
+  const linkClass = (item) => () =>
+    [isOn(item.path) ? "active" : "", item.highlight ? "is-highlight" : ""].filter(Boolean).join(" ");
 
   const authButton = (block) => session ? (
     <button className={`btn btn-ghost btn-sm${block ? " btn-block" : ""}`} onClick={() => supabase.auth.signOut()}>
@@ -161,7 +181,7 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
     </button>
   ) : (
     <button className={`btn btn-outline btn-sm${block ? " btn-block" : ""}`} onClick={() => { navigate("/login"); setMenu(false); }}>
-      {lang==="de"?"Anmelden / Registrieren":"Sign in / Register"}
+      {lang==="de"?"Anmelden":"Sign in"}
     </button>
   );
 
@@ -189,7 +209,7 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
             </nav>
 
             <div className="ub-header-actions">
-              <NavLink to={settingsPath} className={({ isActive }) => `ub-footer-link${isActive ? " active" : ""}`}>
+              <NavLink to={settingsPath} className={() => `ub-footer-link${isOn(settingsPath) ? " active" : ""}`}>
                 {settingsLabel}
               </NavLink>
               {authButton(false)}
@@ -222,7 +242,7 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
                 {item.label}
               </NavLink>
             ))}
-            <NavLink to={settingsPath} className={({ isActive }) => `is-secondary${isActive ? " active" : ""}`}>
+            <NavLink to={settingsPath} className={() => `is-secondary${isOn(settingsPath) ? " active" : ""}`}>
               {settingsLabel}
             </NavLink>
           </nav>
@@ -266,7 +286,7 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
               © {new Date().getFullYear()} UNBROKEN
             </div>
             <div className="ub-footer-right">
-              <NavLink to={settingsPath} className={({ isActive }) => `ub-footer-link${isActive ? " active" : ""}`}>
+              <NavLink to={settingsPath} className={() => `ub-footer-link${isOn(settingsPath) ? " active" : ""}`}>
                 {settingsLabel}
               </NavLink>
               <SocialLinks />
