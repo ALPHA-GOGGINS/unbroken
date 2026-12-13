@@ -199,7 +199,7 @@ export default function PhonePreview({ lang }) {
   const Screen = [ScreenToday, ScreenWeek, ScreenProgress][tab];
 
   return (
-    <div className="pp-phone" role="group" aria-label={lang === "de" ? "Vorschau der App mit Beispieldaten" : "App preview with sample data"}>
+    <div className="pp-phone" role="group" aria-label={lang === "de" ? "Vorschau von Mein Bereich mit Beispieldaten" : "Preview of My Area with sample data"}>
       <div className="pp-screen">
         <div className="pp-status" aria-hidden="true">
           <span>9:41</span>

@@ -2,6 +2,7 @@ import { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react
 import { Routes, Route, NavLink, useNavigate, useLocation } from "react-router-dom";
 import { supabase } from "./supabase";
 import CinematicIntro from "./CinematicIntro";
+import LanguagePrompt, { storedLang, storeLang } from "./LanguagePrompt";
 import PageStart     from "./pages/PageStart";
 import PageConcept   from "./pages/PageConcept";
 import PageSurvey    from "./pages/PageSurvey";
@@ -58,7 +59,11 @@ function PageNotFound({ lang }) {
 }
 
 export default function AppRouter({ session, profile, showIntro, onIntroDone }) {
-  const [lang, setLang]         = useState(profile?.language || "de");
+  const [lang, setLangState]    = useState(profile?.language || storedLang() || "de");
+  // Sprach-Popup nach dem Intro: nur ohne Anmeldung und solange noch nichts gewählt wurde
+  const [langPrompt, setLangPrompt] = useState(() => !session && !storedLang());
+  const setLang = useCallback((l) => { setLangState(l); storeLang(l); }, []);
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   const [menuOpen, setMenu]     = useState(false);
   const [introVisible, setIntroVisible] = useState(showIntro);
   const navigate  = useNavigate();
@@ -168,6 +173,9 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
   return (
     <>
       {introVisible && <CinematicIntro onDone={() => { setIntroVisible(false); onIntroDone(); }} />}
+      {!introVisible && !session && langPrompt && (
+        <LanguagePrompt onChoose={(l) => { setLang(l); setLangPrompt(false); }} />
+      )}
 
       <div className="ub-shell">
         <header className="ub-header">

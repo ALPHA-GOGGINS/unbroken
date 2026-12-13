@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 
 const P = { bg:"#111111", panel:"#161616", border:"#2A2A2A",
             text:"#F4F2EE", dim:"#8F8D88", accent:"#F4F2EE" };
@@ -94,7 +95,7 @@ export default function InstallPrompt({ lang, onClose }) {
 
   const Step = ({ n, children }) => (
     <div style={{ display:"flex", gap:12, alignItems:"flex-start", marginBottom:14 }}>
-      <span style={{ fontFamily:"Oswald,sans-serif", fontSize:12, color:P.accent,
+      <span style={{ fontFamily:"var(--font-display)", fontSize:12, color:P.accent,
                      border:`1px solid ${P.accent}`, borderRadius:"50%",
                      width:22, height:22, display:"flex", alignItems:"center",
                      justifyContent:"center", flexShrink:0 }}>{n}</span>
@@ -102,17 +103,19 @@ export default function InstallPrompt({ lang, onClose }) {
     </div>
   );
 
-  return (
-    <div style={{
+  // Portal an <body>: Eltern mit transform (Einblend-Animationen) würden
+  // position:fixed sonst auf ihren eigenen Rahmen begrenzen.
+  return createPortal(
+    <div role="dialog" aria-modal="true" style={{
       position:"fixed", inset:0, zIndex:900, background:P.bg,
       overflowY:"auto", padding:"32px 20px",
       display:"flex", flexDirection:"column", alignItems:"center",
     }}>
       <div style={{ width:"100%", maxWidth:420 }}>
 
-        <div style={{ fontFamily:"Oswald,sans-serif", fontWeight:700, letterSpacing:"0.04em",
+        <div style={{ fontFamily:"var(--font-display)", fontWeight:700, letterSpacing:"0.04em",
                       fontSize:"clamp(26px,6vw,36px)", color:P.text, lineHeight:1.15, marginBottom:12 }}>
-          {de ? "HOL DIR UNBROKEN AUF DEN STARTBILDSCHIRM" : "PUT UNBROKEN ON YOUR HOME SCREEN"}
+          {de ? "HOL DIR UNBROKEN AUF DEN HOMEBILDSCHIRM" : "PUT UNBROKEN ON YOUR HOME SCREEN"}
         </div>
 
         <div style={{ width:48, height:3, background:P.accent, marginBottom:20 }}/>
@@ -131,7 +134,7 @@ export default function InstallPrompt({ lang, onClose }) {
             fontFamily:"Inter,sans-serif", letterSpacing:"0.04em",
             cursor:"pointer", marginBottom:16,
           }}>
-            {de ? "JETZT INSTALLIEREN" : "INSTALL NOW"}
+            {de ? "ZUM HOMEBILDSCHIRM HINZUFÜGEN" : "ADD TO HOME SCREEN"}
           </button>
         )}
 
@@ -141,8 +144,8 @@ export default function InstallPrompt({ lang, onClose }) {
                         borderRadius:6, padding:"14px 16px", marginBottom:24 }}>
             <div style={{ fontSize:14, color:P.text, lineHeight:1.6 }}>
               {de
-                ? "Öffne diese Seite in Safari – nur dort lässt sie sich auf dem iPhone installieren."
-                : "Open this page in Safari — installing on iPhone only works there."}
+                ? "Öffne diese Seite in Safari – nur dort lässt sie sich auf dem iPhone zum Homebildschirm hinzufügen."
+                : "Open this page in Safari — adding to the home screen on iPhone only works there."}
             </div>
           </div>
         )}
@@ -173,8 +176,8 @@ export default function InstallPrompt({ lang, onClose }) {
           <div style={{ background:P.panel, border:`1px solid ${P.border}`, borderRadius:6, padding:20, marginBottom:20 }}>
             <div style={{ fontSize:14, color:P.dim, lineHeight:1.7 }}>
               {de
-                ? "Auf dem Handy kannst du Unbroken wie eine App auf den Startbildschirm legen. Öffne dazu unbroken40.com auf deinem Smartphone."
-                : "On your phone you can add Unbroken to your home screen like an app. Open unbroken40.com on your smartphone."}
+                ? "Auf dem Handy kannst du UNBROKEN als Icon auf deinen Homebildschirm legen. Kein Download, kein App Store. Öffne dazu unbroken40.com auf deinem Smartphone."
+                : "On your phone you can put UNBROKEN on your home screen as an icon. No download, no app store. Open unbroken40.com on your smartphone."}
             </div>
           </div>
         )}
@@ -187,7 +190,8 @@ export default function InstallPrompt({ lang, onClose }) {
           {de ? "Später" : "Later"}
         </button>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 

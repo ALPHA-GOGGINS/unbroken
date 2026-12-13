@@ -28,8 +28,8 @@ export default function PageSettings({ lang, setLang, session }) {
                   ? "Wird für deinen Account gespeichert und beim nächsten Login automatisch geladen."
                   : "Saved to your account and loaded automatically the next time you log in.")
               : (de
-                  ? "Gilt nur für diese Sitzung. Melde dich an, damit deine Sprache dauerhaft gespeichert wird."
-                  : "Applies to this session only. Sign in to save your language permanently.")}
+                  ? "Wird auf diesem Gerät gespeichert. Melde dich an, damit deine Sprache auf allen Geräten gilt."
+                  : "Saved on this device. Sign in to use your language on all your devices.")}
           </p>
         </div>
         <div className="segmented" role="group">
