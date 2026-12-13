@@ -1,11 +1,13 @@
 // Vercel Serverless Function — POST /api/send-feedback
 // Leitet Support-/Feedback-Nachrichten aus dem Kontaktformular per Resend an das UNBROKEN-Postfach weiter.
 // Nutzt denselben Resend-Zugang wie die Wartelisten-Mail (RESEND_API_KEY, RESEND_FROM).
-// Empfaenger: Vercel Env Var SUPPORT_EMAIL (sonst die Standardadresse unten).
+// Empfaenger: Thema "support" -> SUPPORT_EMAIL, alles andere (Feedback, Idee, Sonstiges) -> FEEDBACK_EMAIL.
+// Beide lassen sich per Vercel Env Var ueberschreiben.
 // "Antworten" im Postfach geht direkt an die Adresse, die die Person angegeben hat (reply_to).
 
 const FROM_ADDRESS = process.env.RESEND_FROM || "UNBROKEN <hello@unbroken40.com>";
-const SUPPORT_TO   = process.env.SUPPORT_EMAIL || "hello@unbroken40.com";
+const SUPPORT_TO   = process.env.SUPPORT_EMAIL  || "support@unbroken40.com";
+const FEEDBACK_TO  = process.env.FEEDBACK_EMAIL || "feedback@unbroken40.com";
 
 const TOPICS = {
   support:  { de: "Support",   en: "Support" },
@@ -109,7 +111,7 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({
         from: FROM_ADDRESS,
-        to: [SUPPORT_TO],
+        to: [kind === "support" ? SUPPORT_TO : FEEDBACK_TO],
         reply_to: mail,
         subject,
         html,
