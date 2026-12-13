@@ -1,0 +1,119 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { supabase } from "./supabase";
+import { isoDay, addDays } from "./engine/dates.js";
+import { evaluate } from "./engine/run.js";
+
+// Daten für "Mein Bereich" in Supabase: Fortschritt, Einheiten, Mitteilungen.
+// Ältere Werte aus localStorage (Startdatum, Planwahl) werden beim ersten Laden übernommen.
+
+const readLocal = (k) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch { return null; } };
+
+export function useProgress(userId) {
+  const [progress, setProgress] = useState(null);
+  const [sessions, setSessions] = useState([]);
+  const [notes, setNotes] = useState([]);
+  const [rules, setRules] = useState({ regeln: [], bausteine: [] });
+  const [ready, setReady] = useState(false);
+  const progressRef = useRef(null);
+  const sessionsRef = useRef([]);
+  const timers = useRef({});
+
+  useEffect(() => {
+    if (!userId) return;
+    let off = false;
+    (async () => {
+      const today = isoDay();
+      const [p, s, n, d] = await Promise.all([
+        supabase.from("user_progress").select("*").eq("user_id", userId).maybeSingle(),
+        supabase.from("training_sessions").select("*").eq("user_id", userId).gte("datum", addDays(today, -180)).order("datum"),
+        supabase.from("notifications").select("*").eq("user_id", userId).order("created_at", { ascending: false }).limit(40),
+        supabase.from("content_docs").select("doc_id, daten").in("doc_id", ["regeln", "textbausteine"]),
+      ]);
+      if (off) return;
+      let prog = p.data;
+      if (!prog) {
+        prog = {
+          user_id: userId,
+          start_datum: readLocal("ub_start_datum") || today,
+          plan_wahl: readLocal("ub_plan_wahl"),
+          module_freigeschaltet: {}, module_gelesen: {}, mental_erledigt: [], regel_log: {},
+          mail_woechentlich: false, letzter_lauf: null,
+        };
+        const ins = await supabase.from("user_progress").insert(prog).select().maybeSingle();
+        if (ins.data) prog = ins.data;
+      }
+      const docs = Object.fromEntries((d.data || []).map((r) => [r.doc_id, r.daten]));
+      setRules({ regeln: docs.regeln?.regeln || [], bausteine: docs.textbausteine?.bausteine || [] });
+      progressRef.current = prog;
+      sessionsRef.current = s.data || [];
+      setProgress(prog);
+      setSessions(s.data || []);
+      setNotes(n.data || []);
+      setReady(true);
+      supabase.from("user_progress").update({ letzte_oeffnung: new Date().toISOString() }).eq("user_id", userId).then(() => {});
+    })();
+    return () => { off = true; };
+  }, [userId]);
+
+  const patchProgress = useCallback((patch) => {
+    progressRef.current = { ...progressRef.current, ...patch };
+    setProgress(progressRef.current);
+    // Supabase-Abfragen laufen erst mit then(); deshalb hier sofort ausführen.
+    return supabase.from("user_progress").update({ ...patch, updated_at: new Date().toISOString() }).eq("user_id", userId)
+      .then(({ error }) => { if (error) console.error("user_progress:", error.message); });
+  }, [userId]);
+
+  // Einheit lokal sofort, in Supabase leicht verzögert speichern.
+  const saveSession = useCallback((sess, { now = false } = {}) => {
+    const row = { ...sess, user_id: userId, updated_at: new Date().toISOString() };
+    const next = [...sessionsRef.current.filter((x) => !(x.datum === row.datum && x.vorlage === row.vorlage)), row]
+      .sort((a, b) => (a.datum < b.datum ? -1 : 1));
+    sessionsRef.current = next;
+    setSessions(next);
+    const k = `${row.datum}_${row.vorlage}`;
+    clearTimeout(timers.current[k]);
+    const send = () => {
+      const { id: _id, created_at: _c, ...body } = row;
+      return supabase.from("training_sessions").upsert(body, { onConflict: "user_id,datum,vorlage" })
+        .then(({ error }) => { if (error) console.error("training_sessions:", error.message); });
+    };
+    if (now) return send();
+    timers.current[k] = setTimeout(send, 600);
+    return Promise.resolve();
+  }, [userId]);
+
+  // Regel-Engine laufen lassen und Ergebnis speichern.
+  const runEngine = useCallback(async (triggers, ctx) => {
+    const p = progressRef.current;
+    if (!p || !triggers.length) return [];
+    const today = isoDay();
+    const res = evaluate({
+      ...ctx,
+      start: p.start_datum, today,
+      sessions: ctx.sessions || sessionsRef.current,
+      mentalDone: p.mental_erledigt || [],
+      regeln: rules.regeln, bausteine: rules.bausteine,
+      events: p.module_freigeschaltet || {}, regelLog: p.regel_log || {},
+    }, triggers);
+    const patch = { regel_log: res.log, module_freigeschaltet: res.events };
+    if (triggers.some((t) => t.typ === "plan_geladen")) patch.letzter_lauf = today;
+    await patchProgress(patch);
+    if (res.notes.length) {
+      const rows = res.notes.map((n) => ({ ...n, user_id: userId }));
+      const ins = await supabase.from("notifications").insert(rows).select();
+      const saved = ins.data?.length ? ins.data : rows.map((r, i) => ({ ...r, id: `lokal_${Date.now()}_${i}`, created_at: new Date().toISOString() }));
+      setNotes((old) => [...saved.reverse(), ...old]);
+    }
+    return res;
+  }, [rules, patchProgress, userId]);
+
+  const markNotesRead = useCallback(() => {
+    const open = notes.filter((n) => !n.gelesen_at);
+    if (!open.length) return;
+    const ts = new Date().toISOString();
+    setNotes((ns) => ns.map((n) => (n.gelesen_at ? n : { ...n, gelesen_at: ts })));
+    supabase.from("notifications").update({ gelesen_at: ts }).eq("user_id", userId).is("gelesen_at", null).then(() => {});
+  }, [notes, userId]);
+
+  return { ready, progress, sessions, notes, rules, patchProgress, saveSession, runEngine, markNotesRead };
+}

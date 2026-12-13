@@ -1,5 +1,14 @@
 {
   "rewrites": [
-    { "source": "/(concept|konzept|manifest|manifesto|survey|umfrage|results|ergebnisse|login|plan|admin|waitlist|warteliste|preise|pricing|einstellungen|settings|kontakt|contact|impressum|legal-notice|datenschutz|privacy)(/.*)?", "destination": "/index.html" }
+    {
+      "source": "/(concept|konzept|manifest|manifesto|survey|umfrage|results|ergebnisse|login|plan|admin|waitlist|warteliste|preise|pricing|einstellungen|settings|kontakt|contact|impressum|legal-notice|datenschutz|privacy)(/.*)?",
+      "destination": "/index.html"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/notify-cron",
+      "schedule": "0 6 * * *"
+    }
   ]
 }
