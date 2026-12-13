@@ -1,0 +1,572 @@
+{
+  "_hinweis_ids": {
+    "de": "WICHTIG: Alle ID-Felder (uebung_id, slot, plan_id, vorlage, Tagescodes wie U1 oder PA, Regel-IDs wie R07, Baustein-IDs wie DH01, Modul-IDs wie M05) sind reine Datenfelder für die Programmierung. Sie werden dem Nutzer NIEMALS angezeigt. Im UI immer die Felder unter 'anzeige' bzw. die Texte mit 'de'/'en' verwenden.",
+    "en": "IMPORTANT: all ID fields (uebung_id, slot, plan_id, vorlage, day codes such as U1 or PA, rule IDs such as R07, snippet IDs such as DH01, module IDs such as M05) are internal data fields for the implementation. They are NEVER shown to the user. In the UI always use the fields under 'anzeige' or the texts with 'de'/'en'."
+  },
+  "tier": 2,
+  "freischaltung": {
+    "de": "Standard: alle 3 Tage ein neues Modul in der Reihenfolge 'reihenfolge' (Tag 1, 4, 7 …). Zusätzlich können Regeln aus Tier 3 ein Modul früher freischalten (Feld mental_modul in regeln.json).",
+    "en": "Default: a new module every 3 days following 'reihenfolge' (day 1, 4, 7 …). In addition, tier 3 rules can unlock a module earlier (field mental_modul in regeln.json)."
+  },
+  "hinweis_zitate": {
+    "de": "Alle Texte sind eigenständig formuliert. Konzepte wie 40-Prozent-Regel, Accountability Mirror und Cookie Jar werden David Goggins zugeschrieben, aber nicht wörtlich zitiert.",
+    "en": "All texts are written from scratch. Concepts such as the 40 percent rule, the Accountability Mirror and the Cookie Jar are attributed to David Goggins but never quoted verbatim."
+  },
+  "module": [
+    {
+      "modul_id": "M10",
+      "tier": 2,
+      "reihenfolge": 1,
+      "anzeige": {
+        "titel": {
+          "de": "Ich weiß nicht, wo ich anfangen soll",
+          "en": "I Don't Know Where to Start"
+        },
+        "untertitel": {
+          "de": "Die kleinste Version, die trotzdem zählt",
+          "en": "The smallest version that still counts"
+        }
+      },
+      "umfrage_bezug": "Ich weiß nicht, wo ich anfangen soll",
+      "freischalt_trigger": "start",
+      "freischalt_trigger_anzeige": {
+        "de": "start",
+        "en": "start"
+      },
+      "woerter": {
+        "de": 365,
+        "en": 387
+      },
+      "lesezeit_min": {
+        "de": 2,
+        "en": 2
+      },
+      "datei": {
+        "de": "03_mental_module/texte_de/01_ich_weiss_nicht_wo_ich_anfangen_soll.md",
+        "en": "03_mental_module/texte_en/01_i_don_t_know_where_to_start.md"
+      },
+      "text": {
+        "de": "Du willst etwas ändern. Training, Schlaf, Handy, Schule, Zimmer, alles gleichzeitig. Und genau deshalb passiert nichts. Wenn alles wichtig ist, fühlt sich jeder einzelne Schritt zu klein an und der ganze Berg zu groß. Also bleibst du am Fuß stehen.\n\nEinige Teilnehmer der unbroken-Umfrage haben genau das als größtes Hindernis genannt. Das ist ehrlicher, als viele denken: Nicht fehlender Wille hält dich auf, sondern Überforderung.\n\nDie Lösung ist fast peinlich einfach. Fang mit der kleinsten Version an, die sich trotzdem wie ein echter Schritt anfühlt. Und mach genau eine Sache.\n\nWarum klein? Weil Anfangen der schwerste Teil ist und weil jedes erledigte Mini-Ziel dein Vertrauen in dich selbst stärkt. Die Psychologie nennt das Selbstwirksamkeit: Du glaubst eher, dass du etwas schaffst, wenn du schon etwas Ähnliches geschafft hast. Große Pläne, die nach drei Tagen scheitern, bewirken das Gegenteil, sie beweisen dir, dass du es nicht kannst. Kleine Schritte, die du wirklich machst, beweisen dir, dass du es kannst.\n\nSo findest du deinen Startpunkt:\n\n**Wähle einen Bereich.** Nur einen. Wenn du hier bist, ist es wahrscheinlich Training. Dann ist das dein Bereich für die nächsten vier Wochen. Alles andere darf warten.\n\n**Lass dir die Entscheidungen abnehmen.** Du musst nicht wissen, welche Übungen, wie viele Sätze, welcher Split. Dafür ist dein Plan da. Dein Job: auftauchen und ausführen.\n\n**Definiere, was „geschafft“ heißt.** Nicht „ich trainiere mehr“, sondern „ich mache die drei Einheiten dieser Woche“. Ein Ziel, das du am Sonntag mit Ja oder Nein beantworten kannst.\n\n**Mach den Start lächerlich leicht.** Die erste Woche geht nicht darum, an deine Grenze zu gehen. Sie geht darum, die Übungen kennenzulernen, Technik zu lernen und zu merken: Ich kann das. Die Gewichte kommen von selbst.\n\n**Erst wenn es läuft, kommt das Nächste.** Wenn Training nach ein paar Wochen fester Teil deiner Woche ist, nimmst du dir den nächsten Bereich vor, zum Beispiel Schlaf. Nicht vorher.\n\nViele glauben, sie bräuchten erst den perfekten Plan, bevor sie loslegen dürfen. Die Wahrheit: Der perfekte Plan, den du nicht startest, ist schlechter als ein guter Plan, den du heute anfängst. Und der liegt schon vor dir.\n\n**Heute:** Öffne deinen Plan, schau dir die erste Einheit an und leg fest, wann genau du sie machst.",
+        "en": "You want to change something. Training, sleep, phone, school, your room, all at once. And that is exactly why nothing happens. When everything is important, every single step feels too small and the whole mountain too big. So you stay at the bottom.\n\nSeveral participants in the unbroken survey named exactly this as their biggest obstacle. That is more honest than many think: it is not a lack of will that stops you, it is overwhelm.\n\nThe solution is almost embarrassingly simple. Start with the smallest version that still feels like a real step. And do exactly one thing.\n\nWhy small? Because starting is the hardest part, and because every completed mini-goal strengthens your trust in yourself. Psychology calls it self-efficacy: you are more likely to believe you can do something if you have already done something similar. Big plans that fail after three days do the opposite – they prove to you that you cannot do it. Small steps you actually take prove that you can.\n\nHow to find your starting point:\n\n**Choose one area.** Only one. If you are here, it is probably training. Then that is your area for the next four weeks. Everything else can wait.\n\n**Let the decisions be taken off you.** You do not need to know which exercises, how many sets, which split. That is what your plan is for. Your job: show up and execute.\n\n**Define what \"done\" means.** Not \"I train more\", but \"I do this week's three sessions\". A goal you can answer with yes or no on Sunday.\n\n**Make the start ridiculously easy.** The first week is not about going to your limit. It is about getting to know the exercises, learning technique and noticing: I can do this. The weights come by themselves.\n\n**Only once it runs does the next thing come.** When training has been a fixed part of your week for a few weeks, you take on the next area, for example sleep. Not before.\n\nMany people believe they need the perfect plan before they are allowed to start. The truth: the perfect plan you do not start is worse than a good plan you begin today. And that one is already in front of you.\n\n**Today:** Open your plan, look at the first session and decide exactly when you will do it."
+      }
+    },
+    {
+      "modul_id": "M05",
+      "tier": 2,
+      "reihenfolge": 2,
+      "anzeige": {
+        "titel": {
+          "de": "Motivation ist Wetter, Disziplin ist ein System",
+          "en": "Motivation Is Weather, Discipline Is a System"
+        },
+        "untertitel": {
+          "de": "Warum du aufhören solltest, auf den richtigen Moment zu warten",
+          "en": "Why you should stop waiting for the right moment"
+        }
+      },
+      "umfrage_bezug": "Motivation fehlt",
+      "freischalt_trigger": "start",
+      "freischalt_trigger_anzeige": {
+        "de": "start",
+        "en": "start"
+      },
+      "woerter": {
+        "de": 360,
+        "en": 373
+      },
+      "lesezeit_min": {
+        "de": 2,
+        "en": 2
+      },
+      "datei": {
+        "de": "03_mental_module/texte_de/02_motivation_ist_wetter_disziplin_ist_ein_.md",
+        "en": "03_mental_module/texte_en/02_motivation_is_weather_discipline_is_a_sy.md"
+      },
+      "text": {
+        "de": "In der Umfrage, auf der unbroken aufbaut, war „Motivation fehlt“ eine der beiden häufigsten Antworten auf die Frage nach dem größten Hindernis. Das ist ehrlich. Und es ist gleichzeitig der Grund, warum so viele Pläne scheitern: Sie bauen auf etwas, das von Natur aus unzuverlässig ist.\n\nMotivation ist ein Gefühl. Gefühle schwanken. Sie hängen davon ab, wie du geschlafen hast, was in der Schule los war, ob dich jemand genervt hat. Wer nur trainiert, wenn er motiviert ist, trainiert an guten Tagen. Gute Tage sind selten genug, dass daraus nie etwas wird.\n\nDas Gegenmittel ist nicht mehr Motivation. Es ist ein System, das auch an schlechten Tagen funktioniert.\n\nDie Forschung zu Gewohnheiten zeigt: Menschen, die langfristig dranbleiben, haben nicht mehr Willenskraft als andere. Sie müssen sie nur seltener einsetzen, weil ihr Verhalten an feste Auslöser gekoppelt ist. Gleiche Zeit, gleicher Ort, gleicher Ablauf. Irgendwann läuft es, ohne dass man jedes Mal neu entscheidet. Und jede Entscheidung, die du nicht treffen musst, ist eine Gelegenheit weniger, dich rauszureden.\n\nSo baust du dieses System:\n\n**Feste Zeiten statt „irgendwann heute“.** Dein Training steht im Kalender wie ein Termin. Dienstag, 17 Uhr. Nicht verhandelbar außer bei echten Notfällen.\n\n**Vorbereitung am Vorabend.** Tasche gepackt, Klamotten raus, Plan angeschaut. Je weniger Schritte zwischen dir und dem Training liegen, desto weniger Platz für Ausreden.\n\n**Die Zwei-Minuten-Regel.** An Tagen, an denen gar nichts geht, ist dein einziger Auftrag: umziehen und die erste Übung anfangen. Mehr nicht. Meistens machst du danach weiter, weil Anfangen der schwerste Teil ist. Und wenn nicht, hast du die Gewohnheit trotzdem geschützt.\n\n**Keine Entscheidungen im Moment.** Was du trainierst, wie viele Sätze, welches Gewicht: steht im Plan. Du musst nicht nachdenken, nur ausführen. Genau dafür ist er da.\n\nDas heißt nicht, dass Motivation wertlos ist. Sie ist großartig, aber als Starthilfe. Nutze sie, wenn sie da ist, um dein System zu bauen: Zeiten festlegen, Ausrüstung besorgen, Plan einrichten. Verlass dich nur nicht darauf, dass sie morgen wieder vorbeikommt.\n\nDisziplin klingt nach eiserner Willenskraft. In Wahrheit ist sie meistens etwas viel Unspektakuläreres: ein Ablauf, den du nicht mehr in Frage stellst.\n\n**Heute:** Trag deine Trainingszeiten für die nächste Woche mit Uhrzeit in deinen Kalender ein.",
+        "en": "In the survey unbroken is built on, \"lack of motivation\" was one of the two most common answers to the question about the biggest obstacle. That is honest. And it is exactly why so many plans fail: they rely on something that is unreliable by nature.\n\nMotivation is a feeling. Feelings fluctuate. They depend on how you slept, what happened at school, whether someone annoyed you. Anyone who only trains when motivated trains on good days. Good days are rare enough that nothing ever comes of it.\n\nThe antidote is not more motivation. It is a system that works on bad days too.\n\nResearch on habits shows: people who stick with things long term do not have more willpower than others. They just have to use it less often, because their behaviour is tied to fixed cues. Same time, same place, same sequence. At some point it runs without deciding anew each time. And every decision you do not have to make is one less opportunity to talk your way out.\n\nHow to build that system:\n\n**Fixed times instead of \"sometime today\".** Your training is in the calendar like an appointment. Tuesday, 5 p.m. Not negotiable except for real emergencies.\n\n**Prepare the evening before.** Bag packed, clothes out, plan checked. The fewer steps between you and training, the less room for excuses.\n\n**The two-minute rule.** On days when nothing works, your only task is: get changed and start the first exercise. Nothing more. Usually you continue, because starting is the hardest part. And if not, you have still protected the habit.\n\n**No decisions in the moment.** What you train, how many sets, which weight: it is in the plan. You do not have to think, only execute. That is exactly what it is for.\n\nThis does not mean motivation is worthless. It is great – as a starting push. Use it when it is there to build your system: set times, get your gear, set up your plan. Just do not rely on it coming back tomorrow.\n\nDiscipline sounds like iron willpower. In reality it is usually something far less spectacular: a routine you no longer question.\n\n**Today:** Put your training times for next week in your calendar, with a time of day."
+      }
+    },
+    {
+      "modul_id": "M01",
+      "tier": 2,
+      "reihenfolge": 3,
+      "anzeige": {
+        "titel": {
+          "de": "Die 40-Prozent-Regel",
+          "en": "The 40 Percent Rule"
+        },
+        "untertitel": {
+          "de": "Dein erstes „Ich kann nicht mehr“ ist selten das letzte",
+          "en": "Your first \"I can't\" is rarely your last"
+        }
+      },
+      "umfrage_bezug": "Motivation fehlt",
+      "freischalt_trigger": "start",
+      "freischalt_trigger_anzeige": {
+        "de": "start",
+        "en": "start"
+      },
+      "woerter": {
+        "de": 377,
+        "en": 396
+      },
+      "lesezeit_min": {
+        "de": 2,
+        "en": 2
+      },
+      "datei": {
+        "de": "03_mental_module/texte_de/03_die_40_prozent_regel.md",
+        "en": "03_mental_module/texte_en/03_the_40_percent_rule.md"
+      },
+      "text": {
+        "de": "Du kennst den Moment. Dritter Satz, die Arme brennen, und irgendwo im Kopf meldet sich eine Stimme: Das reicht. Du hast genug gemacht. Niemand merkt, wenn du jetzt aufhörst.\n\nDie 40-Prozent-Regel geht auf David Goggins zurück. Die Idee: Wenn dein Kopf das erste Mal „Schluss“ ruft, bist du nicht am Ende deiner Möglichkeiten, sondern ungefähr bei 40 Prozent davon. Die Zahl ist kein Messwert. Niemand hat im Labor ausgerechnet, dass es genau 40 sind. Sie ist ein Bild für etwas, das die Sportwissenschaft tatsächlich beobachtet: Die Wahrnehmung von Anstrengung bremst dich meistens früher als dein Körper.\n\nIm psychobiologischen Modell der Ausdauerleistung wird genau das beschrieben. Menschen hören oft nicht auf, weil die Muskeln physisch nicht mehr können, sondern weil die empfundene Anstrengung zu hoch wird. Und diese Empfindung hängt von vielem ab: Müdigkeit im Kopf, Stimmung, Erwartung, ob dir jemand zuschaut. Das heißt, sie ist beeinflussbar. Du kannst lernen, mehr davon auszuhalten.\n\nDein Gehirn ist ein Sicherheitsbeauftragter mit deutlich zu viel Vorsicht. Es will Energie sparen und Unangenehmes vermeiden. Früher war das überlebenswichtig. Im Gym sorgt es dafür, dass du Sätze beendest, obwohl noch zwei saubere Wiederholungen drin gewesen wären.\n\nSo wendest du die Regel an, ohne dich zu ruinieren:\n\n**Unterscheide unangenehm von gefährlich.** Brennen im Muskel, schwerer Atem, der Wunsch aufzuhören: unangenehm. Stechender Schmerz im Gelenk, Schwindel, Druck in der Brust, Taubheit: gefährlich. Beim Ersten machst du weiter. Beim Zweiten hörst du sofort auf. Keine Diskussion. Härte, die dich verletzt, ist keine Disziplin, sondern Dummheit mit gutem Marketing.\n\n**Technik ist die Grenze.** Wenn die Wiederholung nur noch mit Schwung, Hohlkreuz oder halbem Bewegungsweg geht, ist der Satz vorbei. Die Regel heißt nicht, Fehler zu wiederholen, bis etwas reißt.\n\n**Verhandle nicht mitten im Satz.** Entscheide vorher, wie viele Wiederholungen du machst. Wenn die Stimme kommt, hat sie nichts mehr zu entscheiden, weil die Entscheidung längst gefallen ist.\n\n**Nutze die Regel außerhalb des Gyms.** Beim Lernen, beim Aufstehen, bei der Aufgabe, die du seit Tagen wegschiebst. Das erste „keine Lust“ ist fast nie die Wahrheit. Es ist ein Vorschlag. Und Vorschläge darf man ablehnen.\n\n**Heute:** Achte in der nächsten Einheit auf den Moment, in dem dein Kopf zum ersten Mal „genug“ sagt. Registriere ihn. Dann zieh die geplanten Wiederholungen trotzdem sauber durch. Du wirst merken: Da war mehr.",
+        "en": "You know the moment. Third set, your arms are burning, and somewhere in your head a voice speaks up: That's enough. You've done your part. Nobody will notice if you stop now.\n\nThe 40 percent rule goes back to David Goggins. The idea: when your mind first calls \"stop\", you are not at the end of what you can do – you are at roughly 40 percent of it. The number is not a measurement. Nobody calculated in a lab that it is exactly 40. It is an image for something sports science does actually observe: your perception of effort usually brakes you earlier than your body does.\n\nThe psychobiological model of endurance performance describes exactly this. People often stop not because the muscles physically cannot continue, but because perceived effort becomes too high. And that perception depends on a lot: mental fatigue, mood, expectation, whether someone is watching. Which means it can be influenced. You can learn to tolerate more of it.\n\nYour brain is a safety officer with far too much caution. It wants to save energy and avoid discomfort. That used to be vital for survival. In the gym it makes you end sets when two clean reps were still there.\n\nHow to apply the rule without wrecking yourself:\n\n**Separate uncomfortable from dangerous.** Burning muscles, heavy breathing, the wish to stop: uncomfortable. Sharp pain in a joint, dizziness, pressure in the chest, numbness: dangerous. With the first, you continue. With the second, you stop immediately. No discussion. Toughness that injures you is not discipline, it is stupidity with good marketing.\n\n**Technique is the limit.** If a repetition only works with momentum, an arched back or half the range of motion, the set is over. The rule does not mean repeating mistakes until something tears.\n\n**Don't negotiate mid-set.** Decide beforehand how many reps you are doing. When the voice shows up, it has nothing left to decide, because the decision was made long ago.\n\n**Use the rule outside the gym.** While studying, while getting up, with the task you have been pushing away for days. The first \"I don't feel like it\" is almost never the truth. It is a suggestion. And suggestions can be declined.\n\n**Today:** In your next session, notice the moment your mind first says \"enough\". Register it. Then do the planned reps anyway, cleanly. You will notice: there was more."
+      }
+    },
+    {
+      "modul_id": "M02",
+      "tier": 2,
+      "reihenfolge": 4,
+      "anzeige": {
+        "titel": {
+          "de": "Der Accountability Mirror",
+          "en": "The Accountability Mirror"
+        },
+        "untertitel": {
+          "de": "Ehrlichkeit, die unangenehm ist",
+          "en": "Honesty that is uncomfortable"
+        }
+      },
+      "umfrage_bezug": "Motivation fehlt",
+      "freischalt_trigger": "start",
+      "freischalt_trigger_anzeige": {
+        "de": "start",
+        "en": "start"
+      },
+      "woerter": {
+        "de": 370,
+        "en": 378
+      },
+      "lesezeit_min": {
+        "de": 2,
+        "en": 2
+      },
+      "datei": {
+        "de": "03_mental_module/texte_de/04_der_accountability_mirror.md",
+        "en": "03_mental_module/texte_en/04_the_accountability_mirror.md"
+      },
+      "text": {
+        "de": "Es gibt eine Übung, die nichts kostet, fünf Minuten dauert und trotzdem von den meisten vermieden wird: dir selbst die Wahrheit sagen.\n\nDer Accountability Mirror ist ein Konzept, das David Goggins bekannt gemacht hat. In seiner Version kleben Zettel am Badezimmerspiegel: Ziele, Schwächen, unbequeme Wahrheiten. Jeden Tag schaut er sie an. Nicht, um sich fertigzumachen, sondern um sich nicht mehr belügen zu können.\n\nWarum das funktioniert: Wir sind Meister darin, uns die eigene Geschichte schönzureden. „Ich hatte keine Zeit.“ „Das Training war eh nicht so wichtig.“ „Ab Montag.“ In der Psychologie heißt das Selbstrechtfertigung. Wir passen unsere Erklärung an unser Verhalten an, damit wir uns besser fühlen. Das Problem: Was du dir schönredest, kannst du nicht verbessern.\n\nForschung zur Selbstbeobachtung zeigt seit Jahrzehnten, dass Menschen ihr Verhalten eher ändern, wenn sie es regelmäßig und ehrlich festhalten. Nicht das Gefühl zählt, sondern der Fakt. Genau das macht der Spiegel: Er ersetzt „lief eigentlich ganz okay“ durch „von vier geplanten Einheiten habe ich zwei gemacht“.\n\nSo baust du deinen eigenen:\n\n**Schritt 1 – Drei Zettel.** Einer mit einem konkreten Ziel für die nächsten vier Wochen. Einer mit der Schwäche, die dich am meisten davon abhält. Einer mit deiner häufigsten Ausrede.\n\n**Schritt 2 – Sichtbar aufhängen.** Spiegel, Schreibtisch, innen in der Handyhülle. Es geht nicht um Deko, es geht um Konfrontation.\n\n**Schritt 3 – Einmal pro Woche Bilanz.** Drei Fragen, schriftlich: Was habe ich wirklich gemacht? Wo habe ich mich rausgeredet? Was mache ich nächste Woche anders? Zahlen statt Gefühle.\n\nEine wichtige Grenze: Ehrlich heißt nicht grausam. Der Spiegel ist kein Ort, um dich zu beleidigen. „Ich bin ein Versager“ ist keine Analyse, sondern Lärm. „Ich habe Dienstag und Donnerstag ausgelassen, weil ich abends zu lange am Handy war“ ist eine Analyse. Damit kannst du arbeiten. Studien zu Selbstmitgefühl zeigen sogar, dass Menschen, die nach Fehlern fair mit sich umgehen, sich danach mehr anstrengen, nicht weniger. Harte Standards und ein fairer Blick auf dich selbst sind kein Widerspruch. Sie gehören zusammen.\n\nDer Spiegel wirkt nur, wenn du ihn benutzt, wenn es unangenehm ist. Die Woche, in der du am wenigsten hinschauen willst, ist die Woche, in der du ihn am meisten brauchst.\n\n**Heute:** Schreib deine drei Zettel. Ziel, Schwäche, Lieblingsausrede. Häng sie auf.",
+        "en": "There is an exercise that costs nothing, takes five minutes and is still avoided by most people: telling yourself the truth.\n\nThe Accountability Mirror is a concept David Goggins made popular. In his version, notes are stuck on the bathroom mirror: goals, weaknesses, uncomfortable truths. Every day he looks at them. Not to tear himself down, but so he can no longer lie to himself.\n\nWhy it works: we are experts at making our own story sound better. \"I didn't have time.\" \"That training wasn't that important anyway.\" \"Starting Monday.\" In psychology this is called self-justification. We adapt our explanation to our behaviour so we feel better. The problem: what you talk your way out of, you cannot improve.\n\nResearch on self-monitoring has shown for decades that people are more likely to change behaviour when they record it regularly and honestly. The fact counts, not the feeling. That is exactly what the mirror does: it replaces \"went okay, I guess\" with \"out of four planned sessions I did two\".\n\nHow to build your own:\n\n**Step 1 – Three notes.** One with a concrete goal for the next four weeks. One with the weakness that holds you back most. One with your most frequent excuse.\n\n**Step 2 – Put them where you see them.** Mirror, desk, inside your phone case. This is not decoration, it is confrontation.\n\n**Step 3 – A weekly review.** Three questions, in writing: What did I actually do? Where did I talk my way out? What do I do differently next week? Numbers instead of feelings.\n\nOne important limit: honest does not mean cruel. The mirror is not a place to insult yourself. \"I'm a failure\" is not analysis, it is noise. \"I skipped Tuesday and Thursday because I was on my phone too late\" is analysis. You can work with that. Studies on self-compassion even show that people who treat themselves fairly after mistakes put in more effort afterwards, not less. High standards and a fair view of yourself are not a contradiction. They belong together.\n\nThe mirror only works if you use it when it is uncomfortable. The week you least want to look is the week you need it most.\n\n**Today:** Write your three notes. Goal, weakness, favourite excuse. Put them up."
+      }
+    },
+    {
+      "modul_id": "M03",
+      "tier": 2,
+      "reihenfolge": 5,
+      "anzeige": {
+        "titel": {
+          "de": "Das Cookie Jar",
+          "en": "The Cookie Jar"
+        },
+        "untertitel": {
+          "de": "Beweise gegen die Stimme, die sagt, dass du es nicht kannst",
+          "en": "Evidence against the voice that says you can't"
+        }
+      },
+      "umfrage_bezug": "Motivation fehlt",
+      "freischalt_trigger": "start",
+      "freischalt_trigger_anzeige": {
+        "de": "start",
+        "en": "start"
+      },
+      "woerter": {
+        "de": 364,
+        "en": 373
+      },
+      "lesezeit_min": {
+        "de": 2,
+        "en": 2
+      },
+      "datei": {
+        "de": "03_mental_module/texte_de/05_das_cookie_jar.md",
+        "en": "03_mental_module/texte_en/05_the_cookie_jar.md"
+      },
+      "text": {
+        "de": "Wenn es hart wird, erinnert sich dein Kopf bevorzugt an eines: an alles, was schiefgelaufen ist. Die Male, an denen du aufgegeben hast. Die Pläne, die nach zwei Wochen versandet sind. Das ist kein Zufall. Das Gehirn gewichtet Negatives stärker als Positives, Psychologen nennen das Negativitätsverzerrung.\n\nDas Cookie Jar ist das Gegenmittel. Die Idee stammt von David Goggins: eine gedachte Keksdose, in der jeder harte Moment liegt, den du überstanden hast. Wenn du aufgeben willst, greifst du hinein und erinnerst dich: Das hier habe ich schon geschafft. Also schaffe ich auch das.\n\nDahinter steckt mehr als ein nettes Bild. In der Psychologie heißt das Prinzip Selbstwirksamkeit: der Glaube, dass du eine Aufgabe durch eigenes Handeln bewältigen kannst. Albert Bandura hat gezeigt, dass die stärkste Quelle dafür eigene Erfolgserlebnisse sind. Nicht Motivationsvideos, nicht Zuspruch von anderen, sondern: Ich habe es selbst gemacht. Das Cookie Jar macht diese Erlebnisse abrufbar, genau dann, wenn du sie brauchst.\n\nWas gehört rein? Keine Heldentaten. Die meisten Einträge sind klein:\n\n- die Einheit, die du gemacht hast, obwohl du keine Lust hattest\n- der erste saubere Klimmzug\n- die Woche ohne Ausfall\n- die Prüfung, für die du gelernt hast, statt zu zocken\n- der Moment, in dem du Nein gesagt hast, obwohl alle anderen Ja gesagt haben\n\nEs zählt nicht, wie beeindruckend etwas für andere klingt. Es zählt, dass es für dich schwer war und du es trotzdem gemacht hast.\n\nSo setzt du es um: Leg eine Notiz an, auf Papier oder im Handy. Schreib heute drei Einträge rein, auch wenn sie dir klein vorkommen. Jeder Eintrag bekommt ein Datum, was du gemacht hast und warum es schwer war. Ab jetzt kommt alles rein, was du durchziehst, obwohl es dir schwerfällt. Sofort, nicht irgendwann.\n\nUnd dann der wichtigste Teil: Lies es. Vor einem harten Training. Nach einem schlechten Tag. Wenn die Stimme sagt, dass du das eh nicht durchhältst. Du wirst schwarz auf weiß sehen, dass sie schon oft falschlag.\n\nEin Hinweis: Das Cookie Jar ist kein Ort zum Angeben und kein Vergleich mit anderen. Es ist deine private Beweissammlung. Je ehrlicher die Einträge, desto stärker wirken sie.\n\n**Heute:** Drei Einträge. Mindestens einer davon aus den letzten sieben Tagen.",
+        "en": "When things get hard, your mind preferentially remembers one thing: everything that went wrong. The times you gave up. The plans that fizzled out after two weeks. That is not an accident. The brain weights negatives more heavily than positives – psychologists call it the negativity bias.\n\nThe Cookie Jar is the antidote. The idea comes from David Goggins: an imagined jar holding every hard moment you have survived. When you want to quit, you reach in and remember: I've already done this. So I can do this too.\n\nThere is more behind it than a nice image. In psychology the principle is called self-efficacy: the belief that you can handle a task through your own action. Albert Bandura showed that the strongest source of it is your own mastery experiences. Not motivational videos, not encouragement from others, but: I did it myself. The Cookie Jar makes those experiences retrievable exactly when you need them.\n\nWhat goes in? No heroics. Most entries are small:\n\n- the session you did even though you didn't feel like it\n- the first clean pull-up\n- the week without a missed day\n- the exam you studied for instead of gaming\n- the moment you said no when everyone else said yes\n\nIt does not matter how impressive it sounds to other people. It matters that it was hard for you and you did it anyway.\n\nHow to set it up: create a note, on paper or on your phone. Write three entries today, even if they feel small. Each entry gets a date, what you did and why it was hard. From now on, everything you push through even though it is difficult goes in. Right away, not sometime later.\n\nAnd then the most important part: read it. Before a hard session. After a bad day. When the voice says you won't keep this up anyway. You will see in black and white that it has often been wrong.\n\nOne note: the Cookie Jar is not a place to show off and not a comparison with others. It is your private body of evidence. The more honest the entries, the stronger they work.\n\n**Today:** Three entries. At least one of them from the last seven days."
+      }
+    },
+    {
+      "modul_id": "M07",
+      "tier": 2,
+      "reihenfolge": 6,
+      "anzeige": {
+        "titel": {
+          "de": "Wenn-Dann-Pläne",
+          "en": "If-Then Plans"
+        },
+        "untertitel": {
+          "de": "Entscheide jetzt, was du später machst",
+          "en": "Decide now what you will do later"
+        }
+      },
+      "umfrage_bezug": "Impulskontrolle / schädliche Gewohnheiten",
+      "freischalt_trigger": "start",
+      "freischalt_trigger_anzeige": {
+        "de": "start",
+        "en": "start"
+      },
+      "woerter": {
+        "de": 367,
+        "en": 391
+      },
+      "lesezeit_min": {
+        "de": 2,
+        "en": 2
+      },
+      "datei": {
+        "de": "03_mental_module/texte_de/06_wenn_dann_plaene.md",
+        "en": "03_mental_module/texte_en/06_if_then_plans.md"
+      },
+      "text": {
+        "de": "Gute Vorsätze scheitern selten an fehlendem Wissen. Du weißt, dass du trainieren solltest. Du weißt, dass du früher schlafen solltest. Sie scheitern im Moment der Entscheidung, wenn du müde bist, abgelenkt, oder die Couch einfach bequemer ist.\n\nEine der am besten untersuchten Methoden der Verhaltenspsychologie setzt genau dort an: Wenn-Dann-Pläne, in der Forschung Implementation Intentions genannt. Statt „Ich will mehr trainieren“ formulierst du: „Wenn es Dienstag 17 Uhr ist, dann packe ich meine Tasche und gehe los.“ Eine große Auswertung von Peter Gollwitzer und Paschal Sheeran über fast hundert Studien kam zu dem Ergebnis, dass solche Pläne die Chance deutlich erhöhen, ein Ziel tatsächlich umzusetzen, spürbar mehr als das Ziel allein.\n\nWarum das funktioniert: Du nimmst die Entscheidung aus dem Moment heraus. Dein Gehirn speichert die Verbindung zwischen Situation und Handlung. Tritt die Situation ein, ist die Handlung schon vorbereitet, fast wie ein Reflex. Du musst nicht mehr abwägen, ob du Lust hast, weil du längst entschieden hast.\n\nÜbrigens arbeitet unbroken im Hintergrund genauso. Der Plan hat feste Regeln, die automatisch greifen, wenn bestimmte Situationen eintreten. Du kannst dasselbe für dein Leben außerhalb des Trainings bauen.\n\nSo formulierst du gute Wenn-Dann-Pläne:\n\n**Konkret, nicht vage.** „Wenn ich Zeit habe“ ist kein Auslöser. „Wenn ich von der Schule komme und meine Tasche abstelle“ schon. Der Auslöser muss eine Situation sein, die du eindeutig erkennst.\n\n**Eine Handlung, kein Gefühl.** „Dann bin ich motiviert“ funktioniert nicht. „Dann ziehe ich meine Trainingsklamotten an“ funktioniert.\n\n**Für Hindernisse, nicht nur für Ziele.** Die stärksten Pläne sind die für deine typischen Stolpersteine: „Wenn ich merke, dass ich nach 22 Uhr noch scrolle, dann lege ich das Handy auf den Schreibtisch und stehe auf.“ „Wenn ein Freund fragt, ob ich statt Training zocken will, dann sage ich: nach dem Training.“ „Wenn ich eine Einheit verpasse, dann mache ich die nächste am Folgetag, ohne Diskussion.“\n\n**Wenige, aber gute.** Drei bis fünf Pläne für deine wichtigsten Situationen schlagen zwanzig, die du vergisst.\n\n**Schriftlich.** Aufschreiben verstärkt den Effekt. Noch besser: dort aufhängen, wo die Situation eintritt.\n\nDas Beste daran: Wenn-Dann-Pläne brauchen keine Motivation. Sie ersetzen sie durch Vorbereitung.\n\n**Heute:** Schreib drei Wenn-Dann-Pläne auf. Einen fürs Training, einen für deinen größten Stolperstein, einen für den Tag nach einem verpassten Training.",
+        "en": "Good intentions rarely fail from a lack of knowledge. You know you should train. You know you should sleep earlier. They fail at the moment of decision, when you are tired, distracted, or the couch is simply more comfortable.\n\nOne of the best-researched methods in behavioural psychology starts exactly there: if-then plans, called implementation intentions in the research. Instead of \"I want to train more\" you formulate: \"If it is Tuesday 5 p.m., then I pack my bag and head out.\" A large review by Peter Gollwitzer and Paschal Sheeran covering almost a hundred studies found that such plans clearly increase the chance of actually acting on a goal – noticeably more than the goal alone.\n\nWhy it works: you take the decision out of the moment. Your brain stores the link between situation and action. When the situation occurs, the action is already prepared, almost like a reflex. You no longer have to weigh up whether you feel like it, because you decided long ago.\n\nIncidentally, unbroken works the same way under the hood. The plan has fixed rules that fire automatically when certain situations occur. You can build the same thing for your life outside training.\n\nHow to write good if-then plans:\n\n**Concrete, not vague.** \"If I have time\" is not a cue. \"When I get home from school and put down my bag\" is. The cue has to be a situation you clearly recognise.\n\n**An action, not a feeling.** \"Then I'll be motivated\" does not work. \"Then I put on my training clothes\" does.\n\n**For obstacles, not just goals.** The strongest plans are the ones for your typical stumbling blocks: \"If I notice I'm still scrolling after 10 p.m., then I put the phone on the desk and stand up.\" \"If a friend asks me to game instead of training, then I say: after training.\" \"If I miss a session, then I do the next one the following day, no discussion.\"\n\n**Few, but good.** Three to five plans for your most important situations beat twenty you forget.\n\n**In writing.** Writing them down strengthens the effect. Even better: put them where the situation happens.\n\nThe best part: if-then plans need no motivation. They replace it with preparation.\n\n**Today:** Write three if-then plans. One for training, one for your biggest stumbling block, one for the day after a missed session."
+      }
+    },
+    {
+      "modul_id": "M04",
+      "tier": 2,
+      "reihenfolge": 7,
+      "anzeige": {
+        "titel": {
+          "de": "Verpasste Tage",
+          "en": "Missed Days"
+        },
+        "untertitel": {
+          "de": "Einmal ist ein Ausrutscher, zweimal ist ein Muster",
+          "en": "Once is a slip, twice is a pattern"
+        }
+      },
+      "umfrage_bezug": "Rückschläge nach guten Phasen",
+      "freischalt_trigger": "verpasster_tag",
+      "freischalt_trigger_anzeige": {
+        "de": "verpasster_tag",
+        "en": "missed day"
+      },
+      "woerter": {
+        "de": 333,
+        "en": 375
+      },
+      "lesezeit_min": {
+        "de": 2,
+        "en": 2
+      },
+      "datei": {
+        "de": "03_mental_module/texte_de/07_verpasste_tage.md",
+        "en": "03_mental_module/texte_en/07_missed_days.md"
+      },
+      "text": {
+        "de": "Irgendwann verpasst du ein Training. Nicht vielleicht, sondern sicher. Krankheit, Klausur, Familienfeier, ein Tag, an dem einfach nichts geht. Die Frage ist nicht, ob es passiert. Die Frage ist, was du am Tag danach machst.\n\nHier sterben die meisten Pläne. Nicht am verpassten Tag selbst, sondern an dem Gedanken danach: „Jetzt ist es eh egal.“ Die Woche ist ruiniert, die Serie ist weg, also kann man auch gleich bis Montag warten. Und aus Montag wird der Montag danach.\n\nDie Psychologie hat einen Namen dafür: den Abstinenz-Verletzungs-Effekt, salopp der „Jetzt-ist-es-auch-egal-Effekt“. Wer sich strenge Alles-oder-nichts-Regeln setzt, gibt nach einem einzigen Fehler oft komplett auf, weil sich der Fehler wie ein Beweis anfühlt, dass man es nicht kann. Der Fehler selbst ist klein. Die Reaktion darauf ist das Problem.\n\nGleichzeitig zeigt eine bekannte Untersuchung zur Gewohnheitsbildung vom University College London: Einzelne ausgelassene Tage hatten kaum Einfluss darauf, ob sich eine Gewohnheit festigt. Was zählt, ist die Linie über Wochen, nicht die perfekte Serie. Ein verpasster Tag löscht deinen Fortschritt nicht. Zehn verpasste Tage, weil du nach dem ersten aufgegeben hast, schon.\n\nDie Regel ist deshalb einfach: **nie zweimal hintereinander.**\n\nEinmal verpassen kann jedem passieren und sagt nichts über dich aus. Zweimal hintereinander ist der Anfang einer neuen Gewohnheit, nur leider der falschen.\n\nSo gehst du konkret damit um:\n\n**Kein Nachholen im Doppelpack.** Du machst nicht zwei Einheiten an einem Tag, um Schuld abzuarbeiten. Du machst einfach die nächste. Dein Plan wartet, die Einheit bleibt offen, bis du sie erledigst.\n\n**Kurze Analyse, kein Drama.** War es unvermeidbar (krank, Notfall) oder eine Ausrede? Beides ist okay zu wissen. Nur das Zweite musst du ändern.\n\n**Die nächste Einheit wird geschützt.** Uhrzeit festlegen, Tasche packen, jemandem Bescheid sagen. Der Tag nach einem Ausfall ist der wichtigste Trainingstag der Woche.\n\n**Krank ist krank.** Fieber, Infekt, Verletzung: Das ist kein Disziplin-Test. Training mit Fieber ist gefährlich. Dann ist Erholung der Plan.\n\n**Heute:** Wenn gestern oder vorgestern etwas ausgefallen ist, ist heute der Tag. Es muss keine perfekte Einheit sein. Nur eine erledigte.",
+        "en": "At some point you will miss a session. Not maybe – certainly. Illness, an exam, a family event, a day when nothing works. The question is not whether it happens. The question is what you do the day after.\n\nThis is where most plans die. Not at the missed day itself, but at the thought that follows: \"It doesn't matter now anyway.\" The week is ruined, the streak is gone, so you might as well wait until Monday. And Monday becomes the Monday after that.\n\nPsychology has a name for it: the abstinence violation effect, casually the \"what-the-hell effect\". People who set themselves strict all-or-nothing rules often give up completely after a single mistake, because the mistake feels like proof that they cannot do it. The mistake itself is small. The reaction to it is the problem.\n\nAt the same time, a well-known study on habit formation from University College London found that single missed days had hardly any effect on whether a habit took hold. What counts is the line over weeks, not a perfect streak. One missed day does not erase your progress. Ten missed days, because you gave up after the first, do.\n\nThe rule is therefore simple: **never twice in a row.**\n\nMissing once can happen to anyone and says nothing about you. Twice in a row is the beginning of a new habit – unfortunately the wrong one.\n\nHow to handle it concretely:\n\n**No double sessions to catch up.** You do not do two sessions in one day to work off guilt. You simply do the next one. Your plan waits, the session stays open until you complete it.\n\n**Short analysis, no drama.** Was it unavoidable (illness, emergency) or an excuse? It is fine to know either. Only the second one needs changing.\n\n**Protect the next session.** Set the time, pack your bag, tell someone. The day after a missed session is the most important training day of the week.\n\n**Sick is sick.** Fever, infection, injury: that is not a discipline test. Training with a fever is dangerous. Then recovery is the plan.\n\n**Today:** If something was missed yesterday or the day before, today is the day. It does not have to be a perfect session. Just a completed one."
+      }
+    },
+    {
+      "modul_id": "M06",
+      "tier": 2,
+      "reihenfolge": 8,
+      "anzeige": {
+        "titel": {
+          "de": "Impulskontrolle",
+          "en": "Impulse Control"
+        },
+        "untertitel": {
+          "de": "Warum Willenskraft allein verliert",
+          "en": "Why willpower alone loses"
+        }
+      },
+      "umfrage_bezug": "Impulskontrolle / schädliche Gewohnheiten",
+      "freischalt_trigger": "start",
+      "freischalt_trigger_anzeige": {
+        "de": "start",
+        "en": "start"
+      },
+      "woerter": {
+        "de": 360,
+        "en": 372
+      },
+      "lesezeit_min": {
+        "de": 2,
+        "en": 2
+      },
+      "datei": {
+        "de": "03_mental_module/texte_de/08_impulskontrolle.md",
+        "en": "03_mental_module/texte_en/08_impulse_control.md"
+      },
+      "text": {
+        "de": "Impulskontrolle und schädliche Gewohnheiten waren in der unbroken-Umfrage genauso häufig wie fehlende Motivation. Endlos scrollen, zocken bis spät in die Nacht, Dinge tun, von denen du weißt, dass sie dir nicht guttun. Nicht, weil du schwach bist, sondern weil du gegen einen Gegner antrittst, der auf deine Schwachstellen optimiert wurde.\n\nViele Apps und Spiele sind gezielt so gebaut, dass sie deine Aufmerksamkeit halten: endlose Feeds, Belohnungen in unregelmäßigen Abständen, Benachrichtigungen, die dich zurückholen. Dagegen mit reiner Willenskraft anzukämpfen ist wie Tauziehen gegen einen Traktor.\n\nForschung zur Selbstkontrolle zeigt etwas Überraschendes: Menschen mit besonders guter Selbstkontrolle widerstehen Versuchungen nicht besser. Sie geraten seltener in Situationen, in denen sie widerstehen müssen. Sie gestalten ihre Umgebung so, dass die Versuchung gar nicht erst auftaucht. Das ist keine Schwäche, das ist Strategie.\n\nDie wirksamsten Hebel:\n\n**Reibung erhöhen.** Mach schlechte Gewohnheiten umständlich. Handy nachts außerhalb des Zimmers laden. Apps vom Startbildschirm in einen Ordner auf der letzten Seite. Controller nach dem Zocken in den Schrank. Jede Sekunde zwischen dir und dem Impuls gibt deinem Verstand eine Chance, sich einzuschalten.\n\n**Reibung senken, wo du sie nicht willst.** Sporttasche an der Tür, Trainingsplan als erster Tab, Wasserflasche auf dem Schreibtisch.\n\n**Den Impuls aussitzen.** Ein Drang fühlt sich an, als würde er immer stärker, bis du nachgibst. Tut er nicht. Impulse steigen an, erreichen einen Höhepunkt und flauen wieder ab, meist in wenigen Minuten. Wenn der Drang kommt: Timer auf zehn Minuten, beobachten, nicht handeln. Danach ist er oft deutlich schwächer.\n\n**Ersetzen statt nur streichen.** Eine Gewohnheit, die du einfach weglässt, hinterlässt eine Lücke, und die füllt sich schnell wieder mit dem Alten. Überleg dir, was du stattdessen machst. Langeweile um 22 Uhr? Dann liegt dort ein Buch statt des Handys.\n\n**Auslöser kennen.** Schreib eine Woche lang auf, wann dich der Impuls erwischt: Uhrzeit, Ort, Stimmung. Meistens gibt es ein Muster, oft Müdigkeit, Langeweile oder Stress nach der Schule. Wenn du den Auslöser kennst, kannst du einen Plan für genau diesen Moment machen (siehe Wenn-Dann-Pläne).\n\nDu musst nicht alles auf einmal ändern. Eine Gewohnheit, eine Maßnahme.\n\n**Heute:** Such dir die eine Gewohnheit aus, die dich am meisten kostet, und erhöhe heute die Reibung dafür mit einer konkreten Änderung.",
+        "en": "Impulse control and harmful habits were just as common in the unbroken survey as a lack of motivation. Endless scrolling, gaming late into the night, doing things you know are not good for you. Not because you are weak, but because you are up against an opponent optimised for your weak spots.\n\nMany apps and games are deliberately built to hold your attention: endless feeds, rewards at irregular intervals, notifications that pull you back. Fighting that with pure willpower is like a tug-of-war against a tractor.\n\nResearch on self-control shows something surprising: people with particularly good self-control are not better at resisting temptation. They end up in situations where they have to resist less often. They shape their environment so the temptation never shows up. That is not weakness, that is strategy.\n\nThe most effective levers:\n\n**Add friction.** Make bad habits inconvenient. Charge your phone outside your room at night. Move apps off the home screen into a folder on the last page. Put the controller in a cupboard after gaming. Every second between you and the impulse gives your judgement a chance to switch on.\n\n**Remove friction where you don't want it.** Gym bag by the door, training plan as the first tab, water bottle on the desk.\n\n**Ride the impulse out.** An urge feels like it will keep growing until you give in. It does not. Urges rise, peak and fade again, usually within minutes. When the urge comes: set a ten-minute timer, observe, do not act. Afterwards it is often much weaker.\n\n**Replace, don't just delete.** A habit you simply drop leaves a gap, and the gap fills quickly with the old thing. Decide what you do instead. Bored at 10 p.m.? Then a book lies there instead of the phone.\n\n**Know your triggers.** For one week, write down when the impulse catches you: time, place, mood. There is usually a pattern – often tiredness, boredom or stress after school. Once you know the trigger, you can make a plan for exactly that moment (see if-then plans).\n\nYou do not have to change everything at once. One habit, one measure.\n\n**Today:** Pick the one habit that costs you most, and add friction to it today with one concrete change."
+      }
+    },
+    {
+      "modul_id": "M11",
+      "tier": 2,
+      "reihenfolge": 9,
+      "anzeige": {
+        "titel": {
+          "de": "Keine Zeit? Die ehrliche Rechnung",
+          "en": "No Time? The Honest Maths"
+        },
+        "untertitel": {
+          "de": "Warum du weniger brauchst, als du denkst",
+          "en": "Why you need less than you think"
+        }
+      },
+      "umfrage_bezug": "Zu wenig Zeit",
+      "freischalt_trigger": "start",
+      "freischalt_trigger_anzeige": {
+        "de": "start",
+        "en": "start"
+      },
+      "woerter": {
+        "de": 335,
+        "en": 358
+      },
+      "lesezeit_min": {
+        "de": 2,
+        "en": 2
+      },
+      "datei": {
+        "de": "03_mental_module/texte_de/09_keine_zeit_die_ehrliche_rechnung.md",
+        "en": "03_mental_module/texte_en/09_no_time_the_honest_maths.md"
+      },
+      "text": {
+        "de": "„Zu wenig Zeit“ gehört zu den häufigsten Gründen, nicht zu trainieren. Manchmal stimmt das: Schule, Hausaufgaben, Nebenjob, Familie. Oft ist „keine Zeit“ aber eine Abkürzung für „keine Priorität“ oder „keine Energie“. Beides ist okay zuzugeben. Nur dann kannst du es lösen.\n\nZuerst die gute Nachricht: Du brauchst weniger Zeit, als du denkst. Untersuchungen zum Muskelaufbau zeigen, dass schon zwei bis drei Einheiten pro Woche zuverlässig Fortschritte bringen, wenn die Sätze hart genug sind. Entscheidend ist nicht, wie lange du im Gym bist, sondern wie viele wirklich anstrengende Sätze du machst. Eine konzentrierte Einheit von 40 Minuten schlägt zwei Stunden mit Handy zwischen den Sätzen.\n\nDie ehrliche Rechnung: Mach eine Woche lang ein Zeitprotokoll. Nicht geschätzt, sondern notiert. Vor allem die Bildschirmzeit, die dein Handy dir direkt anzeigt. Viele sind überrascht, dass dort zwei, drei, vier Stunden pro Tag stehen. Es geht nicht darum, dir das zu verbieten. Es geht darum zu sehen, wo deine Zeit wirklich ist.\n\nDann die Strategien:\n\n**Weniger Tage, dafür fest.** Drei Einheiten, die sicher stattfinden, schlagen fünf, die du halb machst. Der 3-Tage-Ganzkörperplan ist genau dafür gebaut und trifft jede Muskelgruppe mehrmals pro Woche.\n\n**Kürzere Einheiten.** Wenn du in deinem Profil ein kleines Zeitbudget angibst, passt sich dein Plan an: Zusatzübungen fallen weg, Grundübungen bleiben. Du trainierst dann das, was den größten Effekt hat.\n\n**Supersätze.** Zwei Übungen für gegensätzliche Muskeln im Wechsel, zum Beispiel Drücken und Ziehen. Während der eine Muskel arbeitet, erholt sich der andere. Das spart Pausenzeit, ohne die Wirkung zu verlieren.\n\n**Handy weg zwischen den Sätzen.** Timer stellen, Pause einhalten, weitermachen. Das allein spart oft zehn bis fünfzehn Minuten pro Einheit.\n\n**Training als Termin.** Wer trainiert, „wenn Zeit ist“, hat nie Zeit. Wer Dienstag 17 Uhr im Kalender stehen hat, findet sie.\n\nEine Grenze gibt es: Schlaf ist keine Zeitreserve. Wer sich Trainingszeit vom Schlaf abzwackt, verliert beim Muskelaufbau mehr, als er gewinnt. Nimm die Zeit lieber vom Bildschirm.\n\n**Heute:** Schau in deine Bildschirmzeit der letzten Woche. Nimm eine halbe Stunde davon und trag sie als Trainingszeit ein.",
+        "en": "\"Not enough time\" is one of the most common reasons for not training. Sometimes it is true: school, homework, a side job, family. But often \"no time\" is shorthand for \"not a priority\" or \"no energy\". Both are fine to admit. Only then can you solve it.\n\nFirst the good news: you need less time than you think. Research on muscle growth shows that two to three sessions per week reliably produce progress, as long as the sets are hard enough. What matters is not how long you are in the gym, but how many genuinely hard sets you do. One focused 40-minute session beats two hours with a phone between sets.\n\nThe honest maths: keep a time log for one week. Not estimated – written down. Especially screen time, which your phone shows you directly. Many people are surprised to see two, three, four hours a day there. This is not about forbidding it. It is about seeing where your time actually is.\n\nThen the strategies:\n\n**Fewer days, but fixed.** Three sessions that definitely happen beat five you half do. The 3-day full-body plan is built exactly for this and hits every muscle group several times a week.\n\n**Shorter sessions.** If you enter a small time budget in your profile, your plan adapts: accessory work drops out, the main lifts stay. You then train what has the biggest effect.\n\n**Supersets.** Two exercises for opposing muscles alternated, for example a press and a pull. While one muscle works, the other recovers. That saves rest time without losing effect.\n\n**Phone away between sets.** Set a timer, keep the rest period, continue. That alone often saves ten to fifteen minutes per session.\n\n**Training as an appointment.** People who train \"when there is time\" never have time. People with Tuesday 5 p.m. in the calendar find it.\n\nThere is one limit: sleep is not a time reserve. Taking training time out of your sleep costs you more in muscle growth than it gains. Take it from screen time instead.\n\n**Today:** Look at your screen time for the last week. Take half an hour of it and enter it as training time."
+      }
+    },
+    {
+      "modul_id": "M08",
+      "tier": 2,
+      "reihenfolge": 10,
+      "anzeige": {
+        "titel": {
+          "de": "Wenn dein Umfeld dich bremst",
+          "en": "When Your Environment Holds You Back"
+        },
+        "untertitel": {
+          "de": "Freunde, Spott und die Leute, die nichts ändern wollen",
+          "en": "Friends, mockery and people who don't want to change"
+        }
+      },
+      "umfrage_bezug": "Umfeld / Freunde bremsen mich",
+      "freischalt_trigger": "start",
+      "freischalt_trigger_anzeige": {
+        "de": "start",
+        "en": "start"
+      },
+      "woerter": {
+        "de": 365,
+        "en": 395
+      },
+      "lesezeit_min": {
+        "de": 2,
+        "en": 2
+      },
+      "datei": {
+        "de": "03_mental_module/texte_de/10_wenn_dein_umfeld_dich_bremst.md",
+        "en": "03_mental_module/texte_en/10_when_your_environment_holds_you_back.md"
+      },
+      "text": {
+        "de": "Ein erheblicher Teil der unbroken-Umfrage hat angegeben: Mein Umfeld bremst mich. Freunde, die lieber chillen. Leute, die Sprüche machen, wenn du früher gehst, weil du morgen trainierst. Eine Gruppe, in der sich niemand verändert und die es komisch findet, wenn du es tust.\n\nDas ist kein Einzelfall. Menschen passen sich ihrem Umfeld an, oft ohne es zu merken. Wir übernehmen Gewohnheiten, Einstellungen und Ziele von denen, mit denen wir die meiste Zeit verbringen. Das kann dich hochziehen oder festhalten.\n\nWichtig vorab: Du musst deine Freunde nicht abschreiben. Wer dich bremst, ist nicht automatisch ein schlechter Mensch. Oft ist es einfach eure gemeinsame Routine. Wenn du dich veränderst, fühlt sich das für andere manchmal wie Kritik an, auch wenn du es nicht so meinst.\n\nWas funktioniert:\n\n**Erklär nicht zu viel.** Du musst niemanden überzeugen. „Ich trainiere gerade, ich bin um 22 Uhr raus“ reicht. Je mehr du dich rechtfertigst, desto mehr Angriffsfläche bietest du.\n\n**Plane um, statt abzusagen.** Du musst auf nichts verzichten. Triff deine Leute nach dem Training statt stattdessen. Das Training ist fix, der Rest passt sich an.\n\n**Lade ein, dränge nicht.** Manchmal will jemand mitmachen, sobald er sieht, dass du es ernst meinst. Frag einmal. Wenn nicht, ist das okay. Leute zum Training zu überreden funktioniert selten.\n\n**Such dir zusätzlich Leute, die in dieselbe Richtung gehen.** Das muss deine Freundesgruppe nicht ersetzen. Ein Trainingspartner, eine Community, ein Kumpel, der auch etwas aufbaut. In der Umfrage war „Austausch mit Leuten, die dasselbe durchmachen“ nach dem klaren Wochenplan die meistgenannte Hilfe. Eine einzige Person, die dasselbe durchzieht wie du, macht einen großen Unterschied.\n\n**Behalte Spott im Verhältnis.** Wenn dich jemand dafür auslacht, dass du an dir arbeitest, sagt das mehr über ihn als über dich. Das heißt nicht, dass es nicht nervt. Es heißt nur, dass du nicht verpflichtet bist, für andere kleiner zu bleiben.\n\nUnd wenn es ernster ist: Wenn Menschen in deinem Umfeld dich regelmäßig zu Dingen drängen, die dir wirklich schaden, oder dich systematisch runtermachen, ist das kein Disziplinproblem mehr. Dann ist es klug, mit jemandem zu reden, dem du vertraust: Familie, Lehrer, ein älterer Freund.\n\n**Heute:** Überleg, wer in deinem Umfeld dich unterstützt, und schreib dieser Person, was du gerade vorhast.",
+        "en": "A sizeable share of the unbroken survey said: my environment holds me back. Friends who would rather chill. People who make comments when you leave early because you are training tomorrow. A group where nobody changes and that finds it odd when you do.\n\nThis is not an isolated case. People adapt to their environment, often without noticing. We take on the habits, attitudes and goals of the people we spend the most time with. That can pull you up or hold you in place.\n\nOne thing up front: you do not have to write off your friends. Someone who slows you down is not automatically a bad person. Often it is simply your shared routine. When you change, it can feel like criticism to others, even if you do not mean it that way.\n\nWhat works:\n\n**Don't over-explain.** You do not have to convince anyone. \"I'm training at the moment, I'm out at 10\" is enough. The more you justify yourself, the more surface you offer.\n\n**Reschedule instead of cancelling.** You do not have to give anything up. Meet your people after training instead of instead of it. Training is fixed, the rest adapts.\n\n**Invite, don't push.** Sometimes someone wants to join once they see you are serious. Ask once. If not, that is fine. Talking people into training rarely works.\n\n**Additionally, find people heading the same way.** That does not have to replace your friend group. A training partner, a community, a mate who is also building something. In the survey, \"exchange with people going through the same thing\" was the second most named form of help after a clear weekly plan. One single person doing the same thing as you makes a big difference.\n\n**Keep mockery in proportion.** If someone laughs at you for working on yourself, that says more about them than about you. That does not mean it is not annoying. It only means you are not obliged to stay small for other people.\n\nAnd if it is more serious: if people around you regularly push you towards things that genuinely harm you, or systematically put you down, that is no longer a discipline problem. Then it is smart to talk to someone you trust: family, a teacher, an older friend.\n\n**Today:** Think about who in your environment supports you, and message that person about what you are up to."
+      }
+    },
+    {
+      "modul_id": "M12",
+      "tier": 2,
+      "reihenfolge": 11,
+      "anzeige": {
+        "titel": {
+          "de": "Freiwillig schwer",
+          "en": "Voluntarily Hard"
+        },
+        "untertitel": {
+          "de": "Warum du Unbequemlichkeit trainieren solltest",
+          "en": "Why you should train discomfort"
+        }
+      },
+      "umfrage_bezug": "Impulskontrolle / schädliche Gewohnheiten",
+      "freischalt_trigger": "start",
+      "freischalt_trigger_anzeige": {
+        "de": "start",
+        "en": "start"
+      },
+      "woerter": {
+        "de": 368,
+        "en": 369
+      },
+      "lesezeit_min": {
+        "de": 2,
+        "en": 2
+      },
+      "datei": {
+        "de": "03_mental_module/texte_de/11_freiwillig_schwer.md",
+        "en": "03_mental_module/texte_en/11_voluntarily_hard.md"
+      },
+      "text": {
+        "de": "Die meisten Menschen bauen ihr Leben so, dass es möglichst bequem ist. Aufzug statt Treppe, Lieferdienst statt kochen, Handy sofort, wenn es langweilig wird. Verständlich. Aber es hat einen Preis: Wer nie etwas Unbequemes macht, für den wird alles Unbequeme riesig.\n\nDavid Goggins beschreibt das mit dem Bild eines Kopfes, der Hornhaut bekommt, so wie Hände durch harte Arbeit widerstandsfähiger werden. Wer sich regelmäßig freiwillig Unangenehmem aussetzt, gewöhnt sich daran, und die nächste schwierige Situation wirft ihn nicht mehr so leicht um.\n\nAuch die Forschung kennt dieses Prinzip, unter anderen Namen. Untersuchungen zur Stressbewältigung deuten darauf hin, dass dosierte, bewältigbare Herausforderungen die Belastbarkeit stärken können, während ein Leben ganz ohne Widerstand eher empfindlicher macht. Wichtig ist das Wort dosiert: Es geht um Herausforderungen, die du selbst wählst und die du bewältigen kannst.\n\nFreiwillig ist der entscheidende Unterschied zwischen Training und Leiden. Wenn dir das Leben etwas Schweres vor die Füße wirft, hast du keine Wahl. Wenn du dir selbst etwas Schweres suchst, übst du für diesen Moment, unter Bedingungen, die du kontrollierst.\n\nKleine, sichere Beispiele für den Alltag:\n\n- Treppe statt Aufzug, jedes Mal\n- die letzten 30 Sekunden der Dusche kalt, wenn du gesund bist\n- die unangenehmste Aufgabe des Tages zuerst erledigen\n- etwas anfangen, bei dem du am Anfang schlecht bist: ein Instrument, eine Sprache, eine neue Übung\n- ein unangenehmes Gespräch führen, statt es ewig aufzuschieben\n- beim Training den letzten Satz sauber zu Ende bringen, obwohl dein Kopf früher aufhören will\n\nNichts davon ist heldenhaft. Genau darum geht es. Du sammelst jeden Tag kleine Beweise, dass du Unangenehmes aushältst. Und jedes Mal wird die Stimme, die „zu anstrengend“ sagt, ein bisschen leiser.\n\nWas es nicht ist: Selbstbestrafung. Unbequemlichkeit trainieren heißt nicht, dir Schlaf zu entziehen, Mahlzeiten ausfallen zu lassen, verletzt zu trainieren oder dich zu quälen, um dir etwas zu beweisen. Das macht dich nicht stärker, sondern kaputt. Die Herausforderung soll dich wachsen lassen, nicht beschädigen.\n\nUnd noch etwas: Freiwillig schwer heißt nicht, Erholung zu verachten. Die härtesten Athleten nehmen Schlaf und Ruhetage ernster als alle anderen, weil sie wissen, dass Belastung nur wirkt, wenn Erholung folgt.\n\n**Heute:** Such dir eine kleine freiwillige Unbequemlichkeit aus und mach sie, bevor der Tag vorbei ist.",
+        "en": "Most people build their lives to be as comfortable as possible. Lift instead of stairs, delivery instead of cooking, phone the second it gets boring. Understandable. But it has a price: if you never do anything uncomfortable, everything uncomfortable becomes enormous.\n\nDavid Goggins describes this with the image of a mind that builds calluses, the way hands become tougher through hard work. Those who regularly expose themselves to discomfort voluntarily get used to it, and the next difficult situation no longer knocks them over so easily.\n\nResearch knows this principle too, under other names. Work on stress and coping suggests that dosed, manageable challenges can strengthen resilience, while a life entirely without resistance tends to make people more fragile. The important word is dosed: challenges you choose yourself and can handle.\n\nVoluntary is the decisive difference between training and suffering. When life throws something hard at you, you have no choice. When you seek out something hard yourself, you are rehearsing for that moment under conditions you control.\n\nSmall, safe examples for everyday life:\n\n- stairs instead of the lift, every time\n- the last 30 seconds of your shower cold, if you are healthy\n- doing the most unpleasant task of the day first\n- starting something you are bad at: an instrument, a language, a new exercise\n- having an uncomfortable conversation instead of postponing it forever\n- finishing the last set cleanly in training even though your mind wants to stop earlier\n\nNone of this is heroic. That is exactly the point. Every day you collect small pieces of evidence that you can tolerate discomfort. And each time, the voice saying \"too exhausting\" gets a little quieter.\n\nWhat it is not: self-punishment. Training discomfort does not mean depriving yourself of sleep, skipping meals, training injured or torturing yourself to prove something. That does not make you stronger, it breaks you. The challenge should make you grow, not damage you.\n\nAnd one more thing: voluntarily hard does not mean despising recovery. The toughest athletes take sleep and rest days more seriously than anyone, because they know that load only works when recovery follows.\n\n**Today:** Pick one small voluntary discomfort and do it before the day is over."
+      }
+    },
+    {
+      "modul_id": "M13",
+      "tier": 2,
+      "reihenfolge": 12,
+      "anzeige": {
+        "titel": {
+          "de": "Schmerz ist nicht gleich Schmerz",
+          "en": "Pain Is Not Just Pain"
+        },
+        "untertitel": {
+          "de": "Wann Härte klug ist und wann sie dumm wird",
+          "en": "When toughness is smart and when it turns stupid"
+        }
+      },
+      "umfrage_bezug": "Sicherheit",
+      "freischalt_trigger": "start",
+      "freischalt_trigger_anzeige": {
+        "de": "start",
+        "en": "start"
+      },
+      "woerter": {
+        "de": 380,
+        "en": 423
+      },
+      "lesezeit_min": {
+        "de": 2,
+        "en": 2
+      },
+      "datei": {
+        "de": "03_mental_module/texte_de/12_schmerz_ist_nicht_gleich_schmerz.md",
+        "en": "03_mental_module/texte_en/12_pain_is_not_just_pain.md"
+      },
+      "text": {
+        "de": "In der Grind-Kultur wird viel über Schmerz geredet: durchziehen, Zähne zusammenbeißen, nicht jammern. Das hat seinen Platz. Aber es gibt einen Punkt, an dem Härte nicht stark ist, sondern dumm. Wer den nicht erkennt, trainiert irgendwann gar nicht mehr, weil er verletzt ist.\n\nDie wichtigste Fähigkeit im Training ist deshalb nicht, Schmerz zu ignorieren, sondern ihn richtig zu lesen.\n\n**Normal – weitermachen:** Brennen im Muskel gegen Ende eines Satzes. Schwerer Atem, Herzklopfen bei harter Belastung. Muskelkater ein bis drei Tage danach, dumpf und großflächig. Allgemeine Erschöpfung nach einer harten Einheit. Das alles heißt nur, dass du deinen Körper gefordert hast.\n\n**Warnsignale – sofort aufhören:** Stechender, scharfer Schmerz, besonders in Gelenken wie Knie, Schulter, Ellbogen oder im unteren Rücken. Schmerz, der plötzlich während einer Wiederholung auftritt, vielleicht mit einem Knacken. Taubheit, Kribbeln oder Kraftverlust, der nicht zur Anstrengung passt. Schwindel, Übelkeit, Druck oder Schmerz in der Brust, Atemnot, die nicht nachlässt. Schmerz, der auf einer Seite deutlich stärker ist als auf der anderen.\n\nBei diesen Signalen ist der Satz vorbei, meistens auch die Einheit. Das ist keine Schwäche, das ist Intelligenz.\n\n**Was danach zu tun ist:** Wenn eine Übung wehtut, weich auf eine schmerzfreie Alternative aus. unbroken hat für jede Übung Varianten. Melde den Schmerz in der App, dann wird die Übung getauscht und nicht weiter gesteigert. Wenn Schmerzen nach etwa einer Woche nicht deutlich besser sind, wenn sie nachts oder in Ruhe auftreten oder ein Gelenk anschwillt: zum Arzt oder zur Physiotherapie. Nicht googeln, nicht aussitzen.\n\nWarum das so wichtig ist: Eine kleine Reizung, die du eine Woche schonst, ist in einer Woche vorbei. Dieselbe Reizung, die du mit „Zähne zusammenbeißen“ weiter belastest, kann dich Monate kosten. Wer dauerhaft stark sein will, muss zuerst dauerhaft trainieren können.\n\nNoch ein Wort zur Technik: Die meisten Trainingsverletzungen entstehen nicht durch zu viel Härte, sondern durch zu viel Gewicht bei schlechter Ausführung. Gerade wenn du noch lernst, ist saubere Technik wichtiger als jede Zahl auf der Hantel. Lieber zwei Kilo weniger und jede Wiederholung sauber als ein Ego-Satz, der dich Wochen kostet.\n\nDie härteste Entscheidung im Training ist manchmal nicht, weiterzumachen, sondern aufzuhören, wenn es der richtige Moment ist, obwohl alle anderen weitermachen.\n\n**Heute:** Geh deinen Körper kurz durch. Zwickt irgendwo etwas seit Längerem? Dann nutze in der nächsten Einheit die Alternativübung dafür.",
+        "en": "Grind culture talks a lot about pain: push through, grit your teeth, don't whine. That has its place. But there is a point where toughness is not strong, it is stupid. Those who do not recognise it end up not training at all, because they are injured.\n\nThe most important skill in training is therefore not ignoring pain, but reading it correctly.\n\n**Normal – keep going:** burning in the muscle towards the end of a set. Heavy breathing, a pounding heart under hard load. Muscle soreness one to three days later, dull and spread over an area. General fatigue after a hard session. All of that just means you challenged your body.\n\n**Warning signs – stop immediately:** sharp, stabbing pain, especially in joints like the knee, shoulder, elbow or lower back. Pain that appears suddenly during a repetition, perhaps with a popping sound. Numbness, tingling or a loss of strength that does not match the effort. Dizziness, nausea, pressure or pain in the chest, shortness of breath that does not settle. Pain that is clearly stronger on one side than the other.\n\nWith these signals the set is over, usually the session too. That is not weakness, that is intelligence.\n\n**What to do afterwards:** if an exercise hurts, switch to a pain-free alternative. unbroken has variations for every exercise. Report the pain in the app, then the exercise is swapped and no longer progressed. If pain has not clearly improved after about a week, if it occurs at night or at rest, or if a joint swells: see a doctor or a physiotherapist. Do not google it, do not sit it out.\n\nWhy this matters so much: a small irritation you rest for a week is over in a week. The same irritation, loaded further with gritted teeth, can cost you months. If you want to be strong long term, you first have to be able to train long term.\n\nOne more word on technique: most training injuries do not come from too much toughness, but from too much weight with poor execution. Especially while you are still learning, clean technique matters more than any number on the bar. Better two kilos less and every rep clean than an ego set that costs you weeks.\n\nSometimes the hardest decision in training is not to continue, but to stop at the right moment while everyone else keeps going.\n\n**Today:** Run through your body briefly. Is something twinging and has been for a while? Then use the alternative exercise for it in your next session."
+      }
+    },
+    {
+      "modul_id": "M09",
+      "tier": 2,
+      "reihenfolge": 13,
+      "anzeige": {
+        "titel": {
+          "de": "Die Falle nach der guten Phase",
+          "en": "The Trap After a Good Phase"
+        },
+        "untertitel": {
+          "de": "Warum es oft genau dann kippt, wenn es läuft",
+          "en": "Why it often collapses exactly when it is going well"
+        }
+      },
+      "umfrage_bezug": "Rückschläge nach guten Phasen",
+      "freischalt_trigger": "comeback",
+      "freischalt_trigger_anzeige": {
+        "de": "comeback",
+        "en": "comeback"
+      },
+      "woerter": {
+        "de": 374,
+        "en": 401
+      },
+      "lesezeit_min": {
+        "de": 2,
+        "en": 2
+      },
+      "datei": {
+        "de": "03_mental_module/texte_de/13_die_falle_nach_der_guten_phase.md",
+        "en": "03_mental_module/texte_en/13_the_trap_after_a_good_phase.md"
+      },
+      "text": {
+        "de": "Es läuft. Drei, vier Wochen am Stück trainiert, du fühlst dich stark, alles sitzt. Und dann bricht es weg. Eine Woche ausgelassen, dann zwei. Plötzlich fühlt es sich an, als wärst du wieder bei null.\n\nRückschläge nach guten Phasen waren in der unbroken-Umfrage ein eigener Punkt, und sie gehören zu den frustrierendsten Erfahrungen überhaupt, weil sie sich wie Verrat anfühlen. Du dachtest, du hättest es endlich geschafft.\n\nMeist steckt eine von vier Ursachen dahinter:\n\n**Die Anfangsenergie ist aufgebraucht.** Am Anfang trägt dich das Neue. Nach ein paar Wochen ist der Reiz weg und Training wird Routine. Genau dort muss ein System übernehmen. Wenn keins da ist, fällt alles zusammen.\n\n**Das Leben ändert sich.** Prüfungsphase, Ferien, Krankheit, Stress zu Hause. Deine Routine hing an einem bestimmten Alltag, und der ist plötzlich weg.\n\n**Du hast überdreht.** In guten Phasen legen viele noch einen drauf: Extra-Einheiten, mehr Gewicht, weniger Schlaf. Der Körper macht das eine Weile mit und stellt dann die Rechnung.\n\n**Du hast die Sicherheitsnetze abgebaut.** Weil es so gut lief, hast du aufgehört, die Tasche am Vorabend zu packen, Zeiten einzutragen, Bilanz zu ziehen. Genau die Gewohnheiten, die dich in die gute Phase gebracht haben, fallen weg, und mit ihnen die Phase.\n\nWas dagegen hilft:\n\n**Erwarte den Einbruch.** Fortschritt verläuft nie als gerade Linie. Wer weiß, dass nach vier guten Wochen oft eine schwierige kommt, erschrickt nicht, wenn sie kommt. Sie ist kein Beweis, dass du es nicht kannst, sondern ein normaler Teil des Wegs.\n\n**Bau die Netze nicht ab.** Gerade in guten Phasen: Plan nutzen, Zeiten eintragen, Wochenbilanz machen. Kostet wenig, fängt dich auf, wenn es kippt.\n\n**Leg jetzt deine Minimalversion fest.** Was machst du in einer Prüfungswoche oder nach einer Erkältung mindestens? Zum Beispiel zwei kurze Einheiten statt vier. Die Linie wird nicht unterbrochen, sie wird nur dünner.\n\n**Nicht mehr als geplant.** Deload-Wochen und Ruhetage sind kein Vorschlag. Wer in guten Phasen überzieht, zahlt später.\n\nUnd falls es schon passiert ist: Der Rückschlag löscht nicht, was du aufgebaut hast. Kraft und Muskulatur bleiben über Wochen erstaunlich stabil, und der Wiederaufbau geht deutlich schneller als der erste Aufbau. Du fängst nicht bei null an, du fängst mit Erfahrung an.\n\n**Heute:** Schreib deine Minimalversion auf – was machst du in einer richtig schlechten Woche mindestens?",
+        "en": "It is going well. Three, four weeks of training in a row, you feel strong, everything clicks. And then it breaks away. One week skipped, then two. Suddenly it feels like you are back at zero.\n\nSetbacks after good phases were a separate item in the unbroken survey, and they are among the most frustrating experiences there are, because they feel like betrayal. You thought you had finally made it.\n\nUsually one of four causes is behind it:\n\n**The initial energy is used up.** At the start, novelty carries you. After a few weeks the appeal is gone and training becomes routine. That is exactly where a system has to take over. If there is none, everything collapses.\n\n**Life changes.** Exam period, holidays, illness, stress at home. Your routine hung on a particular daily rhythm, and that rhythm is suddenly gone.\n\n**You overdid it.** In good phases many people add more: extra sessions, more weight, less sleep. The body goes along for a while and then presents the bill.\n\n**You dismantled your safety nets.** Because it was going so well, you stopped packing the bag the night before, entering times, reviewing your week. Exactly the habits that got you into the good phase disappear, and the phase goes with them.\n\nWhat helps:\n\n**Expect the dip.** Progress is never a straight line. If you know that four good weeks are often followed by a difficult one, you are not shocked when it arrives. It is not proof that you cannot do this, it is a normal part of the road.\n\n**Don't dismantle the nets.** Especially in good phases: use the plan, enter your times, do the weekly review. Costs little, catches you when it tips.\n\n**Define your minimum version now.** What do you do at minimum during an exam week or after a cold? For example two short sessions instead of four. The line is not broken, it just gets thinner.\n\n**No more than planned.** Deload weeks and rest days are not a suggestion. Overreaching in good phases is paid for later.\n\nAnd if it has already happened: the setback does not erase what you built. Strength and muscle stay surprisingly stable for weeks, and rebuilding goes much faster than the first build. You are not starting at zero, you are starting with experience.\n\n**Today:** Write down your minimum version – what do you do at minimum in a really bad week?"
+      }
+    },
+    {
+      "modul_id": "M14",
+      "tier": 2,
+      "reihenfolge": 14,
+      "anzeige": {
+        "titel": {
+          "de": "Werde jemand, der nicht verhandelt",
+          "en": "Become Someone Who Doesn't Negotiate"
+        },
+        "untertitel": {
+          "de": "Identität schlägt Ziele",
+          "en": "Identity beats goals"
+        }
+      },
+      "umfrage_bezug": "Motivation fehlt",
+      "freischalt_trigger": "start",
+      "freischalt_trigger_anzeige": {
+        "de": "start",
+        "en": "start"
+      },
+      "woerter": {
+        "de": 375,
+        "en": 397
+      },
+      "lesezeit_min": {
+        "de": 2,
+        "en": 2
+      },
+      "datei": {
+        "de": "03_mental_module/texte_de/14_werde_jemand_der_nicht_verhandelt.md",
+        "en": "03_mental_module/texte_en/14_become_someone_who_doesn_t_negotiate.md"
+      },
+      "text": {
+        "de": "Es gibt zwei Arten, ein Ziel zu formulieren. Die erste: „Ich will dreimal pro Woche trainieren.“ Die zweite: „Ich bin jemand, der trainiert.“ Klingt nach Wortspielerei, ist es nicht.\n\nWer über Ergebnisse denkt, stellt sich jeden Tag die Frage: Mache ich das heute oder nicht? Wer über Identität denkt, stellt die Frage gar nicht erst. Menschen, die sich als Nichtraucher sehen, sagen „Ich rauche nicht“ statt „Ich versuche aufzuhören“. Der erste Satz beschreibt, wer sie sind, der zweite einen Kampf, den sie täglich neu führen.\n\nDie Psychologie zeigt, dass wir gern im Einklang mit dem Bild handeln, das wir von uns selbst haben. In einer viel zitierten Studie reichte es, Menschen als „Wähler“ statt „wählen zu gehen“ anzusprechen, damit mehr von ihnen tatsächlich zur Wahl gingen. Wir wollen konsistent sein mit dem, der wir glauben zu sein.\n\nDer Haken: Du kannst dir eine neue Identität nicht einfach einreden. Wenn du dir sagst „Ich bin diszipliniert“ und dann drei Wochen nicht trainierst, glaubst du dir selbst nicht. Identität entsteht durch Beweise. Jede erledigte Einheit ist eine Stimme für den Menschen, der du werden willst. Du musst nicht jede Wahl gewinnen, du brauchst nur die Mehrheit.\n\nSo nutzt du das:\n\n**Formuliere, wer du sein willst, nicht was du erreichen willst.** Nicht „zehn Kilo mehr auf der Bank“, sondern „ich bin jemand, der seine Einheiten durchzieht“. Das Ergebnis folgt dem Verhalten, nicht umgekehrt.\n\n**Frag dich in schwierigen Momenten: Was würde diese Person jetzt tun?** Nicht „habe ich Lust?“, sondern „was macht jemand, der nicht verhandelt?“. Die Antwort ist meistens eindeutig.\n\n**Sammle Stimmen.** Jede Einheit, jeder abgehakte Tag, jede Mental-Aufgabe ist ein Beweis. Genau deshalb zählt unbroken Streaks und genau deshalb existiert das Cookie Jar: als Beweislage für deine neue Identität.\n\n**Sei geduldig.** Eine Identität wächst über Wochen und Monate. Am Anfang fühlt es sich wie Schauspielerei an. Irgendwann denkst du nicht mehr darüber nach.\n\nUnd wenn du ausrutschst: Eine verlorene Stimme ändert nichts an der Mehrheit. Wer eine Einheit verpasst, ist nicht plötzlich jemand, der nicht trainiert. Er ist jemand, der trainiert und einmal ausgefallen ist. Der Unterschied liegt darin, was er morgen macht.\n\n**Heute:** Schreib einen Satz auf, der mit „Ich bin jemand, der …“ beginnt. Und mach dann heute eine Sache, die diesen Satz wahr macht.",
+        "en": "There are two ways to phrase a goal. The first: \"I want to train three times a week.\" The second: \"I am someone who trains.\" That sounds like wordplay. It is not.\n\nPeople who think in outcomes ask themselves every day: am I doing this today or not? People who think in identity do not ask the question at all. People who see themselves as non-smokers say \"I don't smoke\" instead of \"I'm trying to quit\". The first sentence describes who they are, the second a battle they fight anew every day.\n\nPsychology shows that we like to act in line with the picture we have of ourselves. In a widely cited study, simply addressing people as \"a voter\" rather than \"to vote\" led more of them to actually turn out. We want to be consistent with who we believe we are.\n\nThe catch: you cannot simply talk yourself into a new identity. If you tell yourself \"I am disciplined\" and then do not train for three weeks, you do not believe yourself. Identity is built from evidence. Every completed session is a vote for the person you want to become. You do not have to win every vote, you only need the majority.\n\nHow to use this:\n\n**Describe who you want to be, not what you want to achieve.** Not \"ten kilos more on the bench\", but \"I am someone who finishes his sessions\". The result follows the behaviour, not the other way round.\n\n**In hard moments ask: what would that person do now?** Not \"do I feel like it?\", but \"what does someone who doesn't negotiate do?\". The answer is usually obvious.\n\n**Collect votes.** Every session, every ticked day, every mental task is evidence. That is exactly why unbroken counts streaks, and exactly why the Cookie Jar exists: as a body of evidence for your new identity.\n\n**Be patient.** An identity grows over weeks and months. At the start it feels like acting. At some point you stop thinking about it.\n\nAnd if you slip: one lost vote does not change the majority. Someone who misses a session is not suddenly a person who does not train. They are a person who trains and missed once. The difference lies in what they do tomorrow.\n\n**Today:** Write one sentence starting with \"I am someone who …\". Then do one thing today that makes that sentence true."
+      }
+    },
+    {
+      "modul_id": "M15",
+      "tier": 2,
+      "reihenfolge": 15,
+      "anzeige": {
+        "titel": {
+          "de": "Erholung ist Training",
+          "en": "Recovery Is Training"
+        },
+        "untertitel": {
+          "de": "Warum Muskeln in der Pause wachsen",
+          "en": "Why muscle grows during the break"
+        }
+      },
+      "umfrage_bezug": "Sicherheit",
+      "freischalt_trigger": "stagnation",
+      "freischalt_trigger_anzeige": {
+        "de": "stagnation",
+        "en": "stagnation"
+      },
+      "woerter": {
+        "de": 362,
+        "en": 392
+      },
+      "lesezeit_min": {
+        "de": 2,
+        "en": 2
+      },
+      "datei": {
+        "de": "03_mental_module/texte_de/15_erholung_ist_training.md",
+        "en": "03_mental_module/texte_en/15_recovery_is_training.md"
+      },
+      "text": {
+        "de": "In der Grind-Welt gilt Ruhe schnell als Schwäche. Wer sich ausruht, ist nicht hungrig genug. Das klingt hart und ist beim Muskelaufbau schlicht falsch.\n\nWas beim Training wirklich passiert: Im Gym setzt du einen Reiz. Du belastest deine Muskeln so, dass dein Körper das Signal bekommt, stärker werden zu müssen. Der eigentliche Aufbau passiert danach, in den Stunden und Tagen der Erholung. Ohne Erholung bleibt es beim Reiz und der Fortschritt bleibt aus. Training ist die Bestellung, Erholung die Lieferung.\n\n**Schlaf.** Der wichtigste und meistunterschätzte Faktor. Schlafmediziner empfehlen Jugendlichen bis 18 acht bis zehn Stunden pro Nacht, Erwachsenen sieben bis neun. Zu wenig Schlaf verschlechtert Leistung, Konzentration und Stimmung und macht es deutlich schwerer, Impulsen zu widerstehen. Wer um zwei Uhr nachts zockt und um sechs aufsteht, sabotiert seinen eigenen Plan.\n\n**Ruhetage.** Die Ruhetage in deinem Plan sind kein Lückenfüller. Sie sind so gesetzt, dass jede Muskelgruppe sich erholen kann, bevor sie wieder dran ist. Wer sie mit Extra-Einheiten füllt, trainiert nicht mehr, er erholt sich weniger.\n\n**Deload-Wochen.** Alle paar Wochen kommt eine Woche mit deutlich weniger Sätzen. Viele finden das frustrierend. Aber in diesen Wochen erholen sich Gelenke, Sehnen und Nervensystem, die langsamer mitwachsen als Muskeln. Danach bist du oft stärker als vorher.\n\nWoran du merkst, dass Erholung fehlt: Deine Leistung sinkt über mehrere Einheiten, obwohl du alles gibst. Du bist dauerhaft müde, gereizt oder unmotiviert. Du schläfst schlecht, obwohl du erschöpft bist. Gelenke zwicken häufiger. Wenn mehrere Übungen gleichzeitig stagnieren, liegt es selten am Plan, sondern meistens an Schlaf, Essen oder Stress. unbroken erkennt Leistungseinbrüche automatisch und nimmt dann Volumen raus. Den Rest musst du selbst machen.\n\nKonkret: feste Schlafenszeit, auch am Wochenende ungefähr gleich. Handy eine halbe Stunde vor dem Schlafen weglegen. Genug essen, um dein Training zu unterstützen, denn wer ständig unterversorgt trainiert, baut schlecht auf. Ruhetage locker gestalten: spazieren, dehnen, Rad fahren.\n\nDie unbequeme Wahrheit für alle, die nur auf Härte setzen: Wer sich nicht erholt, wird nicht härter. Er wird schwächer und irgendwann verletzt. Disziplin heißt auch, ins Bett zu gehen, wenn es Zeit ist.\n\n**Heute:** Leg eine feste Uhrzeit fest, ab der dein Handy nicht mehr im Bett liegt, und halte sie eine Woche durch.",
+        "en": "In the grind world, rest is quickly seen as weakness. If you rest, you are not hungry enough. That sounds hard and, when it comes to building muscle, it is simply wrong.\n\nWhat actually happens in training: in the gym you set a stimulus. You load your muscles so your body gets the signal that it has to become stronger. The actual building happens afterwards, in the hours and days of recovery. Without recovery, the stimulus stays a stimulus and the progress does not come. Training is the order, recovery is the delivery.\n\n**Sleep.** The most important and most underrated factor. Sleep physicians recommend eight to ten hours per night for teenagers up to 18, and seven to nine for adults. Too little sleep worsens performance, concentration and mood, and makes it considerably harder to resist impulses. Gaming until 2 a.m. and getting up at 6 sabotages your own plan.\n\n**Rest days.** The rest days in your plan are not filler. They are placed so every muscle group can recover before it is trained again. Filling them with extra sessions is not more training, it is less recovery.\n\n**Deload weeks.** Every few weeks there is a week with clearly fewer sets. Many find that frustrating. But in these weeks joints, tendons and the nervous system recover – they adapt more slowly than muscles. Afterwards you are often stronger than before.\n\nHow to notice recovery is missing: your performance drops across several sessions although you are giving everything. You are permanently tired, irritable or unmotivated. You sleep badly even though you are exhausted. Joints twinge more often. When several exercises stall at once, it is rarely the plan – it is usually sleep, food or stress. unbroken detects performance drops automatically and takes volume out. The rest is up to you.\n\nConcretely: a fixed bedtime, roughly the same at weekends. Phone away half an hour before sleep. Eat enough to support your training, because training chronically underfuelled builds poorly. Keep rest days easy: walk, stretch, cycle.\n\nThe uncomfortable truth for everyone who relies on toughness alone: if you do not recover, you do not get tougher. You get weaker and eventually injured. Discipline also means going to bed when it is time.\n\n**Today:** Set a fixed time after which your phone is no longer in your bed, and keep it for a week."
+      }
+    }
+  ]
+}

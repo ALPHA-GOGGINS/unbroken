@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 
 const P = { bg:"#111111", panel:"#161616", border:"#2A2A2A",
             text:"#F4F2EE", dim:"#8F8D88", accent:"#F4F2EE" };
@@ -21,50 +22,57 @@ function isInstalled() {
          window.navigator.standalone === true;
 }
 
+// ── iPhone-Rahmen im echten Seitenverhältnis (ca. 1 : 2,05) ─────────────────
+const SVG_STYLE = { width:"100%", maxWidth:110, display:"block" };
+function Frame({ children }) {
+  return (
+    <svg viewBox="0 0 120 248" style={SVG_STYLE}>
+      <rect x="2" y="2" width="116" height="244" rx="24" fill="#050505" stroke={P.border} strokeWidth="2"/>
+      <rect x="7" y="7" width="106" height="234" rx="19" fill={P.bg}/>
+      {children}
+      <rect x="46" y="13" width="28" height="8" rx="4" fill="#050505"/>
+    </svg>
+  );
+}
+
 // ── Mockup: iPhone mit Teilen-Leiste ─────────────────────────────────────────
 function PhoneShare() {
   return (
-    <svg viewBox="0 0 150 250" style={{ width:"100%", maxWidth:130, display:"block" }}>
-      <rect x="6" y="4" width="138" height="242" rx="20" fill="#050505" stroke={P.border} strokeWidth="2"/>
-      <rect x="12" y="10" width="126" height="230" rx="16" fill={P.bg}/>
-      <rect x="58" y="14" width="34" height="6" rx="3" fill="#050505"/>
+    <Frame>
       {/* Inhalt angedeutet */}
-      <rect x="26" y="40" width="60" height="7" rx="3" fill={P.dim} opacity="0.35"/>
-      <rect x="26" y="54" width="90" height="5" rx="2" fill={P.dim} opacity="0.2"/>
-      <rect x="26" y="66" width="76" height="5" rx="2" fill={P.dim} opacity="0.2"/>
+      <rect x="18" y="38" width="48" height="7" rx="3" fill={P.dim} opacity="0.35"/>
+      <rect x="18" y="52" width="80" height="5" rx="2" fill={P.dim} opacity="0.2"/>
+      <rect x="18" y="63" width="64" height="5" rx="2" fill={P.dim} opacity="0.2"/>
       {/* Browser-Leiste unten */}
-      <rect x="12" y="196" width="126" height="44" rx="0" fill="#1A1A1A"/>
-      <rect x="24" y="210" width="40" height="8" rx="4" fill={P.dim} opacity="0.3"/>
+      <path d="M7 196 H113 V222 A19 19 0 0 1 94 241 H26 A19 19 0 0 1 7 222 Z" fill="#1A1A1A"/>
+      <rect x="18" y="210" width="34" height="8" rx="4" fill={P.dim} opacity="0.3"/>
       {/* Teilen-Symbol hervorgehoben */}
-      <circle cx="104" cy="216" r="15" fill="rgba(255,255,255,0.18)" stroke={P.accent} strokeWidth="2"/>
-      <path d="M104 209 L104 221 M100 212 L104 208 L108 212" stroke={P.accent} strokeWidth="2"
+      <circle cx="88" cy="214" r="13" fill="rgba(255,255,255,0.18)" stroke={P.accent} strokeWidth="2"/>
+      <path d="M88 207.5 L88 218 M84.5 211 L88 207.5 L91.5 211" stroke={P.accent} strokeWidth="1.8"
             strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-      <rect x="99" y="219" width="10" height="7" rx="1.5" stroke={P.accent} strokeWidth="1.6" fill="none"/>
-    </svg>
+      <rect x="83.5" y="214" width="9" height="7" rx="1.5" stroke={P.accent} strokeWidth="1.5" fill="none"/>
+    </Frame>
   );
 }
 
 // ── Mockup: Menü mit "Zum Home-Bildschirm" ───────────────────────────────────
 function PhoneAdd() {
   return (
-    <svg viewBox="0 0 150 250" style={{ width:"100%", maxWidth:130, display:"block" }}>
-      <rect x="6" y="4" width="138" height="242" rx="20" fill="#050505" stroke={P.border} strokeWidth="2"/>
-      <rect x="12" y="10" width="126" height="230" rx="16" fill={P.bg}/>
-      <rect x="58" y="14" width="34" height="6" rx="3" fill="#050505"/>
+    <Frame>
       {/* Aufgeklapptes Menü */}
-      <rect x="20" y="96" width="110" height="140" rx="12" fill="#1A1A1A"/>
-      <rect x="32" y="110" width="56" height="6" rx="3" fill={P.dim} opacity="0.3"/>
-      <rect x="32" y="130" width="70" height="6" rx="3" fill={P.dim} opacity="0.25"/>
+      <rect x="13" y="92" width="94" height="142" rx="12" fill="#1A1A1A"/>
+      <rect x="23" y="106" width="48" height="6" rx="3" fill={P.dim} opacity="0.3"/>
+      <rect x="23" y="125" width="60" height="6" rx="3" fill={P.dim} opacity="0.25"/>
       {/* Hervorgehobene Zeile */}
-      <rect x="26" y="148" width="98" height="30" rx="7"
+      <rect x="18" y="143" width="84" height="30" rx="7"
             fill="rgba(255,255,255,0.15)" stroke={P.accent} strokeWidth="1.6"/>
-      <rect x="34" y="158" width="52" height="6" rx="3" fill={P.accent}/>
-      <rect x="34" y="168" width="34" height="4" rx="2" fill={P.accent} opacity="0.5"/>
-      <rect x="100" y="156" width="14" height="14" rx="3" stroke={P.accent} strokeWidth="1.6" fill="none"/>
-      <path d="M107 159.5 L107 166.5 M103.5 163 L110.5 163" stroke={P.accent} strokeWidth="1.6" strokeLinecap="round"/>
-      <rect x="32" y="192" width="62" height="6" rx="3" fill={P.dim} opacity="0.25"/>
-      <rect x="32" y="210" width="48" height="6" rx="3" fill={P.dim} opacity="0.25"/>
-    </svg>
+      <rect x="25" y="153" width="44" height="6" rx="3" fill={P.accent}/>
+      <rect x="25" y="163" width="28" height="4" rx="2" fill={P.accent} opacity="0.5"/>
+      <rect x="80" y="151" width="14" height="14" rx="3" stroke={P.accent} strokeWidth="1.6" fill="none"/>
+      <path d="M87 154.5 L87 161.5 M83.5 158 L90.5 158" stroke={P.accent} strokeWidth="1.6" strokeLinecap="round"/>
+      <rect x="23" y="188" width="52" height="6" rx="3" fill={P.dim} opacity="0.25"/>
+      <rect x="23" y="207" width="40" height="6" rx="3" fill={P.dim} opacity="0.25"/>
+    </Frame>
   );
 }
 
@@ -94,7 +102,7 @@ export default function InstallPrompt({ lang, onClose }) {
 
   const Step = ({ n, children }) => (
     <div style={{ display:"flex", gap:12, alignItems:"flex-start", marginBottom:14 }}>
-      <span style={{ fontFamily:"Oswald,sans-serif", fontSize:12, color:P.accent,
+      <span style={{ fontFamily:"var(--font-display)", fontSize:12, color:P.accent,
                      border:`1px solid ${P.accent}`, borderRadius:"50%",
                      width:22, height:22, display:"flex", alignItems:"center",
                      justifyContent:"center", flexShrink:0 }}>{n}</span>
@@ -102,17 +110,19 @@ export default function InstallPrompt({ lang, onClose }) {
     </div>
   );
 
-  return (
-    <div style={{
+  // Portal an <body>: Eltern mit transform (Einblend-Animationen) würden
+  // position:fixed sonst auf ihren eigenen Rahmen begrenzen.
+  return createPortal(
+    <div role="dialog" aria-modal="true" style={{
       position:"fixed", inset:0, zIndex:900, background:P.bg,
       overflowY:"auto", padding:"32px 20px",
       display:"flex", flexDirection:"column", alignItems:"center",
     }}>
       <div style={{ width:"100%", maxWidth:420 }}>
 
-        <div style={{ fontFamily:"Oswald,sans-serif", fontWeight:700, letterSpacing:"0.04em",
+        <div style={{ fontFamily:"var(--font-display)", fontWeight:700, letterSpacing:"0.04em",
                       fontSize:"clamp(26px,6vw,36px)", color:P.text, lineHeight:1.15, marginBottom:12 }}>
-          {de ? "HOL DIR UNBROKEN AUF DEN STARTBILDSCHIRM" : "PUT UNBROKEN ON YOUR HOME SCREEN"}
+          {de ? "HOL DIR UNBROKEN AUF DEN HOMEBILDSCHIRM" : "PUT UNBROKEN ON YOUR HOME SCREEN"}
         </div>
 
         <div style={{ width:48, height:3, background:P.accent, marginBottom:20 }}/>
@@ -131,7 +141,7 @@ export default function InstallPrompt({ lang, onClose }) {
             fontFamily:"Inter,sans-serif", letterSpacing:"0.04em",
             cursor:"pointer", marginBottom:16,
           }}>
-            {de ? "JETZT INSTALLIEREN" : "INSTALL NOW"}
+            {de ? "ZUM HOMEBILDSCHIRM HINZUFÜGEN" : "ADD TO HOME SCREEN"}
           </button>
         )}
 
@@ -141,8 +151,8 @@ export default function InstallPrompt({ lang, onClose }) {
                         borderRadius:6, padding:"14px 16px", marginBottom:24 }}>
             <div style={{ fontSize:14, color:P.text, lineHeight:1.6 }}>
               {de
-                ? "Öffne diese Seite in Safari – nur dort lässt sie sich auf dem iPhone installieren."
-                : "Open this page in Safari — installing on iPhone only works there."}
+                ? "Öffne diese Seite in Safari – nur dort lässt sie sich auf dem iPhone zum Homebildschirm hinzufügen."
+                : "Open this page in Safari — adding to the home screen on iPhone only works there."}
             </div>
           </div>
         )}
@@ -150,7 +160,7 @@ export default function InstallPrompt({ lang, onClose }) {
         {/* iOS-Anleitung */}
         {iOS && !iOSChrome && (
           <div style={{ background:P.panel, border:`1px solid ${P.border}`, borderRadius:6, padding:20, marginBottom:20 }}>
-            <div style={{ display:"flex", gap:16, marginBottom:20 }}>
+            <div style={{ display:"flex", gap:20, justifyContent:"center", marginBottom:24 }}>
               <PhoneShare /><PhoneAdd />
             </div>
             <Step n="1">{de ? "Unten auf das Teilen-Symbol tippen" : "Tap the share icon at the bottom"}</Step>
@@ -173,8 +183,8 @@ export default function InstallPrompt({ lang, onClose }) {
           <div style={{ background:P.panel, border:`1px solid ${P.border}`, borderRadius:6, padding:20, marginBottom:20 }}>
             <div style={{ fontSize:14, color:P.dim, lineHeight:1.7 }}>
               {de
-                ? "Auf dem Handy kannst du Unbroken wie eine App auf den Startbildschirm legen. Öffne dazu unbroken40.com auf deinem Smartphone."
-                : "On your phone you can add Unbroken to your home screen like an app. Open unbroken40.com on your smartphone."}
+                ? "Auf dem Handy kannst du UNBROKEN als Icon auf deinen Homebildschirm legen. Kein Download, kein App Store. Öffne dazu unbroken40.com auf deinem Smartphone."
+                : "On your phone you can put UNBROKEN on your home screen as an icon. No download, no app store. Open unbroken40.com on your smartphone."}
             </div>
           </div>
         )}
@@ -187,7 +197,8 @@ export default function InstallPrompt({ lang, onClose }) {
           {de ? "Später" : "Later"}
         </button>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 

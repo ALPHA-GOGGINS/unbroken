@@ -1,0 +1,390 @@
+{
+  "_hinweis_ids": {
+    "de": "WICHTIG: Alle ID-Felder (uebung_id, slot, plan_id, vorlage, Tagescodes wie U1 oder PA, Regel-IDs wie R07, Baustein-IDs wie DH01, Modul-IDs wie M05) sind reine Datenfelder für die Programmierung. Sie werden dem Nutzer NIEMALS angezeigt. Im UI immer die Felder unter 'anzeige' bzw. die Texte mit 'de'/'en' verwenden.",
+    "en": "IMPORTANT: all ID fields (uebung_id, slot, plan_id, vorlage, day codes such as U1 or PA, rule IDs such as R07, snippet IDs such as DH01, module IDs such as M05) are internal data fields for the implementation. They are NEVER shown to the user. In the UI always use the fields under 'anzeige' or the texts with 'de'/'en'."
+  },
+  "hinweis": {
+    "de": "Sammelstelle für alle wiederkehrenden Oberflächen-Begriffe. Nichts hiervon ist eine ID.",
+    "en": "Collection of all recurring interface terms. None of these are IDs."
+  },
+  "profil": {
+    "gym": {
+      "de": "Gym",
+      "en": "Gym"
+    },
+    "homegym": {
+      "de": "Home-Gym",
+      "en": "Home Gym"
+    },
+    "bodyweight": {
+      "de": "Nur Körpergewicht",
+      "en": "Bodyweight Only"
+    }
+  },
+  "level": {
+    "anfaenger": {
+      "de": "Anfänger",
+      "en": "Beginner"
+    },
+    "fortgeschritten": {
+      "de": "Fortgeschritten",
+      "en": "Intermediate"
+    }
+  },
+  "tagestyp": {
+    "training": {
+      "de": "Training",
+      "en": "training"
+    },
+    "ruhe": {
+      "de": "Ruhetag",
+      "en": "rest"
+    },
+    "aktive_erholung": {
+      "de": "Aktive Erholung",
+      "en": "active recovery"
+    }
+  },
+  "rolle": {
+    "main": {
+      "de": "Grundübung",
+      "en": "Main lift"
+    },
+    "sec": {
+      "de": "Hauptübung",
+      "en": "Secondary lift"
+    },
+    "acc": {
+      "de": "Zusatzübung",
+      "en": "Accessory"
+    },
+    "core": {
+      "de": "Rumpf",
+      "en": "Core"
+    },
+    "cardio": {
+      "de": "Ausdauer",
+      "en": "Cardio"
+    },
+    "mob": {
+      "de": "Mobility",
+      "en": "Mobility"
+    }
+  },
+  "slot": {
+    "HPUSH": {
+      "de": "Horizontales Drücken",
+      "en": "Horizontal Press"
+    },
+    "IPUSH": {
+      "de": "Schräges Drücken",
+      "en": "Incline Press"
+    },
+    "VPUSH": {
+      "de": "Vertikales Drücken",
+      "en": "Overhead Press"
+    },
+    "FLY": {
+      "de": "Brust-Isolation",
+      "en": "Chest Isolation"
+    },
+    "LAT": {
+      "de": "Seitheben (seitliche Schulter)",
+      "en": "Lateral Raise (side delts)"
+    },
+    "TRI": {
+      "de": "Trizeps-Isolation",
+      "en": "Triceps Isolation"
+    },
+    "DIP": {
+      "de": "Dips",
+      "en": "Dips"
+    },
+    "VPULL": {
+      "de": "Vertikales Ziehen",
+      "en": "Vertical Pull"
+    },
+    "HROW": {
+      "de": "Horizontales Ziehen (Rudern)",
+      "en": "Horizontal Pull (Row)"
+    },
+    "REAR": {
+      "de": "Hintere Schulter",
+      "en": "Rear Delts"
+    },
+    "BIC": {
+      "de": "Bizeps",
+      "en": "Biceps"
+    },
+    "BRA": {
+      "de": "Hammer-Curls",
+      "en": "Hammer Curls"
+    },
+    "SQ": {
+      "de": "Kniebeuge-Muster",
+      "en": "Squat Pattern"
+    },
+    "QUAD2": {
+      "de": "Zweite Quadrizeps-Übung",
+      "en": "Second Quad Exercise"
+    },
+    "LUNGE": {
+      "de": "Ausfallschritt / einbeinig",
+      "en": "Lunge / Single Leg"
+    },
+    "QISO": {
+      "de": "Quadrizeps-Isolation",
+      "en": "Quad Isolation"
+    },
+    "HCURL": {
+      "de": "Beinbeuger",
+      "en": "Hamstring Curl"
+    },
+    "HINGE": {
+      "de": "Hüftbeugen (Hinge)",
+      "en": "Hip Hinge"
+    },
+    "GLUTE": {
+      "de": "Po (Hip Thrust)",
+      "en": "Glutes (Hip Thrust)"
+    },
+    "CALF": {
+      "de": "Waden",
+      "en": "Calves"
+    },
+    "CORE_AE": {
+      "de": "Rumpf: Anti-Streckung",
+      "en": "Core: Anti-Extension"
+    },
+    "CORE_FL": {
+      "de": "Rumpf: Beugung",
+      "en": "Core: Flexion"
+    },
+    "CORE_HANG": {
+      "de": "Rumpf: hängend/liegend",
+      "en": "Core: Hanging / Lying"
+    },
+    "CORE_ROT": {
+      "de": "Rumpf: Anti-Rotation / seitlich",
+      "en": "Core: Anti-Rotation / Lateral"
+    },
+    "CARDIO": {
+      "de": "Ausdauer (Zone 2)",
+      "en": "Endurance (Zone 2)"
+    },
+    "MOB": {
+      "de": "Mobility",
+      "en": "Mobility"
+    }
+  },
+  "muskel": {
+    "brust": {
+      "de": "Brust",
+      "en": "chest"
+    },
+    "ruecken": {
+      "de": "Rücken",
+      "en": "back"
+    },
+    "schulter_vorne": {
+      "de": "vordere Schulter",
+      "en": "front delts"
+    },
+    "schulter_seite": {
+      "de": "seitliche Schulter",
+      "en": "side delts"
+    },
+    "schulter_hinten": {
+      "de": "hintere Schulter",
+      "en": "rear delts"
+    },
+    "bizeps": {
+      "de": "Bizeps",
+      "en": "biceps"
+    },
+    "trizeps": {
+      "de": "Trizeps",
+      "en": "triceps"
+    },
+    "quadrizeps": {
+      "de": "Quadrizeps",
+      "en": "quads"
+    },
+    "beinbeuger": {
+      "de": "Beinbeuger",
+      "en": "hamstrings"
+    },
+    "po": {
+      "de": "Po",
+      "en": "glutes"
+    },
+    "waden": {
+      "de": "Waden",
+      "en": "calves"
+    },
+    "rumpf": {
+      "de": "Rumpf",
+      "en": "core"
+    }
+  },
+  "equipment": {
+    "gym": {
+      "de": "Gym-Maschinen & Kabelzug",
+      "en": "Gym machines & cable station"
+    },
+    "langhantel": {
+      "de": "Langhantel",
+      "en": "Barbell"
+    },
+    "rack": {
+      "de": "Rack / Ständer",
+      "en": "Rack / stands"
+    },
+    "bank": {
+      "de": "Flachbank",
+      "en": "Flat bench"
+    },
+    "bank_schraeg": {
+      "de": "Schrägbank (verstellbar)",
+      "en": "Adjustable incline bench"
+    },
+    "kurzhanteln": {
+      "de": "Kurzhanteln",
+      "en": "Dumbbells"
+    },
+    "klimmzugstange": {
+      "de": "Klimmzugstange / Türreck",
+      "en": "Pull-up bar / doorway bar"
+    },
+    "baender": {
+      "de": "Widerstandsbänder",
+      "en": "Resistance bands"
+    },
+    "dipstation": {
+      "de": "Dip-Station",
+      "en": "Dip station"
+    },
+    "ab_wheel": {
+      "de": "Ab Wheel",
+      "en": "Ab wheel"
+    },
+    "springseil": {
+      "de": "Springseil",
+      "en": "Jump rope"
+    },
+    "stabiler_tisch": {
+      "de": "Sehr stabiler Tisch (für Tisch-Rudern)",
+      "en": "Very stable table (for table rows)"
+    },
+    "stuehle": {
+      "de": "Zwei stabile Stühle",
+      "en": "Two stable chairs"
+    },
+    "tuer": {
+      "de": "Stabile Tür",
+      "en": "Sturdy door"
+    },
+    "handtuch": {
+      "de": "Handtuch",
+      "en": "Towel"
+    },
+    "glatter_boden": {
+      "de": "Glatter Boden (Laminat/Fliesen)",
+      "en": "Smooth floor (laminate/tile)"
+    },
+    "stufe": {
+      "de": "Treppenstufe",
+      "en": "Stair step"
+    },
+    "rucksack": {
+      "de": "Rucksack / Wasserflaschen zum Beschweren",
+      "en": "Backpack / water bottles for added load"
+    },
+    "sofa": {
+      "de": "Sofa oder Bett (Füße fixieren)",
+      "en": "Sofa or bed (to anchor the feet)"
+    }
+  },
+  "split": {
+    "3tage": {
+      "de": "Ganzkörper A/B/C",
+      "en": "Full Body A/B/C"
+    },
+    "4tage": {
+      "de": "Oberkörper / Unterkörper (2×)",
+      "en": "Upper / Lower (2×)"
+    },
+    "5tage": {
+      "de": "Push / Pull / Beine + Oberkörper / Unterkörper",
+      "en": "Push / Pull / Legs + Upper / Lower"
+    },
+    "6tage": {
+      "de": "Push / Pull / Beine (2×)",
+      "en": "Push / Pull / Legs (2×)"
+    },
+    "7tage": {
+      "de": "Push / Pull / Beine (2×) + aktive Erholung",
+      "en": "Push / Pull / Legs (2×) + Active Recovery"
+    }
+  },
+  "begriffe": {
+    "rir": {
+      "de": "Wiederholungen im Tank (RIR)",
+      "en": "Reps in reserve (RIR)"
+    },
+    "deload": {
+      "de": "Entlastungswoche",
+      "en": "Deload week"
+    },
+    "streak": {
+      "de": "Serie",
+      "en": "Streak"
+    },
+    "block": {
+      "de": "Trainingsblock",
+      "en": "Training block"
+    },
+    "satz": {
+      "de": "Satz",
+      "en": "Set"
+    },
+    "wiederholung": {
+      "de": "Wiederholung",
+      "en": "Repetition"
+    },
+    "stufe": {
+      "de": "Stufe",
+      "en": "Stage"
+    },
+    "mental_aufgabe": {
+      "de": "Nicht verhandelbar",
+      "en": "Non-negotiable"
+    },
+    "zeitbudget": {
+      "de": "Zeit pro Einheit",
+      "en": "Time per session"
+    },
+    "ton_standard": {
+      "de": "Standard",
+      "en": "Standard"
+    },
+    "ton_knallhart": {
+      "de": "Knallhart",
+      "en": "No mercy"
+    }
+  },
+  "disclaimer": {
+    "kurz": {
+      "de": "Kein Ersatz für ärztliche Beratung.",
+      "en": "Not a substitute for medical advice."
+    },
+    "lang": {
+      "de": "unbroken erstellt allgemeine Trainingspläne und ersetzt keine ärztliche Beratung, keine Physiotherapie und keine Therapie. Bei Vorerkrankungen, Beschwerden oder Schmerzen kläre das Training vorher ärztlich ab. Brich bei stechendem Schmerz, Schwindel, Übelkeit oder Druck in der Brust sofort ab. Die Nutzung erfolgt auf eigene Verantwortung.",
+      "en": "unbroken provides general training plans and does not replace medical advice, physiotherapy or therapy. If you have a pre-existing condition, symptoms or pain, consult a doctor before training. Stop immediately in case of stabbing pain, dizziness, nausea or chest pressure. Use is at your own risk."
+    },
+    "jugendliche": {
+      "de": "Empfohlen ab 16 Jahren. Technik geht immer vor Gewicht.",
+      "en": "Recommended from age 16. Technique always comes before weight."
+    }
+  }
+}

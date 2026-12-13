@@ -1,0 +1,236 @@
+{
+  "_hinweis_ids": {
+    "de": "WICHTIG: Alle ID-Felder (uebung_id, slot, plan_id, vorlage, Tagescodes wie U1 oder PA, Regel-IDs wie R07, Baustein-IDs wie DH01, Modul-IDs wie M05) sind reine Datenfelder für die Programmierung. Sie werden dem Nutzer NIEMALS angezeigt. Im UI immer die Felder unter 'anzeige' bzw. die Texte mit 'de'/'en' verwenden.",
+    "en": "IMPORTANT: all ID fields (uebung_id, slot, plan_id, vorlage, day codes such as U1 or PA, rule IDs such as R07, snippet IDs such as DH01, module IDs such as M05) are internal data fields for the implementation. They are NEVER shown to the user. In the UI always use the fields under 'anzeige' or the texts with 'de'/'en'."
+  },
+  "labels": {
+    "gym": {
+      "de": "Gym-Maschinen & Kabelzug",
+      "en": "Gym machines & cable station"
+    },
+    "langhantel": {
+      "de": "Langhantel",
+      "en": "Barbell"
+    },
+    "rack": {
+      "de": "Rack / Ständer",
+      "en": "Rack / stands"
+    },
+    "bank": {
+      "de": "Flachbank",
+      "en": "Flat bench"
+    },
+    "bank_schraeg": {
+      "de": "Schrägbank (verstellbar)",
+      "en": "Adjustable incline bench"
+    },
+    "kurzhanteln": {
+      "de": "Kurzhanteln",
+      "en": "Dumbbells"
+    },
+    "klimmzugstange": {
+      "de": "Klimmzugstange / Türreck",
+      "en": "Pull-up bar / doorway bar"
+    },
+    "baender": {
+      "de": "Widerstandsbänder",
+      "en": "Resistance bands"
+    },
+    "dipstation": {
+      "de": "Dip-Station",
+      "en": "Dip station"
+    },
+    "ab_wheel": {
+      "de": "Ab Wheel",
+      "en": "Ab wheel"
+    },
+    "springseil": {
+      "de": "Springseil",
+      "en": "Jump rope"
+    },
+    "stabiler_tisch": {
+      "de": "Sehr stabiler Tisch (für Tisch-Rudern)",
+      "en": "Very stable table (for table rows)"
+    },
+    "stuehle": {
+      "de": "Zwei stabile Stühle",
+      "en": "Two stable chairs"
+    },
+    "tuer": {
+      "de": "Stabile Tür",
+      "en": "Sturdy door"
+    },
+    "handtuch": {
+      "de": "Handtuch",
+      "en": "Towel"
+    },
+    "glatter_boden": {
+      "de": "Glatter Boden (Laminat/Fliesen)",
+      "en": "Smooth floor (laminate/tile)"
+    },
+    "stufe": {
+      "de": "Treppenstufe",
+      "en": "Stair step"
+    },
+    "rucksack": {
+      "de": "Rucksack / Wasserflaschen zum Beschweren",
+      "en": "Backpack / water bottles for added load"
+    },
+    "sofa": {
+      "de": "Sofa oder Bett (Füße fixieren)",
+      "en": "Sofa or bed (to anchor the feet)"
+    }
+  },
+  "standard_profile": {
+    "gym": [
+      "ab_wheel",
+      "baender",
+      "bank",
+      "bank_schraeg",
+      "dipstation",
+      "glatter_boden",
+      "gym",
+      "handtuch",
+      "klimmzugstange",
+      "kurzhanteln",
+      "langhantel",
+      "rack",
+      "rucksack",
+      "sofa",
+      "springseil",
+      "stabiler_tisch",
+      "stuehle",
+      "stufe",
+      "tuer"
+    ],
+    "homegym": [
+      "kurzhanteln",
+      "bank",
+      "bank_schraeg",
+      "klimmzugstange",
+      "baender",
+      "stabiler_tisch",
+      "stuehle",
+      "tuer",
+      "handtuch",
+      "glatter_boden",
+      "stufe",
+      "rucksack",
+      "sofa"
+    ],
+    "bodyweight": [
+      "stabiler_tisch",
+      "stuehle",
+      "tuer",
+      "handtuch",
+      "glatter_boden",
+      "stufe",
+      "rucksack",
+      "sofa"
+    ]
+  },
+  "profil_anzeige": {
+    "gym": {
+      "de": "Gym",
+      "en": "Gym"
+    },
+    "homegym": {
+      "de": "Home-Gym",
+      "en": "Home Gym"
+    },
+    "bodyweight": {
+      "de": "Nur Körpergewicht",
+      "en": "Bodyweight Only"
+    }
+  },
+  "checkliste_fuer_profilseite": [
+    {
+      "tag": "kurzhanteln",
+      "frage": {
+        "de": "Hast du: Kurzhanteln?",
+        "en": "Do you have: Dumbbells?"
+      }
+    },
+    {
+      "tag": "bank",
+      "frage": {
+        "de": "Hast du: Flachbank?",
+        "en": "Do you have: Flat bench?"
+      }
+    },
+    {
+      "tag": "bank_schraeg",
+      "frage": {
+        "de": "Hast du: Schrägbank (verstellbar)?",
+        "en": "Do you have: Adjustable incline bench?"
+      }
+    },
+    {
+      "tag": "klimmzugstange",
+      "frage": {
+        "de": "Hast du: Klimmzugstange / Türreck?",
+        "en": "Do you have: Pull-up bar / doorway bar?"
+      }
+    },
+    {
+      "tag": "baender",
+      "frage": {
+        "de": "Hast du: Widerstandsbänder?",
+        "en": "Do you have: Resistance bands?"
+      }
+    },
+    {
+      "tag": "stabiler_tisch",
+      "frage": {
+        "de": "Hast du: Sehr stabiler Tisch (für Tisch-Rudern)?",
+        "en": "Do you have: Very stable table (for table rows)?"
+      }
+    },
+    {
+      "tag": "stuehle",
+      "frage": {
+        "de": "Hast du: Zwei stabile Stühle?",
+        "en": "Do you have: Two stable chairs?"
+      }
+    },
+    {
+      "tag": "handtuch",
+      "frage": {
+        "de": "Hast du: Handtuch?",
+        "en": "Do you have: Towel?"
+      }
+    },
+    {
+      "tag": "glatter_boden",
+      "frage": {
+        "de": "Hast du: Glatter Boden (Laminat/Fliesen)?",
+        "en": "Do you have: Smooth floor (laminate/tile)?"
+      }
+    },
+    {
+      "tag": "stufe",
+      "frage": {
+        "de": "Hast du: Treppenstufe?",
+        "en": "Do you have: Stair step?"
+      }
+    },
+    {
+      "tag": "rucksack",
+      "frage": {
+        "de": "Hast du: Rucksack / Wasserflaschen zum Beschweren?",
+        "en": "Do you have: Backpack / water bottles for added load?"
+      }
+    },
+    {
+      "tag": "sofa",
+      "frage": {
+        "de": "Hast du: Sofa oder Bett (Füße fixieren)?",
+        "en": "Do you have: Sofa or bed (to anchor the feet)?"
+      }
+    }
+  ],
+  "empfehlung": {
+    "de": "Ohne Klimmzugstange fehlt das vertikale Ziehen. Ein Türreck (ca. 20–30 €) ist für Home- und Körpergewichtstraining die wirkungsvollste Anschaffung.",
+    "en": "Without a pull-up bar, vertical pulling is missing. A doorway bar (about €20–30) is the most effective purchase for home and bodyweight training."
+  }
+}

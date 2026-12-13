@@ -1,0 +1,3991 @@
+{
+  "_hinweis_ids": {
+    "de": "WICHTIG: Alle ID-Felder (uebung_id, slot, plan_id, vorlage, Tagescodes wie U1 oder PA, Regel-IDs wie R07, Baustein-IDs wie DH01, Modul-IDs wie M05) sind reine Datenfelder für die Programmierung. Sie werden dem Nutzer NIEMALS angezeigt. Im UI immer die Felder unter 'anzeige' bzw. die Texte mit 'de'/'en' verwenden.",
+    "en": "IMPORTANT: all ID fields (uebung_id, slot, plan_id, vorlage, day codes such as U1 or PA, rule IDs such as R07, snippet IDs such as DH01, module IDs such as M05) are internal data fields for the implementation. They are NEVER shown to the user. In the UI always use the fields under 'anzeige' or the texts with 'de'/'en'."
+  },
+  "plan_id": "bodyweight_anfaenger_6tage",
+  "tier": 1,
+  "profil": "bodyweight",
+  "level": "anfaenger",
+  "split": "6tage",
+  "tage_pro_woche": 6,
+  "anzeige": {
+    "titel": {
+      "de": "Nur Körpergewicht · Anfänger · 6 Tage/Woche",
+      "en": "Bodyweight Only · Beginner · 6 days/week"
+    },
+    "profil": {
+      "de": "Nur Körpergewicht",
+      "en": "Bodyweight Only"
+    },
+    "level": {
+      "de": "Anfänger",
+      "en": "Beginner"
+    },
+    "level_beschreibung": {
+      "de": "Bis ca. 1 Jahr regelmäßiges Training. Fokus: Technik lernen, Gewohnheit aufbauen, erste Progression.",
+      "en": "Up to about 1 year of consistent training. Focus: learning technique, building the habit, first progression."
+    },
+    "split": {
+      "de": "Push / Pull / Beine (2×)",
+      "en": "Push / Pull / Legs (2×)"
+    },
+    "begruendung": {
+      "de": "Erst ab 6 Einheiten ergibt echtes PPL Sinn: Der Zyklus läuft 2× pro Woche, also jede Muskelgruppe 2×.",
+      "en": "From here the PPL cycle runs twice a week – this is where PPL actually makes sense."
+    }
+  },
+  "equipment_annahme": [
+    {
+      "tag": "stabiler_tisch",
+      "anzeige": {
+        "de": "Sehr stabiler Tisch (für Tisch-Rudern)",
+        "en": "Very stable table (for table rows)"
+      }
+    },
+    {
+      "tag": "stuehle",
+      "anzeige": {
+        "de": "Zwei stabile Stühle",
+        "en": "Two stable chairs"
+      }
+    },
+    {
+      "tag": "tuer",
+      "anzeige": {
+        "de": "Stabile Tür",
+        "en": "Sturdy door"
+      }
+    },
+    {
+      "tag": "handtuch",
+      "anzeige": {
+        "de": "Handtuch",
+        "en": "Towel"
+      }
+    },
+    {
+      "tag": "glatter_boden",
+      "anzeige": {
+        "de": "Glatter Boden (Laminat/Fliesen)",
+        "en": "Smooth floor (laminate/tile)"
+      }
+    },
+    {
+      "tag": "stufe",
+      "anzeige": {
+        "de": "Treppenstufe",
+        "en": "Stair step"
+      }
+    },
+    {
+      "tag": "rucksack",
+      "anzeige": {
+        "de": "Rucksack / Wasserflaschen zum Beschweren",
+        "en": "Backpack / water bottles for added load"
+      }
+    },
+    {
+      "tag": "sofa",
+      "anzeige": {
+        "de": "Sofa oder Bett (Füße fixieren)",
+        "en": "Sofa or bed (to anchor the feet)"
+      }
+    }
+  ],
+  "block": {
+    "wochen": 8,
+    "deload_woche": 8,
+    "wochen_modifikatoren": [
+      {
+        "woche": 1,
+        "rir": "3",
+        "saetze_faktor": 1.0,
+        "deload": false,
+        "hinweis": {
+          "de": "Technik lernen, Startgewichte finden. Lieber zu leicht als zu schwer.",
+          "en": "Learn technique, find your starting weights. Too light beats too heavy."
+        }
+      },
+      {
+        "woche": 2,
+        "rir": "3",
+        "saetze_faktor": 1.0,
+        "deload": false,
+        "hinweis": {
+          "de": "Gleiche Gewichte, saubere Ausführung, Wiederholungen steigern.",
+          "en": "Same weights, clean execution, add repetitions."
+        }
+      },
+      {
+        "woche": 3,
+        "rir": "2",
+        "saetze_faktor": 1.0,
+        "deload": false,
+        "hinweis": {
+          "de": "Ab jetzt näher ran ans Limit: ca. 2 Wiederholungen im Tank.",
+          "en": "From here, closer to the limit: about 2 reps left in the tank."
+        }
+      },
+      {
+        "woche": 4,
+        "rir": "2",
+        "saetze_faktor": 1.0,
+        "deload": false
+      },
+      {
+        "woche": 5,
+        "rir": "2",
+        "saetze_faktor": 1.0,
+        "deload": false
+      },
+      {
+        "woche": 6,
+        "rir": "2",
+        "saetze_faktor": 1.0,
+        "deload": false
+      },
+      {
+        "woche": 7,
+        "rir": "2",
+        "saetze_faktor": 1.0,
+        "deload": false,
+        "hinweis": {
+          "de": "Letzte harte Woche des Blocks.",
+          "en": "Last hard week of the block."
+        }
+      },
+      {
+        "woche": 8,
+        "rir": "4",
+        "saetze_faktor": 0.5,
+        "deload": true,
+        "hinweis": {
+          "de": "Deload: halbe Satzzahl, gleiche Gewichte. Erholung ist Teil des Plans.",
+          "en": "Deload: half the sets, same weights. Recovery is part of the plan."
+        }
+      }
+    ],
+    "hinweis": {
+      "de": "Nach dem Block startet derselbe Block wieder bei Woche 1 – mit den Gewichten und Stufen, die du erreicht hast.",
+      "en": "After the block, the same block restarts at week 1 – with the weights and stages you reached."
+    }
+  },
+  "wochenmuster": [
+    {
+      "position": 1,
+      "vorlage": "PA",
+      "typ": "training",
+      "anzeige": {
+        "de": "Push A",
+        "en": "Push A"
+      }
+    },
+    {
+      "position": 2,
+      "vorlage": "ZA",
+      "typ": "training",
+      "anzeige": {
+        "de": "Pull A",
+        "en": "Pull A"
+      }
+    },
+    {
+      "position": 3,
+      "vorlage": "BA",
+      "typ": "training",
+      "anzeige": {
+        "de": "Beine A",
+        "en": "Legs A"
+      }
+    },
+    {
+      "position": 4,
+      "vorlage": "PB",
+      "typ": "training",
+      "anzeige": {
+        "de": "Push B",
+        "en": "Push B"
+      }
+    },
+    {
+      "position": 5,
+      "vorlage": "ZB",
+      "typ": "training",
+      "anzeige": {
+        "de": "Pull B",
+        "en": "Pull B"
+      }
+    },
+    {
+      "position": 6,
+      "vorlage": "BB",
+      "typ": "training",
+      "anzeige": {
+        "de": "Beine B",
+        "en": "Legs B"
+      }
+    },
+    {
+      "position": 7,
+      "vorlage": null,
+      "typ": "ruhe",
+      "anzeige": {
+        "de": "Ruhetag",
+        "en": "Rest day"
+      }
+    }
+  ],
+  "trainingstage": {
+    "PA": {
+      "id": "PA",
+      "anzeige": {
+        "de": "Push A",
+        "en": "Push A"
+      },
+      "uebungen": [
+        {
+          "nr": 1,
+          "uebung_id": "BW02",
+          "slot": "HPUSH",
+          "rolle": "main",
+          "anzeige": {
+            "uebung": {
+              "de": "Liegestütze",
+              "en": "Push-Ups"
+            },
+            "slot": {
+              "de": "Horizontales Drücken",
+              "en": "Horizontal Press"
+            },
+            "rolle": {
+              "de": "Grundübung",
+              "en": "Main lift"
+            },
+            "muskeln": {
+              "de": "Brust (mit Trizeps, vordere Schulter)",
+              "en": "Chest (plus triceps, front delts)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-15",
+              "en": "3 × 8-15"
+            },
+            "stufe": {
+              "de": "Stufe 2 von 5",
+              "en": "Stage 2 of 5"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-15",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 150,
+            "anzeige": {
+              "de": "2–3 Min",
+              "en": "2–3 min"
+            }
+          },
+          "hinweis": {
+            "de": "Hände etwas breiter als die Schultern, Brust bis kurz über den Boden.",
+            "en": "Hands slightly wider than the shoulders, chest to just above the floor."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW01",
+              "anzeige": {
+                "de": "Schräge Liegestütze (Hände erhöht)",
+                "en": "Incline Push-Ups (hands elevated)"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Hände auf Tisch, Bett oder Sofakante, Körper gerade wie ein Brett.",
+                "en": "Hands on a table, bed or sofa edge, body straight as a plank."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW02",
+              "anzeige": {
+                "de": "Liegestütze",
+                "en": "Push-Ups"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Hände etwas breiter als die Schultern, Brust bis kurz über den Boden.",
+                "en": "Hands slightly wider than the shoulders, chest to just above the floor."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW03",
+              "anzeige": {
+                "de": "Defizit-Liegestütze",
+                "en": "Deficit Push-Ups"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Hände auf zwei Bücherstapeln, Brust tiefer als die Hände.",
+                "en": "Hands on two stacks of books, chest lower than the hands."
+              }
+            },
+            {
+              "stufe": 4,
+              "uebung_id": "BW05",
+              "anzeige": {
+                "de": "Archer-Liegestütze",
+                "en": "Archer Push-Ups"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Ein Arm arbeitet, der andere bleibt zur Seite gestreckt.",
+                "en": "One arm works, the other stays extended to the side."
+              }
+            },
+            {
+              "stufe": 5,
+              "uebung_id": "BW06",
+              "anzeige": {
+                "de": "Pseudo-Planche-Liegestütze",
+                "en": "Pseudo Planche Push-Ups"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Hände auf Hüfthöhe, Schultern weit vor den Händen.",
+                "en": "Hands at hip height, shoulders far in front of the hands."
+              }
+            }
+          ],
+          "start_stufe": 2
+        },
+        {
+          "nr": 2,
+          "uebung_id": "BW04",
+          "slot": "IPUSH",
+          "rolle": "sec",
+          "anzeige": {
+            "uebung": {
+              "de": "Liegestütze mit erhöhten Füßen",
+              "en": "Feet-Elevated Push-Ups"
+            },
+            "slot": {
+              "de": "Schräges Drücken",
+              "en": "Incline Press"
+            },
+            "rolle": {
+              "de": "Hauptübung",
+              "en": "Secondary lift"
+            },
+            "muskeln": {
+              "de": "Brust (mit vordere Schulter, Trizeps)",
+              "en": "Chest (plus front delts, triceps)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-15",
+              "en": "3 × 8-15"
+            },
+            "stufe": {
+              "de": "Stufe 2 von 3",
+              "en": "Stage 2 of 3"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-15",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 105,
+            "anzeige": {
+              "de": "90–120 Sek",
+              "en": "90–120 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Füße auf Stuhl oder Bett – mehr Last auf obere Brust und Schultern.",
+            "en": "Feet on a chair or bed – more load on upper chest and shoulders."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW02",
+              "anzeige": {
+                "de": "Liegestütze",
+                "en": "Push-Ups"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Hände etwas breiter als die Schultern, Brust bis kurz über den Boden.",
+                "en": "Hands slightly wider than the shoulders, chest to just above the floor."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW04",
+              "anzeige": {
+                "de": "Liegestütze mit erhöhten Füßen",
+                "en": "Feet-Elevated Push-Ups"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Füße auf Stuhl oder Bett – mehr Last auf obere Brust und Schultern.",
+                "en": "Feet on a chair or bed – more load on upper chest and shoulders."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW07",
+              "anzeige": {
+                "de": "Defizit-Liegestütze mit erhöhten Füßen",
+                "en": "Feet-Elevated Deficit Push-Ups"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Füße erhöht, Hände auf Büchern – maximale Dehnung.",
+                "en": "Feet elevated, hands on books – maximum stretch."
+              }
+            }
+          ],
+          "start_stufe": 2
+        },
+        {
+          "nr": 3,
+          "uebung_id": "BW10",
+          "slot": "VPUSH",
+          "rolle": "sec",
+          "anzeige": {
+            "uebung": {
+              "de": "Pike-Liegestütze",
+              "en": "Pike Push-Ups"
+            },
+            "slot": {
+              "de": "Vertikales Drücken",
+              "en": "Overhead Press"
+            },
+            "rolle": {
+              "de": "Hauptübung",
+              "en": "Secondary lift"
+            },
+            "muskeln": {
+              "de": "Vordere Schulter (mit seitliche Schulter, Trizeps)",
+              "en": "Front delts (plus side delts, triceps)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-15",
+              "en": "3 × 8-15"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 4",
+              "en": "Stage 1 of 4"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-15",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 105,
+            "anzeige": {
+              "de": "90–120 Sek",
+              "en": "90–120 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Po hoch (umgedrehtes V), Kopf vor den Händen Richtung Boden senken.",
+            "en": "Hips high (inverted V), lower the head towards the floor in front of the hands."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW10",
+              "anzeige": {
+                "de": "Pike-Liegestütze",
+                "en": "Pike Push-Ups"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Po hoch (umgedrehtes V), Kopf vor den Händen Richtung Boden senken.",
+                "en": "Hips high (inverted V), lower the head towards the floor in front of the hands."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW11",
+              "anzeige": {
+                "de": "Pike-Liegestütze mit erhöhten Füßen",
+                "en": "Feet-Elevated Pike Push-Ups"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Füße auf Stuhl, Hüfte über den Schultern.",
+                "en": "Feet on a chair, hips above the shoulders."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW12",
+              "anzeige": {
+                "de": "Handstand-Negativ an der Wand",
+                "en": "Wall Handstand Negatives"
+              },
+              "wdh": "3-6 (je 5 Sek ablassen)",
+              "hinweis": {
+                "de": "Freier Platz, Kissen unter dem Kopf, 5 Sek langsam absenken.",
+                "en": "Clear space, cushion under the head, lower slowly over 5 sec."
+              }
+            },
+            {
+              "stufe": 4,
+              "uebung_id": "BW13",
+              "anzeige": {
+                "de": "Handstand-Liegestütze an der Wand (Teilbewegung)",
+                "en": "Wall Handstand Push-Ups (partial)"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Nur so tief, wie du kontrolliert wieder hochkommst.",
+                "en": "Only as deep as you can control on the way back up."
+              }
+            }
+          ],
+          "start_stufe": 1
+        },
+        {
+          "nr": 4,
+          "uebung_id": "BW16",
+          "slot": "LAT",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Seitheben mit Rucksack oder Wasserflaschen",
+              "en": "Lateral Raise with Backpack or Water Bottles"
+            },
+            "slot": {
+              "de": "Seitheben (seitliche Schulter)",
+              "en": "Lateral Raise (side delts)"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Seitliche Schulter",
+              "en": "Side delts"
+            },
+            "saetze_wdh": {
+              "de": "2 × 12-20",
+              "en": "2 × 12-20"
+            }
+          },
+          "saetze": 2,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Gefüllte Flaschen oder Taschen, langsam bis Schulterhöhe.",
+            "en": "Filled bottles or bags, raise slowly to shoulder height."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "rucksack",
+              "anzeige": {
+                "de": "Rucksack / Wasserflaschen zum Beschweren",
+                "en": "Backpack / water bottles for added load"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 5,
+          "uebung_id": "BW18",
+          "slot": "TRI",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Diamant-Liegestütze (Hände erhöht)",
+              "en": "Diamond Push-Ups (hands elevated)"
+            },
+            "slot": {
+              "de": "Trizeps-Isolation",
+              "en": "Triceps Isolation"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Trizeps",
+              "en": "Triceps"
+            },
+            "saetze_wdh": {
+              "de": "2 × 12-20",
+              "en": "2 × 12-20"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 3",
+              "en": "Stage 1 of 3"
+            }
+          },
+          "saetze": 2,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Hände eng (Raute), auf Tisch oder Bett.",
+            "en": "Hands close (diamond shape), on a table or bed."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW18",
+              "anzeige": {
+                "de": "Diamant-Liegestütze (Hände erhöht)",
+                "en": "Diamond Push-Ups (hands elevated)"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Hände eng (Raute), auf Tisch oder Bett.",
+                "en": "Hands close (diamond shape), on a table or bed."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW19",
+              "anzeige": {
+                "de": "Diamant-Liegestütze",
+                "en": "Diamond Push-Ups"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Hände eng unter der Brust, Ellbogen nah am Körper.",
+                "en": "Hands close under the chest, elbows near the body."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW21",
+              "anzeige": {
+                "de": "Diamant-Liegestütze mit erhöhten Füßen",
+                "en": "Feet-Elevated Diamond Push-Ups"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Füße auf Stuhl, Hände eng.",
+                "en": "Feet on a chair, hands close together."
+              }
+            }
+          ],
+          "start_stufe": 1
+        },
+        {
+          "nr": 6,
+          "uebung_id": "R1",
+          "slot": "CORE_AE",
+          "rolle": "core",
+          "anzeige": {
+            "uebung": {
+              "de": "Unterarmstütz (Plank)",
+              "en": "Plank"
+            },
+            "slot": {
+              "de": "Rumpf: Anti-Streckung",
+              "en": "Core: Anti-Extension"
+            },
+            "rolle": {
+              "de": "Rumpf",
+              "en": "Core"
+            },
+            "muskeln": {
+              "de": "Rumpf",
+              "en": "Core"
+            },
+            "saetze_wdh": {
+              "de": "2 × 20-40 Sek",
+              "en": "2 × 20-40 sec"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 3",
+              "en": "Stage 1 of 3"
+            }
+          },
+          "saetze": 2,
+          "wdh": "20-40",
+          "einheit": "sek",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 50,
+            "anzeige": {
+              "de": "45–60 Sek",
+              "en": "45–60 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Körper bildet eine Linie, Po und Bauch fest anspannen.",
+            "en": "Body in one line, squeeze glutes and abs."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "R1",
+              "anzeige": {
+                "de": "Unterarmstütz (Plank)",
+                "en": "Plank"
+              },
+              "wdh": "20-40",
+              "hinweis": {
+                "de": "Körper bildet eine Linie, Po und Bauch fest anspannen.",
+                "en": "Body in one line, squeeze glutes and abs."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW80",
+              "anzeige": {
+                "de": "Long-Lever-Plank",
+                "en": "Long-Lever Plank"
+              },
+              "wdh": "20-40",
+              "hinweis": {
+                "de": "Ellbogen weiter vorn als die Schultern – deutlich härter.",
+                "en": "Elbows further forward than the shoulders – much harder."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW81",
+              "anzeige": {
+                "de": "Handtuch-Rollouts (kniend)",
+                "en": "Kneeling Towel Rollouts"
+              },
+              "wdh": "10-15",
+              "hinweis": {
+                "de": "Hände auf Handtuch nach vorn gleiten lassen, Rücken bleibt gerade.",
+                "en": "Slide the hands forward on a towel, keep the back flat."
+              }
+            }
+          ],
+          "start_stufe": 1
+        }
+      ],
+      "dauer_min_geschaetzt": 40
+    },
+    "ZA": {
+      "id": "ZA",
+      "anzeige": {
+        "de": "Pull A",
+        "en": "Pull A"
+      },
+      "uebungen": [
+        {
+          "nr": 1,
+          "uebung_id": "BW38",
+          "slot": "VPULL",
+          "rolle": "main",
+          "anzeige": {
+            "uebung": {
+              "de": "Tisch-Rudern (breiter Obergriff)",
+              "en": "Wide Overhand Table Rows"
+            },
+            "slot": {
+              "de": "Vertikales Ziehen",
+              "en": "Vertical Pull"
+            },
+            "rolle": {
+              "de": "Grundübung",
+              "en": "Main lift"
+            },
+            "muskeln": {
+              "de": "Rücken (mit Bizeps)",
+              "en": "Back (plus biceps)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-15",
+              "en": "3 × 8-15"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-15",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 150,
+            "anzeige": {
+              "de": "2–3 Min",
+              "en": "2–3 min"
+            }
+          },
+          "hinweis": {
+            "de": "Hände weit, Ellbogen seitlich – Ersatz, wenn keine Klimmzugstange da ist.",
+            "en": "Hands wide, elbows out – the substitute when there is no pull-up bar."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "stabiler_tisch",
+              "anzeige": {
+                "de": "Sehr stabiler Tisch (für Tisch-Rudern)",
+                "en": "Very stable table (for table rows)"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 2,
+          "uebung_id": "BW34",
+          "slot": "HROW",
+          "rolle": "sec",
+          "anzeige": {
+            "uebung": {
+              "de": "Tisch-Rudern (Knie gebeugt)",
+              "en": "Table Rows (knees bent)"
+            },
+            "slot": {
+              "de": "Horizontales Ziehen (Rudern)",
+              "en": "Horizontal Pull (Row)"
+            },
+            "rolle": {
+              "de": "Hauptübung",
+              "en": "Secondary lift"
+            },
+            "muskeln": {
+              "de": "Rücken (mit Bizeps, hintere Schulter)",
+              "en": "Back (plus biceps, rear delts)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-15",
+              "en": "3 × 8-15"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 4",
+              "en": "Stage 1 of 4"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-15",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 105,
+            "anzeige": {
+              "de": "90–120 Sek",
+              "en": "90–120 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Unter einen sehr stabilen Tisch legen, Kante greifen, Brust zur Kante ziehen.",
+            "en": "Lie under a very stable table, grip the edge, pull the chest to the edge."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "stabiler_tisch",
+              "anzeige": {
+                "de": "Sehr stabiler Tisch (für Tisch-Rudern)",
+                "en": "Very stable table (for table rows)"
+              }
+            }
+          ],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW34",
+              "anzeige": {
+                "de": "Tisch-Rudern (Knie gebeugt)",
+                "en": "Table Rows (knees bent)"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Unter einen sehr stabilen Tisch legen, Kante greifen, Brust zur Kante ziehen.",
+                "en": "Lie under a very stable table, grip the edge, pull the chest to the edge."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW35",
+              "anzeige": {
+                "de": "Tisch-Rudern (Beine gestreckt)",
+                "en": "Table Rows (legs straight)"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Körper bleibt eine gerade Linie, Fersen am Boden.",
+                "en": "Body stays in one line, heels on the floor."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW36",
+              "anzeige": {
+                "de": "Tisch-Rudern (Füße erhöht)",
+                "en": "Table Rows (feet elevated)"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Füße auf Stuhl – deutlich mehr Last.",
+                "en": "Feet on a chair – clearly more load."
+              }
+            },
+            {
+              "stufe": 4,
+              "uebung_id": "BW37",
+              "anzeige": {
+                "de": "Archer-Tisch-Rudern",
+                "en": "Archer Table Rows"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Ein Arm zieht, der andere bleibt gestreckt.",
+                "en": "One arm pulls, the other stays extended."
+              }
+            }
+          ],
+          "start_stufe": 1
+        },
+        {
+          "nr": 3,
+          "uebung_id": "BW40",
+          "slot": "REAR",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Y-T-W-Heben (Bauchlage)",
+              "en": "Prone Y-T-W Raises"
+            },
+            "slot": {
+              "de": "Hintere Schulter",
+              "en": "Rear Delts"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Hintere Schulter",
+              "en": "Rear delts"
+            },
+            "saetze_wdh": {
+              "de": "2 × 12-20",
+              "en": "2 × 12-20"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 2",
+              "en": "Stage 1 of 2"
+            }
+          },
+          "saetze": 2,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Arme als Y, T und W anheben, je 2 Sek halten = 1 Wiederholung.",
+            "en": "Lift the arms as a Y, T and W, holding 2 sec each = one repetition."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW40",
+              "anzeige": {
+                "de": "Y-T-W-Heben (Bauchlage)",
+                "en": "Prone Y-T-W Raises"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Arme als Y, T und W anheben, je 2 Sek halten = 1 Wiederholung.",
+                "en": "Lift the arms as a Y, T and W, holding 2 sec each = one repetition."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW41",
+              "anzeige": {
+                "de": "Reverse Flys mit Rucksack/Flaschen",
+                "en": "Reverse Flyes with Backpack / Bottles"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Vorgebeugt, Arme seitlich bis Schulterhöhe.",
+                "en": "Bent over, arms out to shoulder height."
+              }
+            }
+          ],
+          "start_stufe": 1
+        },
+        {
+          "nr": 4,
+          "uebung_id": "BW43",
+          "slot": "BIC",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Rucksack-Curls",
+              "en": "Backpack Curls"
+            },
+            "slot": {
+              "de": "Bizeps",
+              "en": "Biceps"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Bizeps",
+              "en": "Biceps"
+            },
+            "saetze_wdh": {
+              "de": "2 × 12-20",
+              "en": "2 × 12-20"
+            }
+          },
+          "saetze": 2,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Rucksack am Griff, mit Büchern schrittweise schwerer machen.",
+            "en": "Hold the backpack by the handle, add books over time."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "rucksack",
+              "anzeige": {
+                "de": "Rucksack / Wasserflaschen zum Beschweren",
+                "en": "Backpack / water bottles for added load"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 5,
+          "uebung_id": "BW44",
+          "slot": "BRA",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Rucksack-Hammer-Curls",
+              "en": "Backpack Hammer Curls"
+            },
+            "slot": {
+              "de": "Hammer-Curls",
+              "en": "Hammer Curls"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Bizeps",
+              "en": "Biceps"
+            },
+            "saetze_wdh": {
+              "de": "2 × 12-20",
+              "en": "2 × 12-20"
+            }
+          },
+          "saetze": 2,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Neutraler Griff, langsam ablassen.",
+            "en": "Neutral grip, lower slowly."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "rucksack",
+              "anzeige": {
+                "de": "Rucksack / Wasserflaschen zum Beschweren",
+                "en": "Backpack / water bottles for added load"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 6,
+          "uebung_id": "BW85",
+          "slot": "CORE_HANG",
+          "rolle": "core",
+          "anzeige": {
+            "uebung": {
+              "de": "Liegendes Beinheben",
+              "en": "Lying Leg Raise"
+            },
+            "slot": {
+              "de": "Rumpf: hängend/liegend",
+              "en": "Core: Hanging / Lying"
+            },
+            "rolle": {
+              "de": "Rumpf",
+              "en": "Core"
+            },
+            "muskeln": {
+              "de": "Rumpf",
+              "en": "Core"
+            },
+            "saetze_wdh": {
+              "de": "2 × 10-15",
+              "en": "2 × 10-15"
+            }
+          },
+          "saetze": 2,
+          "wdh": "10-15",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 50,
+            "anzeige": {
+              "de": "45–60 Sek",
+              "en": "45–60 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Beine gestreckt heben, unterer Rücken bleibt am Boden.",
+            "en": "Lift straight legs, lower back stays on the floor."
+          },
+          "technik": null,
+          "benoetigt": []
+        }
+      ],
+      "dauer_min_geschaetzt": 40
+    },
+    "BA": {
+      "id": "BA",
+      "anzeige": {
+        "de": "Beine A",
+        "en": "Legs A"
+      },
+      "uebungen": [
+        {
+          "nr": 1,
+          "uebung_id": "BW50",
+          "slot": "SQ",
+          "rolle": "main",
+          "anzeige": {
+            "uebung": {
+              "de": "Kniebeuge (Körpergewicht)",
+              "en": "Bodyweight Squat"
+            },
+            "slot": {
+              "de": "Kniebeuge-Muster",
+              "en": "Squat Pattern"
+            },
+            "rolle": {
+              "de": "Grundübung",
+              "en": "Main lift"
+            },
+            "muskeln": {
+              "de": "Quadrizeps (mit Po)",
+              "en": "Quads (plus glutes)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-15",
+              "en": "3 × 8-15"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 6",
+              "en": "Stage 1 of 6"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-15",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 150,
+            "anzeige": {
+              "de": "2–3 Min",
+              "en": "2–3 min"
+            }
+          },
+          "hinweis": {
+            "de": "Füße schulterbreit, tief und aufrecht, Knie Richtung Zehen.",
+            "en": "Feet shoulder-width, deep and upright, knees over the toes."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW50",
+              "anzeige": {
+                "de": "Kniebeuge (Körpergewicht)",
+                "en": "Bodyweight Squat"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Füße schulterbreit, tief und aufrecht, Knie Richtung Zehen.",
+                "en": "Feet shoulder-width, deep and upright, knees over the toes."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW51",
+              "anzeige": {
+                "de": "Tempo-Kniebeuge (3-1-1)",
+                "en": "Tempo Squat (3-1-1)"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "3 Sek runter, 1 Sek unten halten, zügig hoch.",
+                "en": "3 sec down, 1 sec hold at the bottom, drive up."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW52",
+              "anzeige": {
+                "de": "Kniebeuge mit 1,5 Wiederholungen",
+                "en": "1.5-Rep Squat"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Ganz runter, halb hoch, wieder ganz runter, ganz hoch = 1 Wdh.",
+                "en": "All the way down, halfway up, down again, all the way up = 1 rep."
+              }
+            },
+            {
+              "stufe": 4,
+              "uebung_id": "BW53",
+              "anzeige": {
+                "de": "Assistierte Pistol Squats",
+                "en": "Assisted Pistol Squats"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Einbeinig, Hände am Türrahmen helfen mit.",
+                "en": "Single leg, hands on a doorframe for support."
+              }
+            },
+            {
+              "stufe": 5,
+              "uebung_id": "BW54",
+              "anzeige": {
+                "de": "Box Pistol Squat",
+                "en": "Box Pistol Squat"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Einbeinig auf Stuhl oder Bett absetzen und wieder hochdrücken.",
+                "en": "Single leg down to a chair or bed, then press back up."
+              }
+            },
+            {
+              "stufe": 6,
+              "uebung_id": "BW55",
+              "anzeige": {
+                "de": "Pistol Squat",
+                "en": "Pistol Squat"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Einbeinig ganz tief, freies Bein nach vorn gestreckt.",
+                "en": "Single leg all the way down, free leg extended forward."
+              }
+            }
+          ],
+          "start_stufe": 1
+        },
+        {
+          "nr": 2,
+          "uebung_id": "BW69",
+          "slot": "HINGE",
+          "rolle": "sec",
+          "anzeige": {
+            "uebung": {
+              "de": "Einbeiniges Rumänisches Kreuzheben",
+              "en": "Single-Leg Romanian Deadlift"
+            },
+            "slot": {
+              "de": "Hüftbeugen (Hinge)",
+              "en": "Hip Hinge"
+            },
+            "rolle": {
+              "de": "Hauptübung",
+              "en": "Secondary lift"
+            },
+            "muskeln": {
+              "de": "Beinbeuger (mit Po)",
+              "en": "Hamstrings (plus glutes)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-15 je Seite",
+              "en": "3 × 8-15 per side"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 3",
+              "en": "Stage 1 of 3"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-15",
+          "einheit": "wdh",
+          "pro_seite": true,
+          "pause": {
+            "sekunden": 105,
+            "anzeige": {
+              "de": "90–120 Sek",
+              "en": "90–120 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Hüfte nach hinten, Oberkörper und freies Bein bilden eine Linie.",
+            "en": "Hips back, torso and free leg form one line."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW69",
+              "anzeige": {
+                "de": "Einbeiniges Rumänisches Kreuzheben",
+                "en": "Single-Leg Romanian Deadlift"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Hüfte nach hinten, Oberkörper und freies Bein bilden eine Linie.",
+                "en": "Hips back, torso and free leg form one line."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW70",
+              "anzeige": {
+                "de": "Einbeiniges RDL mit Rucksack",
+                "en": "Single-Leg RDL with Backpack"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Rucksack vor dem Körper halten.",
+                "en": "Hold the backpack in front of the body."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW71",
+              "anzeige": {
+                "de": "Einbeiniges RDL mit Rucksack (3 Sek ablassen)",
+                "en": "Single-Leg RDL with Backpack (3 sec lowering)"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Sehr langsam ablassen, kurz unten halten.",
+                "en": "Lower very slowly, brief hold at the bottom."
+              }
+            }
+          ],
+          "start_stufe": 1
+        },
+        {
+          "nr": 3,
+          "uebung_id": "BW60",
+          "slot": "LUNGE",
+          "rolle": "sec",
+          "anzeige": {
+            "uebung": {
+              "de": "Ausfallschritte rückwärts",
+              "en": "Reverse Lunges"
+            },
+            "slot": {
+              "de": "Ausfallschritt / einbeinig",
+              "en": "Lunge / Single Leg"
+            },
+            "rolle": {
+              "de": "Hauptübung",
+              "en": "Secondary lift"
+            },
+            "muskeln": {
+              "de": "Quadrizeps (mit Po)",
+              "en": "Quads (plus glutes)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-15 je Seite",
+              "en": "3 × 8-15 per side"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 3",
+              "en": "Stage 1 of 3"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-15",
+          "einheit": "wdh",
+          "pro_seite": true,
+          "pause": {
+            "sekunden": 105,
+            "anzeige": {
+              "de": "90–120 Sek",
+              "en": "90–120 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Großer Schritt zurück, vorderes Knie stabil.",
+            "en": "Big step back, front knee stable."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW60",
+              "anzeige": {
+                "de": "Ausfallschritte rückwärts",
+                "en": "Reverse Lunges"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Großer Schritt zurück, vorderes Knie stabil.",
+                "en": "Big step back, front knee stable."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW61",
+              "anzeige": {
+                "de": "Step-ups (Stuhl oder hohe Stufe)",
+                "en": "Step-Ups (chair or high step)"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Ganzer Fuß oben, vorderes Bein drückt, nicht abspringen.",
+                "en": "Whole foot on top, the front leg drives, no pushing off."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW62",
+              "anzeige": {
+                "de": "Defizit-Ausfallschritte rückwärts",
+                "en": "Deficit Reverse Lunges"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Vorderer Fuß auf Buch oder Stufe – größerer Bewegungsweg.",
+                "en": "Front foot on a book or step – larger range of motion."
+              }
+            }
+          ],
+          "start_stufe": 1
+        },
+        {
+          "nr": 4,
+          "uebung_id": "BW66",
+          "slot": "HCURL",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Gleitende Beinbeuger (beidbeinig)",
+              "en": "Sliding Leg Curls (both legs)"
+            },
+            "slot": {
+              "de": "Beinbeuger",
+              "en": "Hamstring Curl"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Beinbeuger",
+              "en": "Hamstrings"
+            },
+            "saetze_wdh": {
+              "de": "2 × 12-20",
+              "en": "2 × 12-20"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 3",
+              "en": "Stage 1 of 3"
+            }
+          },
+          "saetze": 2,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Rückenlage, Fersen auf Handtuch, Hüfte oben halten, Fersen zum Po ziehen.",
+            "en": "On your back, heels on a towel, hips up, pull the heels to the glutes."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "handtuch",
+              "anzeige": {
+                "de": "Handtuch",
+                "en": "Towel"
+              }
+            },
+            {
+              "tag": "glatter_boden",
+              "anzeige": {
+                "de": "Glatter Boden (Laminat/Fliesen)",
+                "en": "Smooth floor (laminate/tile)"
+              }
+            }
+          ],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW66",
+              "anzeige": {
+                "de": "Gleitende Beinbeuger (beidbeinig)",
+                "en": "Sliding Leg Curls (both legs)"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Rückenlage, Fersen auf Handtuch, Hüfte oben halten, Fersen zum Po ziehen.",
+                "en": "On your back, heels on a towel, hips up, pull the heels to the glutes."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW67",
+              "anzeige": {
+                "de": "Gleitende Beinbeuger (einbeinig)",
+                "en": "Sliding Leg Curls (single leg)"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Ein Bein angehoben, Hüfte bleibt oben.",
+                "en": "One leg lifted, hips stay up."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW68",
+              "anzeige": {
+                "de": "Nordic Curl (negativ)",
+                "en": "Nordic Curl (negative)"
+              },
+              "wdh": "3-6 (so langsam wie möglich)",
+              "hinweis": {
+                "de": "Füße unter Sofa fixiert, so langsam wie möglich nach vorn absenken, Hände fangen ab.",
+                "en": "Feet anchored under the sofa, lower forward as slowly as possible, hands catch you."
+              }
+            }
+          ],
+          "start_stufe": 1
+        },
+        {
+          "nr": 5,
+          "uebung_id": "BW77",
+          "slot": "CALF",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Wadenheben einbeinig (Stufe)",
+              "en": "Single-Leg Calf Raise (step)"
+            },
+            "slot": {
+              "de": "Waden",
+              "en": "Calves"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Waden",
+              "en": "Calves"
+            },
+            "saetze_wdh": {
+              "de": "2 × 12-20 je Seite",
+              "en": "2 × 12-20 per side"
+            },
+            "stufe": {
+              "de": "Stufe 2 von 3",
+              "en": "Stage 2 of 3"
+            }
+          },
+          "saetze": 2,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": true,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Freie Hand hält sich fest, volle Dehnung unten.",
+            "en": "Free hand holding on, full stretch at the bottom."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "stufe",
+              "anzeige": {
+                "de": "Treppenstufe",
+                "en": "Stair step"
+              }
+            }
+          ],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW76",
+              "anzeige": {
+                "de": "Wadenheben beidbeinig (Stufe)",
+                "en": "Two-Leg Calf Raise (step)"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Fersen unter Stufenhöhe senken, oben ganz hoch.",
+                "en": "Drop the heels below step level, all the way up at the top."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW77",
+              "anzeige": {
+                "de": "Wadenheben einbeinig (Stufe)",
+                "en": "Single-Leg Calf Raise (step)"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Freie Hand hält sich fest, volle Dehnung unten.",
+                "en": "Free hand holding on, full stretch at the bottom."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW78",
+              "anzeige": {
+                "de": "Wadenheben einbeinig mit Rucksack",
+                "en": "Single-Leg Calf Raise with Backpack"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Rucksack aufsetzen, langsam arbeiten.",
+                "en": "Put the backpack on, work slowly."
+              }
+            }
+          ],
+          "start_stufe": 2
+        },
+        {
+          "nr": 6,
+          "uebung_id": "BW82",
+          "slot": "CORE_FL",
+          "rolle": "core",
+          "anzeige": {
+            "uebung": {
+              "de": "Crunch",
+              "en": "Crunch"
+            },
+            "slot": {
+              "de": "Rumpf: Beugung",
+              "en": "Core: Flexion"
+            },
+            "rolle": {
+              "de": "Rumpf",
+              "en": "Core"
+            },
+            "muskeln": {
+              "de": "Rumpf",
+              "en": "Core"
+            },
+            "saetze_wdh": {
+              "de": "2 × 10-15",
+              "en": "2 × 10-15"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 3",
+              "en": "Stage 1 of 3"
+            }
+          },
+          "saetze": 2,
+          "wdh": "10-15",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 50,
+            "anzeige": {
+              "de": "45–60 Sek",
+              "en": "45–60 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Unterer Rücken bleibt am Boden, Oberkörper einrollen, nicht am Nacken ziehen.",
+            "en": "Lower back stays on the floor, curl the torso, do not pull on the neck."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW82",
+              "anzeige": {
+                "de": "Crunch",
+                "en": "Crunch"
+              },
+              "wdh": "10-15",
+              "hinweis": {
+                "de": "Unterer Rücken bleibt am Boden, Oberkörper einrollen, nicht am Nacken ziehen.",
+                "en": "Lower back stays on the floor, curl the torso, do not pull on the neck."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW83",
+              "anzeige": {
+                "de": "Reverse Crunch",
+                "en": "Reverse Crunch"
+              },
+              "wdh": "10-15",
+              "hinweis": {
+                "de": "Knie Richtung Brust, Becken einrollen, langsam ablassen.",
+                "en": "Knees towards the chest, curl the pelvis, lower slowly."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW84",
+              "anzeige": {
+                "de": "Hollow Hold",
+                "en": "Hollow Hold"
+              },
+              "wdh": "20-40",
+              "hinweis": {
+                "de": "Rücken flach am Boden, Arme und Beine knapp über dem Boden.",
+                "en": "Lower back flat on the floor, arms and legs just above the ground."
+              }
+            }
+          ],
+          "start_stufe": 1
+        }
+      ],
+      "dauer_min_geschaetzt": 45
+    },
+    "PB": {
+      "id": "PB",
+      "anzeige": {
+        "de": "Push B",
+        "en": "Push B"
+      },
+      "uebungen": [
+        {
+          "nr": 1,
+          "uebung_id": "BW10",
+          "slot": "VPUSH",
+          "rolle": "main",
+          "anzeige": {
+            "uebung": {
+              "de": "Pike-Liegestütze",
+              "en": "Pike Push-Ups"
+            },
+            "slot": {
+              "de": "Vertikales Drücken",
+              "en": "Overhead Press"
+            },
+            "rolle": {
+              "de": "Grundübung",
+              "en": "Main lift"
+            },
+            "muskeln": {
+              "de": "Vordere Schulter (mit seitliche Schulter, Trizeps)",
+              "en": "Front delts (plus side delts, triceps)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-15",
+              "en": "3 × 8-15"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 4",
+              "en": "Stage 1 of 4"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-15",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 150,
+            "anzeige": {
+              "de": "2–3 Min",
+              "en": "2–3 min"
+            }
+          },
+          "hinweis": {
+            "de": "Po hoch (umgedrehtes V), Kopf vor den Händen Richtung Boden senken.",
+            "en": "Hips high (inverted V), lower the head towards the floor in front of the hands."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW10",
+              "anzeige": {
+                "de": "Pike-Liegestütze",
+                "en": "Pike Push-Ups"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Po hoch (umgedrehtes V), Kopf vor den Händen Richtung Boden senken.",
+                "en": "Hips high (inverted V), lower the head towards the floor in front of the hands."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW11",
+              "anzeige": {
+                "de": "Pike-Liegestütze mit erhöhten Füßen",
+                "en": "Feet-Elevated Pike Push-Ups"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Füße auf Stuhl, Hüfte über den Schultern.",
+                "en": "Feet on a chair, hips above the shoulders."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW12",
+              "anzeige": {
+                "de": "Handstand-Negativ an der Wand",
+                "en": "Wall Handstand Negatives"
+              },
+              "wdh": "3-6 (je 5 Sek ablassen)",
+              "hinweis": {
+                "de": "Freier Platz, Kissen unter dem Kopf, 5 Sek langsam absenken.",
+                "en": "Clear space, cushion under the head, lower slowly over 5 sec."
+              }
+            },
+            {
+              "stufe": 4,
+              "uebung_id": "BW13",
+              "anzeige": {
+                "de": "Handstand-Liegestütze an der Wand (Teilbewegung)",
+                "en": "Wall Handstand Push-Ups (partial)"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Nur so tief, wie du kontrolliert wieder hochkommst.",
+                "en": "Only as deep as you can control on the way back up."
+              }
+            }
+          ],
+          "start_stufe": 1
+        },
+        {
+          "nr": 2,
+          "uebung_id": "BW02",
+          "slot": "HPUSH",
+          "rolle": "sec",
+          "anzeige": {
+            "uebung": {
+              "de": "Liegestütze",
+              "en": "Push-Ups"
+            },
+            "slot": {
+              "de": "Horizontales Drücken",
+              "en": "Horizontal Press"
+            },
+            "rolle": {
+              "de": "Hauptübung",
+              "en": "Secondary lift"
+            },
+            "muskeln": {
+              "de": "Brust (mit Trizeps, vordere Schulter)",
+              "en": "Chest (plus triceps, front delts)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-15",
+              "en": "3 × 8-15"
+            },
+            "stufe": {
+              "de": "Stufe 2 von 5",
+              "en": "Stage 2 of 5"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-15",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 105,
+            "anzeige": {
+              "de": "90–120 Sek",
+              "en": "90–120 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Hände etwas breiter als die Schultern, Brust bis kurz über den Boden.",
+            "en": "Hands slightly wider than the shoulders, chest to just above the floor."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW01",
+              "anzeige": {
+                "de": "Schräge Liegestütze (Hände erhöht)",
+                "en": "Incline Push-Ups (hands elevated)"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Hände auf Tisch, Bett oder Sofakante, Körper gerade wie ein Brett.",
+                "en": "Hands on a table, bed or sofa edge, body straight as a plank."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW02",
+              "anzeige": {
+                "de": "Liegestütze",
+                "en": "Push-Ups"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Hände etwas breiter als die Schultern, Brust bis kurz über den Boden.",
+                "en": "Hands slightly wider than the shoulders, chest to just above the floor."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW03",
+              "anzeige": {
+                "de": "Defizit-Liegestütze",
+                "en": "Deficit Push-Ups"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Hände auf zwei Bücherstapeln, Brust tiefer als die Hände.",
+                "en": "Hands on two stacks of books, chest lower than the hands."
+              }
+            },
+            {
+              "stufe": 4,
+              "uebung_id": "BW05",
+              "anzeige": {
+                "de": "Archer-Liegestütze",
+                "en": "Archer Push-Ups"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Ein Arm arbeitet, der andere bleibt zur Seite gestreckt.",
+                "en": "One arm works, the other stays extended to the side."
+              }
+            },
+            {
+              "stufe": 5,
+              "uebung_id": "BW06",
+              "anzeige": {
+                "de": "Pseudo-Planche-Liegestütze",
+                "en": "Pseudo Planche Push-Ups"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Hände auf Hüfthöhe, Schultern weit vor den Händen.",
+                "en": "Hands at hip height, shoulders far in front of the hands."
+              }
+            }
+          ],
+          "start_stufe": 2
+        },
+        {
+          "nr": 3,
+          "uebung_id": "BW22",
+          "slot": "DIP",
+          "rolle": "sec",
+          "anzeige": {
+            "uebung": {
+              "de": "Stuhl-Dips (Füße am Boden)",
+              "en": "Chair Dips (feet on the floor)"
+            },
+            "slot": {
+              "de": "Dips",
+              "en": "Dips"
+            },
+            "rolle": {
+              "de": "Hauptübung",
+              "en": "Secondary lift"
+            },
+            "muskeln": {
+              "de": "Brust (mit Trizeps, vordere Schulter)",
+              "en": "Chest (plus triceps, front delts)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-15",
+              "en": "3 × 8-15"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 2",
+              "en": "Stage 1 of 2"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-15",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 105,
+            "anzeige": {
+              "de": "90–120 Sek",
+              "en": "90–120 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Zwei wirklich stabile Stühle, Füße helfen mit, Schultern unten halten.",
+            "en": "Two genuinely stable chairs, feet assist, keep the shoulders down."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "stuehle",
+              "anzeige": {
+                "de": "Zwei stabile Stühle",
+                "en": "Two stable chairs"
+              }
+            }
+          ],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW22",
+              "anzeige": {
+                "de": "Stuhl-Dips (Füße am Boden)",
+                "en": "Chair Dips (feet on the floor)"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Zwei wirklich stabile Stühle, Füße helfen mit, Schultern unten halten.",
+                "en": "Two genuinely stable chairs, feet assist, keep the shoulders down."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW23",
+              "anzeige": {
+                "de": "Stuhl-Dips (Beine frei)",
+                "en": "Chair Dips (legs free)"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Nur mit rutschfesten, stabilen Stühlen – vorher Stabilität testen.",
+                "en": "Only with non-slip, stable chairs – test the setup first."
+              }
+            }
+          ],
+          "start_stufe": 1
+        },
+        {
+          "nr": 4,
+          "uebung_id": "BW14",
+          "slot": "FLY",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Handtuch-Flys (kniend)",
+              "en": "Kneeling Towel Flyes"
+            },
+            "slot": {
+              "de": "Brust-Isolation",
+              "en": "Chest Isolation"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Brust",
+              "en": "Chest"
+            },
+            "saetze_wdh": {
+              "de": "2 × 12-20",
+              "en": "2 × 12-20"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 2",
+              "en": "Stage 1 of 2"
+            }
+          },
+          "saetze": 2,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Hände auf Handtüchern, Arme langsam auseinander gleiten lassen.",
+            "en": "Hands on towels, slide the arms apart slowly."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "handtuch",
+              "anzeige": {
+                "de": "Handtuch",
+                "en": "Towel"
+              }
+            },
+            {
+              "tag": "glatter_boden",
+              "anzeige": {
+                "de": "Glatter Boden (Laminat/Fliesen)",
+                "en": "Smooth floor (laminate/tile)"
+              }
+            }
+          ],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW14",
+              "anzeige": {
+                "de": "Handtuch-Flys (kniend)",
+                "en": "Kneeling Towel Flyes"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Hände auf Handtüchern, Arme langsam auseinander gleiten lassen.",
+                "en": "Hands on towels, slide the arms apart slowly."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW15",
+              "anzeige": {
+                "de": "Handtuch-Flys (gestreckt)",
+                "en": "Extended Towel Flyes"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Wie kniend, aber in Liegestützposition – nur so weit wie kontrolliert.",
+                "en": "Like the kneeling version but in a push-up position – only as far as you control."
+              }
+            }
+          ],
+          "start_stufe": 1
+        },
+        {
+          "nr": 5,
+          "uebung_id": "BW16",
+          "slot": "LAT",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Seitheben mit Rucksack oder Wasserflaschen",
+              "en": "Lateral Raise with Backpack or Water Bottles"
+            },
+            "slot": {
+              "de": "Seitheben (seitliche Schulter)",
+              "en": "Lateral Raise (side delts)"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Seitliche Schulter",
+              "en": "Side delts"
+            },
+            "saetze_wdh": {
+              "de": "2 × 12-20",
+              "en": "2 × 12-20"
+            }
+          },
+          "saetze": 2,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Gefüllte Flaschen oder Taschen, langsam bis Schulterhöhe.",
+            "en": "Filled bottles or bags, raise slowly to shoulder height."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "rucksack",
+              "anzeige": {
+                "de": "Rucksack / Wasserflaschen zum Beschweren",
+                "en": "Backpack / water bottles for added load"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 6,
+          "uebung_id": "BW18",
+          "slot": "TRI",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Diamant-Liegestütze (Hände erhöht)",
+              "en": "Diamond Push-Ups (hands elevated)"
+            },
+            "slot": {
+              "de": "Trizeps-Isolation",
+              "en": "Triceps Isolation"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Trizeps",
+              "en": "Triceps"
+            },
+            "saetze_wdh": {
+              "de": "2 × 12-20",
+              "en": "2 × 12-20"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 3",
+              "en": "Stage 1 of 3"
+            }
+          },
+          "saetze": 2,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Hände eng (Raute), auf Tisch oder Bett.",
+            "en": "Hands close (diamond shape), on a table or bed."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW18",
+              "anzeige": {
+                "de": "Diamant-Liegestütze (Hände erhöht)",
+                "en": "Diamond Push-Ups (hands elevated)"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Hände eng (Raute), auf Tisch oder Bett.",
+                "en": "Hands close (diamond shape), on a table or bed."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW19",
+              "anzeige": {
+                "de": "Diamant-Liegestütze",
+                "en": "Diamond Push-Ups"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Hände eng unter der Brust, Ellbogen nah am Körper.",
+                "en": "Hands close under the chest, elbows near the body."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW21",
+              "anzeige": {
+                "de": "Diamant-Liegestütze mit erhöhten Füßen",
+                "en": "Feet-Elevated Diamond Push-Ups"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Füße auf Stuhl, Hände eng.",
+                "en": "Feet on a chair, hands close together."
+              }
+            }
+          ],
+          "start_stufe": 1
+        }
+      ],
+      "dauer_min_geschaetzt": 40
+    },
+    "ZB": {
+      "id": "ZB",
+      "anzeige": {
+        "de": "Pull B",
+        "en": "Pull B"
+      },
+      "uebungen": [
+        {
+          "nr": 1,
+          "uebung_id": "BW34",
+          "slot": "HROW",
+          "rolle": "main",
+          "anzeige": {
+            "uebung": {
+              "de": "Tisch-Rudern (Knie gebeugt)",
+              "en": "Table Rows (knees bent)"
+            },
+            "slot": {
+              "de": "Horizontales Ziehen (Rudern)",
+              "en": "Horizontal Pull (Row)"
+            },
+            "rolle": {
+              "de": "Grundübung",
+              "en": "Main lift"
+            },
+            "muskeln": {
+              "de": "Rücken (mit Bizeps, hintere Schulter)",
+              "en": "Back (plus biceps, rear delts)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-15",
+              "en": "3 × 8-15"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 4",
+              "en": "Stage 1 of 4"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-15",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 150,
+            "anzeige": {
+              "de": "2–3 Min",
+              "en": "2–3 min"
+            }
+          },
+          "hinweis": {
+            "de": "Unter einen sehr stabilen Tisch legen, Kante greifen, Brust zur Kante ziehen.",
+            "en": "Lie under a very stable table, grip the edge, pull the chest to the edge."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "stabiler_tisch",
+              "anzeige": {
+                "de": "Sehr stabiler Tisch (für Tisch-Rudern)",
+                "en": "Very stable table (for table rows)"
+              }
+            }
+          ],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW34",
+              "anzeige": {
+                "de": "Tisch-Rudern (Knie gebeugt)",
+                "en": "Table Rows (knees bent)"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Unter einen sehr stabilen Tisch legen, Kante greifen, Brust zur Kante ziehen.",
+                "en": "Lie under a very stable table, grip the edge, pull the chest to the edge."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW35",
+              "anzeige": {
+                "de": "Tisch-Rudern (Beine gestreckt)",
+                "en": "Table Rows (legs straight)"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Körper bleibt eine gerade Linie, Fersen am Boden.",
+                "en": "Body stays in one line, heels on the floor."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW36",
+              "anzeige": {
+                "de": "Tisch-Rudern (Füße erhöht)",
+                "en": "Table Rows (feet elevated)"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Füße auf Stuhl – deutlich mehr Last.",
+                "en": "Feet on a chair – clearly more load."
+              }
+            },
+            {
+              "stufe": 4,
+              "uebung_id": "BW37",
+              "anzeige": {
+                "de": "Archer-Tisch-Rudern",
+                "en": "Archer Table Rows"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Ein Arm zieht, der andere bleibt gestreckt.",
+                "en": "One arm pulls, the other stays extended."
+              }
+            }
+          ],
+          "start_stufe": 1
+        },
+        {
+          "nr": 2,
+          "uebung_id": "BW38",
+          "slot": "VPULL",
+          "rolle": "sec",
+          "anzeige": {
+            "uebung": {
+              "de": "Tisch-Rudern (breiter Obergriff)",
+              "en": "Wide Overhand Table Rows"
+            },
+            "slot": {
+              "de": "Vertikales Ziehen",
+              "en": "Vertical Pull"
+            },
+            "rolle": {
+              "de": "Hauptübung",
+              "en": "Secondary lift"
+            },
+            "muskeln": {
+              "de": "Rücken (mit Bizeps)",
+              "en": "Back (plus biceps)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-15",
+              "en": "3 × 8-15"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-15",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 105,
+            "anzeige": {
+              "de": "90–120 Sek",
+              "en": "90–120 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Hände weit, Ellbogen seitlich – Ersatz, wenn keine Klimmzugstange da ist.",
+            "en": "Hands wide, elbows out – the substitute when there is no pull-up bar."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "stabiler_tisch",
+              "anzeige": {
+                "de": "Sehr stabiler Tisch (für Tisch-Rudern)",
+                "en": "Very stable table (for table rows)"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 3,
+          "uebung_id": "BW40",
+          "slot": "REAR",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Y-T-W-Heben (Bauchlage)",
+              "en": "Prone Y-T-W Raises"
+            },
+            "slot": {
+              "de": "Hintere Schulter",
+              "en": "Rear Delts"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Hintere Schulter",
+              "en": "Rear delts"
+            },
+            "saetze_wdh": {
+              "de": "2 × 12-20",
+              "en": "2 × 12-20"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 2",
+              "en": "Stage 1 of 2"
+            }
+          },
+          "saetze": 2,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Arme als Y, T und W anheben, je 2 Sek halten = 1 Wiederholung.",
+            "en": "Lift the arms as a Y, T and W, holding 2 sec each = one repetition."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW40",
+              "anzeige": {
+                "de": "Y-T-W-Heben (Bauchlage)",
+                "en": "Prone Y-T-W Raises"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Arme als Y, T und W anheben, je 2 Sek halten = 1 Wiederholung.",
+                "en": "Lift the arms as a Y, T and W, holding 2 sec each = one repetition."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW41",
+              "anzeige": {
+                "de": "Reverse Flys mit Rucksack/Flaschen",
+                "en": "Reverse Flyes with Backpack / Bottles"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Vorgebeugt, Arme seitlich bis Schulterhöhe.",
+                "en": "Bent over, arms out to shoulder height."
+              }
+            }
+          ],
+          "start_stufe": 1
+        },
+        {
+          "nr": 4,
+          "uebung_id": "BW43",
+          "slot": "BIC",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Rucksack-Curls",
+              "en": "Backpack Curls"
+            },
+            "slot": {
+              "de": "Bizeps",
+              "en": "Biceps"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Bizeps",
+              "en": "Biceps"
+            },
+            "saetze_wdh": {
+              "de": "2 × 12-20",
+              "en": "2 × 12-20"
+            }
+          },
+          "saetze": 2,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Rucksack am Griff, mit Büchern schrittweise schwerer machen.",
+            "en": "Hold the backpack by the handle, add books over time."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "rucksack",
+              "anzeige": {
+                "de": "Rucksack / Wasserflaschen zum Beschweren",
+                "en": "Backpack / water bottles for added load"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 5,
+          "uebung_id": "BW44",
+          "slot": "BRA",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Rucksack-Hammer-Curls",
+              "en": "Backpack Hammer Curls"
+            },
+            "slot": {
+              "de": "Hammer-Curls",
+              "en": "Hammer Curls"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Bizeps",
+              "en": "Biceps"
+            },
+            "saetze_wdh": {
+              "de": "2 × 12-20",
+              "en": "2 × 12-20"
+            }
+          },
+          "saetze": 2,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Neutraler Griff, langsam ablassen.",
+            "en": "Neutral grip, lower slowly."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "rucksack",
+              "anzeige": {
+                "de": "Rucksack / Wasserflaschen zum Beschweren",
+                "en": "Backpack / water bottles for added load"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 6,
+          "uebung_id": "BW86",
+          "slot": "CORE_ROT",
+          "rolle": "core",
+          "anzeige": {
+            "uebung": {
+              "de": "Seitstütz",
+              "en": "Side Plank"
+            },
+            "slot": {
+              "de": "Rumpf: Anti-Rotation / seitlich",
+              "en": "Core: Anti-Rotation / Lateral"
+            },
+            "rolle": {
+              "de": "Rumpf",
+              "en": "Core"
+            },
+            "muskeln": {
+              "de": "Rumpf",
+              "en": "Core"
+            },
+            "saetze_wdh": {
+              "de": "2 × 20-40 Sek je Seite",
+              "en": "2 × 20-40 sec per side"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 3",
+              "en": "Stage 1 of 3"
+            }
+          },
+          "saetze": 2,
+          "wdh": "20-40",
+          "einheit": "sek",
+          "pro_seite": true,
+          "pause": {
+            "sekunden": 50,
+            "anzeige": {
+              "de": "45–60 Sek",
+              "en": "45–60 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Körper bildet eine Linie, Hüfte oben halten.",
+            "en": "Body in one line, keep the hips up."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW86",
+              "anzeige": {
+                "de": "Seitstütz",
+                "en": "Side Plank"
+              },
+              "wdh": "20-40",
+              "hinweis": {
+                "de": "Körper bildet eine Linie, Hüfte oben halten.",
+                "en": "Body in one line, keep the hips up."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW87",
+              "anzeige": {
+                "de": "Seitstütz mit Hüftheben",
+                "en": "Side Plank with Hip Raise"
+              },
+              "wdh": "10-15",
+              "hinweis": {
+                "de": "Hüfte langsam absenken und wieder hochdrücken.",
+                "en": "Lower the hips slowly, then press back up."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW88",
+              "anzeige": {
+                "de": "Seitstütz mit Rotation",
+                "en": "Side Plank with Rotation"
+              },
+              "wdh": "10-15",
+              "hinweis": {
+                "de": "Obere Hand unter dem Körper durchfädeln, wieder öffnen.",
+                "en": "Thread the top hand under the body, then open up again."
+              }
+            }
+          ],
+          "start_stufe": 1
+        }
+      ],
+      "dauer_min_geschaetzt": 40
+    },
+    "BB": {
+      "id": "BB",
+      "anzeige": {
+        "de": "Beine B",
+        "en": "Legs B"
+      },
+      "uebungen": [
+        {
+          "nr": 1,
+          "uebung_id": "BW69",
+          "slot": "HINGE",
+          "rolle": "main",
+          "anzeige": {
+            "uebung": {
+              "de": "Einbeiniges Rumänisches Kreuzheben",
+              "en": "Single-Leg Romanian Deadlift"
+            },
+            "slot": {
+              "de": "Hüftbeugen (Hinge)",
+              "en": "Hip Hinge"
+            },
+            "rolle": {
+              "de": "Grundübung",
+              "en": "Main lift"
+            },
+            "muskeln": {
+              "de": "Beinbeuger (mit Po)",
+              "en": "Hamstrings (plus glutes)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-15 je Seite",
+              "en": "3 × 8-15 per side"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 3",
+              "en": "Stage 1 of 3"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-15",
+          "einheit": "wdh",
+          "pro_seite": true,
+          "pause": {
+            "sekunden": 150,
+            "anzeige": {
+              "de": "2–3 Min",
+              "en": "2–3 min"
+            }
+          },
+          "hinweis": {
+            "de": "Hüfte nach hinten, Oberkörper und freies Bein bilden eine Linie.",
+            "en": "Hips back, torso and free leg form one line."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW69",
+              "anzeige": {
+                "de": "Einbeiniges Rumänisches Kreuzheben",
+                "en": "Single-Leg Romanian Deadlift"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Hüfte nach hinten, Oberkörper und freies Bein bilden eine Linie.",
+                "en": "Hips back, torso and free leg form one line."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW70",
+              "anzeige": {
+                "de": "Einbeiniges RDL mit Rucksack",
+                "en": "Single-Leg RDL with Backpack"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Rucksack vor dem Körper halten.",
+                "en": "Hold the backpack in front of the body."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW71",
+              "anzeige": {
+                "de": "Einbeiniges RDL mit Rucksack (3 Sek ablassen)",
+                "en": "Single-Leg RDL with Backpack (3 sec lowering)"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Sehr langsam ablassen, kurz unten halten.",
+                "en": "Lower very slowly, brief hold at the bottom."
+              }
+            }
+          ],
+          "start_stufe": 1
+        },
+        {
+          "nr": 2,
+          "uebung_id": "BW56",
+          "slot": "QUAD2",
+          "rolle": "sec",
+          "anzeige": {
+            "uebung": {
+              "de": "Split Squat",
+              "en": "Split Squat"
+            },
+            "slot": {
+              "de": "Zweite Quadrizeps-Übung",
+              "en": "Second Quad Exercise"
+            },
+            "rolle": {
+              "de": "Hauptübung",
+              "en": "Secondary lift"
+            },
+            "muskeln": {
+              "de": "Quadrizeps (mit Po)",
+              "en": "Quads (plus glutes)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-15 je Seite",
+              "en": "3 × 8-15 per side"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 4",
+              "en": "Stage 1 of 4"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-15",
+          "einheit": "wdh",
+          "pro_seite": true,
+          "pause": {
+            "sekunden": 105,
+            "anzeige": {
+              "de": "90–120 Sek",
+              "en": "90–120 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Schrittstellung, hinteres Knie Richtung Boden, vorderes Bein arbeitet.",
+            "en": "Staggered stance, rear knee towards the floor, front leg works."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW56",
+              "anzeige": {
+                "de": "Split Squat",
+                "en": "Split Squat"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Schrittstellung, hinteres Knie Richtung Boden, vorderes Bein arbeitet.",
+                "en": "Staggered stance, rear knee towards the floor, front leg works."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW57",
+              "anzeige": {
+                "de": "Bulgarian Split Squat (Stuhl)",
+                "en": "Bulgarian Split Squat (chair)"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Hinterer Fuß auf Stuhl oder Sofa, tief runter.",
+                "en": "Rear foot on a chair or sofa, go deep."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW58",
+              "anzeige": {
+                "de": "Bulgarian Split Squat mit Rucksack",
+                "en": "Bulgarian Split Squat with Backpack"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Rucksack mit Büchern beschweren.",
+                "en": "Load the backpack with books."
+              }
+            },
+            {
+              "stufe": 4,
+              "uebung_id": "BW59",
+              "anzeige": {
+                "de": "Bulgarian Split Squat mit Rucksack + Pause",
+                "en": "Bulgarian Split Squat with Backpack + Pause"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "2 Sek unten halten.",
+                "en": "Hold 2 sec at the bottom."
+              }
+            }
+          ],
+          "start_stufe": 1
+        },
+        {
+          "nr": 3,
+          "uebung_id": "BW73",
+          "slot": "GLUTE",
+          "rolle": "sec",
+          "anzeige": {
+            "uebung": {
+              "de": "Hip Thrust (Schultern auf dem Sofa)",
+              "en": "Hip Thrust (shoulders on the sofa)"
+            },
+            "slot": {
+              "de": "Po (Hip Thrust)",
+              "en": "Glutes (Hip Thrust)"
+            },
+            "rolle": {
+              "de": "Hauptübung",
+              "en": "Secondary lift"
+            },
+            "muskeln": {
+              "de": "Po",
+              "en": "Glutes"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-15",
+              "en": "3 × 8-15"
+            },
+            "stufe": {
+              "de": "Stufe 2 von 4",
+              "en": "Stage 2 of 4"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-15",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 105,
+            "anzeige": {
+              "de": "90–120 Sek",
+              "en": "90–120 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Schulterblätter auf der Kante, Kinn zur Brust, oben Po fest.",
+            "en": "Shoulder blades on the edge, chin to the chest, squeeze at the top."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW72",
+              "anzeige": {
+                "de": "Glute Bridge",
+                "en": "Glute Bridge"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Füße nah am Po, Hüfte hoch, oben Po fest anspannen.",
+                "en": "Feet close to the glutes, hips up, squeeze at the top."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW73",
+              "anzeige": {
+                "de": "Hip Thrust (Schultern auf dem Sofa)",
+                "en": "Hip Thrust (shoulders on the sofa)"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Schulterblätter auf der Kante, Kinn zur Brust, oben Po fest.",
+                "en": "Shoulder blades on the edge, chin to the chest, squeeze at the top."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW74",
+              "anzeige": {
+                "de": "Einbeiniger Hip Thrust",
+                "en": "Single-Leg Hip Thrust"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "Ein Bein angehoben, Hüfte gerade halten.",
+                "en": "One leg lifted, keep the hips level."
+              }
+            },
+            {
+              "stufe": 4,
+              "uebung_id": "BW75",
+              "anzeige": {
+                "de": "Einbeiniger Hip Thrust mit Pause",
+                "en": "Single-Leg Hip Thrust with Pause"
+              },
+              "wdh": "8-15",
+              "hinweis": {
+                "de": "2 Sek oben halten.",
+                "en": "Hold 2 sec at the top."
+              }
+            }
+          ],
+          "start_stufe": 2
+        },
+        {
+          "nr": 4,
+          "uebung_id": "BW63",
+          "slot": "QISO",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Wandsitzen",
+              "en": "Wall Sit"
+            },
+            "slot": {
+              "de": "Quadrizeps-Isolation",
+              "en": "Quad Isolation"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Quadrizeps",
+              "en": "Quads"
+            },
+            "saetze_wdh": {
+              "de": "2 × 20-40 Sek",
+              "en": "2 × 20-40 sec"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 3",
+              "en": "Stage 1 of 3"
+            }
+          },
+          "saetze": 2,
+          "wdh": "20-40",
+          "einheit": "sek",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Oberschenkel parallel zum Boden, Rücken flach an der Wand.",
+            "en": "Thighs parallel to the floor, back flat against the wall."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW63",
+              "anzeige": {
+                "de": "Wandsitzen",
+                "en": "Wall Sit"
+              },
+              "wdh": "20-40",
+              "hinweis": {
+                "de": "Oberschenkel parallel zum Boden, Rücken flach an der Wand.",
+                "en": "Thighs parallel to the floor, back flat against the wall."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW64",
+              "anzeige": {
+                "de": "Sissy Squat (am Türrahmen)",
+                "en": "Sissy Squat (holding a doorframe)"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Festhalten, auf die Zehen, Knie nach vorn, Oberkörper zurück – nur schmerzfrei.",
+                "en": "Hold on, rise onto the toes, knees forward, torso back – only if pain-free."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW65",
+              "anzeige": {
+                "de": "Reverse Nordic (Teilbewegung)",
+                "en": "Reverse Nordic (partial)"
+              },
+              "wdh": "6-10",
+              "hinweis": {
+                "de": "Kniend auf Kissen, Oberkörper gerade nach hinten lehnen.",
+                "en": "Kneeling on a cushion, lean the torso back while staying straight."
+              }
+            }
+          ],
+          "start_stufe": 1
+        },
+        {
+          "nr": 5,
+          "uebung_id": "BW66",
+          "slot": "HCURL",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Gleitende Beinbeuger (beidbeinig)",
+              "en": "Sliding Leg Curls (both legs)"
+            },
+            "slot": {
+              "de": "Beinbeuger",
+              "en": "Hamstring Curl"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Beinbeuger",
+              "en": "Hamstrings"
+            },
+            "saetze_wdh": {
+              "de": "2 × 12-20",
+              "en": "2 × 12-20"
+            },
+            "stufe": {
+              "de": "Stufe 1 von 3",
+              "en": "Stage 1 of 3"
+            }
+          },
+          "saetze": 2,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Rückenlage, Fersen auf Handtuch, Hüfte oben halten, Fersen zum Po ziehen.",
+            "en": "On your back, heels on a towel, hips up, pull the heels to the glutes."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "handtuch",
+              "anzeige": {
+                "de": "Handtuch",
+                "en": "Towel"
+              }
+            },
+            {
+              "tag": "glatter_boden",
+              "anzeige": {
+                "de": "Glatter Boden (Laminat/Fliesen)",
+                "en": "Smooth floor (laminate/tile)"
+              }
+            }
+          ],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW66",
+              "anzeige": {
+                "de": "Gleitende Beinbeuger (beidbeinig)",
+                "en": "Sliding Leg Curls (both legs)"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Rückenlage, Fersen auf Handtuch, Hüfte oben halten, Fersen zum Po ziehen.",
+                "en": "On your back, heels on a towel, hips up, pull the heels to the glutes."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW67",
+              "anzeige": {
+                "de": "Gleitende Beinbeuger (einbeinig)",
+                "en": "Sliding Leg Curls (single leg)"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Ein Bein angehoben, Hüfte bleibt oben.",
+                "en": "One leg lifted, hips stay up."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW68",
+              "anzeige": {
+                "de": "Nordic Curl (negativ)",
+                "en": "Nordic Curl (negative)"
+              },
+              "wdh": "3-6 (so langsam wie möglich)",
+              "hinweis": {
+                "de": "Füße unter Sofa fixiert, so langsam wie möglich nach vorn absenken, Hände fangen ab.",
+                "en": "Feet anchored under the sofa, lower forward as slowly as possible, hands catch you."
+              }
+            }
+          ],
+          "start_stufe": 1
+        },
+        {
+          "nr": 6,
+          "uebung_id": "BW77",
+          "slot": "CALF",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Wadenheben einbeinig (Stufe)",
+              "en": "Single-Leg Calf Raise (step)"
+            },
+            "slot": {
+              "de": "Waden",
+              "en": "Calves"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Waden",
+              "en": "Calves"
+            },
+            "saetze_wdh": {
+              "de": "2 × 12-20 je Seite",
+              "en": "2 × 12-20 per side"
+            },
+            "stufe": {
+              "de": "Stufe 2 von 3",
+              "en": "Stage 2 of 3"
+            }
+          },
+          "saetze": 2,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": true,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Freie Hand hält sich fest, volle Dehnung unten.",
+            "en": "Free hand holding on, full stretch at the bottom."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "stufe",
+              "anzeige": {
+                "de": "Treppenstufe",
+                "en": "Stair step"
+              }
+            }
+          ],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW76",
+              "anzeige": {
+                "de": "Wadenheben beidbeinig (Stufe)",
+                "en": "Two-Leg Calf Raise (step)"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Fersen unter Stufenhöhe senken, oben ganz hoch.",
+                "en": "Drop the heels below step level, all the way up at the top."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW77",
+              "anzeige": {
+                "de": "Wadenheben einbeinig (Stufe)",
+                "en": "Single-Leg Calf Raise (step)"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Freie Hand hält sich fest, volle Dehnung unten.",
+                "en": "Free hand holding on, full stretch at the bottom."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW78",
+              "anzeige": {
+                "de": "Wadenheben einbeinig mit Rucksack",
+                "en": "Single-Leg Calf Raise with Backpack"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Rucksack aufsetzen, langsam arbeiten.",
+                "en": "Put the backpack on, work slowly."
+              }
+            }
+          ],
+          "start_stufe": 2
+        }
+      ],
+      "dauer_min_geschaetzt": 45
+    }
+  },
+  "sequenz": [
+    {
+      "tag": 1,
+      "woche": 1,
+      "typ": "training",
+      "vorlage": "PA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 2,
+      "woche": 1,
+      "typ": "training",
+      "vorlage": "ZA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 3,
+      "woche": 1,
+      "typ": "training",
+      "vorlage": "BA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 4,
+      "woche": 1,
+      "typ": "training",
+      "vorlage": "PB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 5,
+      "woche": 1,
+      "typ": "training",
+      "vorlage": "ZB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 6,
+      "woche": 1,
+      "typ": "training",
+      "vorlage": "BB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 7,
+      "woche": 1,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 8,
+      "woche": 2,
+      "typ": "training",
+      "vorlage": "PA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 9,
+      "woche": 2,
+      "typ": "training",
+      "vorlage": "ZA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 10,
+      "woche": 2,
+      "typ": "training",
+      "vorlage": "BA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 11,
+      "woche": 2,
+      "typ": "training",
+      "vorlage": "PB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 12,
+      "woche": 2,
+      "typ": "training",
+      "vorlage": "ZB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 13,
+      "woche": 2,
+      "typ": "training",
+      "vorlage": "BB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 14,
+      "woche": 2,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 15,
+      "woche": 3,
+      "typ": "training",
+      "vorlage": "PA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 16,
+      "woche": 3,
+      "typ": "training",
+      "vorlage": "ZA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 17,
+      "woche": 3,
+      "typ": "training",
+      "vorlage": "BA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 18,
+      "woche": 3,
+      "typ": "training",
+      "vorlage": "PB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 19,
+      "woche": 3,
+      "typ": "training",
+      "vorlage": "ZB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 20,
+      "woche": 3,
+      "typ": "training",
+      "vorlage": "BB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 21,
+      "woche": 3,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 22,
+      "woche": 4,
+      "typ": "training",
+      "vorlage": "PA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 23,
+      "woche": 4,
+      "typ": "training",
+      "vorlage": "ZA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 24,
+      "woche": 4,
+      "typ": "training",
+      "vorlage": "BA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 25,
+      "woche": 4,
+      "typ": "training",
+      "vorlage": "PB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 26,
+      "woche": 4,
+      "typ": "training",
+      "vorlage": "ZB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 27,
+      "woche": 4,
+      "typ": "training",
+      "vorlage": "BB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 28,
+      "woche": 4,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 29,
+      "woche": 5,
+      "typ": "training",
+      "vorlage": "PA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 30,
+      "woche": 5,
+      "typ": "training",
+      "vorlage": "ZA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 31,
+      "woche": 5,
+      "typ": "training",
+      "vorlage": "BA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 32,
+      "woche": 5,
+      "typ": "training",
+      "vorlage": "PB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 33,
+      "woche": 5,
+      "typ": "training",
+      "vorlage": "ZB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 34,
+      "woche": 5,
+      "typ": "training",
+      "vorlage": "BB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 35,
+      "woche": 5,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 36,
+      "woche": 6,
+      "typ": "training",
+      "vorlage": "PA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 37,
+      "woche": 6,
+      "typ": "training",
+      "vorlage": "ZA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 38,
+      "woche": 6,
+      "typ": "training",
+      "vorlage": "BA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 39,
+      "woche": 6,
+      "typ": "training",
+      "vorlage": "PB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 40,
+      "woche": 6,
+      "typ": "training",
+      "vorlage": "ZB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 41,
+      "woche": 6,
+      "typ": "training",
+      "vorlage": "BB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 42,
+      "woche": 6,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 43,
+      "woche": 7,
+      "typ": "training",
+      "vorlage": "PA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 44,
+      "woche": 7,
+      "typ": "training",
+      "vorlage": "ZA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 45,
+      "woche": 7,
+      "typ": "training",
+      "vorlage": "BA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 46,
+      "woche": 7,
+      "typ": "training",
+      "vorlage": "PB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 47,
+      "woche": 7,
+      "typ": "training",
+      "vorlage": "ZB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 48,
+      "woche": 7,
+      "typ": "training",
+      "vorlage": "BB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 49,
+      "woche": 7,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 50,
+      "woche": 8,
+      "typ": "training",
+      "vorlage": "PA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 51,
+      "woche": 8,
+      "typ": "training",
+      "vorlage": "ZA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 52,
+      "woche": 8,
+      "typ": "training",
+      "vorlage": "BA",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 53,
+      "woche": 8,
+      "typ": "training",
+      "vorlage": "PB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 54,
+      "woche": 8,
+      "typ": "training",
+      "vorlage": "ZB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 55,
+      "woche": 8,
+      "typ": "training",
+      "vorlage": "BB",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 56,
+      "woche": 8,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    }
+  ]
+}

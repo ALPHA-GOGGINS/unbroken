@@ -1,0 +1,3034 @@
+{
+  "_hinweis_ids": {
+    "de": "WICHTIG: Alle ID-Felder (uebung_id, slot, plan_id, vorlage, Tagescodes wie U1 oder PA, Regel-IDs wie R07, Baustein-IDs wie DH01, Modul-IDs wie M05) sind reine Datenfelder für die Programmierung. Sie werden dem Nutzer NIEMALS angezeigt. Im UI immer die Felder unter 'anzeige' bzw. die Texte mit 'de'/'en' verwenden.",
+    "en": "IMPORTANT: all ID fields (uebung_id, slot, plan_id, vorlage, day codes such as U1 or PA, rule IDs such as R07, snippet IDs such as DH01, module IDs such as M05) are internal data fields for the implementation. They are NEVER shown to the user. In the UI always use the fields under 'anzeige' or the texts with 'de'/'en'."
+  },
+  "anzahl": 146,
+  "uebungen": {
+    "P1": {
+      "uebung_id": "P1",
+      "anzeige": {
+        "de": "Bankdrücken (Langhantel)",
+        "en": "Barbell Bench Press"
+      },
+      "hinweis": {
+        "de": "Schulterblätter zusammen, Stange kontrolliert zur unteren Brust, Füße fest am Boden.",
+        "en": "Shoulder blades pulled together, lower the bar under control to the lower chest, feet planted."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "langhantel",
+          "anzeige": {
+            "de": "Langhantel",
+            "en": "Barbell"
+          }
+        },
+        {
+          "tag": "bank",
+          "anzeige": {
+            "de": "Flachbank",
+            "en": "Flat bench"
+          }
+        },
+        {
+          "tag": "rack",
+          "anzeige": {
+            "de": "Rack / Ständer",
+            "en": "Rack / stands"
+          }
+        }
+      ]
+    },
+    "P2": {
+      "uebung_id": "P2",
+      "anzeige": {
+        "de": "Schrägbankdrücken (Kurzhantel, ca. 30°)",
+        "en": "Incline Dumbbell Press (approx. 30°)"
+      },
+      "hinweis": {
+        "de": "Bank flach anstellen, Hanteln tief ablassen, über der oberen Brust drücken.",
+        "en": "Set the bench low, lower the dumbbells deep, press over the upper chest."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        },
+        {
+          "tag": "bank_schraeg",
+          "anzeige": {
+            "de": "Schrägbank (verstellbar)",
+            "en": "Adjustable incline bench"
+          }
+        }
+      ]
+    },
+    "P3": {
+      "uebung_id": "P3",
+      "anzeige": {
+        "de": "Kurzhantel-Bankdrücken (flach)",
+        "en": "Flat Dumbbell Bench Press"
+      },
+      "hinweis": {
+        "de": "Tiefer Bewegungsweg, Ellbogen etwa 45° zum Körper.",
+        "en": "Use a long range of motion, elbows about 45° to the body."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        },
+        {
+          "tag": "bank",
+          "anzeige": {
+            "de": "Flachbank",
+            "en": "Flat bench"
+          }
+        }
+      ]
+    },
+    "P4": {
+      "uebung_id": "P4",
+      "anzeige": {
+        "de": "Butterfly-Maschine",
+        "en": "Pec Deck / Chest Fly Machine"
+      },
+      "hinweis": {
+        "de": "Ellbogen leicht gebeugt, in der Dehnung eine Sekunde halten.",
+        "en": "Keep a slight bend in the elbows, hold the stretched position for one second."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "P5": {
+      "uebung_id": "P5",
+      "anzeige": {
+        "de": "Kurzhantel-Schulterdrücken (sitzend)",
+        "en": "Seated Dumbbell Shoulder Press"
+      },
+      "hinweis": {
+        "de": "Rücken an der Lehne, Hanteln bis Ohrhöhe ablassen, kein Hohlkreuz.",
+        "en": "Back against the pad, lower to ear height, no arching of the lower back."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        },
+        {
+          "tag": "bank",
+          "anzeige": {
+            "de": "Flachbank",
+            "en": "Flat bench"
+          }
+        }
+      ]
+    },
+    "P6": {
+      "uebung_id": "P6",
+      "anzeige": {
+        "de": "Schulterdrück-Maschine",
+        "en": "Shoulder Press Machine"
+      },
+      "hinweis": {
+        "de": "Griffe auf Schulterhöhe, ohne Schwung strecken.",
+        "en": "Handles at shoulder height, press without swinging."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "P7": {
+      "uebung_id": "P7",
+      "anzeige": {
+        "de": "Seitheben (Kurzhantel)",
+        "en": "Dumbbell Lateral Raise"
+      },
+      "hinweis": {
+        "de": "Minimal vorgebeugt, bis Schulterhöhe, kein Schwung aus dem Rücken.",
+        "en": "Lean forward slightly, raise to shoulder height, no momentum from the back."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        }
+      ]
+    },
+    "P8": {
+      "uebung_id": "P8",
+      "anzeige": {
+        "de": "Dips (assistiert)",
+        "en": "Assisted Dips"
+      },
+      "hinweis": {
+        "de": "Oberkörper leicht vor, bis Oberarme etwa parallel, Schultern weg von den Ohren.",
+        "en": "Lean the torso slightly forward, go to about parallel upper arms, keep shoulders away from the ears."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "P9": {
+      "uebung_id": "P9",
+      "anzeige": {
+        "de": "Trizepsdrücken am Kabel",
+        "en": "Cable Triceps Pushdown"
+      },
+      "hinweis": {
+        "de": "Ellbogen bleiben am Körper, unten komplett strecken.",
+        "en": "Elbows stay at your sides, lock out fully at the bottom."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "P10": {
+      "uebung_id": "P10",
+      "anzeige": {
+        "de": "French Press (SZ-Stange oder Kurzhantel)",
+        "en": "Lying Triceps Extension (EZ bar or dumbbells)"
+      },
+      "hinweis": {
+        "de": "Ellbogen zeigen zur Decke, Gewicht langsam hinter den Kopf.",
+        "en": "Elbows point to the ceiling, lower the weight slowly behind your head."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        },
+        {
+          "tag": "bank",
+          "anzeige": {
+            "de": "Flachbank",
+            "en": "Flat bench"
+          }
+        }
+      ]
+    },
+    "L1": {
+      "uebung_id": "L1",
+      "anzeige": {
+        "de": "Latzug (weiter Griff)",
+        "en": "Lat Pulldown (wide grip)"
+      },
+      "hinweis": {
+        "de": "Brust raus, Stange zur oberen Brust, Ellbogen nach unten ziehen.",
+        "en": "Chest up, bar to the upper chest, drive the elbows down."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "L2": {
+      "uebung_id": "L2",
+      "anzeige": {
+        "de": "Latzug (enger Neutralgriff)",
+        "en": "Lat Pulldown (close neutral grip)"
+      },
+      "hinweis": {
+        "de": "Oberkörper leicht zurück, Griff zum Brustbein.",
+        "en": "Lean back slightly, pull the handle to the sternum."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "L3": {
+      "uebung_id": "L3",
+      "anzeige": {
+        "de": "Rudern am Kabel (sitzend)",
+        "en": "Seated Cable Row"
+      },
+      "hinweis": {
+        "de": "Aufrecht sitzen, Griff zum Bauch, Schulterblätter zusammenziehen.",
+        "en": "Sit tall, pull the handle to your stomach, squeeze the shoulder blades."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "L4": {
+      "uebung_id": "L4",
+      "anzeige": {
+        "de": "Langhantelrudern (vorgebeugt)",
+        "en": "Bent-Over Barbell Row"
+      },
+      "hinweis": {
+        "de": "Rücken gerade, ca. 45° vorgebeugt, Stange Richtung Bauchnabel.",
+        "en": "Flat back, torso at about 45°, pull the bar towards the navel."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "langhantel",
+          "anzeige": {
+            "de": "Langhantel",
+            "en": "Barbell"
+          }
+        }
+      ]
+    },
+    "L5": {
+      "uebung_id": "L5",
+      "anzeige": {
+        "de": "Brustgestütztes Rudern (Maschine/T-Bar)",
+        "en": "Chest-Supported Row (machine / T-bar)"
+      },
+      "hinweis": {
+        "de": "Brust bleibt am Polster, Ellbogen eng nach hinten.",
+        "en": "Keep the chest on the pad, drive the elbows back close to the body."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "L6": {
+      "uebung_id": "L6",
+      "anzeige": {
+        "de": "Klimmzüge (assistiert)",
+        "en": "Assisted Pull-Ups"
+      },
+      "hinweis": {
+        "de": "Unten ganz strecken, Kinn über die Stange, ohne Schwung.",
+        "en": "Fully extend at the bottom, chin over the bar, no swinging."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "L7": {
+      "uebung_id": "L7",
+      "anzeige": {
+        "de": "Face Pulls (Kabel)",
+        "en": "Cable Face Pulls"
+      },
+      "hinweis": {
+        "de": "Seil auf Augenhöhe, Hände neben die Ohren ziehen, Ellbogen hoch.",
+        "en": "Rope at eye level, pull the hands next to your ears, elbows high."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "L8": {
+      "uebung_id": "L8",
+      "anzeige": {
+        "de": "SZ-Curls",
+        "en": "EZ-Bar Curls"
+      },
+      "hinweis": {
+        "de": "Ellbogen am Körper, kein Schwung aus dem Rücken.",
+        "en": "Elbows at your sides, no swinging from the back."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "langhantel",
+          "anzeige": {
+            "de": "Langhantel",
+            "en": "Barbell"
+          }
+        }
+      ]
+    },
+    "L9": {
+      "uebung_id": "L9",
+      "anzeige": {
+        "de": "Kurzhantel-Curls (wechselnd)",
+        "en": "Alternating Dumbbell Curls"
+      },
+      "hinweis": {
+        "de": "Oben Handgelenk leicht nach außen drehen, langsam ablassen.",
+        "en": "Rotate the wrist slightly outward at the top, lower slowly."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        }
+      ]
+    },
+    "L10": {
+      "uebung_id": "L10",
+      "anzeige": {
+        "de": "Hammer-Curls",
+        "en": "Hammer Curls"
+      },
+      "hinweis": {
+        "de": "Neutraler Griff, Ellbogen fix, langsam ablassen.",
+        "en": "Neutral grip, elbows fixed, lower slowly."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        }
+      ]
+    },
+    "B1": {
+      "uebung_id": "B1",
+      "anzeige": {
+        "de": "Kniebeuge (Langhantel)",
+        "en": "Barbell Back Squat"
+      },
+      "hinweis": {
+        "de": "Brust hoch, Knie Richtung Zehen, mindestens bis Oberschenkel parallel.",
+        "en": "Chest up, knees tracking over the toes, at least to parallel thighs."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "langhantel",
+          "anzeige": {
+            "de": "Langhantel",
+            "en": "Barbell"
+          }
+        },
+        {
+          "tag": "rack",
+          "anzeige": {
+            "de": "Rack / Ständer",
+            "en": "Rack / stands"
+          }
+        }
+      ]
+    },
+    "B2": {
+      "uebung_id": "B2",
+      "anzeige": {
+        "de": "Kniebeuge (Multipresse)",
+        "en": "Smith Machine Squat"
+      },
+      "hinweis": {
+        "de": "Füße leicht vor der Stange, kontrolliert tief.",
+        "en": "Feet slightly in front of the bar, descend under control."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "B3": {
+      "uebung_id": "B3",
+      "anzeige": {
+        "de": "Beinpresse",
+        "en": "Leg Press"
+      },
+      "hinweis": {
+        "de": "Rücken bleibt am Polster, tief, ohne dass das Becken abhebt.",
+        "en": "Keep the lower back on the pad, go deep but without the hips lifting."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "B4": {
+      "uebung_id": "B4",
+      "anzeige": {
+        "de": "Ausfallschritte rückwärts (Kurzhantel)",
+        "en": "Dumbbell Reverse Lunge"
+      },
+      "hinweis": {
+        "de": "Großer Schritt zurück, vorderes Knie stabil über dem Fuß.",
+        "en": "Big step back, front knee stable over the foot."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        }
+      ]
+    },
+    "B5": {
+      "uebung_id": "B5",
+      "anzeige": {
+        "de": "Beinstrecker",
+        "en": "Leg Extension"
+      },
+      "hinweis": {
+        "de": "Oben eine Sekunde halten, langsam ablassen.",
+        "en": "Hold for one second at the top, lower slowly."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "B6": {
+      "uebung_id": "B6",
+      "anzeige": {
+        "de": "Beinbeuger (liegend oder sitzend)",
+        "en": "Leg Curl (lying or seated)"
+      },
+      "hinweis": {
+        "de": "Hüfte bleibt am Polster, voller Bewegungsweg.",
+        "en": "Hips stay on the pad, use the full range of motion."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "B7": {
+      "uebung_id": "B7",
+      "anzeige": {
+        "de": "Rumänisches Kreuzheben (Langhantel)",
+        "en": "Barbell Romanian Deadlift"
+      },
+      "hinweis": {
+        "de": "Hüfte nach hinten schieben, Rücken gerade, Stange nah am Bein.",
+        "en": "Push the hips back, flat back, bar close to the legs."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "langhantel",
+          "anzeige": {
+            "de": "Langhantel",
+            "en": "Barbell"
+          }
+        }
+      ]
+    },
+    "B8": {
+      "uebung_id": "B8",
+      "anzeige": {
+        "de": "Hip Thrust (Langhantel oder Maschine)",
+        "en": "Hip Thrust (barbell or machine)"
+      },
+      "hinweis": {
+        "de": "Kinn Richtung Brust, oben Po fest anspannen, kein Hohlkreuz.",
+        "en": "Chin towards the chest, squeeze the glutes at the top, no arching."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "B9": {
+      "uebung_id": "B9",
+      "anzeige": {
+        "de": "Wadenheben (stehend)",
+        "en": "Standing Calf Raise"
+      },
+      "hinweis": {
+        "de": "Unten eine Sekunde volle Dehnung, oben ganz hoch.",
+        "en": "One second of full stretch at the bottom, all the way up at the top."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "B10": {
+      "uebung_id": "B10",
+      "anzeige": {
+        "de": "Wadenheben (sitzend)",
+        "en": "Seated Calf Raise"
+      },
+      "hinweis": {
+        "de": "Unten Dehnung halten, langsame Wiederholungen.",
+        "en": "Hold the stretch at the bottom, slow repetitions."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "R1": {
+      "uebung_id": "R1",
+      "anzeige": {
+        "de": "Unterarmstütz (Plank)",
+        "en": "Plank"
+      },
+      "hinweis": {
+        "de": "Körper bildet eine Linie, Po und Bauch fest anspannen.",
+        "en": "Body in one line, squeeze glutes and abs."
+      },
+      "einheit": "sek",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "R2": {
+      "uebung_id": "R2",
+      "anzeige": {
+        "de": "Cable Crunch",
+        "en": "Cable Crunch"
+      },
+      "hinweis": {
+        "de": "Wirbelsäule einrollen, Hüfte bleibt an Ort und Stelle.",
+        "en": "Round the spine, hips stay in place."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "R3": {
+      "uebung_id": "R3",
+      "anzeige": {
+        "de": "Hängendes Knieheben",
+        "en": "Hanging Knee Raise"
+      },
+      "hinweis": {
+        "de": "Ohne Schwung, am Ende das Becken einrollen.",
+        "en": "No swinging, curl the pelvis at the end."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "klimmzugstange",
+          "anzeige": {
+            "de": "Klimmzugstange / Türreck",
+            "en": "Pull-up bar / doorway bar"
+          }
+        }
+      ]
+    },
+    "R4": {
+      "uebung_id": "R4",
+      "anzeige": {
+        "de": "Russian Twist",
+        "en": "Russian Twist"
+      },
+      "hinweis": {
+        "de": "Rücken gerade, Rotation aus dem Oberkörper, nicht nur die Arme bewegen.",
+        "en": "Flat back, rotate through the torso, not just the arms."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": []
+    },
+    "R5": {
+      "uebung_id": "R5",
+      "anzeige": {
+        "de": "Ab-Wheel-Rollout (kniend)",
+        "en": "Kneeling Ab-Wheel Rollout"
+      },
+      "hinweis": {
+        "de": "Bauch fest, nur so weit rollen, wie der Rücken gerade bleibt.",
+        "en": "Brace the abs, roll out only as far as your back stays flat."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "ab_wheel",
+          "anzeige": {
+            "de": "Ab Wheel",
+            "en": "Ab wheel"
+          }
+        }
+      ]
+    },
+    "R6": {
+      "uebung_id": "R6",
+      "anzeige": {
+        "de": "Pallof Press (Kabel)",
+        "en": "Cable Pallof Press"
+      },
+      "hinweis": {
+        "de": "Griff vor die Brust, gegen den Zug nicht verdrehen.",
+        "en": "Handle in front of the chest, resist the pull without twisting."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "K1": {
+      "uebung_id": "K1",
+      "anzeige": {
+        "de": "Zone-2-Cardio (Rad oder Laufband)",
+        "en": "Zone 2 Cardio (bike or treadmill)"
+      },
+      "hinweis": {
+        "de": "Tempo, bei dem du noch in ganzen Sätzen sprechen kannst.",
+        "en": "A pace at which you can still speak in full sentences."
+      },
+      "einheit": "min",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "K2": {
+      "uebung_id": "K2",
+      "anzeige": {
+        "de": "Intervalle (Rad)",
+        "en": "Bike Intervals"
+      },
+      "hinweis": {
+        "de": "8 × 30 Sek zügig, dazwischen 90 Sek locker.",
+        "en": "8 × 30 sec brisk, 90 sec easy in between."
+      },
+      "einheit": "min",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "K3": {
+      "uebung_id": "K3",
+      "anzeige": {
+        "de": "Rudergerät (locker)",
+        "en": "Rowing Machine (easy)"
+      },
+      "hinweis": {
+        "de": "Erst Beine drücken, dann Oberkörper, dann Arme.",
+        "en": "Legs first, then torso, then arms."
+      },
+      "einheit": "min",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "gym",
+          "anzeige": {
+            "de": "Gym-Maschinen & Kabelzug",
+            "en": "Gym machines & cable station"
+          }
+        }
+      ]
+    },
+    "A1": {
+      "uebung_id": "A1",
+      "anzeige": {
+        "de": "Bankdrücken mit Pause",
+        "en": "Paused Bench Press"
+      },
+      "hinweis": {
+        "de": "1–2 Sek Pause auf der Brust, ohne Abfedern.",
+        "en": "1–2 sec pause on the chest, no bouncing."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "langhantel",
+          "anzeige": {
+            "de": "Langhantel",
+            "en": "Barbell"
+          }
+        },
+        {
+          "tag": "bank",
+          "anzeige": {
+            "de": "Flachbank",
+            "en": "Flat bench"
+          }
+        },
+        {
+          "tag": "rack",
+          "anzeige": {
+            "de": "Rack / Ständer",
+            "en": "Rack / stands"
+          }
+        }
+      ]
+    },
+    "A2": {
+      "uebung_id": "A2",
+      "anzeige": {
+        "de": "Klimmzüge mit Zusatzgewicht",
+        "en": "Weighted Pull-Ups"
+      },
+      "hinweis": {
+        "de": "Gewicht am Gürtel oder zwischen den Füßen, voller Bewegungsweg.",
+        "en": "Weight on a belt or between the feet, full range of motion."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "klimmzugstange",
+          "anzeige": {
+            "de": "Klimmzugstange / Türreck",
+            "en": "Pull-up bar / doorway bar"
+          }
+        }
+      ]
+    },
+    "A3": {
+      "uebung_id": "A3",
+      "anzeige": {
+        "de": "Pause-Kniebeuge",
+        "en": "Paused Squat"
+      },
+      "hinweis": {
+        "de": "2 Sek unten halten, Körperspannung behalten.",
+        "en": "Hold 2 sec at the bottom, keep full body tension."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "langhantel",
+          "anzeige": {
+            "de": "Langhantel",
+            "en": "Barbell"
+          }
+        },
+        {
+          "tag": "rack",
+          "anzeige": {
+            "de": "Rack / Ständer",
+            "en": "Rack / stands"
+          }
+        }
+      ]
+    },
+    "A4": {
+      "uebung_id": "A4",
+      "anzeige": {
+        "de": "Bulgarian Split Squat (Kurzhantel)",
+        "en": "Dumbbell Bulgarian Split Squat"
+      },
+      "hinweis": {
+        "de": "Hinterer Fuß auf der Bank, Oberkörper leicht nach vorn.",
+        "en": "Rear foot on the bench, torso leaning slightly forward."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        },
+        {
+          "tag": "bank",
+          "anzeige": {
+            "de": "Flachbank",
+            "en": "Flat bench"
+          }
+        }
+      ]
+    },
+    "A5": {
+      "uebung_id": "A5",
+      "anzeige": {
+        "de": "Defizit-Rumänisches Kreuzheben",
+        "en": "Deficit Romanian Deadlift"
+      },
+      "hinweis": {
+        "de": "Auf 5–10 cm Erhöhung stehen, mehr Dehnung, Rücken gerade.",
+        "en": "Stand on a 5–10 cm platform for more stretch, flat back."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "langhantel",
+          "anzeige": {
+            "de": "Langhantel",
+            "en": "Barbell"
+          }
+        }
+      ]
+    },
+    "A6": {
+      "uebung_id": "A6",
+      "anzeige": {
+        "de": "Schulterdrücken (Langhantel, stehend)",
+        "en": "Standing Barbell Overhead Press"
+      },
+      "hinweis": {
+        "de": "Po und Bauch fest, Kopf nach dem Durchdrücken durch die Arme schieben.",
+        "en": "Glutes and abs tight, push the head through the arms after lockout."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "langhantel",
+          "anzeige": {
+            "de": "Langhantel",
+            "en": "Barbell"
+          }
+        },
+        {
+          "tag": "rack",
+          "anzeige": {
+            "de": "Rack / Ständer",
+            "en": "Rack / stands"
+          }
+        }
+      ]
+    },
+    "A7": {
+      "uebung_id": "A7",
+      "anzeige": {
+        "de": "Dips mit Zusatzgewicht",
+        "en": "Weighted Dips"
+      },
+      "hinweis": {
+        "de": "Erst wenn 12 saubere Dips ohne Hilfe möglich sind.",
+        "en": "Only once 12 clean bodyweight dips are possible."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "dipstation",
+          "anzeige": {
+            "de": "Dip-Station",
+            "en": "Dip station"
+          }
+        }
+      ]
+    },
+    "M1": {
+      "uebung_id": "M1",
+      "anzeige": {
+        "de": "Mobility-Routine",
+        "en": "Mobility Routine"
+      },
+      "hinweis": {
+        "de": "Hüfte, Brustwirbelsäule, Schultern, Sprunggelenke – ruhig, ohne Schmerz.",
+        "en": "Hips, thoracic spine, shoulders, ankles – calm and pain-free."
+      },
+      "einheit": "min",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "H02": {
+      "uebung_id": "H02",
+      "anzeige": {
+        "de": "Kurzhantel-Floor-Press",
+        "en": "Dumbbell Floor Press"
+      },
+      "hinweis": {
+        "de": "Rückenlage am Boden, Oberarme berühren kurz den Boden, dann drücken.",
+        "en": "Lie on the floor, upper arms briefly touch the ground, then press."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        }
+      ]
+    },
+    "H04": {
+      "uebung_id": "H04",
+      "anzeige": {
+        "de": "Kurzhantel-Schulterdrücken (stehend)",
+        "en": "Standing Dumbbell Shoulder Press"
+      },
+      "hinweis": {
+        "de": "Po und Bauch fest, Hanteln bis Ohrhöhe ablassen.",
+        "en": "Glutes and abs tight, lower to ear height."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        }
+      ]
+    },
+    "H05": {
+      "uebung_id": "H05",
+      "anzeige": {
+        "de": "Kurzhantel-Flys",
+        "en": "Dumbbell Flyes"
+      },
+      "hinweis": {
+        "de": "Ellbogen leicht gebeugt, weit öffnen bis zur Dehnung, kontrolliert zurück.",
+        "en": "Slight bend in the elbows, open wide into the stretch, return under control."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        }
+      ]
+    },
+    "H07": {
+      "uebung_id": "H07",
+      "anzeige": {
+        "de": "Kurzhantel-Überkopf-Trizepsstrecken",
+        "en": "Dumbbell Overhead Triceps Extension"
+      },
+      "hinweis": {
+        "de": "Eine Hantel mit beiden Händen, Ellbogen nach vorn-oben, tief hinter den Kopf.",
+        "en": "One dumbbell in both hands, elbows forward and up, deep behind the head."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        }
+      ]
+    },
+    "H09": {
+      "uebung_id": "H09",
+      "anzeige": {
+        "de": "Band-Trizepsdrücken",
+        "en": "Band Triceps Pushdown"
+      },
+      "hinweis": {
+        "de": "Band oben fixiert, Ellbogen am Körper, unten voll strecken.",
+        "en": "Band anchored high, elbows at your sides, full lockout."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "baender",
+          "anzeige": {
+            "de": "Widerstandsbänder",
+            "en": "Resistance bands"
+          }
+        },
+        {
+          "tag": "tuer",
+          "anzeige": {
+            "de": "Stabile Tür",
+            "en": "Sturdy door"
+          }
+        }
+      ]
+    },
+    "H10": {
+      "uebung_id": "H10",
+      "anzeige": {
+        "de": "Band-assistierte Klimmzüge",
+        "en": "Band-Assisted Pull-Ups"
+      },
+      "hinweis": {
+        "de": "Band an der Stange, Fuß oder Knie hinein – mit der Zeit dünneres Band.",
+        "en": "Band on the bar, foot or knee inside – use a thinner band over time."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "klimmzugstange",
+          "anzeige": {
+            "de": "Klimmzugstange / Türreck",
+            "en": "Pull-up bar / doorway bar"
+          }
+        },
+        {
+          "tag": "baender",
+          "anzeige": {
+            "de": "Widerstandsbänder",
+            "en": "Resistance bands"
+          }
+        }
+      ]
+    },
+    "H11": {
+      "uebung_id": "H11",
+      "anzeige": {
+        "de": "Band-Latzug (kniend)",
+        "en": "Kneeling Band Lat Pulldown"
+      },
+      "hinweis": {
+        "de": "Band oben in der Tür, Ellbogen nach unten Richtung Hüfte ziehen.",
+        "en": "Band anchored high in the door, drive the elbows down towards the hips."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "baender",
+          "anzeige": {
+            "de": "Widerstandsbänder",
+            "en": "Resistance bands"
+          }
+        },
+        {
+          "tag": "tuer",
+          "anzeige": {
+            "de": "Stabile Tür",
+            "en": "Sturdy door"
+          }
+        }
+      ]
+    },
+    "H12": {
+      "uebung_id": "H12",
+      "anzeige": {
+        "de": "Einarmiges Kurzhantelrudern",
+        "en": "One-Arm Dumbbell Row"
+      },
+      "hinweis": {
+        "de": "Hand und Knie auf der Bank, Hantel zur Hüfte ziehen, Rücken gerade.",
+        "en": "Hand and knee on the bench, pull the dumbbell to the hip, flat back."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        },
+        {
+          "tag": "bank",
+          "anzeige": {
+            "de": "Flachbank",
+            "en": "Flat bench"
+          }
+        }
+      ]
+    },
+    "H13": {
+      "uebung_id": "H13",
+      "anzeige": {
+        "de": "Kurzhantelrudern vorgebeugt",
+        "en": "Bent-Over Dumbbell Row"
+      },
+      "hinweis": {
+        "de": "Hüfte nach hinten, Rücken gerade, beide Hanteln Richtung Bauch.",
+        "en": "Hips back, flat back, both dumbbells towards the stomach."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        }
+      ]
+    },
+    "H14": {
+      "uebung_id": "H14",
+      "anzeige": {
+        "de": "Band-Face-Pulls",
+        "en": "Band Face Pulls"
+      },
+      "hinweis": {
+        "de": "Band auf Augenhöhe, Hände neben die Ohren ziehen, Ellbogen hoch.",
+        "en": "Band at eye level, pull the hands next to your ears, elbows high."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "baender",
+          "anzeige": {
+            "de": "Widerstandsbänder",
+            "en": "Resistance bands"
+          }
+        },
+        {
+          "tag": "tuer",
+          "anzeige": {
+            "de": "Stabile Tür",
+            "en": "Sturdy door"
+          }
+        }
+      ]
+    },
+    "H15": {
+      "uebung_id": "H15",
+      "anzeige": {
+        "de": "Kurzhantel-Reverse-Flys",
+        "en": "Dumbbell Reverse Flyes"
+      },
+      "hinweis": {
+        "de": "Vorgebeugt, leichte Beugung im Ellbogen, Arme seitlich bis Schulterhöhe.",
+        "en": "Bent over, slight elbow bend, arms out to shoulder height."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        }
+      ]
+    },
+    "H18": {
+      "uebung_id": "H18",
+      "anzeige": {
+        "de": "Konzentrations-Curls",
+        "en": "Concentration Curls"
+      },
+      "hinweis": {
+        "de": "Sitzend, Ellbogen innen am Oberschenkel, oben kurz halten.",
+        "en": "Seated, elbow against the inner thigh, brief squeeze at the top."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        },
+        {
+          "tag": "bank",
+          "anzeige": {
+            "de": "Flachbank",
+            "en": "Flat bench"
+          }
+        }
+      ]
+    },
+    "H20": {
+      "uebung_id": "H20",
+      "anzeige": {
+        "de": "Goblet Squat",
+        "en": "Goblet Squat"
+      },
+      "hinweis": {
+        "de": "Hantel vor der Brust, Ellbogen zwischen die Knie, tief und aufrecht.",
+        "en": "Dumbbell at the chest, elbows between the knees, deep and upright."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        }
+      ]
+    },
+    "H25": {
+      "uebung_id": "H25",
+      "anzeige": {
+        "de": "Kurzhantel-Rumänisches Kreuzheben",
+        "en": "Dumbbell Romanian Deadlift"
+      },
+      "hinweis": {
+        "de": "Hüfte nach hinten, Hanteln nah am Bein, Rücken gerade.",
+        "en": "Hips back, dumbbells close to the legs, flat back."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        }
+      ]
+    },
+    "H26": {
+      "uebung_id": "H26",
+      "anzeige": {
+        "de": "Kurzhantel-Hip-Thrust",
+        "en": "Dumbbell Hip Thrust"
+      },
+      "hinweis": {
+        "de": "Schultern auf der Bank, Hantel auf der Hüfte (Handtuch drunter), oben Po fest.",
+        "en": "Shoulders on the bench, dumbbell on the hips (use a towel), squeeze at the top."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        },
+        {
+          "tag": "bank",
+          "anzeige": {
+            "de": "Flachbank",
+            "en": "Flat bench"
+          }
+        }
+      ]
+    },
+    "H27": {
+      "uebung_id": "H27",
+      "anzeige": {
+        "de": "Einbeiniges Kurzhantel-Wadenheben",
+        "en": "Single-Leg Dumbbell Calf Raise"
+      },
+      "hinweis": {
+        "de": "Auf Stufe, freie Hand hält sich fest, unten volle Dehnung.",
+        "en": "On a step, free hand holding on, full stretch at the bottom."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        },
+        {
+          "tag": "stufe",
+          "anzeige": {
+            "de": "Treppenstufe",
+            "en": "Stair step"
+          }
+        }
+      ]
+    },
+    "H28": {
+      "uebung_id": "H28",
+      "anzeige": {
+        "de": "Kurzhantel-Kniebeuge",
+        "en": "Dumbbell Squat"
+      },
+      "hinweis": {
+        "de": "Hanteln seitlich hängen lassen, Brust hoch, tief und kontrolliert.",
+        "en": "Dumbbells hanging at your sides, chest up, deep and controlled."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        }
+      ]
+    },
+    "H29": {
+      "uebung_id": "H29",
+      "anzeige": {
+        "de": "Kurzhantel-Step-ups",
+        "en": "Dumbbell Step-Ups"
+      },
+      "hinweis": {
+        "de": "Ganzer Fuß auf Bank oder Stufe, vorderes Bein drückt, nicht abspringen.",
+        "en": "Whole foot on the bench or step, the front leg drives, no pushing off."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": [
+        {
+          "tag": "kurzhanteln",
+          "anzeige": {
+            "de": "Kurzhanteln",
+            "en": "Dumbbells"
+          }
+        },
+        {
+          "tag": "bank",
+          "anzeige": {
+            "de": "Flachbank",
+            "en": "Flat bench"
+          }
+        }
+      ]
+    },
+    "H33": {
+      "uebung_id": "H33",
+      "anzeige": {
+        "de": "Band-Pallof-Press",
+        "en": "Band Pallof Press"
+      },
+      "hinweis": {
+        "de": "Band seitlich auf Brusthöhe, Arme nach vorn strecken, Oberkörper nicht verdrehen.",
+        "en": "Band to the side at chest height, press the arms forward, do not rotate."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": [
+        {
+          "tag": "baender",
+          "anzeige": {
+            "de": "Widerstandsbänder",
+            "en": "Resistance bands"
+          }
+        },
+        {
+          "tag": "tuer",
+          "anzeige": {
+            "de": "Stabile Tür",
+            "en": "Sturdy door"
+          }
+        }
+      ]
+    },
+    "C1": {
+      "uebung_id": "C1",
+      "anzeige": {
+        "de": "Lockeres Joggen oder Radfahren (Zone 2)",
+        "en": "Easy Jog or Bike Ride (Zone 2)"
+      },
+      "hinweis": {
+        "de": "Tempo, bei dem du noch in ganzen Sätzen sprechen kannst.",
+        "en": "A pace at which you can still speak in full sentences."
+      },
+      "einheit": "min",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "C2": {
+      "uebung_id": "C2",
+      "anzeige": {
+        "de": "Intervalle (Treppe oder Hügel)",
+        "en": "Stair or Hill Intervals"
+      },
+      "hinweis": {
+        "de": "6–8 × 20 Sek zügig hoch, locker zurückgehen.",
+        "en": "6–8 × 20 sec brisk uphill, walk back down easy."
+      },
+      "einheit": "min",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "C3": {
+      "uebung_id": "C3",
+      "anzeige": {
+        "de": "Seilspringen (locker)",
+        "en": "Jump Rope (easy)"
+      },
+      "hinweis": {
+        "de": "Kleine Sprünge, aus dem Fußgelenk arbeiten.",
+        "en": "Small jumps, work from the ankles."
+      },
+      "einheit": "min",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "springseil",
+          "anzeige": {
+            "de": "Springseil",
+            "en": "Jump rope"
+          }
+        }
+      ]
+    },
+    "BW01": {
+      "uebung_id": "BW01",
+      "anzeige": {
+        "de": "Schräge Liegestütze (Hände erhöht)",
+        "en": "Incline Push-Ups (hands elevated)"
+      },
+      "hinweis": {
+        "de": "Hände auf Tisch, Bett oder Sofakante, Körper gerade wie ein Brett.",
+        "en": "Hands on a table, bed or sofa edge, body straight as a plank."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW02": {
+      "uebung_id": "BW02",
+      "anzeige": {
+        "de": "Liegestütze",
+        "en": "Push-Ups"
+      },
+      "hinweis": {
+        "de": "Hände etwas breiter als die Schultern, Brust bis kurz über den Boden.",
+        "en": "Hands slightly wider than the shoulders, chest to just above the floor."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW03": {
+      "uebung_id": "BW03",
+      "anzeige": {
+        "de": "Defizit-Liegestütze",
+        "en": "Deficit Push-Ups"
+      },
+      "hinweis": {
+        "de": "Hände auf zwei Bücherstapeln, Brust tiefer als die Hände.",
+        "en": "Hands on two stacks of books, chest lower than the hands."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW04": {
+      "uebung_id": "BW04",
+      "anzeige": {
+        "de": "Liegestütze mit erhöhten Füßen",
+        "en": "Feet-Elevated Push-Ups"
+      },
+      "hinweis": {
+        "de": "Füße auf Stuhl oder Bett – mehr Last auf obere Brust und Schultern.",
+        "en": "Feet on a chair or bed – more load on upper chest and shoulders."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW05": {
+      "uebung_id": "BW05",
+      "anzeige": {
+        "de": "Archer-Liegestütze",
+        "en": "Archer Push-Ups"
+      },
+      "hinweis": {
+        "de": "Ein Arm arbeitet, der andere bleibt zur Seite gestreckt.",
+        "en": "One arm works, the other stays extended to the side."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": []
+    },
+    "BW06": {
+      "uebung_id": "BW06",
+      "anzeige": {
+        "de": "Pseudo-Planche-Liegestütze",
+        "en": "Pseudo Planche Push-Ups"
+      },
+      "hinweis": {
+        "de": "Hände auf Hüfthöhe, Schultern weit vor den Händen.",
+        "en": "Hands at hip height, shoulders far in front of the hands."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW07": {
+      "uebung_id": "BW07",
+      "anzeige": {
+        "de": "Defizit-Liegestütze mit erhöhten Füßen",
+        "en": "Feet-Elevated Deficit Push-Ups"
+      },
+      "hinweis": {
+        "de": "Füße erhöht, Hände auf Büchern – maximale Dehnung.",
+        "en": "Feet elevated, hands on books – maximum stretch."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW09": {
+      "uebung_id": "BW09",
+      "anzeige": {
+        "de": "Breite Liegestütze (3 Sek ablassen)",
+        "en": "Wide Push-Ups (3 sec lowering)"
+      },
+      "hinweis": {
+        "de": "Hände breit, langsam runter, Dehnung in der Brust spüren.",
+        "en": "Hands wide, lower slowly, feel the stretch in the chest."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW10": {
+      "uebung_id": "BW10",
+      "anzeige": {
+        "de": "Pike-Liegestütze",
+        "en": "Pike Push-Ups"
+      },
+      "hinweis": {
+        "de": "Po hoch (umgedrehtes V), Kopf vor den Händen Richtung Boden senken.",
+        "en": "Hips high (inverted V), lower the head towards the floor in front of the hands."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW11": {
+      "uebung_id": "BW11",
+      "anzeige": {
+        "de": "Pike-Liegestütze mit erhöhten Füßen",
+        "en": "Feet-Elevated Pike Push-Ups"
+      },
+      "hinweis": {
+        "de": "Füße auf Stuhl, Hüfte über den Schultern.",
+        "en": "Feet on a chair, hips above the shoulders."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW12": {
+      "uebung_id": "BW12",
+      "anzeige": {
+        "de": "Handstand-Negativ an der Wand",
+        "en": "Wall Handstand Negatives"
+      },
+      "hinweis": {
+        "de": "Freier Platz, Kissen unter dem Kopf, 5 Sek langsam absenken.",
+        "en": "Clear space, cushion under the head, lower slowly over 5 sec."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [],
+      "wdh_fix": "3-6 (je 5 Sek ablassen)"
+    },
+    "BW13": {
+      "uebung_id": "BW13",
+      "anzeige": {
+        "de": "Handstand-Liegestütze an der Wand (Teilbewegung)",
+        "en": "Wall Handstand Push-Ups (partial)"
+      },
+      "hinweis": {
+        "de": "Nur so tief, wie du kontrolliert wieder hochkommst.",
+        "en": "Only as deep as you can control on the way back up."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW14": {
+      "uebung_id": "BW14",
+      "anzeige": {
+        "de": "Handtuch-Flys (kniend)",
+        "en": "Kneeling Towel Flyes"
+      },
+      "hinweis": {
+        "de": "Hände auf Handtüchern, Arme langsam auseinander gleiten lassen.",
+        "en": "Hands on towels, slide the arms apart slowly."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "handtuch",
+          "anzeige": {
+            "de": "Handtuch",
+            "en": "Towel"
+          }
+        },
+        {
+          "tag": "glatter_boden",
+          "anzeige": {
+            "de": "Glatter Boden (Laminat/Fliesen)",
+            "en": "Smooth floor (laminate/tile)"
+          }
+        }
+      ]
+    },
+    "BW15": {
+      "uebung_id": "BW15",
+      "anzeige": {
+        "de": "Handtuch-Flys (gestreckt)",
+        "en": "Extended Towel Flyes"
+      },
+      "hinweis": {
+        "de": "Wie kniend, aber in Liegestützposition – nur so weit wie kontrolliert.",
+        "en": "Like the kneeling version but in a push-up position – only as far as you control."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "handtuch",
+          "anzeige": {
+            "de": "Handtuch",
+            "en": "Towel"
+          }
+        },
+        {
+          "tag": "glatter_boden",
+          "anzeige": {
+            "de": "Glatter Boden (Laminat/Fliesen)",
+            "en": "Smooth floor (laminate/tile)"
+          }
+        }
+      ]
+    },
+    "BW16": {
+      "uebung_id": "BW16",
+      "anzeige": {
+        "de": "Seitheben mit Rucksack oder Wasserflaschen",
+        "en": "Lateral Raise with Backpack or Water Bottles"
+      },
+      "hinweis": {
+        "de": "Gefüllte Flaschen oder Taschen, langsam bis Schulterhöhe.",
+        "en": "Filled bottles or bags, raise slowly to shoulder height."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "rucksack",
+          "anzeige": {
+            "de": "Rucksack / Wasserflaschen zum Beschweren",
+            "en": "Backpack / water bottles for added load"
+          }
+        }
+      ]
+    },
+    "BW17": {
+      "uebung_id": "BW17",
+      "anzeige": {
+        "de": "Seitheben-Isometrie am Türrahmen",
+        "en": "Isometric Lateral Raise in a Doorframe"
+      },
+      "hinweis": {
+        "de": "Handrücken kräftig gegen den Rahmen nach außen drücken.",
+        "en": "Press the back of the hand hard outward against the frame."
+      },
+      "einheit": "sek",
+      "pro_seite": true,
+      "benoetigt": []
+    },
+    "BW18": {
+      "uebung_id": "BW18",
+      "anzeige": {
+        "de": "Diamant-Liegestütze (Hände erhöht)",
+        "en": "Diamond Push-Ups (hands elevated)"
+      },
+      "hinweis": {
+        "de": "Hände eng (Raute), auf Tisch oder Bett.",
+        "en": "Hands close (diamond shape), on a table or bed."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW19": {
+      "uebung_id": "BW19",
+      "anzeige": {
+        "de": "Diamant-Liegestütze",
+        "en": "Diamond Push-Ups"
+      },
+      "hinweis": {
+        "de": "Hände eng unter der Brust, Ellbogen nah am Körper.",
+        "en": "Hands close under the chest, elbows near the body."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW21": {
+      "uebung_id": "BW21",
+      "anzeige": {
+        "de": "Diamant-Liegestütze mit erhöhten Füßen",
+        "en": "Feet-Elevated Diamond Push-Ups"
+      },
+      "hinweis": {
+        "de": "Füße auf Stuhl, Hände eng.",
+        "en": "Feet on a chair, hands close together."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW22": {
+      "uebung_id": "BW22",
+      "anzeige": {
+        "de": "Stuhl-Dips (Füße am Boden)",
+        "en": "Chair Dips (feet on the floor)"
+      },
+      "hinweis": {
+        "de": "Zwei wirklich stabile Stühle, Füße helfen mit, Schultern unten halten.",
+        "en": "Two genuinely stable chairs, feet assist, keep the shoulders down."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "stuehle",
+          "anzeige": {
+            "de": "Zwei stabile Stühle",
+            "en": "Two stable chairs"
+          }
+        }
+      ]
+    },
+    "BW23": {
+      "uebung_id": "BW23",
+      "anzeige": {
+        "de": "Stuhl-Dips (Beine frei)",
+        "en": "Chair Dips (legs free)"
+      },
+      "hinweis": {
+        "de": "Nur mit rutschfesten, stabilen Stühlen – vorher Stabilität testen.",
+        "en": "Only with non-slip, stable chairs – test the setup first."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "stuehle",
+          "anzeige": {
+            "de": "Zwei stabile Stühle",
+            "en": "Two stable chairs"
+          }
+        }
+      ]
+    },
+    "BW30": {
+      "uebung_id": "BW30",
+      "anzeige": {
+        "de": "Negativ-Klimmzüge",
+        "en": "Negative Pull-Ups"
+      },
+      "hinweis": {
+        "de": "Mit Sprung oder Stuhl nach oben, dann 5 Sek langsam ablassen.",
+        "en": "Jump or step up, then lower slowly over 5 sec."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "klimmzugstange",
+          "anzeige": {
+            "de": "Klimmzugstange / Türreck",
+            "en": "Pull-up bar / doorway bar"
+          }
+        }
+      ],
+      "wdh_fix": "3-6 (je 5 Sek ablassen)"
+    },
+    "BW31": {
+      "uebung_id": "BW31",
+      "anzeige": {
+        "de": "Klimmzüge",
+        "en": "Pull-Ups"
+      },
+      "hinweis": {
+        "de": "Unten ganz aushängen, Brust zur Stange, ohne Schwung.",
+        "en": "Full dead hang at the bottom, chest to the bar, no swinging."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "klimmzugstange",
+          "anzeige": {
+            "de": "Klimmzugstange / Türreck",
+            "en": "Pull-up bar / doorway bar"
+          }
+        }
+      ]
+    },
+    "BW32": {
+      "uebung_id": "BW32",
+      "anzeige": {
+        "de": "Klimmzüge mit Zusatzgewicht",
+        "en": "Weighted Pull-Ups"
+      },
+      "hinweis": {
+        "de": "Rucksack mit Büchern – erst ab 12 sauberen Klimmzügen.",
+        "en": "Backpack filled with books – only from 12 clean pull-ups."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "klimmzugstange",
+          "anzeige": {
+            "de": "Klimmzugstange / Türreck",
+            "en": "Pull-up bar / doorway bar"
+          }
+        },
+        {
+          "tag": "rucksack",
+          "anzeige": {
+            "de": "Rucksack / Wasserflaschen zum Beschweren",
+            "en": "Backpack / water bottles for added load"
+          }
+        }
+      ]
+    },
+    "BW33": {
+      "uebung_id": "BW33",
+      "anzeige": {
+        "de": "Handtuch-Türrudern",
+        "en": "Towel Door Rows"
+      },
+      "hinweis": {
+        "de": "Tür fest geschlossen, du stehst auf der Seite, zu der die Tür von dir weg aufgeht. Vorher Stabilität testen.",
+        "en": "Door fully closed, stand on the side the door opens away from you. Test stability first."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "tuer",
+          "anzeige": {
+            "de": "Stabile Tür",
+            "en": "Sturdy door"
+          }
+        },
+        {
+          "tag": "handtuch",
+          "anzeige": {
+            "de": "Handtuch",
+            "en": "Towel"
+          }
+        }
+      ]
+    },
+    "BW46": {
+      "uebung_id": "BW46",
+      "anzeige": {
+        "de": "Handtuch-Türrudern (einarmig)",
+        "en": "One-Arm Towel Door Rows"
+      },
+      "hinweis": {
+        "de": "Wie beidarmig, aber ein Arm – mehr Last pro Seite.",
+        "en": "Same as the two-arm version, one arm – more load per side."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": [
+        {
+          "tag": "tuer",
+          "anzeige": {
+            "de": "Stabile Tür",
+            "en": "Sturdy door"
+          }
+        },
+        {
+          "tag": "handtuch",
+          "anzeige": {
+            "de": "Handtuch",
+            "en": "Towel"
+          }
+        }
+      ]
+    },
+    "BW34": {
+      "uebung_id": "BW34",
+      "anzeige": {
+        "de": "Tisch-Rudern (Knie gebeugt)",
+        "en": "Table Rows (knees bent)"
+      },
+      "hinweis": {
+        "de": "Unter einen sehr stabilen Tisch legen, Kante greifen, Brust zur Kante ziehen.",
+        "en": "Lie under a very stable table, grip the edge, pull the chest to the edge."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "stabiler_tisch",
+          "anzeige": {
+            "de": "Sehr stabiler Tisch (für Tisch-Rudern)",
+            "en": "Very stable table (for table rows)"
+          }
+        }
+      ]
+    },
+    "BW35": {
+      "uebung_id": "BW35",
+      "anzeige": {
+        "de": "Tisch-Rudern (Beine gestreckt)",
+        "en": "Table Rows (legs straight)"
+      },
+      "hinweis": {
+        "de": "Körper bleibt eine gerade Linie, Fersen am Boden.",
+        "en": "Body stays in one line, heels on the floor."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "stabiler_tisch",
+          "anzeige": {
+            "de": "Sehr stabiler Tisch (für Tisch-Rudern)",
+            "en": "Very stable table (for table rows)"
+          }
+        }
+      ]
+    },
+    "BW36": {
+      "uebung_id": "BW36",
+      "anzeige": {
+        "de": "Tisch-Rudern (Füße erhöht)",
+        "en": "Table Rows (feet elevated)"
+      },
+      "hinweis": {
+        "de": "Füße auf Stuhl – deutlich mehr Last.",
+        "en": "Feet on a chair – clearly more load."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "stabiler_tisch",
+          "anzeige": {
+            "de": "Sehr stabiler Tisch (für Tisch-Rudern)",
+            "en": "Very stable table (for table rows)"
+          }
+        }
+      ]
+    },
+    "BW37": {
+      "uebung_id": "BW37",
+      "anzeige": {
+        "de": "Archer-Tisch-Rudern",
+        "en": "Archer Table Rows"
+      },
+      "hinweis": {
+        "de": "Ein Arm zieht, der andere bleibt gestreckt.",
+        "en": "One arm pulls, the other stays extended."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": [
+        {
+          "tag": "stabiler_tisch",
+          "anzeige": {
+            "de": "Sehr stabiler Tisch (für Tisch-Rudern)",
+            "en": "Very stable table (for table rows)"
+          }
+        }
+      ]
+    },
+    "BW38": {
+      "uebung_id": "BW38",
+      "anzeige": {
+        "de": "Tisch-Rudern (breiter Obergriff)",
+        "en": "Wide Overhand Table Rows"
+      },
+      "hinweis": {
+        "de": "Hände weit, Ellbogen seitlich – Ersatz, wenn keine Klimmzugstange da ist.",
+        "en": "Hands wide, elbows out – the substitute when there is no pull-up bar."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "stabiler_tisch",
+          "anzeige": {
+            "de": "Sehr stabiler Tisch (für Tisch-Rudern)",
+            "en": "Very stable table (for table rows)"
+          }
+        }
+      ]
+    },
+    "BW39": {
+      "uebung_id": "BW39",
+      "anzeige": {
+        "de": "Superman-Rudern (Bauchlage)",
+        "en": "Prone Superman Rows"
+      },
+      "hinweis": {
+        "de": "Brust leicht anheben, Ellbogen kraftvoll nach hinten, 2 Sek halten. Notlösung.",
+        "en": "Lift the chest slightly, drive the elbows back, hold 2 sec. Last-resort option."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW40": {
+      "uebung_id": "BW40",
+      "anzeige": {
+        "de": "Y-T-W-Heben (Bauchlage)",
+        "en": "Prone Y-T-W Raises"
+      },
+      "hinweis": {
+        "de": "Arme als Y, T und W anheben, je 2 Sek halten = 1 Wiederholung.",
+        "en": "Lift the arms as a Y, T and W, holding 2 sec each = one repetition."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW41": {
+      "uebung_id": "BW41",
+      "anzeige": {
+        "de": "Reverse Flys mit Rucksack/Flaschen",
+        "en": "Reverse Flyes with Backpack / Bottles"
+      },
+      "hinweis": {
+        "de": "Vorgebeugt, Arme seitlich bis Schulterhöhe.",
+        "en": "Bent over, arms out to shoulder height."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "rucksack",
+          "anzeige": {
+            "de": "Rucksack / Wasserflaschen zum Beschweren",
+            "en": "Backpack / water bottles for added load"
+          }
+        }
+      ]
+    },
+    "BW42": {
+      "uebung_id": "BW42",
+      "anzeige": {
+        "de": "Untergriff-Tisch-Rudern",
+        "en": "Underhand Table Rows"
+      },
+      "hinweis": {
+        "de": "Handflächen zu dir – mehr Bizeps.",
+        "en": "Palms towards you – more biceps."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "stabiler_tisch",
+          "anzeige": {
+            "de": "Sehr stabiler Tisch (für Tisch-Rudern)",
+            "en": "Very stable table (for table rows)"
+          }
+        }
+      ]
+    },
+    "BW43": {
+      "uebung_id": "BW43",
+      "anzeige": {
+        "de": "Rucksack-Curls",
+        "en": "Backpack Curls"
+      },
+      "hinweis": {
+        "de": "Rucksack am Griff, mit Büchern schrittweise schwerer machen.",
+        "en": "Hold the backpack by the handle, add books over time."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "rucksack",
+          "anzeige": {
+            "de": "Rucksack / Wasserflaschen zum Beschweren",
+            "en": "Backpack / water bottles for added load"
+          }
+        }
+      ]
+    },
+    "BW44": {
+      "uebung_id": "BW44",
+      "anzeige": {
+        "de": "Rucksack-Hammer-Curls",
+        "en": "Backpack Hammer Curls"
+      },
+      "hinweis": {
+        "de": "Neutraler Griff, langsam ablassen.",
+        "en": "Neutral grip, lower slowly."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "rucksack",
+          "anzeige": {
+            "de": "Rucksack / Wasserflaschen zum Beschweren",
+            "en": "Backpack / water bottles for added load"
+          }
+        }
+      ]
+    },
+    "BW45": {
+      "uebung_id": "BW45",
+      "anzeige": {
+        "de": "Handtuch-Curls (Eigenwiderstand)",
+        "en": "Towel Curls (self-resistance)"
+      },
+      "hinweis": {
+        "de": "Fuß in ein Handtuch, mit den Armen gegen den Widerstand des Beins curlen.",
+        "en": "Foot in a towel, curl against the resistance of your own leg."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "handtuch",
+          "anzeige": {
+            "de": "Handtuch",
+            "en": "Towel"
+          }
+        }
+      ]
+    },
+    "BW50": {
+      "uebung_id": "BW50",
+      "anzeige": {
+        "de": "Kniebeuge (Körpergewicht)",
+        "en": "Bodyweight Squat"
+      },
+      "hinweis": {
+        "de": "Füße schulterbreit, tief und aufrecht, Knie Richtung Zehen.",
+        "en": "Feet shoulder-width, deep and upright, knees over the toes."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW51": {
+      "uebung_id": "BW51",
+      "anzeige": {
+        "de": "Tempo-Kniebeuge (3-1-1)",
+        "en": "Tempo Squat (3-1-1)"
+      },
+      "hinweis": {
+        "de": "3 Sek runter, 1 Sek unten halten, zügig hoch.",
+        "en": "3 sec down, 1 sec hold at the bottom, drive up."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW52": {
+      "uebung_id": "BW52",
+      "anzeige": {
+        "de": "Kniebeuge mit 1,5 Wiederholungen",
+        "en": "1.5-Rep Squat"
+      },
+      "hinweis": {
+        "de": "Ganz runter, halb hoch, wieder ganz runter, ganz hoch = 1 Wdh.",
+        "en": "All the way down, halfway up, down again, all the way up = 1 rep."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW53": {
+      "uebung_id": "BW53",
+      "anzeige": {
+        "de": "Assistierte Pistol Squats",
+        "en": "Assisted Pistol Squats"
+      },
+      "hinweis": {
+        "de": "Einbeinig, Hände am Türrahmen helfen mit.",
+        "en": "Single leg, hands on a doorframe for support."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": []
+    },
+    "BW54": {
+      "uebung_id": "BW54",
+      "anzeige": {
+        "de": "Box Pistol Squat",
+        "en": "Box Pistol Squat"
+      },
+      "hinweis": {
+        "de": "Einbeinig auf Stuhl oder Bett absetzen und wieder hochdrücken.",
+        "en": "Single leg down to a chair or bed, then press back up."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": []
+    },
+    "BW55": {
+      "uebung_id": "BW55",
+      "anzeige": {
+        "de": "Pistol Squat",
+        "en": "Pistol Squat"
+      },
+      "hinweis": {
+        "de": "Einbeinig ganz tief, freies Bein nach vorn gestreckt.",
+        "en": "Single leg all the way down, free leg extended forward."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": []
+    },
+    "BW56": {
+      "uebung_id": "BW56",
+      "anzeige": {
+        "de": "Split Squat",
+        "en": "Split Squat"
+      },
+      "hinweis": {
+        "de": "Schrittstellung, hinteres Knie Richtung Boden, vorderes Bein arbeitet.",
+        "en": "Staggered stance, rear knee towards the floor, front leg works."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": []
+    },
+    "BW57": {
+      "uebung_id": "BW57",
+      "anzeige": {
+        "de": "Bulgarian Split Squat (Stuhl)",
+        "en": "Bulgarian Split Squat (chair)"
+      },
+      "hinweis": {
+        "de": "Hinterer Fuß auf Stuhl oder Sofa, tief runter.",
+        "en": "Rear foot on a chair or sofa, go deep."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": []
+    },
+    "BW58": {
+      "uebung_id": "BW58",
+      "anzeige": {
+        "de": "Bulgarian Split Squat mit Rucksack",
+        "en": "Bulgarian Split Squat with Backpack"
+      },
+      "hinweis": {
+        "de": "Rucksack mit Büchern beschweren.",
+        "en": "Load the backpack with books."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": [
+        {
+          "tag": "rucksack",
+          "anzeige": {
+            "de": "Rucksack / Wasserflaschen zum Beschweren",
+            "en": "Backpack / water bottles for added load"
+          }
+        }
+      ]
+    },
+    "BW59": {
+      "uebung_id": "BW59",
+      "anzeige": {
+        "de": "Bulgarian Split Squat mit Rucksack + Pause",
+        "en": "Bulgarian Split Squat with Backpack + Pause"
+      },
+      "hinweis": {
+        "de": "2 Sek unten halten.",
+        "en": "Hold 2 sec at the bottom."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": [
+        {
+          "tag": "rucksack",
+          "anzeige": {
+            "de": "Rucksack / Wasserflaschen zum Beschweren",
+            "en": "Backpack / water bottles for added load"
+          }
+        }
+      ]
+    },
+    "BW60": {
+      "uebung_id": "BW60",
+      "anzeige": {
+        "de": "Ausfallschritte rückwärts",
+        "en": "Reverse Lunges"
+      },
+      "hinweis": {
+        "de": "Großer Schritt zurück, vorderes Knie stabil.",
+        "en": "Big step back, front knee stable."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": []
+    },
+    "BW61": {
+      "uebung_id": "BW61",
+      "anzeige": {
+        "de": "Step-ups (Stuhl oder hohe Stufe)",
+        "en": "Step-Ups (chair or high step)"
+      },
+      "hinweis": {
+        "de": "Ganzer Fuß oben, vorderes Bein drückt, nicht abspringen.",
+        "en": "Whole foot on top, the front leg drives, no pushing off."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": []
+    },
+    "BW62": {
+      "uebung_id": "BW62",
+      "anzeige": {
+        "de": "Defizit-Ausfallschritte rückwärts",
+        "en": "Deficit Reverse Lunges"
+      },
+      "hinweis": {
+        "de": "Vorderer Fuß auf Buch oder Stufe – größerer Bewegungsweg.",
+        "en": "Front foot on a book or step – larger range of motion."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": []
+    },
+    "BW63": {
+      "uebung_id": "BW63",
+      "anzeige": {
+        "de": "Wandsitzen",
+        "en": "Wall Sit"
+      },
+      "hinweis": {
+        "de": "Oberschenkel parallel zum Boden, Rücken flach an der Wand.",
+        "en": "Thighs parallel to the floor, back flat against the wall."
+      },
+      "einheit": "sek",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW64": {
+      "uebung_id": "BW64",
+      "anzeige": {
+        "de": "Sissy Squat (am Türrahmen)",
+        "en": "Sissy Squat (holding a doorframe)"
+      },
+      "hinweis": {
+        "de": "Festhalten, auf die Zehen, Knie nach vorn, Oberkörper zurück – nur schmerzfrei.",
+        "en": "Hold on, rise onto the toes, knees forward, torso back – only if pain-free."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW65": {
+      "uebung_id": "BW65",
+      "anzeige": {
+        "de": "Reverse Nordic (Teilbewegung)",
+        "en": "Reverse Nordic (partial)"
+      },
+      "hinweis": {
+        "de": "Kniend auf Kissen, Oberkörper gerade nach hinten lehnen.",
+        "en": "Kneeling on a cushion, lean the torso back while staying straight."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [],
+      "wdh_fix": "6-10"
+    },
+    "BW66": {
+      "uebung_id": "BW66",
+      "anzeige": {
+        "de": "Gleitende Beinbeuger (beidbeinig)",
+        "en": "Sliding Leg Curls (both legs)"
+      },
+      "hinweis": {
+        "de": "Rückenlage, Fersen auf Handtuch, Hüfte oben halten, Fersen zum Po ziehen.",
+        "en": "On your back, heels on a towel, hips up, pull the heels to the glutes."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "handtuch",
+          "anzeige": {
+            "de": "Handtuch",
+            "en": "Towel"
+          }
+        },
+        {
+          "tag": "glatter_boden",
+          "anzeige": {
+            "de": "Glatter Boden (Laminat/Fliesen)",
+            "en": "Smooth floor (laminate/tile)"
+          }
+        }
+      ]
+    },
+    "BW67": {
+      "uebung_id": "BW67",
+      "anzeige": {
+        "de": "Gleitende Beinbeuger (einbeinig)",
+        "en": "Sliding Leg Curls (single leg)"
+      },
+      "hinweis": {
+        "de": "Ein Bein angehoben, Hüfte bleibt oben.",
+        "en": "One leg lifted, hips stay up."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": [
+        {
+          "tag": "handtuch",
+          "anzeige": {
+            "de": "Handtuch",
+            "en": "Towel"
+          }
+        },
+        {
+          "tag": "glatter_boden",
+          "anzeige": {
+            "de": "Glatter Boden (Laminat/Fliesen)",
+            "en": "Smooth floor (laminate/tile)"
+          }
+        }
+      ]
+    },
+    "BW68": {
+      "uebung_id": "BW68",
+      "anzeige": {
+        "de": "Nordic Curl (negativ)",
+        "en": "Nordic Curl (negative)"
+      },
+      "hinweis": {
+        "de": "Füße unter Sofa fixiert, so langsam wie möglich nach vorn absenken, Hände fangen ab.",
+        "en": "Feet anchored under the sofa, lower forward as slowly as possible, hands catch you."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "sofa",
+          "anzeige": {
+            "de": "Sofa oder Bett (Füße fixieren)",
+            "en": "Sofa or bed (to anchor the feet)"
+          }
+        }
+      ],
+      "wdh_fix": "3-6 (so langsam wie möglich)"
+    },
+    "BW79": {
+      "uebung_id": "BW79",
+      "anzeige": {
+        "de": "Glute Bridge mit Fersen weit vorn",
+        "en": "Glute Bridge with Heels Far Out"
+      },
+      "hinweis": {
+        "de": "Fersen weit vom Po weg – die Beinbeuger arbeiten mehr.",
+        "en": "Heels far from the glutes – the hamstrings work more."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW69": {
+      "uebung_id": "BW69",
+      "anzeige": {
+        "de": "Einbeiniges Rumänisches Kreuzheben",
+        "en": "Single-Leg Romanian Deadlift"
+      },
+      "hinweis": {
+        "de": "Hüfte nach hinten, Oberkörper und freies Bein bilden eine Linie.",
+        "en": "Hips back, torso and free leg form one line."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": []
+    },
+    "BW70": {
+      "uebung_id": "BW70",
+      "anzeige": {
+        "de": "Einbeiniges RDL mit Rucksack",
+        "en": "Single-Leg RDL with Backpack"
+      },
+      "hinweis": {
+        "de": "Rucksack vor dem Körper halten.",
+        "en": "Hold the backpack in front of the body."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": [
+        {
+          "tag": "rucksack",
+          "anzeige": {
+            "de": "Rucksack / Wasserflaschen zum Beschweren",
+            "en": "Backpack / water bottles for added load"
+          }
+        }
+      ]
+    },
+    "BW71": {
+      "uebung_id": "BW71",
+      "anzeige": {
+        "de": "Einbeiniges RDL mit Rucksack (3 Sek ablassen)",
+        "en": "Single-Leg RDL with Backpack (3 sec lowering)"
+      },
+      "hinweis": {
+        "de": "Sehr langsam ablassen, kurz unten halten.",
+        "en": "Lower very slowly, brief hold at the bottom."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": [
+        {
+          "tag": "rucksack",
+          "anzeige": {
+            "de": "Rucksack / Wasserflaschen zum Beschweren",
+            "en": "Backpack / water bottles for added load"
+          }
+        }
+      ]
+    },
+    "BW72": {
+      "uebung_id": "BW72",
+      "anzeige": {
+        "de": "Glute Bridge",
+        "en": "Glute Bridge"
+      },
+      "hinweis": {
+        "de": "Füße nah am Po, Hüfte hoch, oben Po fest anspannen.",
+        "en": "Feet close to the glutes, hips up, squeeze at the top."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW73": {
+      "uebung_id": "BW73",
+      "anzeige": {
+        "de": "Hip Thrust (Schultern auf dem Sofa)",
+        "en": "Hip Thrust (shoulders on the sofa)"
+      },
+      "hinweis": {
+        "de": "Schulterblätter auf der Kante, Kinn zur Brust, oben Po fest.",
+        "en": "Shoulder blades on the edge, chin to the chest, squeeze at the top."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW74": {
+      "uebung_id": "BW74",
+      "anzeige": {
+        "de": "Einbeiniger Hip Thrust",
+        "en": "Single-Leg Hip Thrust"
+      },
+      "hinweis": {
+        "de": "Ein Bein angehoben, Hüfte gerade halten.",
+        "en": "One leg lifted, keep the hips level."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": []
+    },
+    "BW75": {
+      "uebung_id": "BW75",
+      "anzeige": {
+        "de": "Einbeiniger Hip Thrust mit Pause",
+        "en": "Single-Leg Hip Thrust with Pause"
+      },
+      "hinweis": {
+        "de": "2 Sek oben halten.",
+        "en": "Hold 2 sec at the top."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": []
+    },
+    "BW76": {
+      "uebung_id": "BW76",
+      "anzeige": {
+        "de": "Wadenheben beidbeinig (Stufe)",
+        "en": "Two-Leg Calf Raise (step)"
+      },
+      "hinweis": {
+        "de": "Fersen unter Stufenhöhe senken, oben ganz hoch.",
+        "en": "Drop the heels below step level, all the way up at the top."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "stufe",
+          "anzeige": {
+            "de": "Treppenstufe",
+            "en": "Stair step"
+          }
+        }
+      ]
+    },
+    "BW77": {
+      "uebung_id": "BW77",
+      "anzeige": {
+        "de": "Wadenheben einbeinig (Stufe)",
+        "en": "Single-Leg Calf Raise (step)"
+      },
+      "hinweis": {
+        "de": "Freie Hand hält sich fest, volle Dehnung unten.",
+        "en": "Free hand holding on, full stretch at the bottom."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": [
+        {
+          "tag": "stufe",
+          "anzeige": {
+            "de": "Treppenstufe",
+            "en": "Stair step"
+          }
+        }
+      ]
+    },
+    "BW78": {
+      "uebung_id": "BW78",
+      "anzeige": {
+        "de": "Wadenheben einbeinig mit Rucksack",
+        "en": "Single-Leg Calf Raise with Backpack"
+      },
+      "hinweis": {
+        "de": "Rucksack aufsetzen, langsam arbeiten.",
+        "en": "Put the backpack on, work slowly."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": [
+        {
+          "tag": "stufe",
+          "anzeige": {
+            "de": "Treppenstufe",
+            "en": "Stair step"
+          }
+        },
+        {
+          "tag": "rucksack",
+          "anzeige": {
+            "de": "Rucksack / Wasserflaschen zum Beschweren",
+            "en": "Backpack / water bottles for added load"
+          }
+        }
+      ]
+    },
+    "BW80": {
+      "uebung_id": "BW80",
+      "anzeige": {
+        "de": "Long-Lever-Plank",
+        "en": "Long-Lever Plank"
+      },
+      "hinweis": {
+        "de": "Ellbogen weiter vorn als die Schultern – deutlich härter.",
+        "en": "Elbows further forward than the shoulders – much harder."
+      },
+      "einheit": "sek",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW81": {
+      "uebung_id": "BW81",
+      "anzeige": {
+        "de": "Handtuch-Rollouts (kniend)",
+        "en": "Kneeling Towel Rollouts"
+      },
+      "hinweis": {
+        "de": "Hände auf Handtuch nach vorn gleiten lassen, Rücken bleibt gerade.",
+        "en": "Slide the hands forward on a towel, keep the back flat."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": [
+        {
+          "tag": "handtuch",
+          "anzeige": {
+            "de": "Handtuch",
+            "en": "Towel"
+          }
+        },
+        {
+          "tag": "glatter_boden",
+          "anzeige": {
+            "de": "Glatter Boden (Laminat/Fliesen)",
+            "en": "Smooth floor (laminate/tile)"
+          }
+        }
+      ]
+    },
+    "BW82": {
+      "uebung_id": "BW82",
+      "anzeige": {
+        "de": "Crunch",
+        "en": "Crunch"
+      },
+      "hinweis": {
+        "de": "Unterer Rücken bleibt am Boden, Oberkörper einrollen, nicht am Nacken ziehen.",
+        "en": "Lower back stays on the floor, curl the torso, do not pull on the neck."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW83": {
+      "uebung_id": "BW83",
+      "anzeige": {
+        "de": "Reverse Crunch",
+        "en": "Reverse Crunch"
+      },
+      "hinweis": {
+        "de": "Knie Richtung Brust, Becken einrollen, langsam ablassen.",
+        "en": "Knees towards the chest, curl the pelvis, lower slowly."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW84": {
+      "uebung_id": "BW84",
+      "anzeige": {
+        "de": "Hollow Hold",
+        "en": "Hollow Hold"
+      },
+      "hinweis": {
+        "de": "Rücken flach am Boden, Arme und Beine knapp über dem Boden.",
+        "en": "Lower back flat on the floor, arms and legs just above the ground."
+      },
+      "einheit": "sek",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW85": {
+      "uebung_id": "BW85",
+      "anzeige": {
+        "de": "Liegendes Beinheben",
+        "en": "Lying Leg Raise"
+      },
+      "hinweis": {
+        "de": "Beine gestreckt heben, unterer Rücken bleibt am Boden.",
+        "en": "Lift straight legs, lower back stays on the floor."
+      },
+      "einheit": "wdh",
+      "pro_seite": false,
+      "benoetigt": []
+    },
+    "BW86": {
+      "uebung_id": "BW86",
+      "anzeige": {
+        "de": "Seitstütz",
+        "en": "Side Plank"
+      },
+      "hinweis": {
+        "de": "Körper bildet eine Linie, Hüfte oben halten.",
+        "en": "Body in one line, keep the hips up."
+      },
+      "einheit": "sek",
+      "pro_seite": true,
+      "benoetigt": []
+    },
+    "BW87": {
+      "uebung_id": "BW87",
+      "anzeige": {
+        "de": "Seitstütz mit Hüftheben",
+        "en": "Side Plank with Hip Raise"
+      },
+      "hinweis": {
+        "de": "Hüfte langsam absenken und wieder hochdrücken.",
+        "en": "Lower the hips slowly, then press back up."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": []
+    },
+    "BW88": {
+      "uebung_id": "BW88",
+      "anzeige": {
+        "de": "Seitstütz mit Rotation",
+        "en": "Side Plank with Rotation"
+      },
+      "hinweis": {
+        "de": "Obere Hand unter dem Körper durchfädeln, wieder öffnen.",
+        "en": "Thread the top hand under the body, then open up again."
+      },
+      "einheit": "wdh",
+      "pro_seite": true,
+      "benoetigt": []
+    }
+  }
+}

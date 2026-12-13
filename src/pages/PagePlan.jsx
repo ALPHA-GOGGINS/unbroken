@@ -1,6 +1,7 @@
 import WaitlistForm from "../WaitlistForm";
 import TrainingsplanView from "../TrainingsplanView";
 import AdminContent from "../AdminContent";
+import PhonePreview from "../PhonePreview";
 
 function CountdownBox({ value, label }) {
   return (
@@ -19,6 +20,7 @@ function ComingSoonPage({ lang }) {
     : [["--","DAYS"],["--","HOURS"],["--","MINUTES"]];
 
   return (
+    <>
     <div className="soon">
       <div>
         <h1 className="t-display soon-title">
@@ -47,6 +49,22 @@ function ComingSoonPage({ lang }) {
         <WaitlistForm lang={lang} compact />
       </div>
     </div>
+
+    <section className="pp-section-wrap" aria-labelledby="soon-pp-heading">
+      <div className="pp-copy">
+        <div className="t-label">{de ? "VORSCHAU" : "PREVIEW"}</div>
+        <h2 id="soon-pp-heading" className="pp-h2">
+          {de ? "So sieht Mein Bereich aus." : "This is what My Area looks like."}
+        </h2>
+        <p className="hero-body">
+          {de
+            ? "Dein Plan für heute, deine Woche und dein Fortschritt. Die Übungen und die Tagesaufgabe stammen aus einem echten Plan (Gym, Anfänger, 4 Tage). Tipp dich durch."
+            : "Today's plan, your week and your progress. The exercises and the daily task come from a real plan (gym, beginner, 4 days). Tap through it."}
+        </p>
+      </div>
+      <PhonePreview lang={lang} />
+    </section>
+    </>
   );
 }
 
@@ -77,7 +95,7 @@ function AdminModule({ lang, profile }) {
       <div className="admin-stack">
         <section className="panel">
           <div className="admin-card-title">
-            📋 TRAININGSPLAN — CONTENT-PAKET V3
+            📋 DEIN TRAININGSPLAN — CONTENT-PAKET V4
           </div>
           <TrainingsplanView lang={lang} profile={profile} />
         </section>
@@ -115,8 +133,8 @@ function AdminModule({ lang, profile }) {
         </div>
         <p>
           {de
-            ? "Trainingspläne (30x), Mental-Module (15x), Wenn-Dann-Regeln (28x) und Textbausteine sind als Content-Paket v3 eingebaut. Tag-für-Tag-Freischaltung, Logging und Regel-Engine folgen als nächste Schritte."
-            : "Training plans (30x), mental modules (15x), if-then rules (28x) and text blocks are built in as Content Package v3. Day-by-day unlocking, logging and the rules engine are the next steps."}
+            ? "Content-Paket v4 (zweisprachig) liegt im Repo unter content/v4. Nach dem Ausführen von sql/03_import_content_v4.sql in Supabase sind 30 Trainingspläne, 40-Tage-Challenge, 15 Mental-Module, 28 Regeln, 28 Textbausteine und die UI-Texte live. Tag-für-Tag-Freischaltung, Logging und Regel-Engine folgen als nächste Schritte."
+            : "Content package v4 (bilingual) lives in the repo under content/v4. After running sql/03_import_content_v4.sql in Supabase, 30 training plans, the 40-day challenge, 15 mental modules, 28 rules, 28 text blocks and the UI texts are live. Day-by-day unlocking, logging and the rules engine are next."}
         </p>
       </div>
     </div>

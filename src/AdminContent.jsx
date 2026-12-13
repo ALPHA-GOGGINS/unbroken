@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "./supabase";
+import { tx } from "./tx";
 
 // Nur für Admins sichtbar: wird ausschließlich aus PagePlan.jsx im AdminModule eingebunden.
 // Die Daten kommen aus Supabase (RLS: Admin hat Tier 3 und darf alles lesen).
@@ -9,19 +10,20 @@ const P = {
   border:"#2A2A2A", bg:"#0A0A0A", ok:"#8FA06B", bad:"#E05252",
 };
 
-// Soll-Werte laut Content-Paket v3 (README)
+// Soll-Werte laut Content-Paket v4 (README)
 const SOLL = { plaene: 30, module: 15, regeln: 28, bausteine: 28, ton: 11, challenge: 40 };
 
+// Reihenfolge: erst was Nutzer sehen (Challenge, Module), dann die Logik dahinter, zuletzt der Status.
 const TABS = [
-  { id:"status",    de:"Status",         en:"Status" },
-  { id:"module",    de:"Mental-Module",  en:"Mental modules" },
-  { id:"regeln",    de:"Regeln",         en:"Rules" },
-  { id:"bausteine", de:"Textbausteine",  en:"Text blocks" },
-  { id:"ton",       de:"Ton",            en:"Tone" },
-  { id:"challenge", de:"Challenge",      en:"Challenge" },
+  { id:"challenge", de:"40-Tage-Challenge", en:"40-day challenge" },
+  { id:"module",    de:"Mental-Module",     en:"Mental modules" },
+  { id:"regeln",    de:"Regeln",            en:"Rules" },
+  { id:"bausteine", de:"Textbausteine",     en:"Text blocks" },
+  { id:"ton",       de:"Ton",               en:"Tone" },
+  { id:"status",    de:"Status",            en:"Status" },
 ];
 
-const label = { fontFamily:"Oswald, sans-serif", fontSize:11, color:P.accent, letterSpacing:"0.08em" };
+const label = { fontFamily:"var(--font-display)", fontSize:11, color:P.accent, letterSpacing:"0.08em" };
 const meta  = { fontSize:12, color:P.dim, lineHeight:1.6 };
 const card  = { background:P.bg, border:`1px solid ${P.border}`, borderRadius:4, padding:"12px 14px", marginBottom:8 };
 const pre   = { whiteSpace:"pre-wrap", fontSize:13, color:P.text, lineHeight:1.7, marginTop:10 };
@@ -41,7 +43,7 @@ function Details({ summary, children }) {
 
 export default function AdminContent({ lang }) {
   const de = lang === "de";
-  const [tab, setTab] = useState("status");
+  const [tab, setTab] = useState("challenge");
   const [docs, setDocs] = useState(null);
   const [planCount, setPlanCount] = useState(null);
   const [error, setError] = useState(null);
@@ -74,16 +76,17 @@ export default function AdminContent({ lang }) {
   const ton       = docs.ton_varianten?.texte ?? {};
   const tage      = docs.challenge_40_tage?.tage ?? [];
 
-  const bausteinIds = new Set(bausteine.map((b) => b.id));
-  const modIds      = new Set(mods.map((m) => m.id));
+  const L = lang;
+  const bausteinIds = new Set(bausteine.map((b) => b.baustein_id));
+  const modIds      = new Set(mods.map((m) => m.modul_id));
   const defekteVerweise = [];
   regeln.forEach((r) => {
-    (r.textbausteine ?? []).forEach((t) => { if (!bausteinIds.has(t)) defekteVerweise.push(`${r.id} → ${t}`); });
-    if (r.mental_modul && !modIds.has(r.mental_modul)) defekteVerweise.push(`${r.id} → ${r.mental_modul}`);
+    (r.textbausteine ?? []).forEach((t) => { if (!bausteinIds.has(t)) defekteVerweise.push(`${r.regel_id} → ${t}`); });
+    if (r.mental_modul && !modIds.has(r.mental_modul)) defekteVerweise.push(`${r.regel_id} → ${r.mental_modul}`);
   });
   const nichtGenutzt = bausteine
-    .filter((b) => !regeln.some((r) => (r.textbausteine ?? []).includes(b.id)))
-    .map((b) => b.id);
+    .filter((b) => !regeln.some((r) => (r.textbausteine ?? []).includes(b.baustein_id)))
+    .map((b) => b.baustein_id);
 
   const checks = [
     { name: de ? "Trainingspläne" : "Training plans", ist: planCount, soll: SOLL.plaene },
@@ -98,7 +101,7 @@ export default function AdminContent({ lang }) {
   return (
     <div>
       <div style={{ ...label, marginBottom:12 }}>
-        {de ? "INHALTE — CONTENT-PAKET V3 (LIVE AUS SUPABASE)" : "CONTENT — PACKAGE V3 (LIVE FROM SUPABASE)"}
+        {de ? "INHALTE — CONTENT-PAKET V4 (LIVE AUS SUPABASE)" : "CONTENT — PACKAGE V4 (LIVE FROM SUPABASE)"}
       </div>
 
       <div style={{ display:"flex", flexWrap:"wrap", gap:6, marginBottom:16 }}>
@@ -117,7 +120,7 @@ export default function AdminContent({ lang }) {
       {tab === "status" && (
         <div>
           <div style={{ ...card, borderColor: alleOk ? P.ok : P.bad }}>
-            <div style={{ fontFamily:"Oswald, sans-serif", fontSize:16, color: alleOk ? P.ok : P.bad, letterSpacing:"0.05em" }}>
+            <div style={{ fontFamily:"var(--font-display)", fontSize:16, color: alleOk ? P.ok : P.bad, letterSpacing:"0.05em" }}>
               {alleOk
                 ? (de ? "ALLES VORHANDEN" : "EVERYTHING PRESENT")
                 : (de ? "UNVOLLSTÄNDIG – SIEHE UNTEN" : "INCOMPLETE – SEE BELOW")}
@@ -129,7 +132,7 @@ export default function AdminContent({ lang }) {
             return (
               <div key={c.name} style={{ ...card, display:"flex", justifyContent:"space-between", alignItems:"center" }}>
                 <span style={{ fontSize:14, color:P.text }}>{c.name}</span>
-                <span style={{ fontSize:14, color: ok ? P.ok : P.bad, fontFamily:"Oswald, sans-serif" }}>
+                <span style={{ fontSize:14, color: ok ? P.ok : P.bad, fontFamily:"var(--font-display)" }}>
                   {c.ist} / {c.soll} {ok ? "✓" : "✗"}
                 </span>
               </div>
@@ -162,10 +165,10 @@ export default function AdminContent({ lang }) {
       {tab === "module" && (
         <div>
           {[...mods].sort((a, b) => a.reihenfolge - b.reihenfolge).map((m) => (
-            <Row key={m.id}>
-              <Details summary={`${m.reihenfolge}. ${m.titel}`}>
-                <div style={meta}>{m.untertitel} · {m.woerter} {de ? "Wörter" : "words"} · {m.lesezeit_min} min · {de ? "Trigger" : "trigger"}: {m.freischalt_trigger}</div>
-                <div style={pre}>{m.text}</div>
+            <Row key={m.modul_id}>
+              <Details summary={`${m.reihenfolge}. ${tx(m.anzeige?.titel, L)}`}>
+                <div style={meta}>{tx(m.anzeige?.untertitel, L)} · {tx(m.woerter, L)} {de ? "Wörter" : "words"} · {tx(m.lesezeit_min, L)} min · {de ? "Trigger" : "trigger"}: {m.freischalt_trigger}</div>
+                <div style={pre}>{tx(m.text, L)}</div>
               </Details>
             </Row>
           ))}
@@ -175,14 +178,15 @@ export default function AdminContent({ lang }) {
       {tab === "regeln" && (
         <div>
           {regeln.map((r) => (
-            <Row key={r.id}>
-              <Details summary={`${r.id} · ${r.name}`}>
+            <Row key={r.regel_id}>
+              <Details summary={`${r.regel_id} · ${tx(r.name, L)}`}>
                 <div style={meta}>
-                  {de ? "Priorität" : "Priority"} {r.prioritaet} · {r.kategorie} · {de ? "Auslöser" : "trigger"}: {r.ausloeser}
+                  {de ? "Priorität" : "Priority"} {r.prioritaet} · {tx(r.kategorie_anzeige, L) || r.kategorie} · {de ? "Auslöser" : "trigger"}: {r.ausloeser}
                 </div>
-                <div style={{ ...meta, marginTop:6 }}><span style={label}>{de ? "BEDINGUNG" : "CONDITION"}</span><br />{r.bedingung_text}</div>
-                <div style={{ ...meta, marginTop:6 }}><span style={label}>{de ? "AKTION" : "ACTION"}</span><br />{r.aktion_text}</div>
-                {r.begruendung && <div style={{ ...meta, marginTop:6 }}><span style={label}>{de ? "BEGRÜNDUNG" : "RATIONALE"}</span><br />{r.begruendung}</div>}
+                <div style={{ ...meta, marginTop:6 }}><span style={label}>{de ? "BEDINGUNG" : "CONDITION"}</span><br />{tx(r.bedingung_text, L)}</div>
+                <div style={{ ...meta, marginTop:6 }}><span style={label}>{de ? "AKTION" : "ACTION"}</span><br />{tx(r.aktion_text, L)}</div>
+                {r.begruendung_intern && <div style={{ ...meta, marginTop:6 }}><span style={label}>{de ? "BEGRÜNDUNG" : "RATIONALE"}</span><br />{tx(r.begruendung_intern, L)}</div>}
+                {r.nachricht && <div style={{ ...meta, marginTop:6 }}><span style={label}>{de ? "NACHRICHT AN NUTZER" : "MESSAGE TO USER"}</span><br />{tx(r.nachricht.standard, L)}</div>}
                 <div style={{ ...meta, marginTop:6 }}>
                   {de ? "Textbausteine" : "Text blocks"}: {(r.textbausteine ?? []).join(", ") || "–"} · {de ? "Modul" : "module"}: {r.mental_modul ?? "–"}
                 </div>
@@ -195,11 +199,11 @@ export default function AdminContent({ lang }) {
       {tab === "bausteine" && (
         <div>
           {bausteine.map((b) => (
-            <Row key={b.id}>
-              <Details summary={`${b.id} · ${b.anlass}`}>
-                <div style={meta}>{b.kategorie}</div>
-                <div style={{ ...pre, marginTop:6 }}><span style={label}>STANDARD</span>{"\n"}{b.standard}</div>
-                <div style={{ ...pre, marginTop:6 }}><span style={label}>KNALLHART</span>{"\n"}{b.knallhart}</div>
+            <Row key={b.baustein_id}>
+              <Details summary={`${b.baustein_id} · ${b.anlass_intern}`}>
+                <div style={meta}>{tx(b.kategorie_anzeige, L) || b.kategorie}</div>
+                <div style={{ ...pre, marginTop:6 }}><span style={label}>STANDARD</span>{"\n"}{tx(b.standard, L)}</div>
+                <div style={{ ...pre, marginTop:6 }}><span style={label}>KNALLHART</span>{"\n"}{tx(b.knallhart, L)}</div>
               </Details>
             </Row>
           ))}
@@ -211,8 +215,8 @@ export default function AdminContent({ lang }) {
           {Object.entries(ton).map(([key, v]) => (
             <Row key={key}>
               <div style={label}>{key}</div>
-              <div style={{ ...meta, color:P.text }}>Standard: {v.standard}</div>
-              <div style={{ ...meta, color:P.text }}>Knallhart: {v.knallhart}</div>
+              <div style={{ ...meta, color:P.text }}>Standard: {tx(v.standard, L)}</div>
+              <div style={{ ...meta, color:P.text }}>Knallhart: {tx(v.knallhart, L)}</div>
             </Row>
           ))}
         </div>
@@ -228,12 +232,12 @@ export default function AdminContent({ lang }) {
                 <div style={{ ...label, marginBottom:6 }}>{de ? `WOCHE ${woche}` : `WEEK ${woche}`}</div>
                 {wt.map((t) => (
                   <Row key={t.tag}>
-                    <Details summary={`${de ? "Tag" : "Day"} ${t.tag} · ${t.typ}${t.vorlage ? " · " + t.vorlage : ""}${t.meilenstein ? " · ★" : ""}`}>
-                      <div style={{ ...meta, color:P.text }}>{t.mental_aufgabe?.text}</div>
+                    <Details summary={`${de ? "Tag" : "Day"} ${t.tag} · ${tx(t.anzeige_typ, L) || t.typ}${t.meilenstein ? " · ★" : ""}`}>
+                      <div style={{ ...meta, color:P.text }}>{tx(t.mental_aufgabe?.text, L)}</div>
                       <div style={{ ...meta, marginTop:4 }}>{t.mental_aufgabe?.kategorie}</div>
                       {t.meilenstein && (
                         <div style={{ ...meta, marginTop:6, color:P.accent }}>
-                          Standard: {t.meilenstein.standard}<br />Knallhart: {t.meilenstein.knallhart}
+                          Standard: {tx(t.meilenstein.standard, L)}<br />Knallhart: {tx(t.meilenstein.knallhart, L)}
                         </div>
                       )}
                     </Details>

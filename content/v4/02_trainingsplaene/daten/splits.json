@@ -1,0 +1,1103 @@
+{
+  "_hinweis_ids": {
+    "de": "WICHTIG: Alle ID-Felder (uebung_id, slot, plan_id, vorlage, Tagescodes wie U1 oder PA, Regel-IDs wie R07, Baustein-IDs wie DH01, Modul-IDs wie M05) sind reine Datenfelder für die Programmierung. Sie werden dem Nutzer NIEMALS angezeigt. Im UI immer die Felder unter 'anzeige' bzw. die Texte mit 'de'/'en' verwenden.",
+    "en": "IMPORTANT: all ID fields (uebung_id, slot, plan_id, vorlage, day codes such as U1 or PA, rule IDs such as R07, snippet IDs such as DH01, module IDs such as M05) are internal data fields for the implementation. They are NEVER shown to the user. In the UI always use the fields under 'anzeige' or the texts with 'de'/'en'."
+  },
+  "splits": {
+    "3tage": {
+      "split": "3tage",
+      "anzeige": {
+        "de": "Ganzkörper A/B/C",
+        "en": "Full Body A/B/C"
+      },
+      "tage_pro_woche": 3,
+      "begruendung": {
+        "de": "Bei 3 Einheiten trifft Ganzkörper jede Muskelgruppe 2–3× pro Woche. Ein Push/Pull/Legs-Split würde bei 3 Tagen nur 1× pro Woche pro Muskel bedeuten.",
+        "en": "With 3 sessions, a full-body split is the only way to hit every muscle group 2–3× per week. A push/pull/legs split would mean 1× per week here."
+      },
+      "muster": [
+        "A",
+        "R",
+        "B",
+        "R",
+        "C",
+        "R",
+        "R"
+      ],
+      "tage": {
+        "A": {
+          "id": "A",
+          "anzeige": {
+            "de": "Ganzkörper A",
+            "en": "Full Body A"
+          },
+          "slots": [
+            {
+              "slot": "SQ",
+              "rolle": "main",
+              "variante": null
+            },
+            {
+              "slot": "HPUSH",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "HROW",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "HCURL",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "LAT",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CORE_AE",
+              "rolle": "core",
+              "variante": null
+            }
+          ]
+        },
+        "B": {
+          "id": "B",
+          "anzeige": {
+            "de": "Ganzkörper B",
+            "en": "Full Body B"
+          },
+          "slots": [
+            {
+              "slot": "HINGE",
+              "rolle": "main",
+              "variante": null
+            },
+            {
+              "slot": "VPULL",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "IPUSH",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "QUAD2",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "REAR",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "BIC",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CORE_FL",
+              "rolle": "core",
+              "variante": null
+            }
+          ]
+        },
+        "C": {
+          "id": "C",
+          "anzeige": {
+            "de": "Ganzkörper C",
+            "en": "Full Body C"
+          },
+          "slots": [
+            {
+              "slot": "VPUSH",
+              "rolle": "main",
+              "variante": null
+            },
+            {
+              "slot": "LUNGE",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "VPULL",
+              "rolle": "sec",
+              "variante": "alt"
+            },
+            {
+              "slot": "DIP",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "LAT",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CALF",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CORE_ROT",
+              "rolle": "core",
+              "variante": null
+            }
+          ]
+        }
+      }
+    },
+    "4tage": {
+      "split": "4tage",
+      "anzeige": {
+        "de": "Oberkörper / Unterkörper (2×)",
+        "en": "Upper / Lower (2×)"
+      },
+      "tage_pro_woche": 4,
+      "begruendung": {
+        "de": "Zwei Oberkörper- und zwei Unterkörpertage – jede Muskelgruppe 2× pro Woche, gute Erholung dazwischen.",
+        "en": "Two upper and two lower days – every muscle group twice a week with a rest day between blocks."
+      },
+      "muster": [
+        "U1",
+        "L1",
+        "R",
+        "U2",
+        "L2",
+        "R",
+        "R"
+      ],
+      "tage": {
+        "U1": {
+          "id": "U1",
+          "anzeige": {
+            "de": "Oberkörper A",
+            "en": "Upper Body A"
+          },
+          "slots": [
+            {
+              "slot": "HPUSH",
+              "rolle": "main",
+              "variante": null
+            },
+            {
+              "slot": "HROW",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "VPUSH",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "VPULL",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "LAT",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "TRI",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CORE_AE",
+              "rolle": "core",
+              "variante": null
+            }
+          ]
+        },
+        "L1": {
+          "id": "L1",
+          "anzeige": {
+            "de": "Unterkörper A",
+            "en": "Lower Body A"
+          },
+          "slots": [
+            {
+              "slot": "SQ",
+              "rolle": "main",
+              "variante": null
+            },
+            {
+              "slot": "HINGE",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "LUNGE",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "HCURL",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CALF",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CORE_FL",
+              "rolle": "core",
+              "variante": null
+            }
+          ]
+        },
+        "U2": {
+          "id": "U2",
+          "anzeige": {
+            "de": "Oberkörper B",
+            "en": "Upper Body B"
+          },
+          "slots": [
+            {
+              "slot": "VPULL",
+              "rolle": "main",
+              "variante": "alt"
+            },
+            {
+              "slot": "IPUSH",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "HROW",
+              "rolle": "sec",
+              "variante": "alt"
+            },
+            {
+              "slot": "FLY",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "REAR",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "BIC",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CORE_HANG",
+              "rolle": "core",
+              "variante": null
+            }
+          ]
+        },
+        "L2": {
+          "id": "L2",
+          "anzeige": {
+            "de": "Unterkörper B",
+            "en": "Lower Body B"
+          },
+          "slots": [
+            {
+              "slot": "QUAD2",
+              "rolle": "main",
+              "variante": null
+            },
+            {
+              "slot": "GLUTE",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "QISO",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "HCURL",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CALF",
+              "rolle": "acc",
+              "variante": "alt"
+            },
+            {
+              "slot": "LAT",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CORE_ROT",
+              "rolle": "core",
+              "variante": null
+            }
+          ]
+        }
+      }
+    },
+    "5tage": {
+      "split": "5tage",
+      "anzeige": {
+        "de": "Push / Pull / Beine + Oberkörper / Unterkörper",
+        "en": "Push / Pull / Legs + Upper / Lower"
+      },
+      "tage_pro_woche": 5,
+      "begruendung": {
+        "de": "PPL allein wäre bei 5 Tagen unausgeglichen. Der Hybrid hält jede Muskelgruppe bei 2× pro Woche.",
+        "en": "Pure PPL would be unbalanced over 5 days. The hybrid keeps every muscle group at 2× per week."
+      },
+      "muster": [
+        "PU",
+        "PL",
+        "LE",
+        "R",
+        "OK",
+        "UK",
+        "R"
+      ],
+      "tage": {
+        "PU": {
+          "id": "PU",
+          "anzeige": {
+            "de": "Push",
+            "en": "Push"
+          },
+          "slots": [
+            {
+              "slot": "HPUSH",
+              "rolle": "main",
+              "variante": null
+            },
+            {
+              "slot": "IPUSH",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "VPUSH",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "LAT",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "TRI",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CORE_AE",
+              "rolle": "core",
+              "variante": null
+            }
+          ]
+        },
+        "PL": {
+          "id": "PL",
+          "anzeige": {
+            "de": "Pull",
+            "en": "Pull"
+          },
+          "slots": [
+            {
+              "slot": "VPULL",
+              "rolle": "main",
+              "variante": null
+            },
+            {
+              "slot": "HROW",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "REAR",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "BIC",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "BRA",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CORE_HANG",
+              "rolle": "core",
+              "variante": null
+            }
+          ]
+        },
+        "LE": {
+          "id": "LE",
+          "anzeige": {
+            "de": "Beine",
+            "en": "Legs"
+          },
+          "slots": [
+            {
+              "slot": "SQ",
+              "rolle": "main",
+              "variante": null
+            },
+            {
+              "slot": "HINGE",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "LUNGE",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "HCURL",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CALF",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CORE_FL",
+              "rolle": "core",
+              "variante": null
+            }
+          ]
+        },
+        "OK": {
+          "id": "OK",
+          "anzeige": {
+            "de": "Oberkörper",
+            "en": "Upper Body"
+          },
+          "slots": [
+            {
+              "slot": "HROW",
+              "rolle": "main",
+              "variante": "alt"
+            },
+            {
+              "slot": "DIP",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "VPULL",
+              "rolle": "sec",
+              "variante": "alt"
+            },
+            {
+              "slot": "FLY",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "LAT",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "TRI",
+              "rolle": "acc",
+              "variante": "alt"
+            }
+          ]
+        },
+        "UK": {
+          "id": "UK",
+          "anzeige": {
+            "de": "Unterkörper",
+            "en": "Lower Body"
+          },
+          "slots": [
+            {
+              "slot": "QUAD2",
+              "rolle": "main",
+              "variante": null
+            },
+            {
+              "slot": "GLUTE",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "QISO",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "HCURL",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CALF",
+              "rolle": "acc",
+              "variante": "alt"
+            },
+            {
+              "slot": "CORE_ROT",
+              "rolle": "core",
+              "variante": null
+            }
+          ]
+        }
+      }
+    },
+    "6tage": {
+      "split": "6tage",
+      "anzeige": {
+        "de": "Push / Pull / Beine (2×)",
+        "en": "Push / Pull / Legs (2×)"
+      },
+      "tage_pro_woche": 6,
+      "begruendung": {
+        "de": "Erst ab 6 Einheiten ergibt echtes PPL Sinn: Der Zyklus läuft 2× pro Woche, also jede Muskelgruppe 2×.",
+        "en": "From here the PPL cycle runs twice a week – this is where PPL actually makes sense."
+      },
+      "muster": [
+        "PA",
+        "ZA",
+        "BA",
+        "PB",
+        "ZB",
+        "BB",
+        "R"
+      ],
+      "tage": {
+        "PA": {
+          "id": "PA",
+          "anzeige": {
+            "de": "Push A",
+            "en": "Push A"
+          },
+          "slots": [
+            {
+              "slot": "HPUSH",
+              "rolle": "main",
+              "variante": null
+            },
+            {
+              "slot": "IPUSH",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "VPUSH",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "LAT",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "TRI",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CORE_AE",
+              "rolle": "core",
+              "variante": null
+            }
+          ]
+        },
+        "ZA": {
+          "id": "ZA",
+          "anzeige": {
+            "de": "Pull A",
+            "en": "Pull A"
+          },
+          "slots": [
+            {
+              "slot": "VPULL",
+              "rolle": "main",
+              "variante": null
+            },
+            {
+              "slot": "HROW",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "REAR",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "BIC",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "BRA",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CORE_HANG",
+              "rolle": "core",
+              "variante": null
+            }
+          ]
+        },
+        "BA": {
+          "id": "BA",
+          "anzeige": {
+            "de": "Beine A",
+            "en": "Legs A"
+          },
+          "slots": [
+            {
+              "slot": "SQ",
+              "rolle": "main",
+              "variante": null
+            },
+            {
+              "slot": "HINGE",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "LUNGE",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "HCURL",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CALF",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CORE_FL",
+              "rolle": "core",
+              "variante": null
+            }
+          ]
+        },
+        "PB": {
+          "id": "PB",
+          "anzeige": {
+            "de": "Push B",
+            "en": "Push B"
+          },
+          "slots": [
+            {
+              "slot": "VPUSH",
+              "rolle": "main",
+              "variante": null
+            },
+            {
+              "slot": "HPUSH",
+              "rolle": "sec",
+              "variante": "alt"
+            },
+            {
+              "slot": "DIP",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "FLY",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "LAT",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "TRI",
+              "rolle": "acc",
+              "variante": "alt"
+            }
+          ]
+        },
+        "ZB": {
+          "id": "ZB",
+          "anzeige": {
+            "de": "Pull B",
+            "en": "Pull B"
+          },
+          "slots": [
+            {
+              "slot": "HROW",
+              "rolle": "main",
+              "variante": "alt"
+            },
+            {
+              "slot": "VPULL",
+              "rolle": "sec",
+              "variante": "alt"
+            },
+            {
+              "slot": "REAR",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "BIC",
+              "rolle": "acc",
+              "variante": "alt"
+            },
+            {
+              "slot": "BRA",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CORE_ROT",
+              "rolle": "core",
+              "variante": null
+            }
+          ]
+        },
+        "BB": {
+          "id": "BB",
+          "anzeige": {
+            "de": "Beine B",
+            "en": "Legs B"
+          },
+          "slots": [
+            {
+              "slot": "HINGE",
+              "rolle": "main",
+              "variante": null
+            },
+            {
+              "slot": "QUAD2",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "GLUTE",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "QISO",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "HCURL",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CALF",
+              "rolle": "acc",
+              "variante": "alt"
+            }
+          ]
+        }
+      }
+    },
+    "7tage": {
+      "split": "7tage",
+      "anzeige": {
+        "de": "Push / Pull / Beine (2×) + aktive Erholung",
+        "en": "Push / Pull / Legs (2×) + Active Recovery"
+      },
+      "tage_pro_woche": 7,
+      "begruendung": {
+        "de": "7 Krafttage wären kontraproduktiv – Muskeln wachsen in der Erholung. Tag 7 ist deshalb aktive Erholung: Bewegung ja, Krafttraining nein.",
+        "en": "Seven strength days would be counterproductive – muscle grows during recovery. Day 7 is active recovery: movement yes, additional strength work no."
+      },
+      "muster": [
+        "PA",
+        "ZA",
+        "BA",
+        "PB",
+        "ZB",
+        "BB",
+        "AE"
+      ],
+      "tage": {
+        "PA": {
+          "id": "PA",
+          "anzeige": {
+            "de": "Push A",
+            "en": "Push A"
+          },
+          "slots": [
+            {
+              "slot": "HPUSH",
+              "rolle": "main",
+              "variante": null
+            },
+            {
+              "slot": "IPUSH",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "VPUSH",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "LAT",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "TRI",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CORE_AE",
+              "rolle": "core",
+              "variante": null
+            }
+          ]
+        },
+        "ZA": {
+          "id": "ZA",
+          "anzeige": {
+            "de": "Pull A",
+            "en": "Pull A"
+          },
+          "slots": [
+            {
+              "slot": "VPULL",
+              "rolle": "main",
+              "variante": null
+            },
+            {
+              "slot": "HROW",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "REAR",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "BIC",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "BRA",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CORE_HANG",
+              "rolle": "core",
+              "variante": null
+            }
+          ]
+        },
+        "BA": {
+          "id": "BA",
+          "anzeige": {
+            "de": "Beine A",
+            "en": "Legs A"
+          },
+          "slots": [
+            {
+              "slot": "SQ",
+              "rolle": "main",
+              "variante": null
+            },
+            {
+              "slot": "HINGE",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "LUNGE",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "HCURL",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CALF",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CORE_FL",
+              "rolle": "core",
+              "variante": null
+            }
+          ]
+        },
+        "PB": {
+          "id": "PB",
+          "anzeige": {
+            "de": "Push B",
+            "en": "Push B"
+          },
+          "slots": [
+            {
+              "slot": "VPUSH",
+              "rolle": "main",
+              "variante": null
+            },
+            {
+              "slot": "HPUSH",
+              "rolle": "sec",
+              "variante": "alt"
+            },
+            {
+              "slot": "DIP",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "FLY",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "LAT",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "TRI",
+              "rolle": "acc",
+              "variante": "alt"
+            }
+          ]
+        },
+        "ZB": {
+          "id": "ZB",
+          "anzeige": {
+            "de": "Pull B",
+            "en": "Pull B"
+          },
+          "slots": [
+            {
+              "slot": "HROW",
+              "rolle": "main",
+              "variante": "alt"
+            },
+            {
+              "slot": "VPULL",
+              "rolle": "sec",
+              "variante": "alt"
+            },
+            {
+              "slot": "REAR",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "BIC",
+              "rolle": "acc",
+              "variante": "alt"
+            },
+            {
+              "slot": "BRA",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CORE_ROT",
+              "rolle": "core",
+              "variante": null
+            }
+          ]
+        },
+        "BB": {
+          "id": "BB",
+          "anzeige": {
+            "de": "Beine B",
+            "en": "Legs B"
+          },
+          "slots": [
+            {
+              "slot": "HINGE",
+              "rolle": "main",
+              "variante": null
+            },
+            {
+              "slot": "QUAD2",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "GLUTE",
+              "rolle": "sec",
+              "variante": null
+            },
+            {
+              "slot": "QISO",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "HCURL",
+              "rolle": "acc",
+              "variante": null
+            },
+            {
+              "slot": "CALF",
+              "rolle": "acc",
+              "variante": "alt"
+            }
+          ]
+        },
+        "AE": {
+          "id": "AE",
+          "anzeige": {
+            "de": "Aktive Erholung",
+            "en": "Active Recovery"
+          },
+          "slots": [
+            {
+              "slot": "CARDIO",
+              "rolle": "cardio",
+              "variante": null
+            },
+            {
+              "slot": "MOB",
+              "rolle": "mob",
+              "variante": null
+            }
+          ]
+        }
+      }
+    }
+  }
+}

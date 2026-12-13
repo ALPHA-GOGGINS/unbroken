@@ -1,0 +1,318 @@
+{
+  "muskeln": [
+    "brust",
+    "ruecken",
+    "schulter_vorne",
+    "schulter_seite",
+    "schulter_hinten",
+    "bizeps",
+    "trizeps",
+    "quadrizeps",
+    "beinbeuger",
+    "po",
+    "waden",
+    "rumpf"
+  ],
+  "werte": {
+    "3tage_anfaenger": {
+      "saetze": {
+        "brust": 8.0,
+        "ruecken": 9.0,
+        "schulter_vorne": 7.0,
+        "schulter_seite": 5.5,
+        "schulter_hinten": 3.5,
+        "bizeps": 6.5,
+        "trizeps": 5.5,
+        "quadrizeps": 9.0,
+        "beinbeuger": 5.0,
+        "po": 6.0,
+        "waden": 2.0,
+        "rumpf": 6.0
+      },
+      "frequenz": {
+        "brust": 3,
+        "ruecken": 3,
+        "schulter_vorne": 1,
+        "schulter_seite": 2,
+        "schulter_hinten": 1,
+        "bizeps": 1,
+        "trizeps": 1,
+        "quadrizeps": 3,
+        "beinbeuger": 2,
+        "po": 1,
+        "waden": 1,
+        "rumpf": 3
+      }
+    },
+    "3tage_fortgeschritten": {
+      "saetze": {
+        "brust": 9.0,
+        "ruecken": 9.0,
+        "schulter_vorne": 8.5,
+        "schulter_seite": 8.0,
+        "schulter_hinten": 4.5,
+        "bizeps": 7.5,
+        "trizeps": 6.5,
+        "quadrizeps": 10.0,
+        "beinbeuger": 7.0,
+        "po": 7.0,
+        "waden": 3.0,
+        "rumpf": 9.0
+      },
+      "frequenz": {
+        "brust": 3,
+        "ruecken": 3,
+        "schulter_vorne": 1,
+        "schulter_seite": 2,
+        "schulter_hinten": 1,
+        "bizeps": 1,
+        "trizeps": 1,
+        "quadrizeps": 3,
+        "beinbeuger": 2,
+        "po": 2,
+        "waden": 1,
+        "rumpf": 3
+      }
+    },
+    "4tage_anfaenger": {
+      "saetze": {
+        "brust": 8.0,
+        "ruecken": 12.0,
+        "schulter_vorne": 6.0,
+        "schulter_seite": 5.5,
+        "schulter_hinten": 5.0,
+        "bizeps": 8.0,
+        "trizeps": 6.5,
+        "quadrizeps": 11.0,
+        "beinbeuger": 7.0,
+        "po": 9.0,
+        "waden": 4.0,
+        "rumpf": 8.0
+      },
+      "frequenz": {
+        "brust": 2,
+        "ruecken": 2,
+        "schulter_vorne": 1,
+        "schulter_seite": 2,
+        "schulter_hinten": 1,
+        "bizeps": 2,
+        "trizeps": 1,
+        "quadrizeps": 2,
+        "beinbeuger": 2,
+        "po": 2,
+        "waden": 2,
+        "rumpf": 4
+      }
+    },
+    "4tage_fortgeschritten": {
+      "saetze": {
+        "brust": 10.0,
+        "ruecken": 13.0,
+        "schulter_vorne": 6.5,
+        "schulter_seite": 7.5,
+        "schulter_hinten": 6.0,
+        "bizeps": 9.5,
+        "trizeps": 8.0,
+        "quadrizeps": 14.0,
+        "beinbeuger": 9.0,
+        "po": 10.0,
+        "waden": 6.0,
+        "rumpf": 12.0
+      },
+      "frequenz": {
+        "brust": 2,
+        "ruecken": 2,
+        "schulter_vorne": 1,
+        "schulter_seite": 2,
+        "schulter_hinten": 1,
+        "bizeps": 2,
+        "trizeps": 1,
+        "quadrizeps": 2,
+        "beinbeuger": 2,
+        "po": 2,
+        "waden": 2,
+        "rumpf": 4
+      }
+    },
+    "5tage_anfaenger": {
+      "saetze": {
+        "brust": 11.0,
+        "ruecken": 12.0,
+        "schulter_vorne": 7.5,
+        "schulter_seite": 5.5,
+        "schulter_hinten": 5.0,
+        "bizeps": 10.0,
+        "trizeps": 10.0,
+        "quadrizeps": 11.0,
+        "beinbeuger": 7.0,
+        "po": 9.0,
+        "waden": 4.0,
+        "rumpf": 8.0
+      },
+      "frequenz": {
+        "brust": 2,
+        "ruecken": 2,
+        "schulter_vorne": 1,
+        "schulter_seite": 2,
+        "schulter_hinten": 1,
+        "bizeps": 2,
+        "trizeps": 2,
+        "quadrizeps": 2,
+        "beinbeuger": 2,
+        "po": 2,
+        "waden": 2,
+        "rumpf": 4
+      }
+    },
+    "5tage_fortgeschritten": {
+      "saetze": {
+        "brust": 13.0,
+        "ruecken": 14.0,
+        "schulter_vorne": 8.0,
+        "schulter_seite": 7.5,
+        "schulter_hinten": 6.5,
+        "bizeps": 13.0,
+        "trizeps": 12.5,
+        "quadrizeps": 14.0,
+        "beinbeuger": 9.0,
+        "po": 10.0,
+        "waden": 6.0,
+        "rumpf": 12.0
+      },
+      "frequenz": {
+        "brust": 2,
+        "ruecken": 2,
+        "schulter_vorne": 1,
+        "schulter_seite": 2,
+        "schulter_hinten": 2,
+        "bizeps": 2,
+        "trizeps": 2,
+        "quadrizeps": 2,
+        "beinbeuger": 2,
+        "po": 2,
+        "waden": 2,
+        "rumpf": 4
+      }
+    },
+    "6tage_anfaenger": {
+      "saetze": {
+        "brust": 14.0,
+        "ruecken": 12.0,
+        "schulter_vorne": 12.0,
+        "schulter_seite": 7.0,
+        "schulter_hinten": 7.0,
+        "bizeps": 14.0,
+        "trizeps": 13.0,
+        "quadrizeps": 11.0,
+        "beinbeuger": 10.0,
+        "po": 10.5,
+        "waden": 4.0,
+        "rumpf": 8.0
+      },
+      "frequenz": {
+        "brust": 2,
+        "ruecken": 2,
+        "schulter_vorne": 2,
+        "schulter_seite": 2,
+        "schulter_hinten": 2,
+        "bizeps": 2,
+        "trizeps": 2,
+        "quadrizeps": 2,
+        "beinbeuger": 2,
+        "po": 2,
+        "waden": 2,
+        "rumpf": 4
+      }
+    },
+    "6tage_fortgeschritten": {
+      "saetze": {
+        "brust": 16.0,
+        "ruecken": 14.0,
+        "schulter_vorne": 13.5,
+        "schulter_seite": 9.5,
+        "schulter_hinten": 9.5,
+        "bizeps": 19.0,
+        "trizeps": 16.0,
+        "quadrizeps": 13.0,
+        "beinbeuger": 13.0,
+        "po": 11.5,
+        "waden": 6.0,
+        "rumpf": 12.0
+      },
+      "frequenz": {
+        "brust": 2,
+        "ruecken": 2,
+        "schulter_vorne": 2,
+        "schulter_seite": 2,
+        "schulter_hinten": 2,
+        "bizeps": 2,
+        "trizeps": 2,
+        "quadrizeps": 2,
+        "beinbeuger": 2,
+        "po": 2,
+        "waden": 2,
+        "rumpf": 4
+      }
+    },
+    "7tage_anfaenger": {
+      "saetze": {
+        "brust": 14.0,
+        "ruecken": 12.0,
+        "schulter_vorne": 12.0,
+        "schulter_seite": 7.0,
+        "schulter_hinten": 7.0,
+        "bizeps": 14.0,
+        "trizeps": 13.0,
+        "quadrizeps": 11.0,
+        "beinbeuger": 10.0,
+        "po": 10.5,
+        "waden": 4.0,
+        "rumpf": 8.0
+      },
+      "frequenz": {
+        "brust": 2,
+        "ruecken": 2,
+        "schulter_vorne": 2,
+        "schulter_seite": 2,
+        "schulter_hinten": 2,
+        "bizeps": 2,
+        "trizeps": 2,
+        "quadrizeps": 2,
+        "beinbeuger": 2,
+        "po": 2,
+        "waden": 2,
+        "rumpf": 4
+      }
+    },
+    "7tage_fortgeschritten": {
+      "saetze": {
+        "brust": 16.0,
+        "ruecken": 14.0,
+        "schulter_vorne": 13.5,
+        "schulter_seite": 9.5,
+        "schulter_hinten": 9.5,
+        "bizeps": 19.0,
+        "trizeps": 16.0,
+        "quadrizeps": 13.0,
+        "beinbeuger": 13.0,
+        "po": 11.5,
+        "waden": 6.0,
+        "rumpf": 12.0
+      },
+      "frequenz": {
+        "brust": 2,
+        "ruecken": 2,
+        "schulter_vorne": 2,
+        "schulter_seite": 2,
+        "schulter_hinten": 2,
+        "bizeps": 2,
+        "trizeps": 2,
+        "quadrizeps": 2,
+        "beinbeuger": 2,
+        "po": 2,
+        "waden": 2,
+        "rumpf": 4
+      }
+    }
+  }
+}

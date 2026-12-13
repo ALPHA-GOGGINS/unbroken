@@ -1,0 +1,177 @@
+{
+  "hinweis": {
+    "de": "'geprueft' nennt das Datum, an dem Autoren, Jahr und Zeitschrift gegen PubMed abgeglichen wurden. Quellen ohne Datum vor einer öffentlichen Veröffentlichung noch gegenprüfen.",
+    "en": "'geprueft' is the date on which authors, year and journal were checked against PubMed. Verify sources without a date before publishing publicly."
+  },
+  "quellen": [
+    {
+      "id": "Q01",
+      "autoren": "Schoenfeld BJ, Ogborn D, Krieger JW",
+      "jahr": 2016,
+      "titel": "Effects of Resistance Training Frequency on Measures of Muscle Hypertrophy: A Systematic Review and Meta-Analysis",
+      "quelle": "Sports Medicine",
+      "pmid": "27102172",
+      "geprueft": "2026-12-13",
+      "verwendet_fuer": {
+        "de": "Frequenz 2× pro Woche pro Muskelgruppe",
+        "en": "Frequency of 2× per week per muscle group"
+      }
+    },
+    {
+      "id": "Q02",
+      "autoren": "Schoenfeld BJ, Ogborn D, Krieger JW",
+      "jahr": 2017,
+      "titel": "Dose-response relationship between weekly resistance training volume and increases in muscle mass",
+      "quelle": "Journal of Sports Sciences",
+      "pmid": null,
+      "geprueft": null,
+      "verwendet_fuer": {
+        "de": "Volumen-Richtwerte pro Woche",
+        "en": "Weekly volume reference values"
+      }
+    },
+    {
+      "id": "Q03",
+      "autoren": "Schoenfeld BJ, Grgic J, Ogborn D, Krieger JW",
+      "jahr": 2017,
+      "titel": "Strength and Hypertrophy Adaptations Between Low- vs. High-Load Resistance Training",
+      "quelle": "Journal of Strength and Conditioning Research",
+      "pmid": null,
+      "geprueft": null,
+      "verwendet_fuer": {
+        "de": "Wiederholungsbereich ca. 5–30",
+        "en": "Rep range of about 5–30"
+      }
+    },
+    {
+      "id": "Q04",
+      "autoren": "Schoenfeld BJ et al.",
+      "jahr": 2016,
+      "titel": "Longer Interset Rest Periods Enhance Muscle Strength and Hypertrophy in Resistance-Trained Men",
+      "quelle": "Journal of Strength and Conditioning Research",
+      "pmid": null,
+      "geprueft": null,
+      "verwendet_fuer": {
+        "de": "Satzpausen 2–3 Min bei Grundübungen",
+        "en": "2–3 min rest on main lifts"
+      }
+    },
+    {
+      "id": "Q05",
+      "autoren": "Refalo MC, Helms ER, Trexler ET, Hamilton DL, Fyfe JJ",
+      "jahr": 2023,
+      "titel": "Influence of Resistance Training Proximity-to-Failure on Skeletal Muscle Hypertrophy: A Systematic Review with Meta-Analysis",
+      "quelle": "Sports Medicine",
+      "pmid": "36334240",
+      "geprueft": "2026-12-13",
+      "verwendet_fuer": {
+        "de": "Ziel-RIR 0–3 statt Training bis zum Versagen",
+        "en": "Target RIR 0–3 instead of training to failure"
+      }
+    },
+    {
+      "id": "Q06",
+      "autoren": "Lloyd RS, Faigenbaum AD, Stone MH et al.",
+      "jahr": 2014,
+      "titel": "Position statement on youth resistance training: the 2014 International Consensus",
+      "quelle": "British Journal of Sports Medicine",
+      "pmid": "24055781",
+      "geprueft": "2026-12-13",
+      "verwendet_fuer": {
+        "de": "Sicherheit von Krafttraining ab Jugendalter",
+        "en": "Safety of resistance training for youth"
+      }
+    },
+    {
+      "id": "Q07",
+      "autoren": "World Health Organization",
+      "jahr": 2020,
+      "titel": "WHO guidelines on physical activity and sedentary behaviour",
+      "quelle": "WHO",
+      "pmid": null,
+      "geprueft": null,
+      "verwendet_fuer": {
+        "de": "Bewegungsempfehlung 5–17 Jahre",
+        "en": "Activity recommendation ages 5–17"
+      }
+    },
+    {
+      "id": "Q08",
+      "autoren": "Paruthi S et al.",
+      "jahr": 2016,
+      "titel": "Recommended Amount of Sleep for Pediatric Populations (AASM Consensus Statement)",
+      "quelle": "Journal of Clinical Sleep Medicine",
+      "pmid": null,
+      "geprueft": null,
+      "verwendet_fuer": {
+        "de": "Schlafempfehlung 8–10 Stunden",
+        "en": "Sleep recommendation of 8–10 hours"
+      }
+    },
+    {
+      "id": "Q09",
+      "autoren": "Gollwitzer PM, Sheeran P",
+      "jahr": 2006,
+      "titel": "Implementation Intentions and Goal Achievement: A Meta-Analysis of Effects and Processes",
+      "quelle": "Advances in Experimental Social Psychology",
+      "pmid": null,
+      "geprueft": null,
+      "verwendet_fuer": {
+        "de": "Wenn-Dann-Pläne (Modul 6, Regelsystem)",
+        "en": "If-then plans (module 6, rule system)"
+      }
+    },
+    {
+      "id": "Q10",
+      "autoren": "Lally P, van Jaarsveld CHM, Potts HWW, Wardle J",
+      "jahr": 2010,
+      "titel": "How are habits formed: Modelling habit formation in the real world",
+      "quelle": "European Journal of Social Psychology",
+      "pmid": null,
+      "geprueft": null,
+      "verwendet_fuer": {
+        "de": "66-Tage-Mittelwert, verpasste Tage schaden kaum",
+        "en": "66-day average, missed days barely matter"
+      }
+    },
+    {
+      "id": "Q11",
+      "autoren": "Bandura A",
+      "jahr": 1997,
+      "titel": "Self-Efficacy: The Exercise of Control",
+      "quelle": "W. H. Freeman",
+      "pmid": null,
+      "geprueft": null,
+      "verwendet_fuer": {
+        "de": "Cookie Jar, Meilensteine",
+        "en": "Cookie Jar, milestones"
+      }
+    },
+    {
+      "id": "Q12",
+      "autoren": "Breines JG, Chen S",
+      "jahr": 2012,
+      "titel": "Self-Compassion Increases Self-Improvement Motivation",
+      "quelle": "Personality and Social Psychology Bulletin",
+      "pmid": null,
+      "geprueft": null,
+      "verwendet_fuer": {
+        "de": "Ton Standard, Comeback-Texte",
+        "en": "Standard tone, comeback texts"
+      }
+    },
+    {
+      "id": "Q13",
+      "autoren": "Marcora SM",
+      "jahr": 2008,
+      "titel": "Psychobiological model of exercise performance / perception of effort",
+      "quelle": "Journal of Applied Physiology",
+      "pmid": null,
+      "geprueft": null,
+      "verwendet_fuer": {
+        "de": "40-Prozent-Regel, ehrlich eingeordnet",
+        "en": "40 percent rule, honestly framed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "_hinweis_ids": {
+    "de": "WICHTIG: Alle ID-Felder (uebung_id, slot, plan_id, vorlage, Tagescodes wie U1 oder PA, Regel-IDs wie R07, Baustein-IDs wie DH01, Modul-IDs wie M05) sind reine Datenfelder für die Programmierung. Sie werden dem Nutzer NIEMALS angezeigt. Im UI immer die Felder unter 'anzeige' bzw. die Texte mit 'de'/'en' verwenden.",
+    "en": "IMPORTANT: all ID fields (uebung_id, slot, plan_id, vorlage, day codes such as U1 or PA, rule IDs such as R07, snippet IDs such as DH01, module IDs such as M05) are internal data fields for the implementation. They are NEVER shown to the user. In the UI always use the fields under 'anzeige' or the texts with 'de'/'en'."
+  },
+  "level": {
+    "anfaenger": {
+      "level": "anfaenger",
+      "anzeige": {
+        "de": "Anfänger",
+        "en": "Beginner"
+      },
+      "beschreibung": {
+        "de": "Bis ca. 1 Jahr regelmäßiges Training. Fokus: Technik lernen, Gewohnheit aufbauen, erste Progression.",
+        "en": "Up to about 1 year of consistent training. Focus: learning technique, building the habit, first progression."
+      },
+      "saetze": {
+        "main": 3,
+        "sec": 3,
+        "acc": 2,
+        "core": 2,
+        "cardio": 1,
+        "mob": 1
+      },
+      "block_wochen": 8,
+      "deload_woche": 8,
+      "wochen": [
+        {
+          "woche": 1,
+          "rir": "3",
+          "saetze_faktor": 1.0,
+          "hinweis": "Technik lernen, Startgewichte finden. Lieber zu leicht als zu schwer."
+        },
+        {
+          "woche": 2,
+          "rir": "3",
+          "saetze_faktor": 1.0,
+          "hinweis": "Gleiche Gewichte, saubere Ausführung, Wiederholungen steigern."
+        },
+        {
+          "woche": 3,
+          "rir": "2",
+          "saetze_faktor": 1.0,
+          "hinweis": "Ab jetzt näher ran ans Limit: ca. 2 Wiederholungen im Tank."
+        },
+        {
+          "woche": 4,
+          "rir": "2",
+          "saetze_faktor": 1.0,
+          "hinweis": ""
+        },
+        {
+          "woche": 5,
+          "rir": "2",
+          "saetze_faktor": 1.0,
+          "hinweis": ""
+        },
+        {
+          "woche": 6,
+          "rir": "2",
+          "saetze_faktor": 1.0,
+          "hinweis": ""
+        },
+        {
+          "woche": 7,
+          "rir": "2",
+          "saetze_faktor": 1.0,
+          "hinweis": "Letzte harte Woche des Blocks."
+        },
+        {
+          "woche": 8,
+          "rir": "4",
+          "saetze_faktor": 0.5,
+          "deload": true,
+          "hinweis": "Deload: halbe Satzzahl, gleiche Gewichte. Erholung ist Teil des Plans."
+        }
+      ]
+    },
+    "fortgeschritten": {
+      "level": "fortgeschritten",
+      "anzeige": {
+        "de": "Fortgeschritten",
+        "en": "Intermediate"
+      },
+      "beschreibung": {
+        "de": "Ab ca. 1 Jahr sauberem Training. Mehr Volumen, näher ans Muskelversagen, schnellere Progression.",
+        "en": "From about 1 year of clean training. More volume, closer to failure, faster progression."
+      },
+      "saetze": {
+        "main": 4,
+        "sec": 3,
+        "acc": 3,
+        "core": 3,
+        "cardio": 1,
+        "mob": 1
+      },
+      "block_wochen": 5,
+      "deload_woche": 5,
+      "wochen": [
+        {
+          "woche": 1,
+          "rir": "3",
+          "saetze_faktor": 1.0,
+          "hinweis": "Einstieg in den Block, Technik und Gewichte festlegen."
+        },
+        {
+          "woche": 2,
+          "rir": "2",
+          "saetze_faktor": 1.0,
+          "hinweis": ""
+        },
+        {
+          "woche": 3,
+          "rir": "1-2",
+          "saetze_faktor": 1.0,
+          "hinweis": ""
+        },
+        {
+          "woche": 4,
+          "rir": "1 (Isolation 0-1)",
+          "saetze_faktor": 1.0,
+          "hinweis": "Härteste Woche. Technik bleibt trotzdem die Grenze."
+        },
+        {
+          "woche": 5,
+          "rir": "4",
+          "saetze_faktor": 0.5,
+          "deload": true,
+          "hinweis": "Deload: halbe Satzzahl, gleiche Gewichte."
+        }
+      ]
+    }
+  },
+  "wiederholungen": {
+    "gym": {
+      "anfaenger": {
+        "main": "8-10",
+        "sec": "10-12",
+        "acc": "12-15",
+        "core": "10-15"
+      },
+      "fortgeschritten": {
+        "main": "5-7",
+        "sec": "8-10",
+        "acc": "10-15",
+        "core": "12-20"
+      }
+    },
+    "homegym": {
+      "anfaenger": {
+        "main": "8-12",
+        "sec": "10-15",
+        "acc": "12-20",
+        "core": "10-15"
+      },
+      "fortgeschritten": {
+        "main": "6-10",
+        "sec": "8-12",
+        "acc": "12-20",
+        "core": "12-20"
+      }
+    },
+    "bodyweight": {
+      "anfaenger": {
+        "main": "8-15",
+        "sec": "8-15",
+        "acc": "12-20",
+        "core": "10-15"
+      },
+      "fortgeschritten": {
+        "main": "6-12",
+        "sec": "8-15",
+        "acc": "12-20",
+        "core": "12-20"
+      }
+    }
+  },
+  "zeit_uebungen_sek": {
+    "anfaenger": "20-40",
+    "fortgeschritten": "30-60"
+  },
+  "kleine_muskeln_wdh": "12-20",
+  "pausen": {
+    "main": {
+      "sekunden": 150,
+      "anzeige": {
+        "de": "2–3 Min",
+        "en": "2–3 min"
+      }
+    },
+    "sec": {
+      "sekunden": 105,
+      "anzeige": {
+        "de": "90–120 Sek",
+        "en": "90–120 sec"
+      }
+    },
+    "acc": {
+      "sekunden": 75,
+      "anzeige": {
+        "de": "60–90 Sek",
+        "en": "60–90 sec"
+      }
+    },
+    "core": {
+      "sekunden": 50,
+      "anzeige": {
+        "de": "45–60 Sek",
+        "en": "45–60 sec"
+      }
+    },
+    "cardio": {
+      "sekunden": 0,
+      "anzeige": {
+        "de": "–",
+        "en": "–"
+      }
+    },
+    "mob": {
+      "sekunden": 0,
+      "anzeige": {
+        "de": "–",
+        "en": "–"
+      }
+    }
+  },
+  "rollen": {
+    "main": {
+      "de": "Grundübung",
+      "en": "Main lift"
+    },
+    "sec": {
+      "de": "Hauptübung",
+      "en": "Secondary lift"
+    },
+    "acc": {
+      "de": "Zusatzübung",
+      "en": "Accessory"
+    },
+    "core": {
+      "de": "Rumpf",
+      "en": "Core"
+    },
+    "cardio": {
+      "de": "Ausdauer",
+      "en": "Cardio"
+    },
+    "mob": {
+      "de": "Mobility",
+      "en": "Mobility"
+    }
+  },
+  "progression": {
+    "gym_homegym": {
+      "de": "Doppelte Progression: Wenn ALLE Sätze einer Übung das obere Ende der Spanne bei Ziel-RIR erreichen, in der nächsten Einheit Gewicht erhöhen (Grundübung Unterkörper +2,5–5 kg, Oberkörper +1–2,5 kg, Isolation kleinste Stufe) und Wiederholungen zurück auf das untere Ende.",
+      "en": "Double progression: when ALL sets of an exercise reach the top of the range at target RIR, increase the weight in the next session (lower-body main lift +2.5–5 kg, upper body +1–2.5 kg, isolation the smallest increment) and reset reps to the bottom of the range."
+    },
+    "bodyweight": {
+      "de": "Stufen-Progression: obere Wiederholungsgrenze in allen Sätzen erreicht → nächste Stufe der Übung, Wiederholungen zurück auf das untere Ende.",
+      "en": "Stage progression: top of the rep range reached in all sets → next stage of the exercise, reps back to the bottom of the range."
+    },
+    "kein_gewicht_mehr": {
+      "de": "Wenn die schwerste Hantel bzw. die letzte Stufe erreicht ist: 1) Tempo 3-1-1, 2) zusätzlich 2 Sek Pause im schwersten Punkt, 3) Wiederholungsspanne um 5 erhöhen (max. 30).",
+      "en": "When the heaviest dumbbell or the last stage is reached: 1) tempo 3-1-1, 2) additionally a 2 sec pause at the hardest point, 3) increase the rep range by 5 (max 30)."
+    },
+    "deload": {
+      "de": "In der Deload-Woche Satzzahl × 0,5 (aufrunden, mindestens 1), gleiche Gewichte, RIR 4, keine Progression.",
+      "en": "In the deload week multiply sets by 0.5 (round up, minimum 1), same weights, RIR 4, no progression."
+    }
+  }
+}
