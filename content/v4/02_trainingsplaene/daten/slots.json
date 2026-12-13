@@ -1,0 +1,2361 @@
+{
+  "_hinweis_ids": {
+    "de": "WICHTIG: Alle ID-Felder (uebung_id, slot, plan_id, vorlage, Tagescodes wie U1 oder PA, Regel-IDs wie R07, Baustein-IDs wie DH01, Modul-IDs wie M05) sind reine Datenfelder für die Programmierung. Sie werden dem Nutzer NIEMALS angezeigt. Im UI immer die Felder unter 'anzeige' bzw. die Texte mit 'de'/'en' verwenden.",
+    "en": "IMPORTANT: all ID fields (uebung_id, slot, plan_id, vorlage, day codes such as U1 or PA, rule IDs such as R07, snippet IDs such as DH01, module IDs such as M05) are internal data fields for the implementation. They are NEVER shown to the user. In the UI always use the fields under 'anzeige' or the texts with 'de'/'en'."
+  },
+  "hinweis": {
+    "de": "Kandidaten in Reihenfolge prüfen: die erste Übung nehmen, deren 'benoetigt' komplett in der Ausstattung des Nutzers enthalten ist. 'alt' = Variante für B-Tage, 'fortgeschritten' = nur für Rolle main, 'rotation' = Alternativen bei Stagnation.",
+    "en": "Check candidates in order: take the first exercise whose 'benoetigt' is fully contained in the user's equipment. 'alt' = variant for B days, 'fortgeschritten' = only for role main, 'rotation' = alternatives on stagnation."
+  },
+  "slots": {
+    "HPUSH": {
+      "slot": "HPUSH",
+      "anzeige": {
+        "de": "Horizontales Drücken",
+        "en": "Horizontal Press"
+      },
+      "muskeln": {
+        "brust": 1,
+        "trizeps": 0.5,
+        "schulter_vorne": 0.5
+      },
+      "muskeln_anzeige": {
+        "de": "Brust (mit Trizeps, vordere Schulter)",
+        "en": "Chest (plus triceps, front delts)"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "P1",
+              "benoetigt": [
+                "bank",
+                "langhantel",
+                "rack"
+              ]
+            }
+          ],
+          "alt": [
+            {
+              "typ": "uebung",
+              "id": "P3",
+              "benoetigt": [
+                "bank",
+                "kurzhanteln"
+              ]
+            }
+          ],
+          "fortgeschritten": [
+            {
+              "typ": "uebung",
+              "id": "A1",
+              "benoetigt": [
+                "bank",
+                "langhantel",
+                "rack"
+              ]
+            }
+          ],
+          "rotation": [
+            "P1",
+            "P3",
+            "A1"
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "P3",
+              "benoetigt": [
+                "bank",
+                "kurzhanteln"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "H02",
+              "benoetigt": [
+                "kurzhanteln"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW01",
+                "BW02",
+                "BW03",
+                "BW05",
+                "BW06"
+              ],
+              "start": {
+                "anfaenger": 1,
+                "fortgeschritten": 2
+              },
+              "benoetigt": []
+            }
+          ],
+          "alt": [
+            {
+              "typ": "uebung",
+              "id": "H02",
+              "benoetigt": [
+                "kurzhanteln"
+              ]
+            }
+          ],
+          "rotation": [
+            "P3",
+            "H02"
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW01",
+                "BW02",
+                "BW03",
+                "BW05",
+                "BW06"
+              ],
+              "start": {
+                "anfaenger": 1,
+                "fortgeschritten": 2
+              },
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "IPUSH": {
+      "slot": "IPUSH",
+      "anzeige": {
+        "de": "Schräges Drücken",
+        "en": "Incline Press"
+      },
+      "muskeln": {
+        "brust": 1,
+        "schulter_vorne": 0.5,
+        "trizeps": 0.5
+      },
+      "muskeln_anzeige": {
+        "de": "Brust (mit vordere Schulter, Trizeps)",
+        "en": "Chest (plus front delts, triceps)"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "P2",
+              "benoetigt": [
+                "bank_schraeg",
+                "kurzhanteln"
+              ]
+            }
+          ],
+          "rotation": [
+            "P2",
+            "P3"
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "P2",
+              "benoetigt": [
+                "bank_schraeg",
+                "kurzhanteln"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW02",
+                "BW04",
+                "BW07"
+              ],
+              "start": {
+                "anfaenger": 1,
+                "fortgeschritten": 2
+              },
+              "benoetigt": []
+            }
+          ],
+          "rotation": [
+            "P2"
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW02",
+                "BW04",
+                "BW07"
+              ],
+              "start": {
+                "anfaenger": 1,
+                "fortgeschritten": 2
+              },
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "VPUSH": {
+      "slot": "VPUSH",
+      "anzeige": {
+        "de": "Vertikales Drücken",
+        "en": "Overhead Press"
+      },
+      "muskeln": {
+        "schulter_vorne": 1,
+        "schulter_seite": 0.5,
+        "trizeps": 0.5
+      },
+      "muskeln_anzeige": {
+        "de": "Vordere Schulter (mit seitliche Schulter, Trizeps)",
+        "en": "Front delts (plus side delts, triceps)"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "P5",
+              "benoetigt": [
+                "bank",
+                "kurzhanteln"
+              ]
+            }
+          ],
+          "alt": [
+            {
+              "typ": "uebung",
+              "id": "P6",
+              "benoetigt": [
+                "gym"
+              ]
+            }
+          ],
+          "fortgeschritten": [
+            {
+              "typ": "uebung",
+              "id": "A6",
+              "benoetigt": [
+                "langhantel",
+                "rack"
+              ]
+            }
+          ],
+          "rotation": [
+            "P5",
+            "P6",
+            "A6"
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "P5",
+              "benoetigt": [
+                "bank",
+                "kurzhanteln"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "H04",
+              "benoetigt": [
+                "kurzhanteln"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW10",
+                "BW11",
+                "BW12",
+                "BW13"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": []
+            }
+          ],
+          "alt": [
+            {
+              "typ": "uebung",
+              "id": "H04",
+              "benoetigt": [
+                "kurzhanteln"
+              ]
+            }
+          ],
+          "rotation": [
+            "P5",
+            "H04"
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW10",
+                "BW11",
+                "BW12",
+                "BW13"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "FLY": {
+      "slot": "FLY",
+      "anzeige": {
+        "de": "Brust-Isolation",
+        "en": "Chest Isolation"
+      },
+      "muskeln": {
+        "brust": 1
+      },
+      "muskeln_anzeige": {
+        "de": "Brust",
+        "en": "Chest"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "P4",
+              "benoetigt": [
+                "gym"
+              ]
+            }
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "H05",
+              "benoetigt": [
+                "kurzhanteln"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW14",
+                "BW15"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "glatter_boden",
+                "handtuch"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW09",
+              "benoetigt": []
+            }
+          ],
+          "rotation": [
+            "H05"
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW14",
+                "BW15"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "glatter_boden",
+                "handtuch"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW09",
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "LAT": {
+      "slot": "LAT",
+      "anzeige": {
+        "de": "Seitheben (seitliche Schulter)",
+        "en": "Lateral Raise (side delts)"
+      },
+      "muskeln": {
+        "schulter_seite": 1
+      },
+      "muskeln_anzeige": {
+        "de": "Seitliche Schulter",
+        "en": "Side delts"
+      },
+      "kleiner_muskel": true,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "P7",
+              "benoetigt": [
+                "kurzhanteln"
+              ]
+            }
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "P7",
+              "benoetigt": [
+                "kurzhanteln"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW16",
+              "benoetigt": [
+                "rucksack"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW17",
+              "benoetigt": []
+            }
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "BW16",
+              "benoetigt": [
+                "rucksack"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW17",
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "TRI": {
+      "slot": "TRI",
+      "anzeige": {
+        "de": "Trizeps-Isolation",
+        "en": "Triceps Isolation"
+      },
+      "muskeln": {
+        "trizeps": 1
+      },
+      "muskeln_anzeige": {
+        "de": "Trizeps",
+        "en": "Triceps"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "P9",
+              "benoetigt": [
+                "gym"
+              ]
+            }
+          ],
+          "alt": [
+            {
+              "typ": "uebung",
+              "id": "P10",
+              "benoetigt": [
+                "bank",
+                "kurzhanteln"
+              ]
+            }
+          ],
+          "rotation": [
+            "P9",
+            "P10"
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "H07",
+              "benoetigt": [
+                "kurzhanteln"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "H09",
+              "benoetigt": [
+                "baender",
+                "tuer"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW18",
+                "BW19",
+                "BW21"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": []
+            }
+          ],
+          "alt": [
+            {
+              "typ": "uebung",
+              "id": "H09",
+              "benoetigt": [
+                "baender",
+                "tuer"
+              ]
+            }
+          ],
+          "rotation": [
+            "H07",
+            "H09"
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW18",
+                "BW19",
+                "BW21"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "DIP": {
+      "slot": "DIP",
+      "anzeige": {
+        "de": "Dips",
+        "en": "Dips"
+      },
+      "muskeln": {
+        "brust": 1,
+        "trizeps": 0.5,
+        "schulter_vorne": 0.5
+      },
+      "muskeln_anzeige": {
+        "de": "Brust (mit Trizeps, vordere Schulter)",
+        "en": "Chest (plus triceps, front delts)"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "P8",
+              "benoetigt": [
+                "gym"
+              ]
+            }
+          ],
+          "rotation": [
+            "P8",
+            "A7"
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW22",
+                "BW23"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "stuehle"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW19",
+              "benoetigt": []
+            }
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW22",
+                "BW23"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "stuehle"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW19",
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "VPULL": {
+      "slot": "VPULL",
+      "anzeige": {
+        "de": "Vertikales Ziehen",
+        "en": "Vertical Pull"
+      },
+      "muskeln": {
+        "ruecken": 1,
+        "bizeps": 0.5
+      },
+      "muskeln_anzeige": {
+        "de": "Rücken (mit Bizeps)",
+        "en": "Back (plus biceps)"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "L1",
+              "benoetigt": [
+                "gym"
+              ]
+            }
+          ],
+          "alt": [
+            {
+              "typ": "uebung",
+              "id": "L6",
+              "benoetigt": [
+                "gym"
+              ]
+            }
+          ],
+          "fortgeschritten": [
+            {
+              "typ": "uebung",
+              "id": "A2",
+              "benoetigt": [
+                "klimmzugstange"
+              ]
+            }
+          ],
+          "rotation": [
+            "L1",
+            "L2",
+            "L6",
+            "A2"
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "H10",
+                "BW31",
+                "BW32"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "baender",
+                "klimmzugstange",
+                "rucksack"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW30",
+                "BW31",
+                "BW32"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "klimmzugstange",
+                "rucksack"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "H11",
+              "benoetigt": [
+                "baender",
+                "tuer"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW38",
+              "benoetigt": [
+                "stabiler_tisch"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW33",
+                "BW46"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "handtuch",
+                "tuer"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW39",
+              "benoetigt": []
+            }
+          ],
+          "rotation": [
+            "H10",
+            "H11"
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW30",
+                "BW31",
+                "BW32"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "klimmzugstange",
+                "rucksack"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW38",
+              "benoetigt": [
+                "stabiler_tisch"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW33",
+                "BW46"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "handtuch",
+                "tuer"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW39",
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "HROW": {
+      "slot": "HROW",
+      "anzeige": {
+        "de": "Horizontales Ziehen (Rudern)",
+        "en": "Horizontal Pull (Row)"
+      },
+      "muskeln": {
+        "ruecken": 1,
+        "bizeps": 0.5,
+        "schulter_hinten": 0.5
+      },
+      "muskeln_anzeige": {
+        "de": "Rücken (mit Bizeps, hintere Schulter)",
+        "en": "Back (plus biceps, rear delts)"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "L3",
+              "benoetigt": [
+                "gym"
+              ]
+            }
+          ],
+          "alt": [
+            {
+              "typ": "uebung",
+              "id": "L5",
+              "benoetigt": [
+                "gym"
+              ]
+            }
+          ],
+          "fortgeschritten": [
+            {
+              "typ": "uebung",
+              "id": "L4",
+              "benoetigt": [
+                "langhantel"
+              ]
+            }
+          ],
+          "rotation": [
+            "L3",
+            "L4",
+            "L5"
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "H12",
+              "benoetigt": [
+                "bank",
+                "kurzhanteln"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "H13",
+              "benoetigt": [
+                "kurzhanteln"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW34",
+                "BW35",
+                "BW36",
+                "BW37"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 2
+              },
+              "benoetigt": [
+                "stabiler_tisch"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW33",
+                "BW46"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "handtuch",
+                "tuer"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW39",
+              "benoetigt": []
+            }
+          ],
+          "alt": [
+            {
+              "typ": "uebung",
+              "id": "H13",
+              "benoetigt": [
+                "kurzhanteln"
+              ]
+            }
+          ],
+          "rotation": [
+            "H12",
+            "H13"
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW34",
+                "BW35",
+                "BW36",
+                "BW37"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 2
+              },
+              "benoetigt": [
+                "stabiler_tisch"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW33",
+                "BW46"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "handtuch",
+                "tuer"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW39",
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "REAR": {
+      "slot": "REAR",
+      "anzeige": {
+        "de": "Hintere Schulter",
+        "en": "Rear Delts"
+      },
+      "muskeln": {
+        "schulter_hinten": 1
+      },
+      "muskeln_anzeige": {
+        "de": "Hintere Schulter",
+        "en": "Rear delts"
+      },
+      "kleiner_muskel": true,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "L7",
+              "benoetigt": [
+                "gym"
+              ]
+            }
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "H14",
+              "benoetigt": [
+                "baender",
+                "tuer"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "H15",
+              "benoetigt": [
+                "kurzhanteln"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW40",
+                "BW41"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "rucksack"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW40",
+              "benoetigt": []
+            }
+          ],
+          "rotation": [
+            "H14",
+            "H15"
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW40",
+                "BW41"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "rucksack"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW40",
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "BIC": {
+      "slot": "BIC",
+      "anzeige": {
+        "de": "Bizeps",
+        "en": "Biceps"
+      },
+      "muskeln": {
+        "bizeps": 1
+      },
+      "muskeln_anzeige": {
+        "de": "Bizeps",
+        "en": "Biceps"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "L8",
+              "benoetigt": [
+                "langhantel"
+              ]
+            }
+          ],
+          "alt": [
+            {
+              "typ": "uebung",
+              "id": "L9",
+              "benoetigt": [
+                "kurzhanteln"
+              ]
+            }
+          ],
+          "rotation": [
+            "L8",
+            "L9"
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "L9",
+              "benoetigt": [
+                "kurzhanteln"
+              ]
+            }
+          ],
+          "alt": [
+            {
+              "typ": "uebung",
+              "id": "H18",
+              "benoetigt": [
+                "bank",
+                "kurzhanteln"
+              ]
+            }
+          ],
+          "rotation": [
+            "L9",
+            "H18"
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "BW43",
+              "benoetigt": [
+                "rucksack"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW42",
+              "benoetigt": [
+                "stabiler_tisch"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW45",
+              "benoetigt": [
+                "handtuch"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "BRA": {
+      "slot": "BRA",
+      "anzeige": {
+        "de": "Hammer-Curls",
+        "en": "Hammer Curls"
+      },
+      "muskeln": {
+        "bizeps": 1
+      },
+      "muskeln_anzeige": {
+        "de": "Bizeps",
+        "en": "Biceps"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "L10",
+              "benoetigt": [
+                "kurzhanteln"
+              ]
+            }
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "L10",
+              "benoetigt": [
+                "kurzhanteln"
+              ]
+            }
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "BW44",
+              "benoetigt": [
+                "rucksack"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW45",
+              "benoetigt": [
+                "handtuch"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "SQ": {
+      "slot": "SQ",
+      "anzeige": {
+        "de": "Kniebeuge-Muster",
+        "en": "Squat Pattern"
+      },
+      "muskeln": {
+        "quadrizeps": 1,
+        "po": 0.5
+      },
+      "muskeln_anzeige": {
+        "de": "Quadrizeps (mit Po)",
+        "en": "Quads (plus glutes)"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "B1",
+              "benoetigt": [
+                "langhantel",
+                "rack"
+              ]
+            }
+          ],
+          "alt": [
+            {
+              "typ": "uebung",
+              "id": "B2",
+              "benoetigt": [
+                "gym"
+              ]
+            }
+          ],
+          "fortgeschritten": [
+            {
+              "typ": "uebung",
+              "id": "A3",
+              "benoetigt": [
+                "langhantel",
+                "rack"
+              ]
+            }
+          ],
+          "rotation": [
+            "B1",
+            "B2",
+            "A3"
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "H20",
+              "benoetigt": [
+                "kurzhanteln"
+              ]
+            }
+          ],
+          "alt": [
+            {
+              "typ": "uebung",
+              "id": "H28",
+              "benoetigt": [
+                "kurzhanteln"
+              ]
+            }
+          ],
+          "rotation": [
+            "H20",
+            "H28"
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW50",
+                "BW51",
+                "BW52",
+                "BW53",
+                "BW54",
+                "BW55"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 3
+              },
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "QUAD2": {
+      "slot": "QUAD2",
+      "anzeige": {
+        "de": "Zweite Quadrizeps-Übung",
+        "en": "Second Quad Exercise"
+      },
+      "muskeln": {
+        "quadrizeps": 1,
+        "po": 0.5
+      },
+      "muskeln_anzeige": {
+        "de": "Quadrizeps (mit Po)",
+        "en": "Quads (plus glutes)"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "B3",
+              "benoetigt": [
+                "gym"
+              ]
+            }
+          ],
+          "rotation": [
+            "B3",
+            "A4"
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "A4",
+              "benoetigt": [
+                "bank",
+                "kurzhanteln"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "H29",
+              "benoetigt": [
+                "bank",
+                "kurzhanteln"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW56",
+                "BW57",
+                "BW58",
+                "BW59"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 2
+              },
+              "benoetigt": [
+                "rucksack"
+              ]
+            }
+          ],
+          "rotation": [
+            "A4",
+            "H29"
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW56",
+                "BW57",
+                "BW58",
+                "BW59"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 2
+              },
+              "benoetigt": [
+                "rucksack"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW56",
+                "BW57"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "LUNGE": {
+      "slot": "LUNGE",
+      "anzeige": {
+        "de": "Ausfallschritt / einbeinig",
+        "en": "Lunge / Single Leg"
+      },
+      "muskeln": {
+        "quadrizeps": 1,
+        "po": 0.5
+      },
+      "muskeln_anzeige": {
+        "de": "Quadrizeps (mit Po)",
+        "en": "Quads (plus glutes)"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "B4",
+              "benoetigt": [
+                "kurzhanteln"
+              ]
+            }
+          ],
+          "alt": [
+            {
+              "typ": "uebung",
+              "id": "A4",
+              "benoetigt": [
+                "bank",
+                "kurzhanteln"
+              ]
+            }
+          ],
+          "rotation": [
+            "B4",
+            "A4"
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "B4",
+              "benoetigt": [
+                "kurzhanteln"
+              ]
+            }
+          ],
+          "alt": [
+            {
+              "typ": "uebung",
+              "id": "H29",
+              "benoetigt": [
+                "bank",
+                "kurzhanteln"
+              ]
+            }
+          ],
+          "rotation": [
+            "B4",
+            "H29"
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW60",
+                "BW61",
+                "BW62"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "QISO": {
+      "slot": "QISO",
+      "anzeige": {
+        "de": "Quadrizeps-Isolation",
+        "en": "Quad Isolation"
+      },
+      "muskeln": {
+        "quadrizeps": 1
+      },
+      "muskeln_anzeige": {
+        "de": "Quadrizeps",
+        "en": "Quads"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "B5",
+              "benoetigt": [
+                "gym"
+              ]
+            }
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW63",
+                "BW64",
+                "BW65"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": []
+            }
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW63",
+                "BW64",
+                "BW65"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "HCURL": {
+      "slot": "HCURL",
+      "anzeige": {
+        "de": "Beinbeuger",
+        "en": "Hamstring Curl"
+      },
+      "muskeln": {
+        "beinbeuger": 1
+      },
+      "muskeln_anzeige": {
+        "de": "Beinbeuger",
+        "en": "Hamstrings"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "B6",
+              "benoetigt": [
+                "gym"
+              ]
+            }
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW66",
+                "BW67",
+                "BW68"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "glatter_boden",
+                "handtuch",
+                "sofa"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW68",
+              "benoetigt": [
+                "sofa"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW79",
+              "benoetigt": []
+            }
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW66",
+                "BW67",
+                "BW68"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "glatter_boden",
+                "handtuch",
+                "sofa"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW68",
+              "benoetigt": [
+                "sofa"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW79",
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "HINGE": {
+      "slot": "HINGE",
+      "anzeige": {
+        "de": "Hüftbeugen (Hinge)",
+        "en": "Hip Hinge"
+      },
+      "muskeln": {
+        "beinbeuger": 1,
+        "po": 0.5
+      },
+      "muskeln_anzeige": {
+        "de": "Beinbeuger (mit Po)",
+        "en": "Hamstrings (plus glutes)"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "B7",
+              "benoetigt": [
+                "langhantel"
+              ]
+            }
+          ],
+          "fortgeschritten": [
+            {
+              "typ": "uebung",
+              "id": "A5",
+              "benoetigt": [
+                "langhantel"
+              ]
+            }
+          ],
+          "rotation": [
+            "B7",
+            "A5"
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "H25",
+              "benoetigt": [
+                "kurzhanteln"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW69",
+                "BW70",
+                "BW71"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "rucksack"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW69",
+              "benoetigt": []
+            }
+          ],
+          "rotation": [
+            "H25"
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW69",
+                "BW70",
+                "BW71"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "rucksack"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW69",
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "GLUTE": {
+      "slot": "GLUTE",
+      "anzeige": {
+        "de": "Po (Hip Thrust)",
+        "en": "Glutes (Hip Thrust)"
+      },
+      "muskeln": {
+        "po": 1
+      },
+      "muskeln_anzeige": {
+        "de": "Po",
+        "en": "Glutes"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "B8",
+              "benoetigt": [
+                "gym"
+              ]
+            }
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "H26",
+              "benoetigt": [
+                "bank",
+                "kurzhanteln"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW72",
+                "BW73",
+                "BW74",
+                "BW75"
+              ],
+              "start": {
+                "anfaenger": 1,
+                "fortgeschritten": 2
+              },
+              "benoetigt": []
+            }
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW72",
+                "BW73",
+                "BW74",
+                "BW75"
+              ],
+              "start": {
+                "anfaenger": 1,
+                "fortgeschritten": 2
+              },
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "CALF": {
+      "slot": "CALF",
+      "anzeige": {
+        "de": "Waden",
+        "en": "Calves"
+      },
+      "muskeln": {
+        "waden": 1
+      },
+      "muskeln_anzeige": {
+        "de": "Waden",
+        "en": "Calves"
+      },
+      "kleiner_muskel": true,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "B9",
+              "benoetigt": [
+                "gym"
+              ]
+            }
+          ],
+          "alt": [
+            {
+              "typ": "uebung",
+              "id": "B10",
+              "benoetigt": [
+                "gym"
+              ]
+            }
+          ],
+          "rotation": [
+            "B9",
+            "B10"
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "H27",
+              "benoetigt": [
+                "kurzhanteln",
+                "stufe"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW76",
+                "BW77",
+                "BW78"
+              ],
+              "start": {
+                "anfaenger": 1,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "rucksack",
+                "stufe"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW76",
+                "BW77"
+              ],
+              "start": {
+                "anfaenger": 1,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "stufe"
+              ]
+            }
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW76",
+                "BW77",
+                "BW78"
+              ],
+              "start": {
+                "anfaenger": 1,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "rucksack",
+                "stufe"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW76",
+                "BW77"
+              ],
+              "start": {
+                "anfaenger": 1,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "stufe"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "CORE_AE": {
+      "slot": "CORE_AE",
+      "anzeige": {
+        "de": "Rumpf: Anti-Streckung",
+        "en": "Core: Anti-Extension"
+      },
+      "muskeln": {
+        "rumpf": 1
+      },
+      "muskeln_anzeige": {
+        "de": "Rumpf",
+        "en": "Core"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "R1",
+              "benoetigt": []
+            }
+          ],
+          "rotation": [
+            "R1",
+            "R5"
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "R1",
+                "BW80",
+                "BW81"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "glatter_boden",
+                "handtuch"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "R1",
+                "BW80"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": []
+            }
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "R1",
+                "BW80",
+                "BW81"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": [
+                "glatter_boden",
+                "handtuch"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "R1",
+                "BW80"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "CORE_FL": {
+      "slot": "CORE_FL",
+      "anzeige": {
+        "de": "Rumpf: Beugung",
+        "en": "Core: Flexion"
+      },
+      "muskeln": {
+        "rumpf": 1
+      },
+      "muskeln_anzeige": {
+        "de": "Rumpf",
+        "en": "Core"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "R2",
+              "benoetigt": [
+                "gym"
+              ]
+            }
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW82",
+                "BW83",
+                "BW84"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": []
+            }
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW82",
+                "BW83",
+                "BW84"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "CORE_HANG": {
+      "slot": "CORE_HANG",
+      "anzeige": {
+        "de": "Rumpf: hängend/liegend",
+        "en": "Core: Hanging / Lying"
+      },
+      "muskeln": {
+        "rumpf": 1
+      },
+      "muskeln_anzeige": {
+        "de": "Rumpf",
+        "en": "Core"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "R3",
+              "benoetigt": [
+                "klimmzugstange"
+              ]
+            }
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "R3",
+              "benoetigt": [
+                "klimmzugstange"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW85",
+              "benoetigt": []
+            }
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "R3",
+              "benoetigt": [
+                "klimmzugstange"
+              ]
+            },
+            {
+              "typ": "uebung",
+              "id": "BW85",
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "CORE_ROT": {
+      "slot": "CORE_ROT",
+      "anzeige": {
+        "de": "Rumpf: Anti-Rotation / seitlich",
+        "en": "Core: Anti-Rotation / Lateral"
+      },
+      "muskeln": {
+        "rumpf": 1
+      },
+      "muskeln_anzeige": {
+        "de": "Rumpf",
+        "en": "Core"
+      },
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "R6",
+              "benoetigt": [
+                "gym"
+              ]
+            }
+          ],
+          "alt": [
+            {
+              "typ": "uebung",
+              "id": "R4",
+              "benoetigt": []
+            }
+          ],
+          "rotation": [
+            "R6",
+            "R4"
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "H33",
+              "benoetigt": [
+                "baender",
+                "tuer"
+              ]
+            },
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW86",
+                "BW87",
+                "BW88"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": []
+            }
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "stufen",
+              "ids": [
+                "BW86",
+                "BW87",
+                "BW88"
+              ],
+              "start": {
+                "anfaenger": 0,
+                "fortgeschritten": 1
+              },
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "CARDIO": {
+      "slot": "CARDIO",
+      "anzeige": {
+        "de": "Ausdauer (Zone 2)",
+        "en": "Endurance (Zone 2)"
+      },
+      "muskeln": {},
+      "muskeln_anzeige": null,
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "K1",
+              "benoetigt": [
+                "gym"
+              ]
+            }
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "C1",
+              "benoetigt": []
+            }
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "C1",
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    },
+    "MOB": {
+      "slot": "MOB",
+      "anzeige": {
+        "de": "Mobility",
+        "en": "Mobility"
+      },
+      "muskeln": {},
+      "muskeln_anzeige": null,
+      "kleiner_muskel": false,
+      "profile": {
+        "gym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "M1",
+              "benoetigt": []
+            }
+          ]
+        },
+        "homegym": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "M1",
+              "benoetigt": []
+            }
+          ]
+        },
+        "bodyweight": {
+          "standard": [
+            {
+              "typ": "uebung",
+              "id": "M1",
+              "benoetigt": []
+            }
+          ]
+        }
+      }
+    }
+  }
+}

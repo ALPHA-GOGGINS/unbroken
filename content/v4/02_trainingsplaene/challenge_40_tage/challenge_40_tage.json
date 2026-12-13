@@ -1,0 +1,810 @@
+{
+  "_hinweis_ids": {
+    "de": "WICHTIG: Alle ID-Felder (uebung_id, slot, plan_id, vorlage, Tagescodes wie U1 oder PA, Regel-IDs wie R07, Baustein-IDs wie DH01, Modul-IDs wie M05) sind reine Datenfelder für die Programmierung. Sie werden dem Nutzer NIEMALS angezeigt. Im UI immer die Felder unter 'anzeige' bzw. die Texte mit 'de'/'en' verwenden.",
+    "en": "IMPORTANT: all ID fields (uebung_id, slot, plan_id, vorlage, day codes such as U1 or PA, rule IDs such as R07, snippet IDs such as DH01, module IDs such as M05) are internal data fields for the implementation. They are NEVER shown to the user. In the UI always use the fields under 'anzeige' or the texts with 'de'/'en'."
+  },
+  "id": "challenge_40_tage",
+  "tier": 1,
+  "anzeige": {
+    "titel": {
+      "de": "40 Days Unbroken",
+      "en": "40 Days Unbroken"
+    },
+    "beschreibung": {
+      "de": "40 Tage am Stück, Tag für Tag freigeschaltet. Trainingsstruktur wie der 4-Tage-Plan (Oberkörper/Unterkörper), zusätzlich jeden Tag eine Pflicht-Mental-Aufgabe – auch an Ruhetagen.",
+      "en": "40 days straight, unlocked day by day. Training structure like the 4-day plan (upper/lower), plus a mandatory mental task every day – including rest days."
+    }
+  },
+  "nutzt_split": "4tage",
+  "hinweis_plaene": {
+    "de": "Die Trainingsinhalte kommen aus dem 4-Tage-Plan des jeweiligen Profils und Levels (fertige_plaene/<profil>/<level>_4tage.json). Die Challenge liefert nur Reihenfolge, Mental-Aufgaben und Meilensteine.",
+    "en": "Training content comes from the 4-day plan of the given profile and level (fertige_plaene/<profile>/<level>_4tage.json). The challenge only supplies order, mental tasks and milestones."
+  },
+  "einstellungen": {
+    "verpasster_tag_modus": {
+      "standard": "soft",
+      "optionen": [
+        "soft",
+        "hardcore"
+      ],
+      "soft": {
+        "de": "Streak zurück auf 0, der Tag bleibt offen und wird nachgeholt.",
+        "en": "Streak back to 0, the day stays open and is made up."
+      },
+      "hardcore": {
+        "de": "Zurück auf Tag 1. Muss vor dem Start bewusst aktiviert werden und kann während der Challenge nicht mehr eingeschaltet werden.",
+        "en": "Back to day 1. Must be activated deliberately before the start and cannot be switched on mid-challenge."
+      }
+    },
+    "mental_aufgaben": {
+      "de": "In der Challenge Pflicht, nicht abschaltbar. Ein Tag gilt erst als abgeschlossen, wenn Training (oder Ruhetag) und Mental-Aufgabe erledigt sind.",
+      "en": "Mandatory in the challenge, cannot be switched off. A day counts as complete only when training (or rest day) and the mental task are done."
+    },
+    "gesundheit": {
+      "de": "Kalte Duschen und ähnliche Aufgaben sind optional, wenn gesundheitlich etwas dagegen spricht.",
+      "en": "Cold showers and similar tasks are optional if there is any health reason against them."
+    }
+  },
+  "tage": [
+    {
+      "tag": 1,
+      "woche": 1,
+      "typ": "training",
+      "vorlage": "U1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "reflexion",
+        "text": {
+          "de": "Schreib in drei Sätzen auf, warum du diese 40 Tage machst. Zettel aufheben – du brauchst ihn an Tag 20.",
+          "en": "Write down in three sentences why you are doing these 40 days. Keep the note – you will need it on day 20."
+        }
+      }
+    },
+    {
+      "tag": 2,
+      "woche": 1,
+      "typ": "training",
+      "vorlage": "L1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "fokus",
+        "text": {
+          "de": "Die ersten 30 Minuten nach dem Aufwachen: kein Handy.",
+          "en": "The first 30 minutes after waking up: no phone."
+        }
+      }
+    },
+    {
+      "tag": 3,
+      "woche": 1,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "vorbereitung",
+        "text": {
+          "de": "Leg heute Abend alles für die nächste Einheit bereit: Klamotten, Flasche, Tasche.",
+          "en": "Tonight, lay out everything for your next session: clothes, bottle, bag."
+        }
+      }
+    },
+    {
+      "tag": 4,
+      "woche": 1,
+      "typ": "training",
+      "vorlage": "U2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "ordnung",
+        "text": {
+          "de": "Bett machen, direkt nach dem Aufstehen, vor allem anderen.",
+          "en": "Make your bed right after getting up, before anything else."
+        }
+      }
+    },
+    {
+      "tag": 5,
+      "woche": 1,
+      "typ": "training",
+      "vorlage": "L2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "reflexion",
+        "text": {
+          "de": "Schreib die Ausrede auf, die du diese Woche am häufigsten gedacht hast. Nur aufschreiben.",
+          "en": "Write down the excuse you used most often this week. Just write it down."
+        }
+      }
+    },
+    {
+      "tag": 6,
+      "woche": 1,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "unbequem",
+        "text": {
+          "de": "20 Minuten gehen – ohne Kopfhörer, ohne Handy in der Hand.",
+          "en": "Walk for 20 minutes – no headphones, no phone in your hand."
+        }
+      }
+    },
+    {
+      "tag": 7,
+      "woche": 1,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "reflexion",
+        "text": {
+          "de": "Accountability Mirror, Woche 1: eine Sache, die gut lief, eine, die schlecht lief, eine Ausrede.",
+          "en": "Accountability Mirror, week 1: one thing that went well, one that went badly, one excuse."
+        }
+      }
+    },
+    {
+      "tag": 8,
+      "woche": 2,
+      "typ": "training",
+      "vorlage": "U1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "unbequem",
+        "text": {
+          "de": "Letzte 30 Sekunden der Dusche kalt (nur wenn du gesund bist).",
+          "en": "Last 30 seconds of your shower cold (only if you are healthy)."
+        }
+      }
+    },
+    {
+      "tag": 9,
+      "woche": 2,
+      "typ": "training",
+      "vorlage": "L1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "schlaf",
+        "text": {
+          "de": "Handy ab 22 Uhr außerhalb des Zimmers.",
+          "en": "Phone outside your room from 10 p.m."
+        }
+      }
+    },
+    {
+      "tag": 10,
+      "woche": 2,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "reflexion",
+        "text": {
+          "de": "MEILENSTEIN – Cookie Jar: Schreib drei Dinge auf, die du in diesen 10 Tagen geschafft hast.",
+          "en": "MILESTONE – Cookie Jar: write down three things you achieved in these 10 days."
+        }
+      },
+      "meilenstein": {
+        "standard": {
+          "de": "Tag 10 geschafft. Die ersten zehn Tage sind die, an denen die meisten aussteigen – du nicht.",
+          "en": "Day 10 done. The first ten days are where most people drop out – not you."
+        },
+        "knallhart": {
+          "de": "Tag 10. Der Reiz des Neuen ist jetzt weg. Ab hier trennt sich, wer es ernst meint.",
+          "en": "Day 10. The novelty is gone now. From here it separates who is serious."
+        }
+      }
+    },
+    {
+      "tag": 11,
+      "woche": 2,
+      "typ": "training",
+      "vorlage": "U2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "fokus",
+        "text": {
+          "de": "Erledige eine Aufgabe, die seit über einer Woche liegen bleibt.",
+          "en": "Finish a task that has been sitting there for over a week."
+        }
+      }
+    },
+    {
+      "tag": 12,
+      "woche": 2,
+      "typ": "training",
+      "vorlage": "L2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "fokus",
+        "text": {
+          "de": "Keine Social-Media-App vor 12 Uhr.",
+          "en": "No social media app before 12 noon."
+        }
+      }
+    },
+    {
+      "tag": 13,
+      "woche": 2,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "unbequem",
+        "text": {
+          "de": "Sprich heute eine Sache an, die du sonst runterschluckst – freundlich, aber klar.",
+          "en": "Say one thing today that you normally swallow – friendly, but clear."
+        }
+      }
+    },
+    {
+      "tag": 14,
+      "woche": 2,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "reflexion",
+        "text": {
+          "de": "Accountability Mirror, Woche 2: Was hat sich seit Woche 1 verändert?",
+          "en": "Accountability Mirror, week 2: what has changed since week 1?"
+        }
+      }
+    },
+    {
+      "tag": 15,
+      "woche": 3,
+      "typ": "training",
+      "vorlage": "U1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "unbequem",
+        "text": {
+          "de": "Letzte 45 Sekunden der Dusche kalt.",
+          "en": "Last 45 seconds of your shower cold."
+        }
+      }
+    },
+    {
+      "tag": 16,
+      "woche": 3,
+      "typ": "training",
+      "vorlage": "L1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "reflexion",
+        "text": {
+          "de": "Schreib eine Wenn-Dann-Regel für deinen größten Stolperstein und häng sie sichtbar auf.",
+          "en": "Write one if-then rule for your biggest stumbling block and put it somewhere visible."
+        }
+      }
+    },
+    {
+      "tag": 17,
+      "woche": 3,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "unbequem",
+        "text": {
+          "de": "Mach 15 Minuten lang etwas, bei dem du schlecht bist.",
+          "en": "Spend 15 minutes doing something you are bad at."
+        }
+      }
+    },
+    {
+      "tag": 18,
+      "woche": 3,
+      "typ": "training",
+      "vorlage": "U2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "fokus",
+        "text": {
+          "de": "Heute keine Beschwerde laut aussprechen. Jedes Mal, wenn doch: 10 Kniebeugen.",
+          "en": "No complaining out loud today. Every time you do: 10 squats."
+        }
+      }
+    },
+    {
+      "tag": 19,
+      "woche": 3,
+      "typ": "training",
+      "vorlage": "L2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "ordnung",
+        "text": {
+          "de": "Räum eine Ecke oder Schublade auf, die dich seit Wochen nervt.",
+          "en": "Clear out one corner or drawer that has been bothering you for weeks."
+        }
+      }
+    },
+    {
+      "tag": 20,
+      "woche": 3,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "reflexion",
+        "text": {
+          "de": "MEILENSTEIN – Halbzeit: Lies deinen Zettel von Tag 1 und schreib darunter, was sich verändert hat.",
+          "en": "MILESTONE – Halfway: read your note from day 1 and write underneath what has changed."
+        }
+      },
+      "meilenstein": {
+        "standard": {
+          "de": "Halbzeit. 20 Tage hinter dir, 20 vor dir. Du weißt jetzt, dass du es kannst.",
+          "en": "Halfway. 20 days behind you, 20 ahead. You now know you can do this."
+        },
+        "knallhart": {
+          "de": "Halbzeit. Die Hälfte ist kein Erfolg, sondern die Hälfte. Weiter.",
+          "en": "Halfway. Half is not a success, it is half. Keep going."
+        }
+      }
+    },
+    {
+      "tag": 21,
+      "woche": 3,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "fokus",
+        "text": {
+          "de": "30 Minuten ohne Bildschirm lesen oder etwas lernen.",
+          "en": "Read or learn something for 30 minutes without a screen."
+        }
+      }
+    },
+    {
+      "tag": 22,
+      "woche": 4,
+      "typ": "training",
+      "vorlage": "U1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "schlaf",
+        "text": {
+          "de": "Steh heute exakt zur geplanten Zeit auf. Kein Snooze.",
+          "en": "Get up at exactly the time you planned. No snooze."
+        }
+      }
+    },
+    {
+      "tag": 23,
+      "woche": 4,
+      "typ": "training",
+      "vorlage": "L1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "charakter",
+        "text": {
+          "de": "Hilf heute jemandem ungefragt – ohne es zu erwähnen.",
+          "en": "Help someone today without being asked – and without mentioning it."
+        }
+      }
+    },
+    {
+      "tag": 24,
+      "woche": 4,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "erholung",
+        "text": {
+          "de": "15 Minuten Mobility, ruhig und ohne Schmerz.",
+          "en": "15 minutes of mobility, calm and pain-free."
+        }
+      }
+    },
+    {
+      "tag": 25,
+      "woche": 4,
+      "typ": "training",
+      "vorlage": "U2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "fokus",
+        "text": {
+          "de": "Beim Training heute: Handy nur für den Plan, kein Scrollen zwischen den Sätzen.",
+          "en": "In today's session: phone only for the plan, no scrolling between sets."
+        }
+      }
+    },
+    {
+      "tag": 26,
+      "woche": 4,
+      "typ": "training",
+      "vorlage": "L2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "reflexion",
+        "text": {
+          "de": "Schreib drei Dinge auf, die dir zuletzt Energie gezogen haben. Streich eines davon diese Woche.",
+          "en": "Write down three things that have been draining your energy lately. Cut one of them this week."
+        }
+      }
+    },
+    {
+      "tag": 27,
+      "woche": 4,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "unbequem",
+        "text": {
+          "de": "Letzte 60 Sekunden der Dusche kalt.",
+          "en": "Last 60 seconds of your shower cold."
+        }
+      }
+    },
+    {
+      "tag": 28,
+      "woche": 4,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "reflexion",
+        "text": {
+          "de": "Accountability Mirror, Woche 4: Wo bist du ehrlich gewesen, wo nicht?",
+          "en": "Accountability Mirror, week 4: where have you been honest, where not?"
+        }
+      }
+    },
+    {
+      "tag": 29,
+      "woche": 5,
+      "typ": "training",
+      "vorlage": "U1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "unbequem",
+        "text": {
+          "de": "Letzter Satz der letzten Übung: zwei saubere Wiederholungen mehr als geplant – nur solange die Technik hält.",
+          "en": "Last set of the last exercise: two clean reps more than planned – only as long as technique holds."
+        }
+      }
+    },
+    {
+      "tag": 30,
+      "woche": 5,
+      "typ": "training",
+      "vorlage": "L1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "reflexion",
+        "text": {
+          "de": "MEILENSTEIN – Letzte 10 Tage: Schreib auf, wie du dich an Tag 40 fühlen willst.",
+          "en": "MILESTONE – Final 10 days: write down how you want to feel on day 40."
+        }
+      },
+      "meilenstein": {
+        "standard": {
+          "de": "30 Tage. Nur noch zehn. Ab hier ziehst du es zu Ende, weil du angefangen hast.",
+          "en": "30 days. Only ten left. From here you finish it, because you started it."
+        },
+        "knallhart": {
+          "de": "30 Tage. Zehn übrig. Jetzt aufhören wäre die schlechteste Entscheidung der letzten fünf Wochen.",
+          "en": "30 days. Ten left. Stopping now would be the worst decision of the last five weeks."
+        }
+      }
+    },
+    {
+      "tag": 31,
+      "woche": 5,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "fokus",
+        "text": {
+          "de": "Einen ganzen Tag ohne Social Media.",
+          "en": "A full day without social media."
+        }
+      }
+    },
+    {
+      "tag": 32,
+      "woche": 5,
+      "typ": "training",
+      "vorlage": "U2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "fokus",
+        "text": {
+          "de": "Mach heute die unangenehmste Aufgabe des Tages zuerst.",
+          "en": "Do the most unpleasant task of the day first today."
+        }
+      }
+    },
+    {
+      "tag": 33,
+      "woche": 5,
+      "typ": "training",
+      "vorlage": "L2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "charakter",
+        "text": {
+          "de": "Schreib einer Person, die dich unterstützt hat, eine ehrliche Nachricht.",
+          "en": "Write an honest message to someone who supported you."
+        }
+      }
+    },
+    {
+      "tag": 34,
+      "woche": 5,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "reflexion",
+        "text": {
+          "de": "30 Minuten spazieren, danach fünf Minuten notieren, was dir durch den Kopf ging.",
+          "en": "Walk for 30 minutes, then spend five minutes writing down what went through your head."
+        }
+      }
+    },
+    {
+      "tag": 35,
+      "woche": 5,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "reflexion",
+        "text": {
+          "de": "Accountability Mirror, Woche 5: Was machst du nach der Challenge weiter?",
+          "en": "Accountability Mirror, week 5: what will you continue after the challenge?"
+        }
+      }
+    },
+    {
+      "tag": 36,
+      "woche": 6,
+      "typ": "training",
+      "vorlage": "U1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "reflexion",
+        "text": {
+          "de": "Cookie Jar: drei neue Einträge aus den letzten zwei Wochen.",
+          "en": "Cookie Jar: three new entries from the last two weeks."
+        }
+      }
+    },
+    {
+      "tag": 37,
+      "woche": 6,
+      "typ": "training",
+      "vorlage": "L1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "schlaf",
+        "text": {
+          "de": "Handy ab 21:30 Uhr aus dem Zimmer.",
+          "en": "Phone out of your room from 9:30 p.m."
+        }
+      }
+    },
+    {
+      "tag": 38,
+      "woche": 6,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "vorbereitung",
+        "text": {
+          "de": "Bereite dein Finale vor: Zeit festlegen, Sachen bereitlegen, einer Person sagen, wann du Tag 40 trainierst.",
+          "en": "Prepare your finish: set the time, lay out your gear, tell one person when you will train on day 40."
+        }
+      }
+    },
+    {
+      "tag": 39,
+      "woche": 6,
+      "typ": "training",
+      "vorlage": "U2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "fokus",
+        "text": {
+          "de": "Kein Snooze, kein Handy am Morgen, Bett gemacht – alle drei.",
+          "en": "No snooze, no phone in the morning, bed made – all three."
+        }
+      }
+    },
+    {
+      "tag": 40,
+      "woche": 6,
+      "typ": "training",
+      "vorlage": "L2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      },
+      "mental_aufgabe": {
+        "pflicht": true,
+        "kategorie": "reflexion",
+        "text": {
+          "de": "FINALE – Nach dem Training: Schreib einen Brief an dein Ich von Tag 1.",
+          "en": "FINALE – After training: write a letter to your day-1 self."
+        }
+      },
+      "meilenstein": {
+        "standard": {
+          "de": "40 Tage. Abgeschlossen. Was du hier gelernt hast, gehört dir – schreib es in dein Cookie Jar.",
+          "en": "40 days. Complete. What you learned here is yours – write it into your Cookie Jar."
+        },
+        "knallhart": {
+          "de": "40 Tage unbroken. Fertig. Und jetzt der eigentliche Test: Was machst du morgen?",
+          "en": "40 days unbroken. Done. And now the real test: what do you do tomorrow?"
+        }
+      }
+    }
+  ]
+}

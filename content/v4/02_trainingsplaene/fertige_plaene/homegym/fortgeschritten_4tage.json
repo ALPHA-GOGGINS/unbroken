@@ -1,0 +1,2467 @@
+{
+  "_hinweis_ids": {
+    "de": "WICHTIG: Alle ID-Felder (uebung_id, slot, plan_id, vorlage, Tagescodes wie U1 oder PA, Regel-IDs wie R07, Baustein-IDs wie DH01, Modul-IDs wie M05) sind reine Datenfelder für die Programmierung. Sie werden dem Nutzer NIEMALS angezeigt. Im UI immer die Felder unter 'anzeige' bzw. die Texte mit 'de'/'en' verwenden.",
+    "en": "IMPORTANT: all ID fields (uebung_id, slot, plan_id, vorlage, day codes such as U1 or PA, rule IDs such as R07, snippet IDs such as DH01, module IDs such as M05) are internal data fields for the implementation. They are NEVER shown to the user. In the UI always use the fields under 'anzeige' or the texts with 'de'/'en'."
+  },
+  "plan_id": "homegym_fortgeschritten_4tage",
+  "tier": 1,
+  "profil": "homegym",
+  "level": "fortgeschritten",
+  "split": "4tage",
+  "tage_pro_woche": 4,
+  "anzeige": {
+    "titel": {
+      "de": "Home-Gym · Fortgeschritten · 4 Tage/Woche",
+      "en": "Home Gym · Intermediate · 4 days/week"
+    },
+    "profil": {
+      "de": "Home-Gym",
+      "en": "Home Gym"
+    },
+    "level": {
+      "de": "Fortgeschritten",
+      "en": "Intermediate"
+    },
+    "level_beschreibung": {
+      "de": "Ab ca. 1 Jahr sauberem Training. Mehr Volumen, näher ans Muskelversagen, schnellere Progression.",
+      "en": "From about 1 year of clean training. More volume, closer to failure, faster progression."
+    },
+    "split": {
+      "de": "Oberkörper / Unterkörper (2×)",
+      "en": "Upper / Lower (2×)"
+    },
+    "begruendung": {
+      "de": "Zwei Oberkörper- und zwei Unterkörpertage – jede Muskelgruppe 2× pro Woche, gute Erholung dazwischen.",
+      "en": "Two upper and two lower days – every muscle group twice a week with a rest day between blocks."
+    }
+  },
+  "equipment_annahme": [
+    {
+      "tag": "kurzhanteln",
+      "anzeige": {
+        "de": "Kurzhanteln",
+        "en": "Dumbbells"
+      }
+    },
+    {
+      "tag": "bank",
+      "anzeige": {
+        "de": "Flachbank",
+        "en": "Flat bench"
+      }
+    },
+    {
+      "tag": "bank_schraeg",
+      "anzeige": {
+        "de": "Schrägbank (verstellbar)",
+        "en": "Adjustable incline bench"
+      }
+    },
+    {
+      "tag": "klimmzugstange",
+      "anzeige": {
+        "de": "Klimmzugstange / Türreck",
+        "en": "Pull-up bar / doorway bar"
+      }
+    },
+    {
+      "tag": "baender",
+      "anzeige": {
+        "de": "Widerstandsbänder",
+        "en": "Resistance bands"
+      }
+    },
+    {
+      "tag": "stabiler_tisch",
+      "anzeige": {
+        "de": "Sehr stabiler Tisch (für Tisch-Rudern)",
+        "en": "Very stable table (for table rows)"
+      }
+    },
+    {
+      "tag": "stuehle",
+      "anzeige": {
+        "de": "Zwei stabile Stühle",
+        "en": "Two stable chairs"
+      }
+    },
+    {
+      "tag": "tuer",
+      "anzeige": {
+        "de": "Stabile Tür",
+        "en": "Sturdy door"
+      }
+    },
+    {
+      "tag": "handtuch",
+      "anzeige": {
+        "de": "Handtuch",
+        "en": "Towel"
+      }
+    },
+    {
+      "tag": "glatter_boden",
+      "anzeige": {
+        "de": "Glatter Boden (Laminat/Fliesen)",
+        "en": "Smooth floor (laminate/tile)"
+      }
+    },
+    {
+      "tag": "stufe",
+      "anzeige": {
+        "de": "Treppenstufe",
+        "en": "Stair step"
+      }
+    },
+    {
+      "tag": "rucksack",
+      "anzeige": {
+        "de": "Rucksack / Wasserflaschen zum Beschweren",
+        "en": "Backpack / water bottles for added load"
+      }
+    },
+    {
+      "tag": "sofa",
+      "anzeige": {
+        "de": "Sofa oder Bett (Füße fixieren)",
+        "en": "Sofa or bed (to anchor the feet)"
+      }
+    }
+  ],
+  "block": {
+    "wochen": 5,
+    "deload_woche": 5,
+    "wochen_modifikatoren": [
+      {
+        "woche": 1,
+        "rir": "3",
+        "saetze_faktor": 1.0,
+        "deload": false,
+        "hinweis": {
+          "de": "Einstieg in den Block, Technik und Gewichte festlegen.",
+          "en": "Block entry: settle technique and working weights."
+        }
+      },
+      {
+        "woche": 2,
+        "rir": "2",
+        "saetze_faktor": 1.0,
+        "deload": false
+      },
+      {
+        "woche": 3,
+        "rir": "1-2",
+        "saetze_faktor": 1.0,
+        "deload": false
+      },
+      {
+        "woche": 4,
+        "rir": "1 (Isolation 0-1)",
+        "saetze_faktor": 1.0,
+        "deload": false,
+        "hinweis": {
+          "de": "Härteste Woche. Technik bleibt trotzdem die Grenze.",
+          "en": "Hardest week. Technique is still the limit."
+        }
+      },
+      {
+        "woche": 5,
+        "rir": "4",
+        "saetze_faktor": 0.5,
+        "deload": true,
+        "hinweis": {
+          "de": "Deload: halbe Satzzahl, gleiche Gewichte.",
+          "en": "Deload: half the sets, same weights."
+        }
+      }
+    ],
+    "hinweis": {
+      "de": "Nach dem Block startet derselbe Block wieder bei Woche 1 – mit den Gewichten und Stufen, die du erreicht hast.",
+      "en": "After the block, the same block restarts at week 1 – with the weights and stages you reached."
+    }
+  },
+  "wochenmuster": [
+    {
+      "position": 1,
+      "vorlage": "U1",
+      "typ": "training",
+      "anzeige": {
+        "de": "Oberkörper A",
+        "en": "Upper Body A"
+      }
+    },
+    {
+      "position": 2,
+      "vorlage": "L1",
+      "typ": "training",
+      "anzeige": {
+        "de": "Unterkörper A",
+        "en": "Lower Body A"
+      }
+    },
+    {
+      "position": 3,
+      "vorlage": null,
+      "typ": "ruhe",
+      "anzeige": {
+        "de": "Ruhetag",
+        "en": "Rest day"
+      }
+    },
+    {
+      "position": 4,
+      "vorlage": "U2",
+      "typ": "training",
+      "anzeige": {
+        "de": "Oberkörper B",
+        "en": "Upper Body B"
+      }
+    },
+    {
+      "position": 5,
+      "vorlage": "L2",
+      "typ": "training",
+      "anzeige": {
+        "de": "Unterkörper B",
+        "en": "Lower Body B"
+      }
+    },
+    {
+      "position": 6,
+      "vorlage": null,
+      "typ": "ruhe",
+      "anzeige": {
+        "de": "Ruhetag",
+        "en": "Rest day"
+      }
+    },
+    {
+      "position": 7,
+      "vorlage": null,
+      "typ": "ruhe",
+      "anzeige": {
+        "de": "Ruhetag",
+        "en": "Rest day"
+      }
+    }
+  ],
+  "trainingstage": {
+    "U1": {
+      "id": "U1",
+      "anzeige": {
+        "de": "Oberkörper A",
+        "en": "Upper Body A"
+      },
+      "uebungen": [
+        {
+          "nr": 1,
+          "uebung_id": "P3",
+          "slot": "HPUSH",
+          "rolle": "main",
+          "anzeige": {
+            "uebung": {
+              "de": "Kurzhantel-Bankdrücken (flach)",
+              "en": "Flat Dumbbell Bench Press"
+            },
+            "slot": {
+              "de": "Horizontales Drücken",
+              "en": "Horizontal Press"
+            },
+            "rolle": {
+              "de": "Grundübung",
+              "en": "Main lift"
+            },
+            "muskeln": {
+              "de": "Brust (mit Trizeps, vordere Schulter)",
+              "en": "Chest (plus triceps, front delts)"
+            },
+            "saetze_wdh": {
+              "de": "4 × 6-10",
+              "en": "4 × 6-10"
+            }
+          },
+          "saetze": 4,
+          "wdh": "6-10",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 150,
+            "anzeige": {
+              "de": "2–3 Min",
+              "en": "2–3 min"
+            }
+          },
+          "hinweis": {
+            "de": "Tiefer Bewegungsweg, Ellbogen etwa 45° zum Körper.",
+            "en": "Use a long range of motion, elbows about 45° to the body."
+          },
+          "technik": {
+            "de": "Tempo 3-1-1 (3 Sek ablassen, 1 Sek Pause unten)",
+            "en": "Tempo 3-1-1 (3 sec lowering, 1 sec pause at the bottom)"
+          },
+          "benoetigt": [
+            {
+              "tag": "kurzhanteln",
+              "anzeige": {
+                "de": "Kurzhanteln",
+                "en": "Dumbbells"
+              }
+            },
+            {
+              "tag": "bank",
+              "anzeige": {
+                "de": "Flachbank",
+                "en": "Flat bench"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 2,
+          "uebung_id": "H12",
+          "slot": "HROW",
+          "rolle": "sec",
+          "anzeige": {
+            "uebung": {
+              "de": "Einarmiges Kurzhantelrudern",
+              "en": "One-Arm Dumbbell Row"
+            },
+            "slot": {
+              "de": "Horizontales Ziehen (Rudern)",
+              "en": "Horizontal Pull (Row)"
+            },
+            "rolle": {
+              "de": "Hauptübung",
+              "en": "Secondary lift"
+            },
+            "muskeln": {
+              "de": "Rücken (mit Bizeps, hintere Schulter)",
+              "en": "Back (plus biceps, rear delts)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-12 je Seite",
+              "en": "3 × 8-12 per side"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-12",
+          "einheit": "wdh",
+          "pro_seite": true,
+          "pause": {
+            "sekunden": 105,
+            "anzeige": {
+              "de": "90–120 Sek",
+              "en": "90–120 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Hand und Knie auf der Bank, Hantel zur Hüfte ziehen, Rücken gerade.",
+            "en": "Hand and knee on the bench, pull the dumbbell to the hip, flat back."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "kurzhanteln",
+              "anzeige": {
+                "de": "Kurzhanteln",
+                "en": "Dumbbells"
+              }
+            },
+            {
+              "tag": "bank",
+              "anzeige": {
+                "de": "Flachbank",
+                "en": "Flat bench"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 3,
+          "uebung_id": "P5",
+          "slot": "VPUSH",
+          "rolle": "sec",
+          "anzeige": {
+            "uebung": {
+              "de": "Kurzhantel-Schulterdrücken (sitzend)",
+              "en": "Seated Dumbbell Shoulder Press"
+            },
+            "slot": {
+              "de": "Vertikales Drücken",
+              "en": "Overhead Press"
+            },
+            "rolle": {
+              "de": "Hauptübung",
+              "en": "Secondary lift"
+            },
+            "muskeln": {
+              "de": "Vordere Schulter (mit seitliche Schulter, Trizeps)",
+              "en": "Front delts (plus side delts, triceps)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-12",
+              "en": "3 × 8-12"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-12",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 105,
+            "anzeige": {
+              "de": "90–120 Sek",
+              "en": "90–120 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Rücken an der Lehne, Hanteln bis Ohrhöhe ablassen, kein Hohlkreuz.",
+            "en": "Back against the pad, lower to ear height, no arching of the lower back."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "kurzhanteln",
+              "anzeige": {
+                "de": "Kurzhanteln",
+                "en": "Dumbbells"
+              }
+            },
+            {
+              "tag": "bank",
+              "anzeige": {
+                "de": "Flachbank",
+                "en": "Flat bench"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 4,
+          "uebung_id": "BW31",
+          "slot": "VPULL",
+          "rolle": "sec",
+          "anzeige": {
+            "uebung": {
+              "de": "Klimmzüge",
+              "en": "Pull-Ups"
+            },
+            "slot": {
+              "de": "Vertikales Ziehen",
+              "en": "Vertical Pull"
+            },
+            "rolle": {
+              "de": "Hauptübung",
+              "en": "Secondary lift"
+            },
+            "muskeln": {
+              "de": "Rücken (mit Bizeps)",
+              "en": "Back (plus biceps)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-12",
+              "en": "3 × 8-12"
+            },
+            "stufe": {
+              "de": "Stufe 2 von 3",
+              "en": "Stage 2 of 3"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-12",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 105,
+            "anzeige": {
+              "de": "90–120 Sek",
+              "en": "90–120 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Unten ganz aushängen, Brust zur Stange, ohne Schwung.",
+            "en": "Full dead hang at the bottom, chest to the bar, no swinging."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "klimmzugstange",
+              "anzeige": {
+                "de": "Klimmzugstange / Türreck",
+                "en": "Pull-up bar / doorway bar"
+              }
+            }
+          ],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "H10",
+              "anzeige": {
+                "de": "Band-assistierte Klimmzüge",
+                "en": "Band-Assisted Pull-Ups"
+              },
+              "wdh": "8-12",
+              "hinweis": {
+                "de": "Band an der Stange, Fuß oder Knie hinein – mit der Zeit dünneres Band.",
+                "en": "Band on the bar, foot or knee inside – use a thinner band over time."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW31",
+              "anzeige": {
+                "de": "Klimmzüge",
+                "en": "Pull-Ups"
+              },
+              "wdh": "8-12",
+              "hinweis": {
+                "de": "Unten ganz aushängen, Brust zur Stange, ohne Schwung.",
+                "en": "Full dead hang at the bottom, chest to the bar, no swinging."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW32",
+              "anzeige": {
+                "de": "Klimmzüge mit Zusatzgewicht",
+                "en": "Weighted Pull-Ups"
+              },
+              "wdh": "8-12",
+              "hinweis": {
+                "de": "Rucksack mit Büchern – erst ab 12 sauberen Klimmzügen.",
+                "en": "Backpack filled with books – only from 12 clean pull-ups."
+              }
+            }
+          ],
+          "start_stufe": 2
+        },
+        {
+          "nr": 5,
+          "uebung_id": "P7",
+          "slot": "LAT",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Seitheben (Kurzhantel)",
+              "en": "Dumbbell Lateral Raise"
+            },
+            "slot": {
+              "de": "Seitheben (seitliche Schulter)",
+              "en": "Lateral Raise (side delts)"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Seitliche Schulter",
+              "en": "Side delts"
+            },
+            "saetze_wdh": {
+              "de": "3 × 12-20",
+              "en": "3 × 12-20"
+            }
+          },
+          "saetze": 3,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Minimal vorgebeugt, bis Schulterhöhe, kein Schwung aus dem Rücken.",
+            "en": "Lean forward slightly, raise to shoulder height, no momentum from the back."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "kurzhanteln",
+              "anzeige": {
+                "de": "Kurzhanteln",
+                "en": "Dumbbells"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 6,
+          "uebung_id": "H07",
+          "slot": "TRI",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Kurzhantel-Überkopf-Trizepsstrecken",
+              "en": "Dumbbell Overhead Triceps Extension"
+            },
+            "slot": {
+              "de": "Trizeps-Isolation",
+              "en": "Triceps Isolation"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Trizeps",
+              "en": "Triceps"
+            },
+            "saetze_wdh": {
+              "de": "3 × 12-20",
+              "en": "3 × 12-20"
+            }
+          },
+          "saetze": 3,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Eine Hantel mit beiden Händen, Ellbogen nach vorn-oben, tief hinter den Kopf.",
+            "en": "One dumbbell in both hands, elbows forward and up, deep behind the head."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "kurzhanteln",
+              "anzeige": {
+                "de": "Kurzhanteln",
+                "en": "Dumbbells"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 7,
+          "uebung_id": "BW80",
+          "slot": "CORE_AE",
+          "rolle": "core",
+          "anzeige": {
+            "uebung": {
+              "de": "Long-Lever-Plank",
+              "en": "Long-Lever Plank"
+            },
+            "slot": {
+              "de": "Rumpf: Anti-Streckung",
+              "en": "Core: Anti-Extension"
+            },
+            "rolle": {
+              "de": "Rumpf",
+              "en": "Core"
+            },
+            "muskeln": {
+              "de": "Rumpf",
+              "en": "Core"
+            },
+            "saetze_wdh": {
+              "de": "3 × 30-60 Sek",
+              "en": "3 × 30-60 sec"
+            },
+            "stufe": {
+              "de": "Stufe 2 von 3",
+              "en": "Stage 2 of 3"
+            }
+          },
+          "saetze": 3,
+          "wdh": "30-60",
+          "einheit": "sek",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 50,
+            "anzeige": {
+              "de": "45–60 Sek",
+              "en": "45–60 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Ellbogen weiter vorn als die Schultern – deutlich härter.",
+            "en": "Elbows further forward than the shoulders – much harder."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "R1",
+              "anzeige": {
+                "de": "Unterarmstütz (Plank)",
+                "en": "Plank"
+              },
+              "wdh": "30-60",
+              "hinweis": {
+                "de": "Körper bildet eine Linie, Po und Bauch fest anspannen.",
+                "en": "Body in one line, squeeze glutes and abs."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW80",
+              "anzeige": {
+                "de": "Long-Lever-Plank",
+                "en": "Long-Lever Plank"
+              },
+              "wdh": "30-60",
+              "hinweis": {
+                "de": "Ellbogen weiter vorn als die Schultern – deutlich härter.",
+                "en": "Elbows further forward than the shoulders – much harder."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW81",
+              "anzeige": {
+                "de": "Handtuch-Rollouts (kniend)",
+                "en": "Kneeling Towel Rollouts"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Hände auf Handtuch nach vorn gleiten lassen, Rücken bleibt gerade.",
+                "en": "Slide the hands forward on a towel, keep the back flat."
+              }
+            }
+          ],
+          "start_stufe": 2
+        }
+      ],
+      "dauer_min_geschaetzt": 60
+    },
+    "L1": {
+      "id": "L1",
+      "anzeige": {
+        "de": "Unterkörper A",
+        "en": "Lower Body A"
+      },
+      "uebungen": [
+        {
+          "nr": 1,
+          "uebung_id": "H20",
+          "slot": "SQ",
+          "rolle": "main",
+          "anzeige": {
+            "uebung": {
+              "de": "Goblet Squat",
+              "en": "Goblet Squat"
+            },
+            "slot": {
+              "de": "Kniebeuge-Muster",
+              "en": "Squat Pattern"
+            },
+            "rolle": {
+              "de": "Grundübung",
+              "en": "Main lift"
+            },
+            "muskeln": {
+              "de": "Quadrizeps (mit Po)",
+              "en": "Quads (plus glutes)"
+            },
+            "saetze_wdh": {
+              "de": "4 × 6-10",
+              "en": "4 × 6-10"
+            }
+          },
+          "saetze": 4,
+          "wdh": "6-10",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 150,
+            "anzeige": {
+              "de": "2–3 Min",
+              "en": "2–3 min"
+            }
+          },
+          "hinweis": {
+            "de": "Hantel vor der Brust, Ellbogen zwischen die Knie, tief und aufrecht.",
+            "en": "Dumbbell at the chest, elbows between the knees, deep and upright."
+          },
+          "technik": {
+            "de": "Tempo 3-1-1 (3 Sek ablassen, 1 Sek Pause unten)",
+            "en": "Tempo 3-1-1 (3 sec lowering, 1 sec pause at the bottom)"
+          },
+          "benoetigt": [
+            {
+              "tag": "kurzhanteln",
+              "anzeige": {
+                "de": "Kurzhanteln",
+                "en": "Dumbbells"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 2,
+          "uebung_id": "H25",
+          "slot": "HINGE",
+          "rolle": "sec",
+          "anzeige": {
+            "uebung": {
+              "de": "Kurzhantel-Rumänisches Kreuzheben",
+              "en": "Dumbbell Romanian Deadlift"
+            },
+            "slot": {
+              "de": "Hüftbeugen (Hinge)",
+              "en": "Hip Hinge"
+            },
+            "rolle": {
+              "de": "Hauptübung",
+              "en": "Secondary lift"
+            },
+            "muskeln": {
+              "de": "Beinbeuger (mit Po)",
+              "en": "Hamstrings (plus glutes)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-12",
+              "en": "3 × 8-12"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-12",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 105,
+            "anzeige": {
+              "de": "90–120 Sek",
+              "en": "90–120 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Hüfte nach hinten, Hanteln nah am Bein, Rücken gerade.",
+            "en": "Hips back, dumbbells close to the legs, flat back."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "kurzhanteln",
+              "anzeige": {
+                "de": "Kurzhanteln",
+                "en": "Dumbbells"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 3,
+          "uebung_id": "B4",
+          "slot": "LUNGE",
+          "rolle": "sec",
+          "anzeige": {
+            "uebung": {
+              "de": "Ausfallschritte rückwärts (Kurzhantel)",
+              "en": "Dumbbell Reverse Lunge"
+            },
+            "slot": {
+              "de": "Ausfallschritt / einbeinig",
+              "en": "Lunge / Single Leg"
+            },
+            "rolle": {
+              "de": "Hauptübung",
+              "en": "Secondary lift"
+            },
+            "muskeln": {
+              "de": "Quadrizeps (mit Po)",
+              "en": "Quads (plus glutes)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-12 je Seite",
+              "en": "3 × 8-12 per side"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-12",
+          "einheit": "wdh",
+          "pro_seite": true,
+          "pause": {
+            "sekunden": 105,
+            "anzeige": {
+              "de": "90–120 Sek",
+              "en": "90–120 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Großer Schritt zurück, vorderes Knie stabil über dem Fuß.",
+            "en": "Big step back, front knee stable over the foot."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "kurzhanteln",
+              "anzeige": {
+                "de": "Kurzhanteln",
+                "en": "Dumbbells"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 4,
+          "uebung_id": "BW67",
+          "slot": "HCURL",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Gleitende Beinbeuger (einbeinig)",
+              "en": "Sliding Leg Curls (single leg)"
+            },
+            "slot": {
+              "de": "Beinbeuger",
+              "en": "Hamstring Curl"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Beinbeuger",
+              "en": "Hamstrings"
+            },
+            "saetze_wdh": {
+              "de": "3 × 12-20 je Seite",
+              "en": "3 × 12-20 per side"
+            },
+            "stufe": {
+              "de": "Stufe 2 von 3",
+              "en": "Stage 2 of 3"
+            }
+          },
+          "saetze": 3,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": true,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Ein Bein angehoben, Hüfte bleibt oben.",
+            "en": "One leg lifted, hips stay up."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "handtuch",
+              "anzeige": {
+                "de": "Handtuch",
+                "en": "Towel"
+              }
+            },
+            {
+              "tag": "glatter_boden",
+              "anzeige": {
+                "de": "Glatter Boden (Laminat/Fliesen)",
+                "en": "Smooth floor (laminate/tile)"
+              }
+            }
+          ],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW66",
+              "anzeige": {
+                "de": "Gleitende Beinbeuger (beidbeinig)",
+                "en": "Sliding Leg Curls (both legs)"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Rückenlage, Fersen auf Handtuch, Hüfte oben halten, Fersen zum Po ziehen.",
+                "en": "On your back, heels on a towel, hips up, pull the heels to the glutes."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW67",
+              "anzeige": {
+                "de": "Gleitende Beinbeuger (einbeinig)",
+                "en": "Sliding Leg Curls (single leg)"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Ein Bein angehoben, Hüfte bleibt oben.",
+                "en": "One leg lifted, hips stay up."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW68",
+              "anzeige": {
+                "de": "Nordic Curl (negativ)",
+                "en": "Nordic Curl (negative)"
+              },
+              "wdh": "3-6 (so langsam wie möglich)",
+              "hinweis": {
+                "de": "Füße unter Sofa fixiert, so langsam wie möglich nach vorn absenken, Hände fangen ab.",
+                "en": "Feet anchored under the sofa, lower forward as slowly as possible, hands catch you."
+              }
+            }
+          ],
+          "start_stufe": 2
+        },
+        {
+          "nr": 5,
+          "uebung_id": "H27",
+          "slot": "CALF",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Einbeiniges Kurzhantel-Wadenheben",
+              "en": "Single-Leg Dumbbell Calf Raise"
+            },
+            "slot": {
+              "de": "Waden",
+              "en": "Calves"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Waden",
+              "en": "Calves"
+            },
+            "saetze_wdh": {
+              "de": "3 × 12-20 je Seite",
+              "en": "3 × 12-20 per side"
+            }
+          },
+          "saetze": 3,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": true,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Auf Stufe, freie Hand hält sich fest, unten volle Dehnung.",
+            "en": "On a step, free hand holding on, full stretch at the bottom."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "kurzhanteln",
+              "anzeige": {
+                "de": "Kurzhanteln",
+                "en": "Dumbbells"
+              }
+            },
+            {
+              "tag": "stufe",
+              "anzeige": {
+                "de": "Treppenstufe",
+                "en": "Stair step"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 6,
+          "uebung_id": "BW83",
+          "slot": "CORE_FL",
+          "rolle": "core",
+          "anzeige": {
+            "uebung": {
+              "de": "Reverse Crunch",
+              "en": "Reverse Crunch"
+            },
+            "slot": {
+              "de": "Rumpf: Beugung",
+              "en": "Core: Flexion"
+            },
+            "rolle": {
+              "de": "Rumpf",
+              "en": "Core"
+            },
+            "muskeln": {
+              "de": "Rumpf",
+              "en": "Core"
+            },
+            "saetze_wdh": {
+              "de": "3 × 12-20",
+              "en": "3 × 12-20"
+            },
+            "stufe": {
+              "de": "Stufe 2 von 3",
+              "en": "Stage 2 of 3"
+            }
+          },
+          "saetze": 3,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 50,
+            "anzeige": {
+              "de": "45–60 Sek",
+              "en": "45–60 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Knie Richtung Brust, Becken einrollen, langsam ablassen.",
+            "en": "Knees towards the chest, curl the pelvis, lower slowly."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW82",
+              "anzeige": {
+                "de": "Crunch",
+                "en": "Crunch"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Unterer Rücken bleibt am Boden, Oberkörper einrollen, nicht am Nacken ziehen.",
+                "en": "Lower back stays on the floor, curl the torso, do not pull on the neck."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW83",
+              "anzeige": {
+                "de": "Reverse Crunch",
+                "en": "Reverse Crunch"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Knie Richtung Brust, Becken einrollen, langsam ablassen.",
+                "en": "Knees towards the chest, curl the pelvis, lower slowly."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW84",
+              "anzeige": {
+                "de": "Hollow Hold",
+                "en": "Hollow Hold"
+              },
+              "wdh": "30-60",
+              "hinweis": {
+                "de": "Rücken flach am Boden, Arme und Beine knapp über dem Boden.",
+                "en": "Lower back flat on the floor, arms and legs just above the ground."
+              }
+            }
+          ],
+          "start_stufe": 2
+        }
+      ],
+      "dauer_min_geschaetzt": 55
+    },
+    "U2": {
+      "id": "U2",
+      "anzeige": {
+        "de": "Oberkörper B",
+        "en": "Upper Body B"
+      },
+      "uebungen": [
+        {
+          "nr": 1,
+          "uebung_id": "BW31",
+          "slot": "VPULL",
+          "rolle": "main",
+          "anzeige": {
+            "uebung": {
+              "de": "Klimmzüge",
+              "en": "Pull-Ups"
+            },
+            "slot": {
+              "de": "Vertikales Ziehen",
+              "en": "Vertical Pull"
+            },
+            "rolle": {
+              "de": "Grundübung",
+              "en": "Main lift"
+            },
+            "muskeln": {
+              "de": "Rücken (mit Bizeps)",
+              "en": "Back (plus biceps)"
+            },
+            "saetze_wdh": {
+              "de": "4 × 6-10",
+              "en": "4 × 6-10"
+            },
+            "stufe": {
+              "de": "Stufe 2 von 3",
+              "en": "Stage 2 of 3"
+            }
+          },
+          "saetze": 4,
+          "wdh": "6-10",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 150,
+            "anzeige": {
+              "de": "2–3 Min",
+              "en": "2–3 min"
+            }
+          },
+          "hinweis": {
+            "de": "Unten ganz aushängen, Brust zur Stange, ohne Schwung.",
+            "en": "Full dead hang at the bottom, chest to the bar, no swinging."
+          },
+          "technik": {
+            "de": "Tempo 3-1-1 (3 Sek ablassen, 1 Sek Pause unten)",
+            "en": "Tempo 3-1-1 (3 sec lowering, 1 sec pause at the bottom)"
+          },
+          "benoetigt": [
+            {
+              "tag": "klimmzugstange",
+              "anzeige": {
+                "de": "Klimmzugstange / Türreck",
+                "en": "Pull-up bar / doorway bar"
+              }
+            }
+          ],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "H10",
+              "anzeige": {
+                "de": "Band-assistierte Klimmzüge",
+                "en": "Band-Assisted Pull-Ups"
+              },
+              "wdh": "6-10",
+              "hinweis": {
+                "de": "Band an der Stange, Fuß oder Knie hinein – mit der Zeit dünneres Band.",
+                "en": "Band on the bar, foot or knee inside – use a thinner band over time."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW31",
+              "anzeige": {
+                "de": "Klimmzüge",
+                "en": "Pull-Ups"
+              },
+              "wdh": "6-10",
+              "hinweis": {
+                "de": "Unten ganz aushängen, Brust zur Stange, ohne Schwung.",
+                "en": "Full dead hang at the bottom, chest to the bar, no swinging."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW32",
+              "anzeige": {
+                "de": "Klimmzüge mit Zusatzgewicht",
+                "en": "Weighted Pull-Ups"
+              },
+              "wdh": "6-10",
+              "hinweis": {
+                "de": "Rucksack mit Büchern – erst ab 12 sauberen Klimmzügen.",
+                "en": "Backpack filled with books – only from 12 clean pull-ups."
+              }
+            }
+          ],
+          "start_stufe": 2
+        },
+        {
+          "nr": 2,
+          "uebung_id": "P2",
+          "slot": "IPUSH",
+          "rolle": "sec",
+          "anzeige": {
+            "uebung": {
+              "de": "Schrägbankdrücken (Kurzhantel, ca. 30°)",
+              "en": "Incline Dumbbell Press (approx. 30°)"
+            },
+            "slot": {
+              "de": "Schräges Drücken",
+              "en": "Incline Press"
+            },
+            "rolle": {
+              "de": "Hauptübung",
+              "en": "Secondary lift"
+            },
+            "muskeln": {
+              "de": "Brust (mit vordere Schulter, Trizeps)",
+              "en": "Chest (plus front delts, triceps)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-12",
+              "en": "3 × 8-12"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-12",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 105,
+            "anzeige": {
+              "de": "90–120 Sek",
+              "en": "90–120 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Bank flach anstellen, Hanteln tief ablassen, über der oberen Brust drücken.",
+            "en": "Set the bench low, lower the dumbbells deep, press over the upper chest."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "kurzhanteln",
+              "anzeige": {
+                "de": "Kurzhanteln",
+                "en": "Dumbbells"
+              }
+            },
+            {
+              "tag": "bank_schraeg",
+              "anzeige": {
+                "de": "Schrägbank (verstellbar)",
+                "en": "Adjustable incline bench"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 3,
+          "uebung_id": "H13",
+          "slot": "HROW",
+          "rolle": "sec",
+          "anzeige": {
+            "uebung": {
+              "de": "Kurzhantelrudern vorgebeugt",
+              "en": "Bent-Over Dumbbell Row"
+            },
+            "slot": {
+              "de": "Horizontales Ziehen (Rudern)",
+              "en": "Horizontal Pull (Row)"
+            },
+            "rolle": {
+              "de": "Hauptübung",
+              "en": "Secondary lift"
+            },
+            "muskeln": {
+              "de": "Rücken (mit Bizeps, hintere Schulter)",
+              "en": "Back (plus biceps, rear delts)"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-12",
+              "en": "3 × 8-12"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-12",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 105,
+            "anzeige": {
+              "de": "90–120 Sek",
+              "en": "90–120 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Hüfte nach hinten, Rücken gerade, beide Hanteln Richtung Bauch.",
+            "en": "Hips back, flat back, both dumbbells towards the stomach."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "kurzhanteln",
+              "anzeige": {
+                "de": "Kurzhanteln",
+                "en": "Dumbbells"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 4,
+          "uebung_id": "H05",
+          "slot": "FLY",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Kurzhantel-Flys",
+              "en": "Dumbbell Flyes"
+            },
+            "slot": {
+              "de": "Brust-Isolation",
+              "en": "Chest Isolation"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Brust",
+              "en": "Chest"
+            },
+            "saetze_wdh": {
+              "de": "3 × 12-20",
+              "en": "3 × 12-20"
+            }
+          },
+          "saetze": 3,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Ellbogen leicht gebeugt, weit öffnen bis zur Dehnung, kontrolliert zurück.",
+            "en": "Slight bend in the elbows, open wide into the stretch, return under control."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "kurzhanteln",
+              "anzeige": {
+                "de": "Kurzhanteln",
+                "en": "Dumbbells"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 5,
+          "uebung_id": "H14",
+          "slot": "REAR",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Band-Face-Pulls",
+              "en": "Band Face Pulls"
+            },
+            "slot": {
+              "de": "Hintere Schulter",
+              "en": "Rear Delts"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Hintere Schulter",
+              "en": "Rear delts"
+            },
+            "saetze_wdh": {
+              "de": "3 × 12-20",
+              "en": "3 × 12-20"
+            }
+          },
+          "saetze": 3,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Band auf Augenhöhe, Hände neben die Ohren ziehen, Ellbogen hoch.",
+            "en": "Band at eye level, pull the hands next to your ears, elbows high."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "baender",
+              "anzeige": {
+                "de": "Widerstandsbänder",
+                "en": "Resistance bands"
+              }
+            },
+            {
+              "tag": "tuer",
+              "anzeige": {
+                "de": "Stabile Tür",
+                "en": "Sturdy door"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 6,
+          "uebung_id": "L9",
+          "slot": "BIC",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Kurzhantel-Curls (wechselnd)",
+              "en": "Alternating Dumbbell Curls"
+            },
+            "slot": {
+              "de": "Bizeps",
+              "en": "Biceps"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Bizeps",
+              "en": "Biceps"
+            },
+            "saetze_wdh": {
+              "de": "3 × 12-20",
+              "en": "3 × 12-20"
+            }
+          },
+          "saetze": 3,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Oben Handgelenk leicht nach außen drehen, langsam ablassen.",
+            "en": "Rotate the wrist slightly outward at the top, lower slowly."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "kurzhanteln",
+              "anzeige": {
+                "de": "Kurzhanteln",
+                "en": "Dumbbells"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 7,
+          "uebung_id": "R3",
+          "slot": "CORE_HANG",
+          "rolle": "core",
+          "anzeige": {
+            "uebung": {
+              "de": "Hängendes Knieheben",
+              "en": "Hanging Knee Raise"
+            },
+            "slot": {
+              "de": "Rumpf: hängend/liegend",
+              "en": "Core: Hanging / Lying"
+            },
+            "rolle": {
+              "de": "Rumpf",
+              "en": "Core"
+            },
+            "muskeln": {
+              "de": "Rumpf",
+              "en": "Core"
+            },
+            "saetze_wdh": {
+              "de": "3 × 12-20",
+              "en": "3 × 12-20"
+            }
+          },
+          "saetze": 3,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 50,
+            "anzeige": {
+              "de": "45–60 Sek",
+              "en": "45–60 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Ohne Schwung, am Ende das Becken einrollen.",
+            "en": "No swinging, curl the pelvis at the end."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "klimmzugstange",
+              "anzeige": {
+                "de": "Klimmzugstange / Türreck",
+                "en": "Pull-up bar / doorway bar"
+              }
+            }
+          ]
+        }
+      ],
+      "dauer_min_geschaetzt": 55
+    },
+    "L2": {
+      "id": "L2",
+      "anzeige": {
+        "de": "Unterkörper B",
+        "en": "Lower Body B"
+      },
+      "uebungen": [
+        {
+          "nr": 1,
+          "uebung_id": "A4",
+          "slot": "QUAD2",
+          "rolle": "main",
+          "anzeige": {
+            "uebung": {
+              "de": "Bulgarian Split Squat (Kurzhantel)",
+              "en": "Dumbbell Bulgarian Split Squat"
+            },
+            "slot": {
+              "de": "Zweite Quadrizeps-Übung",
+              "en": "Second Quad Exercise"
+            },
+            "rolle": {
+              "de": "Grundübung",
+              "en": "Main lift"
+            },
+            "muskeln": {
+              "de": "Quadrizeps (mit Po)",
+              "en": "Quads (plus glutes)"
+            },
+            "saetze_wdh": {
+              "de": "4 × 6-10 je Seite",
+              "en": "4 × 6-10 per side"
+            }
+          },
+          "saetze": 4,
+          "wdh": "6-10",
+          "einheit": "wdh",
+          "pro_seite": true,
+          "pause": {
+            "sekunden": 150,
+            "anzeige": {
+              "de": "2–3 Min",
+              "en": "2–3 min"
+            }
+          },
+          "hinweis": {
+            "de": "Hinterer Fuß auf der Bank, Oberkörper leicht nach vorn.",
+            "en": "Rear foot on the bench, torso leaning slightly forward."
+          },
+          "technik": {
+            "de": "Tempo 3-1-1 (3 Sek ablassen, 1 Sek Pause unten)",
+            "en": "Tempo 3-1-1 (3 sec lowering, 1 sec pause at the bottom)"
+          },
+          "benoetigt": [
+            {
+              "tag": "kurzhanteln",
+              "anzeige": {
+                "de": "Kurzhanteln",
+                "en": "Dumbbells"
+              }
+            },
+            {
+              "tag": "bank",
+              "anzeige": {
+                "de": "Flachbank",
+                "en": "Flat bench"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 2,
+          "uebung_id": "H26",
+          "slot": "GLUTE",
+          "rolle": "sec",
+          "anzeige": {
+            "uebung": {
+              "de": "Kurzhantel-Hip-Thrust",
+              "en": "Dumbbell Hip Thrust"
+            },
+            "slot": {
+              "de": "Po (Hip Thrust)",
+              "en": "Glutes (Hip Thrust)"
+            },
+            "rolle": {
+              "de": "Hauptübung",
+              "en": "Secondary lift"
+            },
+            "muskeln": {
+              "de": "Po",
+              "en": "Glutes"
+            },
+            "saetze_wdh": {
+              "de": "3 × 8-12",
+              "en": "3 × 8-12"
+            }
+          },
+          "saetze": 3,
+          "wdh": "8-12",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 105,
+            "anzeige": {
+              "de": "90–120 Sek",
+              "en": "90–120 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Schultern auf der Bank, Hantel auf der Hüfte (Handtuch drunter), oben Po fest.",
+            "en": "Shoulders on the bench, dumbbell on the hips (use a towel), squeeze at the top."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "kurzhanteln",
+              "anzeige": {
+                "de": "Kurzhanteln",
+                "en": "Dumbbells"
+              }
+            },
+            {
+              "tag": "bank",
+              "anzeige": {
+                "de": "Flachbank",
+                "en": "Flat bench"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 3,
+          "uebung_id": "BW64",
+          "slot": "QISO",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Sissy Squat (am Türrahmen)",
+              "en": "Sissy Squat (holding a doorframe)"
+            },
+            "slot": {
+              "de": "Quadrizeps-Isolation",
+              "en": "Quad Isolation"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Quadrizeps",
+              "en": "Quads"
+            },
+            "saetze_wdh": {
+              "de": "3 × 12-20",
+              "en": "3 × 12-20"
+            },
+            "stufe": {
+              "de": "Stufe 2 von 3",
+              "en": "Stage 2 of 3"
+            }
+          },
+          "saetze": 3,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Festhalten, auf die Zehen, Knie nach vorn, Oberkörper zurück – nur schmerzfrei.",
+            "en": "Hold on, rise onto the toes, knees forward, torso back – only if pain-free."
+          },
+          "technik": null,
+          "benoetigt": [],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW63",
+              "anzeige": {
+                "de": "Wandsitzen",
+                "en": "Wall Sit"
+              },
+              "wdh": "30-60",
+              "hinweis": {
+                "de": "Oberschenkel parallel zum Boden, Rücken flach an der Wand.",
+                "en": "Thighs parallel to the floor, back flat against the wall."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW64",
+              "anzeige": {
+                "de": "Sissy Squat (am Türrahmen)",
+                "en": "Sissy Squat (holding a doorframe)"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Festhalten, auf die Zehen, Knie nach vorn, Oberkörper zurück – nur schmerzfrei.",
+                "en": "Hold on, rise onto the toes, knees forward, torso back – only if pain-free."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW65",
+              "anzeige": {
+                "de": "Reverse Nordic (Teilbewegung)",
+                "en": "Reverse Nordic (partial)"
+              },
+              "wdh": "6-10",
+              "hinweis": {
+                "de": "Kniend auf Kissen, Oberkörper gerade nach hinten lehnen.",
+                "en": "Kneeling on a cushion, lean the torso back while staying straight."
+              }
+            }
+          ],
+          "start_stufe": 2
+        },
+        {
+          "nr": 4,
+          "uebung_id": "BW67",
+          "slot": "HCURL",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Gleitende Beinbeuger (einbeinig)",
+              "en": "Sliding Leg Curls (single leg)"
+            },
+            "slot": {
+              "de": "Beinbeuger",
+              "en": "Hamstring Curl"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Beinbeuger",
+              "en": "Hamstrings"
+            },
+            "saetze_wdh": {
+              "de": "3 × 12-20 je Seite",
+              "en": "3 × 12-20 per side"
+            },
+            "stufe": {
+              "de": "Stufe 2 von 3",
+              "en": "Stage 2 of 3"
+            }
+          },
+          "saetze": 3,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": true,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Ein Bein angehoben, Hüfte bleibt oben.",
+            "en": "One leg lifted, hips stay up."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "handtuch",
+              "anzeige": {
+                "de": "Handtuch",
+                "en": "Towel"
+              }
+            },
+            {
+              "tag": "glatter_boden",
+              "anzeige": {
+                "de": "Glatter Boden (Laminat/Fliesen)",
+                "en": "Smooth floor (laminate/tile)"
+              }
+            }
+          ],
+          "stufen": [
+            {
+              "stufe": 1,
+              "uebung_id": "BW66",
+              "anzeige": {
+                "de": "Gleitende Beinbeuger (beidbeinig)",
+                "en": "Sliding Leg Curls (both legs)"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Rückenlage, Fersen auf Handtuch, Hüfte oben halten, Fersen zum Po ziehen.",
+                "en": "On your back, heels on a towel, hips up, pull the heels to the glutes."
+              }
+            },
+            {
+              "stufe": 2,
+              "uebung_id": "BW67",
+              "anzeige": {
+                "de": "Gleitende Beinbeuger (einbeinig)",
+                "en": "Sliding Leg Curls (single leg)"
+              },
+              "wdh": "12-20",
+              "hinweis": {
+                "de": "Ein Bein angehoben, Hüfte bleibt oben.",
+                "en": "One leg lifted, hips stay up."
+              }
+            },
+            {
+              "stufe": 3,
+              "uebung_id": "BW68",
+              "anzeige": {
+                "de": "Nordic Curl (negativ)",
+                "en": "Nordic Curl (negative)"
+              },
+              "wdh": "3-6 (so langsam wie möglich)",
+              "hinweis": {
+                "de": "Füße unter Sofa fixiert, so langsam wie möglich nach vorn absenken, Hände fangen ab.",
+                "en": "Feet anchored under the sofa, lower forward as slowly as possible, hands catch you."
+              }
+            }
+          ],
+          "start_stufe": 2
+        },
+        {
+          "nr": 5,
+          "uebung_id": "H27",
+          "slot": "CALF",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Einbeiniges Kurzhantel-Wadenheben",
+              "en": "Single-Leg Dumbbell Calf Raise"
+            },
+            "slot": {
+              "de": "Waden",
+              "en": "Calves"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Waden",
+              "en": "Calves"
+            },
+            "saetze_wdh": {
+              "de": "3 × 12-20 je Seite",
+              "en": "3 × 12-20 per side"
+            }
+          },
+          "saetze": 3,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": true,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Auf Stufe, freie Hand hält sich fest, unten volle Dehnung.",
+            "en": "On a step, free hand holding on, full stretch at the bottom."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "kurzhanteln",
+              "anzeige": {
+                "de": "Kurzhanteln",
+                "en": "Dumbbells"
+              }
+            },
+            {
+              "tag": "stufe",
+              "anzeige": {
+                "de": "Treppenstufe",
+                "en": "Stair step"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 6,
+          "uebung_id": "P7",
+          "slot": "LAT",
+          "rolle": "acc",
+          "anzeige": {
+            "uebung": {
+              "de": "Seitheben (Kurzhantel)",
+              "en": "Dumbbell Lateral Raise"
+            },
+            "slot": {
+              "de": "Seitheben (seitliche Schulter)",
+              "en": "Lateral Raise (side delts)"
+            },
+            "rolle": {
+              "de": "Zusatzübung",
+              "en": "Accessory"
+            },
+            "muskeln": {
+              "de": "Seitliche Schulter",
+              "en": "Side delts"
+            },
+            "saetze_wdh": {
+              "de": "3 × 12-20",
+              "en": "3 × 12-20"
+            }
+          },
+          "saetze": 3,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": false,
+          "pause": {
+            "sekunden": 75,
+            "anzeige": {
+              "de": "60–90 Sek",
+              "en": "60–90 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Minimal vorgebeugt, bis Schulterhöhe, kein Schwung aus dem Rücken.",
+            "en": "Lean forward slightly, raise to shoulder height, no momentum from the back."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "kurzhanteln",
+              "anzeige": {
+                "de": "Kurzhanteln",
+                "en": "Dumbbells"
+              }
+            }
+          ]
+        },
+        {
+          "nr": 7,
+          "uebung_id": "H33",
+          "slot": "CORE_ROT",
+          "rolle": "core",
+          "anzeige": {
+            "uebung": {
+              "de": "Band-Pallof-Press",
+              "en": "Band Pallof Press"
+            },
+            "slot": {
+              "de": "Rumpf: Anti-Rotation / seitlich",
+              "en": "Core: Anti-Rotation / Lateral"
+            },
+            "rolle": {
+              "de": "Rumpf",
+              "en": "Core"
+            },
+            "muskeln": {
+              "de": "Rumpf",
+              "en": "Core"
+            },
+            "saetze_wdh": {
+              "de": "3 × 12-20 je Seite",
+              "en": "3 × 12-20 per side"
+            }
+          },
+          "saetze": 3,
+          "wdh": "12-20",
+          "einheit": "wdh",
+          "pro_seite": true,
+          "pause": {
+            "sekunden": 50,
+            "anzeige": {
+              "de": "45–60 Sek",
+              "en": "45–60 sec"
+            }
+          },
+          "hinweis": {
+            "de": "Band seitlich auf Brusthöhe, Arme nach vorn strecken, Oberkörper nicht verdrehen.",
+            "en": "Band to the side at chest height, press the arms forward, do not rotate."
+          },
+          "technik": null,
+          "benoetigt": [
+            {
+              "tag": "baender",
+              "anzeige": {
+                "de": "Widerstandsbänder",
+                "en": "Resistance bands"
+              }
+            },
+            {
+              "tag": "tuer",
+              "anzeige": {
+                "de": "Stabile Tür",
+                "en": "Sturdy door"
+              }
+            }
+          ]
+        }
+      ],
+      "dauer_min_geschaetzt": 65
+    }
+  },
+  "sequenz": [
+    {
+      "tag": 1,
+      "woche": 1,
+      "typ": "training",
+      "vorlage": "U1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 2,
+      "woche": 1,
+      "typ": "training",
+      "vorlage": "L1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 3,
+      "woche": 1,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 4,
+      "woche": 1,
+      "typ": "training",
+      "vorlage": "U2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 5,
+      "woche": 1,
+      "typ": "training",
+      "vorlage": "L2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 6,
+      "woche": 1,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 7,
+      "woche": 1,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 8,
+      "woche": 2,
+      "typ": "training",
+      "vorlage": "U1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 9,
+      "woche": 2,
+      "typ": "training",
+      "vorlage": "L1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 10,
+      "woche": 2,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 11,
+      "woche": 2,
+      "typ": "training",
+      "vorlage": "U2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 12,
+      "woche": 2,
+      "typ": "training",
+      "vorlage": "L2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 13,
+      "woche": 2,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 14,
+      "woche": 2,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 15,
+      "woche": 3,
+      "typ": "training",
+      "vorlage": "U1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 16,
+      "woche": 3,
+      "typ": "training",
+      "vorlage": "L1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 17,
+      "woche": 3,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 18,
+      "woche": 3,
+      "typ": "training",
+      "vorlage": "U2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 19,
+      "woche": 3,
+      "typ": "training",
+      "vorlage": "L2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 20,
+      "woche": 3,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 21,
+      "woche": 3,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 22,
+      "woche": 4,
+      "typ": "training",
+      "vorlage": "U1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 23,
+      "woche": 4,
+      "typ": "training",
+      "vorlage": "L1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 24,
+      "woche": 4,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 25,
+      "woche": 4,
+      "typ": "training",
+      "vorlage": "U2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 26,
+      "woche": 4,
+      "typ": "training",
+      "vorlage": "L2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 27,
+      "woche": 4,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 28,
+      "woche": 4,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 29,
+      "woche": 5,
+      "typ": "training",
+      "vorlage": "U1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 30,
+      "woche": 5,
+      "typ": "training",
+      "vorlage": "L1",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 31,
+      "woche": 5,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 32,
+      "woche": 5,
+      "typ": "training",
+      "vorlage": "U2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 33,
+      "woche": 5,
+      "typ": "training",
+      "vorlage": "L2",
+      "anzeige_typ": {
+        "de": "Training",
+        "en": "training"
+      }
+    },
+    {
+      "tag": 34,
+      "woche": 5,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    },
+    {
+      "tag": 35,
+      "woche": 5,
+      "typ": "ruhe",
+      "vorlage": null,
+      "anzeige_typ": {
+        "de": "Ruhetag",
+        "en": "rest"
+      }
+    }
+  ]
+}

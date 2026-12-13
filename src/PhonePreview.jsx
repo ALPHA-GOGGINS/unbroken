@@ -1,81 +1,57 @@
 import { useState } from "react";
 
+import PREVIEW from "./previewData";
+
 // Klickbare Handy-Vorschau von "Mein Bereich".
-// Alle Inhalte sind BEISPIELDATEN und werden später durch echte Inhalte ersetzt.
-const DATA = {
+// Plan, Übungen, Wochenmuster und Tagesaufgabe kommen echt aus content/v4
+// (über src/previewData.js). Serie und Fortschritt sind Beispielwerte.
+const tx = (v, l) => (v && typeof v === "object" ? v[l] ?? v.de : v);
+
+const TEXT = {
   de: {
-    greeting: "Guten Abend, Max",
-    sub: "Heute steht Oberkörper an. Tag 14 ohne Ausrede.",
+    greeting: "Guten Abend",
+    sub: (name) => `Heute steht ${name} an. Tag 14 ohne Ausrede.`,
     streakUnit: "Tage",
     days: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
     todayLabel: "HEUTE",
-    workout: "Oberkörper A",
-    workoutMeta: "5 Übungen · ca. 50 Min",
-    exercises: [
-      { name: "Bankdrücken", sets: "4 × 6–8", load: "72,5 kg" },
-      { name: "Klimmzüge", sets: "4 × 6–8", load: "Körpergewicht" },
-      { name: "Schulterdrücken", sets: "3 × 8–10", load: "24 kg" },
-      { name: "Rudern am Kabel", sets: "3 × 10–12", load: "55 kg" },
-      { name: "Liegestütze", sets: "2 × max", load: "Stufe 3/5" },
-    ],
+    meta: (n, min) => `${n} Übungen · ca. ${min} Min`,
+    taskLabel: "KOPF · AUFGABE HEUTE",
     weekTitle: "DEINE WOCHE",
-    weekPlan: [
-      ["Mo", "Unterkörper A", "done"],
-      ["Di", "Oberkörper A", "done"],
-      ["Mi", "Pause", "rest"],
-      ["Do", "Oberkörper A", "today"],
-      ["Fr", "Unterkörper B", "open"],
-      ["Sa", "Pause", "rest"],
-      ["So", "Pause", "rest"],
-    ],
-    restNote: "Pausen sind eingeplant. Sie brechen deine Serie nicht.",
+    restNote: "Ruhetage sind eingeplant. Sie brechen deine Serie nicht.",
+    moduleLabel: "MENTAL-MODUL DIESER WOCHE",
     progressTitle: "FORTSCHRITT",
     progressLift: "Bankdrücken · 8 Wochen",
     progressDelta: "+10 kg",
     stats: [["31", "Einheiten"], ["14", "Tage Serie"], ["92 %", "Plan erfüllt"]],
     recentTitle: "LETZTE EINHEITEN",
-    recent: [["Di", "Oberkörper A", "48 Min"], ["Mo", "Unterkörper A", "55 Min"], ["Fr", "Unterkörper B", "52 Min"]],
+    recent: [["Di", 0, "48 Min"], ["Mo", 1, "52 Min"], ["Fr", 4, "50 Min"]],
     tabs: ["Heute", "Woche", "Fortschritt"],
     done: "erledigt",
   },
   en: {
-    greeting: "Good evening, Max",
-    sub: "Upper body today. Day 14, no excuses.",
+    greeting: "Good evening",
+    sub: (name) => `${name} today. Day 14, no excuses.`,
     streakUnit: "days",
     days: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
     todayLabel: "TODAY",
-    workout: "Upper body A",
-    workoutMeta: "5 exercises · approx. 50 min",
-    exercises: [
-      { name: "Bench press", sets: "4 × 6–8", load: "72.5 kg" },
-      { name: "Pull-ups", sets: "4 × 6–8", load: "Bodyweight" },
-      { name: "Overhead press", sets: "3 × 8–10", load: "24 kg" },
-      { name: "Cable row", sets: "3 × 10–12", load: "55 kg" },
-      { name: "Push-ups", sets: "2 × max", load: "Level 3/5" },
-    ],
+    meta: (n, min) => `${n} exercises · approx. ${min} min`,
+    taskLabel: "MIND · TODAY'S TASK",
     weekTitle: "YOUR WEEK",
-    weekPlan: [
-      ["Mo", "Lower body A", "done"],
-      ["Tu", "Upper body A", "done"],
-      ["We", "Rest", "rest"],
-      ["Th", "Upper body A", "today"],
-      ["Fr", "Lower body B", "open"],
-      ["Sa", "Rest", "rest"],
-      ["Su", "Rest", "rest"],
-    ],
     restNote: "Rest days are planned. They don't break your streak.",
+    moduleLabel: "MENTAL MODULE THIS WEEK",
     progressTitle: "PROGRESS",
     progressLift: "Bench press · 8 weeks",
     progressDelta: "+10 kg",
     stats: [["31", "sessions"], ["14", "day streak"], ["92 %", "plan done"]],
     recentTitle: "RECENT SESSIONS",
-    recent: [["Tu", "Upper body A", "48 min"], ["Mo", "Lower body A", "55 min"], ["Fr", "Lower body B", "52 min"]],
+    recent: [["Tu", 0, "48 min"], ["Mo", 1, "52 min"], ["Fr", 4, "50 min"]],
     tabs: ["Today", "Week", "Progress"],
     done: "done",
   },
 };
 
-const WEEK_STATE = ["done", "done", "rest", "today", "open", "open", "open"];
+const WEEK_STATE = PREVIEW.woche.map((w, i) =>
+  w.typ === "ruhe" ? "rest" : i < PREVIEW.heuteIndex ? "done" : i === PREVIEW.heuteIndex ? "today" : "open");
 const BENCH = [62.5, 62.5, 65, 65, 67.5, 70, 70, 72.5];
 
 function Check({ on }) {
@@ -86,15 +62,17 @@ function Check({ on }) {
   );
 }
 
-function ScreenToday({ t }) {
-  const [checked, setChecked] = useState([true, true, false, false, false]);
+function ScreenToday({ t, l }) {
+  const ex = PREVIEW.heute.uebungen;
+  const [checked, setChecked] = useState(() => ex.map((_, i) => i < 2));
   const count = checked.filter(Boolean).length;
+  const name = tx(PREVIEW.heute.name, l);
   return (
     <>
       <div className="pp-head">
         <div>
           <div className="pp-greet">{t.greeting}</div>
-          <div className="pp-sub">{t.sub}</div>
+          <div className="pp-sub">{t.sub(name)}</div>
         </div>
         <div className="pp-streak"><b>14</b> {t.streakUnit}</div>
       </div>
@@ -110,16 +88,16 @@ function ScreenToday({ t }) {
       <div className="pp-card">
         <div className="pp-card-top">
           <span className="pp-label"><span className="pp-live" />{t.todayLabel}</span>
-          <span className="pp-count">{count}/{t.exercises.length} {t.done}</span>
+          <span className="pp-count">{count}/{ex.length} {t.done}</span>
         </div>
-        <div className="pp-title">{t.workout}</div>
-        <div className="pp-meta">{t.workoutMeta}</div>
-        <div className="pp-bar"><span style={{ width: `${(count / t.exercises.length) * 100}%` }} /></div>
+        <div className="pp-title">{name}</div>
+        <div className="pp-meta">{t.meta(ex.length, PREVIEW.heute.dauer)}</div>
+        <div className="pp-bar"><span style={{ width: `${(count / ex.length) * 100}%` }} /></div>
       </div>
 
       <ul className="pp-list">
-        {t.exercises.map((ex, i) => (
-          <li key={ex.name}>
+        {ex.map((e, i) => (
+          <li key={i}>
             <button
               type="button"
               className={`pp-ex${checked[i] ? " is-on" : ""}`}
@@ -128,37 +106,48 @@ function ScreenToday({ t }) {
             >
               <span className="pp-box"><Check on={checked[i]} /></span>
               <span className="pp-ex-main">
-                <span className="pp-ex-name">{ex.name}</span>
-                <span className="pp-ex-sets">{ex.sets}</span>
+                <span className="pp-ex-name">{tx(e.name, l)}</span>
+                <span className="pp-ex-sets">{tx(e.saetze, l)}</span>
               </span>
-              <span className="pp-ex-load">{ex.load}</span>
+              <span className="pp-ex-load">{tx(e.pause, l)}</span>
             </button>
           </li>
         ))}
       </ul>
+
+      <div className="pp-task">
+        <div className="pp-label">{t.taskLabel}</div>
+        <p>{tx(PREVIEW.aufgabe, l)}</p>
+      </div>
     </>
   );
 }
 
-function ScreenWeek({ t }) {
+function ScreenWeek({ t, l }) {
   return (
     <>
       <div className="pp-section">{t.weekTitle}</div>
+      <div className="pp-meta pp-plan-title">{tx(PREVIEW.plan.titel, l)}</div>
       <ul className="pp-plan">
-        {t.weekPlan.map(([d, name, state]) => (
-          <li key={d} className={`is-${state}`}>
-            <span className="pp-plan-day">{d}</span>
-            <span className="pp-plan-name">{name}</span>
+        {PREVIEW.woche.map((w, i) => (
+          <li key={i} className={`is-${WEEK_STATE[i]}`}>
+            <span className="pp-plan-day">{t.days[i]}</span>
+            <span className="pp-plan-name">{tx(w.name, l)}</span>
             <span className="pp-plan-dot" />
           </li>
         ))}
       </ul>
       <p className="pp-note">{t.restNote}</p>
+      <div className="pp-task">
+        <div className="pp-label">{t.moduleLabel}</div>
+        <p className="pp-task-title">{tx(PREVIEW.modul.titel, l)}</p>
+        <p>{tx(PREVIEW.modul.untertitel, l)}</p>
+      </div>
     </>
   );
 }
 
-function ScreenProgress({ t }) {
+function ScreenProgress({ t, l }) {
   const min = 60, max = 75;
   return (
     <>
@@ -181,10 +170,10 @@ function ScreenProgress({ t }) {
       </div>
       <div className="pp-section pp-section-gap">{t.recentTitle}</div>
       <ul className="pp-plan">
-        {t.recent.map(([d, name, dur]) => (
-          <li key={d + name} className="is-done">
+        {t.recent.map(([d, idx, dur]) => (
+          <li key={d} className="is-done">
             <span className="pp-plan-day">{d}</span>
-            <span className="pp-plan-name">{name}</span>
+            <span className="pp-plan-name">{tx(PREVIEW.woche[idx].name, l)}</span>
             <span className="pp-ex-load">{dur}</span>
           </li>
         ))}
@@ -194,7 +183,8 @@ function ScreenProgress({ t }) {
 }
 
 export default function PhonePreview({ lang }) {
-  const t = DATA[lang === "de" ? "de" : "en"];
+  const l = lang === "de" ? "de" : "en";
+  const t = TEXT[l];
   const [tab, setTab] = useState(0);
   const Screen = [ScreenToday, ScreenWeek, ScreenProgress][tab];
 
@@ -207,7 +197,7 @@ export default function PhonePreview({ lang }) {
           <span className="pp-icons"><i /><i /><i /></span>
         </div>
         <div className="pp-body" key={tab}>
-          <Screen t={t} />
+          <Screen t={t} l={l} />
         </div>
         <nav className="pp-tabs">
           {t.tabs.map((name, i) => (

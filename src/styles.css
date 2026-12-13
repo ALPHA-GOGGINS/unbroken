@@ -1626,3 +1626,8 @@ body, #root, .ub-shell { background: transparent; }
 @keyframes lp-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lp-rise { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lp-backdrop, .lp-card { animation: none; } }
+.pp-task { margin-top: 14px; padding: 12px 14px; border: 1px dashed var(--line-hover); border-radius: 14px; }
+.pp-task p { font-size: 12px; line-height: 1.5; color: var(--text); margin-top: 6px; }
+.pp-task .pp-task-title { font-weight: 600; }
+.pp-task .pp-task-title + p { color: var(--muted); margin-top: 2px; }
+.pp-plan-title { margin: -6px 0 12px; }

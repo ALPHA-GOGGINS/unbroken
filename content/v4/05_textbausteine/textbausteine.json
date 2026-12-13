@@ -1,0 +1,597 @@
+{
+  "_hinweis_ids": {
+    "de": "WICHTIG: Alle ID-Felder (uebung_id, slot, plan_id, vorlage, Tagescodes wie U1 oder PA, Regel-IDs wie R07, Baustein-IDs wie DH01, Modul-IDs wie M05) sind reine Datenfelder für die Programmierung. Sie werden dem Nutzer NIEMALS angezeigt. Im UI immer die Felder unter 'anzeige' bzw. die Texte mit 'de'/'en' verwenden.",
+    "en": "IMPORTANT: all ID fields (uebung_id, slot, plan_id, vorlage, day codes such as U1 or PA, rule IDs such as R07, snippet IDs such as DH01, module IDs such as M05) are internal data fields for the implementation. They are NEVER shown to the user. In the UI always use the fields under 'anzeige' or the texts with 'de'/'en'."
+  },
+  "tier": 3,
+  "bausteine": [
+    {
+      "baustein_id": "DH01",
+      "tier": 3,
+      "kategorie": "durchhaenger",
+      "kategorie_anzeige": {
+        "de": "durchhaenger",
+        "en": "slump"
+      },
+      "anlass_intern": "Wochenmitte, mehrere Einheiten offen",
+      "platzhalter": [
+        "offene_einheiten"
+      ],
+      "standard": {
+        "de": "Die Woche ist noch nicht gelaufen. {offene_einheiten} Einheiten offen – eine davon heute, und du bist wieder im Plan.",
+        "en": "The week isn't over. {offene_einheiten} sessions left – do one today and you're back on plan."
+      },
+      "knallhart": {
+        "de": "{offene_einheiten} Einheiten offen. Die Woche entscheidet sich nicht am Sonntag, sondern heute.",
+        "en": "{offene_einheiten} sessions open. The week isn't decided on Sunday. It's decided today."
+      }
+    },
+    {
+      "baustein_id": "DH02",
+      "tier": 3,
+      "kategorie": "durchhaenger",
+      "kategorie_anzeige": {
+        "de": "durchhaenger",
+        "en": "slump"
+      },
+      "anlass_intern": "Mental-Aufgabe 3 Tage offen",
+      "platzhalter": [],
+      "standard": {
+        "de": "Drei Tage ohne Mental-Aufgabe. Kein Drama – nimm heute die kleinste Version, fünf Minuten reichen.",
+        "en": "Three days without a mental task. No drama – take the smallest version today, five minutes is enough."
+      },
+      "knallhart": {
+        "de": "Drei Tage nichts abgehakt. Du musst nicht groß anfangen. Nur anfangen. Fünf Minuten, jetzt.",
+        "en": "Three days, nothing ticked off. You don't have to start big. Just start. Five minutes, now."
+      }
+    },
+    {
+      "baustein_id": "DH03",
+      "tier": 3,
+      "kategorie": "durchhaenger",
+      "kategorie_anzeige": {
+        "de": "durchhaenger",
+        "en": "slump"
+      },
+      "anlass_intern": "Woche unter 50 Prozent (Wochenende)",
+      "platzhalter": [],
+      "standard": {
+        "de": "Diese Woche lief nur die Hälfte. Schau kurz hin, was dazwischenkam – und leg für die nächste Einheit eine feste Uhrzeit fest.",
+        "en": "Only half of this week happened. Take a quick look at what got in the way – and set a fixed time for your next session."
+      },
+      "knallhart": {
+        "de": "Halbe Woche, halbe Ergebnisse. Uhrzeit für die nächste Einheit festlegen. Nicht „irgendwann“.",
+        "en": "Half a week, half the results. Set a time for the next session. Not \"sometime\"."
+      }
+    },
+    {
+      "baustein_id": "DH04",
+      "tier": 3,
+      "kategorie": "durchhaenger",
+      "kategorie_anzeige": {
+        "de": "durchhaenger",
+        "en": "slump"
+      },
+      "anlass_intern": "App 5 Tage nicht geöffnet",
+      "platzhalter": [],
+      "standard": {
+        "de": "Lange nichts von dir gehört. Dein Plan ist noch da, genau an der Stelle, an der du aufgehört hast.",
+        "en": "Haven't seen you in a while. Your plan is still here, exactly where you left off."
+      },
+      "knallhart": {
+        "de": "Fünf Tage weg. Der Plan hat gewartet. Die Frage ist, worauf du wartest.",
+        "en": "Five days gone. The plan waited. The question is what you're waiting for."
+      }
+    },
+    {
+      "baustein_id": "DH05",
+      "tier": 3,
+      "kategorie": "durchhaenger",
+      "kategorie_anzeige": {
+        "de": "durchhaenger",
+        "en": "slump"
+      },
+      "anlass_intern": "Mehrfach „zu schwer“ gemeldet",
+      "platzhalter": [],
+      "standard": {
+        "de": "Wenn sich gerade alles schwer anfühlt, ist das eine Information, kein Urteil. Wir nehmen Gewicht raus und bauen wieder auf.",
+        "en": "If everything feels heavy right now, that's information, not a verdict. We take weight off and build back up."
+      },
+      "knallhart": {
+        "de": "Schwere Phase. Passiert jedem, der ernsthaft trainiert. Gewicht runter, Standards bleiben.",
+        "en": "Rough patch. Happens to everyone who trains seriously. Weight down, standards unchanged."
+      }
+    },
+    {
+      "baustein_id": "DH06",
+      "tier": 3,
+      "kategorie": "durchhaenger",
+      "kategorie_anzeige": {
+        "de": "durchhaenger",
+        "en": "slump"
+      },
+      "anlass_intern": "Einheit unvollständig",
+      "platzhalter": [],
+      "standard": {
+        "de": "Nicht alles geschafft heute – aber du warst da. Eine halbe Einheit schlägt null Einheiten jedes Mal.",
+        "en": "Didn't get through everything today – but you showed up. Half a session beats no session every time."
+      },
+      "knallhart": {
+        "de": "Halb durchgezogen ist trotzdem erschienen. Nächstes Mal bis zum letzten Satz.",
+        "en": "Half done still means you showed up. Next time, all the way to the last set."
+      }
+    },
+    {
+      "baustein_id": "DH07",
+      "tier": 3,
+      "kategorie": "durchhaenger",
+      "kategorie_anzeige": {
+        "de": "durchhaenger",
+        "en": "slump"
+      },
+      "anlass_intern": "Neue Woche nach schwacher Woche",
+      "platzhalter": [],
+      "standard": {
+        "de": "Neue Woche, sauberer Start. Du musst die letzte nicht aufholen – nur die nächste Einheit machen.",
+        "en": "New week, clean start. You don't have to catch up on the last one – just do the next session."
+      },
+      "knallhart": {
+        "de": "Letzte Woche ist gelaufen. Nicht nachtrauern, nicht nachholen. Erste Einheit. Heute.",
+        "en": "Last week is gone. Don't mourn it, don't make it up. First session. Today."
+      }
+    },
+    {
+      "baustein_id": "ST01",
+      "tier": 3,
+      "kategorie": "streak_meilenstein",
+      "kategorie_anzeige": {
+        "de": "streak_meilenstein",
+        "en": "streak milestone"
+      },
+      "anlass_intern": "3 Tage Streak",
+      "platzhalter": [
+        "streak"
+      ],
+      "standard": {
+        "de": "Drei Tage am Stück. Der schwerste Teil – anfangen – liegt hinter dir.",
+        "en": "Three days in a row. The hardest part – starting – is behind you."
+      },
+      "knallhart": {
+        "de": "Drei Tage. Das schaffen viele. Mal sehen, ob du zu den wenigen gehörst, die bei 30 noch da sind.",
+        "en": "Three days. Plenty of people manage that. Let's see if you're one of the few still here at 30."
+      }
+    },
+    {
+      "baustein_id": "ST02",
+      "tier": 3,
+      "kategorie": "streak_meilenstein",
+      "kategorie_anzeige": {
+        "de": "streak_meilenstein",
+        "en": "streak milestone"
+      },
+      "anlass_intern": "7 Tage Streak",
+      "platzhalter": [
+        "streak"
+      ],
+      "standard": {
+        "de": "Eine volle Woche nach Plan. Das ist die erste Woche, die wirklich zählt.",
+        "en": "A full week on plan. That's the first week that really counts."
+      },
+      "knallhart": {
+        "de": "Sieben Tage ohne Ausrede. Mach daraus zwei Wochen.",
+        "en": "Seven days without an excuse. Make it two weeks."
+      }
+    },
+    {
+      "baustein_id": "ST03",
+      "tier": 3,
+      "kategorie": "streak_meilenstein",
+      "kategorie_anzeige": {
+        "de": "streak_meilenstein",
+        "en": "streak milestone"
+      },
+      "anlass_intern": "14 Tage Streak",
+      "platzhalter": [
+        "streak"
+      ],
+      "standard": {
+        "de": "14 Tage. Du baust gerade etwas auf, das nicht mehr von Motivation abhängt.",
+        "en": "14 days. You're building something that no longer depends on motivation."
+      },
+      "knallhart": {
+        "de": "14 Tage. Ab hier hören die meisten auf, weil der Reiz des Neuen weg ist. Du nicht.",
+        "en": "14 days. This is where most people stop, because the novelty is gone. Not you."
+      }
+    },
+    {
+      "baustein_id": "ST04",
+      "tier": 3,
+      "kategorie": "streak_meilenstein",
+      "kategorie_anzeige": {
+        "de": "streak_meilenstein",
+        "en": "streak milestone"
+      },
+      "anlass_intern": "30 Tage Streak",
+      "platzhalter": [
+        "streak"
+      ],
+      "standard": {
+        "de": "30 Tage. Ein Monat, in dem du dich auf dich selbst verlassen konntest.",
+        "en": "30 days. A month in which you could rely on yourself."
+      },
+      "knallhart": {
+        "de": "30 Tage. Das ist kein Zufall mehr. Das bist du.",
+        "en": "30 days. That's not luck anymore. That's you."
+      }
+    },
+    {
+      "baustein_id": "ST05",
+      "tier": 3,
+      "kategorie": "streak_meilenstein",
+      "kategorie_anzeige": {
+        "de": "streak_meilenstein",
+        "en": "streak milestone"
+      },
+      "anlass_intern": "40 Tage Streak / Challenge geschafft",
+      "platzhalter": [
+        "streak"
+      ],
+      "standard": {
+        "de": "40 Tage. Du hast bewiesen, dass du durchziehen kannst – schreib das in dein Cookie Jar.",
+        "en": "40 days. You've proved you can see it through – write that into your Cookie Jar."
+      },
+      "knallhart": {
+        "de": "40 Tage unbroken. Merk dir dieses Gefühl. Du wirst es brauchen, wenn es wieder hart wird.",
+        "en": "40 days unbroken. Remember this feeling. You'll need it when it gets hard again."
+      }
+    },
+    {
+      "baustein_id": "ST06",
+      "tier": 3,
+      "kategorie": "streak_meilenstein",
+      "kategorie_anzeige": {
+        "de": "streak_meilenstein",
+        "en": "streak milestone"
+      },
+      "anlass_intern": "66 Tage Streak",
+      "platzhalter": [
+        "streak"
+      ],
+      "standard": {
+        "de": "66 Tage. In einer bekannten Studie zur Gewohnheitsbildung war das im Schnitt die Zeit, bis Verhalten automatisch wird.",
+        "en": "66 days. In a well-known study on habit formation, that was the average time until behaviour became automatic."
+      },
+      "knallhart": {
+        "de": "66 Tage. Statistisch ist das jetzt Gewohnheit. Das heißt nicht, dass es leicht wird. Es heißt, dass du nicht mehr verhandelst.",
+        "en": "66 days. Statistically this is a habit now. That doesn't mean it gets easy. It means you stop negotiating."
+      }
+    },
+    {
+      "baustein_id": "ST07",
+      "tier": 3,
+      "kategorie": "streak_meilenstein",
+      "kategorie_anzeige": {
+        "de": "streak_meilenstein",
+        "en": "streak milestone"
+      },
+      "anlass_intern": "100 Tage Streak",
+      "platzhalter": [
+        "streak"
+      ],
+      "standard": {
+        "de": "100 Tage. Dreistellig. Die meisten Menschen schaffen das bei keiner einzigen Sache.",
+        "en": "100 days. Triple digits. Most people never manage that with a single thing."
+      },
+      "knallhart": {
+        "de": "100. Dreistellig. Du bist nicht mehr derselbe wie an Tag 1.",
+        "en": "100. Triple digits. You're not the same person you were on day 1."
+      }
+    },
+    {
+      "baustein_id": "CB01",
+      "tier": 3,
+      "kategorie": "comeback",
+      "kategorie_anzeige": {
+        "de": "comeback",
+        "en": "comeback"
+      },
+      "anlass_intern": "Ein Tag verpasst",
+      "platzhalter": [],
+      "standard": {
+        "de": "Gestern ist ausgefallen. Heute zählt doppelt – nicht schwerer, sondern weil zweimal hintereinander der eigentliche Fehler wäre.",
+        "en": "Yesterday was missed. Today counts double – not because it's harder, but because twice in a row would be the actual mistake."
+      },
+      "knallhart": {
+        "de": "Einmal verpasst ist ein Ausrutscher. Zweimal ist ein Muster. Heute entscheidest du, welches von beiden.",
+        "en": "Missing once is a slip. Twice is a pattern. Today you decide which one it is."
+      }
+    },
+    {
+      "baustein_id": "CB02",
+      "tier": 3,
+      "kategorie": "comeback",
+      "kategorie_anzeige": {
+        "de": "comeback",
+        "en": "comeback"
+      },
+      "anlass_intern": "3 verpasste Einheiten / 5–13 Tage Pause",
+      "platzhalter": [
+        "tage_pause"
+      ],
+      "standard": {
+        "de": "Willkommen zurück. Diese Woche läuft mit etwas weniger Volumen – nicht weil du Muskeln verloren hast (hast du nicht), sondern damit der Wiedereinstieg sitzt.",
+        "en": "Welcome back. This week runs with slightly less volume – not because you lost muscle (you didn't), but so the restart lands properly."
+      },
+      "knallhart": {
+        "de": "Zurück. Diese Woche 20 Prozent weniger Volumen. Kein Geschenk, ein Wiedereinstieg. Nächste Woche wieder voll.",
+        "en": "Back. 20 percent less volume this week. Not a gift, a restart. Next week, full load again."
+      }
+    },
+    {
+      "baustein_id": "CB03",
+      "tier": 3,
+      "kategorie": "comeback",
+      "kategorie_anzeige": {
+        "de": "comeback",
+        "en": "comeback"
+      },
+      "anlass_intern": "7–13 Tage Pause",
+      "platzhalter": [
+        "tage_pause"
+      ],
+      "standard": {
+        "de": "Eine Woche Pause ist für deinen Körper fast nichts – Kraft und Muskeln sind noch da. Wir fahren nur kurz kontrolliert hoch.",
+        "en": "A week off is almost nothing for your body – strength and muscle are still there. We're just ramping back up carefully."
+      },
+      "knallhart": {
+        "de": "Eine Woche weg. Dein Körper hat es kaum gemerkt. Dein Kopf schon. Zeig ihm, wer entscheidet.",
+        "en": "A week gone. Your body barely noticed. Your mind did. Show it who decides."
+      }
+    },
+    {
+      "baustein_id": "CB04",
+      "tier": 3,
+      "kategorie": "comeback",
+      "kategorie_anzeige": {
+        "de": "comeback",
+        "en": "comeback"
+      },
+      "anlass_intern": "14–27 Tage Pause",
+      "platzhalter": [
+        "tage_pause"
+      ],
+      "standard": {
+        "de": "Nach zwei bis vier Wochen Pause starten wir mit einer Comeback-Woche: etwas weniger Gewicht, ein Satz weniger. Dein Körper erinnert sich schneller, als du denkst.",
+        "en": "After two to four weeks off we start with a comeback week: a little less weight, one set fewer. Your body remembers faster than you think."
+      },
+      "knallhart": {
+        "de": "Wochen weg, egal warum. Comeback-Woche: weniger Gewicht, gleiche Standards. Keine Diskussion über die Pause.",
+        "en": "Weeks gone, whatever the reason. Comeback week: less weight, same standards. No debate about the break."
+      }
+    },
+    {
+      "baustein_id": "CB05",
+      "tier": 3,
+      "kategorie": "comeback",
+      "kategorie_anzeige": {
+        "de": "comeback",
+        "en": "comeback"
+      },
+      "anlass_intern": "Ab 28 Tagen Pause",
+      "platzhalter": [
+        "tage_pause"
+      ],
+      "standard": {
+        "de": "Neustart. Kein Grund für ein schlechtes Gewissen – das Wichtigste ist, dass du wieder da bist. Wir setzen den Block zurück und prüfen kurz, ob dein Profil noch passt.",
+        "en": "Fresh start. No reason to feel guilty – what matters is that you're back. We reset the block and quickly check whether your profile still fits."
+      },
+      "knallhart": {
+        "de": "Über einen Monat weg. Neustart bei Woche 1. Die Vergangenheit ist egal, die nächsten sieben Tage nicht.",
+        "en": "Over a month gone. Restart at week 1. The past is irrelevant, the next seven days are not."
+      }
+    },
+    {
+      "baustein_id": "CB06",
+      "tier": 3,
+      "kategorie": "comeback",
+      "kategorie_anzeige": {
+        "de": "comeback",
+        "en": "comeback"
+      },
+      "anlass_intern": "Erste Einheit nach Pause erledigt",
+      "platzhalter": [],
+      "standard": {
+        "de": "Erste Einheit nach der Pause: erledigt. Das war der schwerste Schritt.",
+        "en": "First session after the break: done. That was the hardest step."
+      },
+      "knallhart": {
+        "de": "Erste Einheit zurück. Der Kopf wollte nicht, du hast es trotzdem gemacht. Genau so.",
+        "en": "First session back. Your mind said no, you did it anyway. Exactly like that."
+      }
+    },
+    {
+      "baustein_id": "CB07",
+      "tier": 3,
+      "kategorie": "comeback",
+      "kategorie_anzeige": {
+        "de": "comeback",
+        "en": "comeback"
+      },
+      "anlass_intern": "Challenge-Neustart nach Hardcore-Reset",
+      "platzhalter": [],
+      "standard": {
+        "de": "Zurück auf Tag 1. Das tut weh – aber du weißt jetzt, wo es bei dir hakt. Das wissen die wenigsten beim ersten Versuch.",
+        "en": "Back to day 1. That hurts – but now you know where it breaks down for you. Most people don't learn that on the first attempt."
+      },
+      "knallhart": {
+        "de": "Tag 1. Wieder. Du hast den Hardcore-Modus gewählt, du kennst die Regeln. Diesmal weißt du, wo die Falle liegt.",
+        "en": "Day 1. Again. You chose hardcore mode, you know the rules. This time you know where the trap is."
+      }
+    },
+    {
+      "baustein_id": "SG01",
+      "tier": 3,
+      "kategorie": "stagnation",
+      "kategorie_anzeige": {
+        "de": "stagnation",
+        "en": "stagnation"
+      },
+      "anlass_intern": "Einzelne Übung stagniert",
+      "platzhalter": [
+        "uebung"
+      ],
+      "standard": {
+        "de": "Bei {uebung} geht seit drei Einheiten nichts mehr voran. Völlig normal – Fortschritt ist keine gerade Linie. Wir setzen einen neuen Reiz mit einer Variante.",
+        "en": "{uebung} hasn't moved for three sessions. Completely normal – progress isn't a straight line. We'll set a new stimulus with a variation."
+      },
+      "knallhart": {
+        "de": "{uebung} steht. Drei Einheiten ohne Plus. Neue Variante, neuer Reiz. Kein Grund zur Panik, Grund zum Anpassen.",
+        "en": "{uebung} is stuck. Three sessions, no gain. New variation, new stimulus. No reason to panic, reason to adjust."
+      }
+    },
+    {
+      "baustein_id": "SG02",
+      "tier": 3,
+      "kategorie": "stagnation",
+      "kategorie_anzeige": {
+        "de": "stagnation",
+        "en": "stagnation"
+      },
+      "anlass_intern": "Mehrere Übungen stagnieren",
+      "platzhalter": [],
+      "standard": {
+        "de": "Mehrere Übungen stehen gleichzeitig. Das liegt selten am Plan, meistens an Schlaf, Essen oder Stress. Ehrliche Frage: Schläfst du gerade genug?",
+        "en": "Several exercises are stalling at once. That's rarely the plan – usually it's sleep, food or stress. Honest question: are you sleeping enough?"
+      },
+      "knallhart": {
+        "de": "Alles steht gleichzeitig? Dann ist nicht der Plan das Problem. Schlaf, Essen, Stress – ehrlich prüfen.",
+        "en": "Everything stalling at once? Then the plan isn't the problem. Sleep, food, stress – check honestly."
+      }
+    },
+    {
+      "baustein_id": "SG03",
+      "tier": 3,
+      "kategorie": "stagnation",
+      "kategorie_anzeige": {
+        "de": "stagnation",
+        "en": "stagnation"
+      },
+      "anlass_intern": "Leistungseinbruch",
+      "platzhalter": [
+        "uebung"
+      ],
+      "standard": {
+        "de": "Deine Wiederholungen sind deutlich eingebrochen. Das ist meistens ein Erholungsthema. Die nächsten Einheiten laufen mit einem Satz weniger.",
+        "en": "Your reps have dropped noticeably. That's usually a recovery issue. The next sessions run with one set fewer."
+      },
+      "knallhart": {
+        "de": "Leistung runter. Kein Charakterfehler, ein Erholungsproblem. Ein Satz weniger, mehr Schlaf, dann wieder angreifen.",
+        "en": "Performance down. Not a character flaw, a recovery problem. One set less, more sleep, then attack again."
+      }
+    },
+    {
+      "baustein_id": "SG04",
+      "tier": 3,
+      "kategorie": "stagnation",
+      "kategorie_anzeige": {
+        "de": "stagnation",
+        "en": "stagnation"
+      },
+      "anlass_intern": "Maximalgewicht / letzte Stufe erreicht",
+      "platzhalter": [
+        "uebung"
+      ],
+      "standard": {
+        "de": "Bei {uebung} bist du am Ende dessen, was dein Equipment hergibt. Ab jetzt wird über Tempo gesteigert: drei Sekunden ablassen, kurz halten, kontrolliert hoch.",
+        "en": "With {uebung} you've reached the limit of your equipment. From now on we progress through tempo: three seconds lowering, brief hold, controlled up."
+      },
+      "knallhart": {
+        "de": "Zu leicht geworden? Gut. Jetzt Tempo: drei Sekunden runter. Das Gewicht bleibt gleich, die Anstrengung nicht.",
+        "en": "Gotten too easy? Good. Now tempo: three seconds down. The weight stays the same, the effort doesn't."
+      }
+    },
+    {
+      "baustein_id": "SG05",
+      "tier": 3,
+      "kategorie": "stagnation",
+      "kategorie_anzeige": {
+        "de": "stagnation",
+        "en": "stagnation"
+      },
+      "anlass_intern": "Körpergewicht: Stufe festgefahren",
+      "platzhalter": [
+        "uebung",
+        "stufe"
+      ],
+      "standard": {
+        "de": "Du hängst bei {uebung} auf Stufe {stufe} fest. Zwischenschritt: gleiche Übung, aber zwei Sekunden Pause im schwersten Punkt.",
+        "en": "You're stuck at stage {stufe} on {uebung}. Intermediate step: same exercise, but a two-second pause at the hardest point."
+      },
+      "knallhart": {
+        "de": "Festgefahren auf Stufe {stufe}. Zwei Sekunden Pause unten. Dann weiter.",
+        "en": "Stuck at stage {stufe}. Two-second pause at the bottom. Then keep going."
+      }
+    },
+    {
+      "baustein_id": "SG06",
+      "tier": 3,
+      "kategorie": "stagnation",
+      "kategorie_anzeige": {
+        "de": "stagnation",
+        "en": "stagnation"
+      },
+      "anlass_intern": "Deload-Woche startet",
+      "platzhalter": [],
+      "standard": {
+        "de": "Diese Woche ist Deload: weniger Sätze, gleiche Gewichte. Kein Rückschritt – das ist die Woche, in der dein Körper den Fortschritt der letzten Wochen einsammelt.",
+        "en": "This week is a deload: fewer sets, same weights. Not a step back – this is the week your body collects the progress of the last few weeks."
+      },
+      "knallhart": {
+        "de": "Deload. Weniger machen fällt manchen schwerer als mehr machen. Trotzdem durchziehen – Erholung ist Teil des Plans.",
+        "en": "Deload. Doing less is harder for some people than doing more. Follow it anyway – recovery is part of the plan."
+      }
+    },
+    {
+      "baustein_id": "SG07",
+      "tier": 3,
+      "kategorie": "stagnation",
+      "kategorie_anzeige": {
+        "de": "stagnation",
+        "en": "stagnation"
+      },
+      "anlass_intern": "Gefühlte Stagnation, Zahlen steigen",
+      "platzhalter": [
+        "uebung",
+        "steigerung"
+      ],
+      "standard": {
+        "de": "Es fühlt sich an, als würde nichts passieren? Deine Zahlen sagen etwas anderes: {uebung} ist seit dem Start um {steigerung} gestiegen. Fortschritt ist leiser, als man denkt.",
+        "en": "Feels like nothing is happening? Your numbers say otherwise: {uebung} is up by {steigerung} since the start. Progress is quieter than people think."
+      },
+      "knallhart": {
+        "de": "Du siehst keinen Fortschritt? Deine Zahlen schon: {uebung} plus {steigerung}. Gefühle lügen, Logbücher nicht.",
+        "en": "You don't see progress? Your numbers do: {uebung} plus {steigerung}. Feelings lie, logbooks don't."
+      }
+    }
+  ],
+  "vorlagen": {
+    "wochenauswertung": {
+      "standard": {
+        "de": "**Woche {woche}**\n{erledigt}/{geplant} Einheiten · Streak {streak} Tage · {progressionen} Übungen gesteigert\n\n{textbaustein}",
+        "en": "**Week {woche}**\n{erledigt}/{geplant} sessions · streak {streak} days · {progressionen} exercises progressed\n\n{textbaustein}"
+      },
+      "knallhart": {
+        "de": "**WOCHE {woche}**\n{erledigt}/{geplant} Einheiten · Streak {streak} · {progressionen} Übungen gesteigert\n\n{textbaustein}",
+        "en": "**WEEK {woche}**\n{erledigt}/{geplant} sessions · streak {streak} · {progressionen} exercises progressed\n\n{textbaustein}"
+      }
+    },
+    "hinweis": {
+      "de": "Pro Wochenbericht wird genau ein Textbaustein eingesetzt. Reihenfolge der Priorität: Sicherheit > Comeback > Stagnation > Durchhänger > Meilenstein.",
+      "en": "Exactly one text snippet per weekly report. Priority order: safety > comeback > stagnation > slump > milestone."
+    }
+  },
+  "hinweis": {
+    "de": "Platzhalter in geschweiften Klammern werden zur Laufzeit ersetzt. Der Ton (standard/knallhart) kommt aus den Einstellungen.",
+    "en": "Placeholders in curly braces are replaced at runtime. The tone (standard/knallhart) comes from the settings."
+  }
+}

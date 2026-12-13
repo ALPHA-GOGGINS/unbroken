@@ -1,0 +1,122 @@
+{
+  "_hinweis_ids": {
+    "de": "WICHTIG: Alle ID-Felder (uebung_id, slot, plan_id, vorlage, Tagescodes wie U1 oder PA, Regel-IDs wie R07, Baustein-IDs wie DH01, Modul-IDs wie M05) sind reine Datenfelder für die Programmierung. Sie werden dem Nutzer NIEMALS angezeigt. Im UI immer die Felder unter 'anzeige' bzw. die Texte mit 'de'/'en' verwenden.",
+    "en": "IMPORTANT: all ID fields (uebung_id, slot, plan_id, vorlage, day codes such as U1 or PA, rule IDs such as R07, snippet IDs such as DH01, module IDs such as M05) are internal data fields for the implementation. They are NEVER shown to the user. In the UI always use the fields under 'anzeige' or the texts with 'de'/'en'."
+  },
+  "hinweis": {
+    "de": "Der Ton wird in den Einstellungen gewählt und ändert ausschließlich Texte, niemals Übungen, Sätze, Wiederholungen oder Regeln. Sicherheitshinweise sind in beiden Tönen identisch.",
+    "en": "The tone is chosen in the settings and changes texts only – never exercises, sets, reps or rules. Safety notices are identical in both tones."
+  },
+  "texte": {
+    "plan_intro": {
+      "standard": {
+        "de": "Das ist dein Plan. Er wächst mit dir. Auftauchen, ausführen, der Rest kommt von selbst.",
+        "en": "This is your plan. It grows with you. Show up, execute, the rest follows."
+      },
+      "knallhart": {
+        "de": "Der Plan steht. Niemand macht ihn für dich. Du entscheidest jeden Tag neu, ob du ihn benutzt oder dir eine Ausrede suchst.",
+        "en": "The plan is set. Nobody does it for you. Every day you decide again whether you use it or look for an excuse."
+      }
+    },
+    "satz_anweisung": {
+      "standard": {
+        "de": "{saetze} Sätze, {wdh} Wiederholungen. Sauber ausführen – lieber weniger Gewicht als schlechte Technik.",
+        "en": "{saetze} sets, {wdh} reps. Clean execution – less weight beats bad technique."
+      },
+      "knallhart": {
+        "de": "{saetze}×{wdh}. Keine halben Wiederholungen. Wenn die letzten zwei nicht brennen, war das Gewicht Deko.",
+        "en": "{saetze}×{wdh}. No half reps. If the last two don't burn, the weight was decoration."
+      }
+    },
+    "workout_abschluss": {
+      "standard": {
+        "de": "Erledigt. Wieder ein Tag, an dem du drangeblieben bist.",
+        "en": "Done. Another day you stuck with it."
+      },
+      "knallhart": {
+        "de": "Fertig. Die meisten hätten heute nach einem Grund gesucht, es kleiner zu machen. Du nicht.",
+        "en": "Finished. Most people would have looked for a reason to make today smaller. You didn't."
+      }
+    },
+    "ruhetag": {
+      "standard": {
+        "de": "Heute ist Ruhetag. Erholung ist der Teil, in dem der Muskel tatsächlich wächst.",
+        "en": "Today is a rest day. Recovery is the part where muscle actually grows."
+      },
+      "knallhart": {
+        "de": "Ruhetag. Nicht dein Wunsch, sondern der Plan. Erholung ist kein Urlaub, sie ist Teil der Arbeit.",
+        "en": "Rest day. Not your wish, the plan. Recovery isn't a holiday, it's part of the work."
+      }
+    },
+    "verpasster_tag": {
+      "standard": {
+        "de": "Gestern ist ausgefallen. Kein Weltuntergang – mach heute die nächste Einheit.",
+        "en": "Yesterday was missed. Not the end of the world – do the next session today."
+      },
+      "knallhart": {
+        "de": "Verpasst ist verpasst. Erklärungen ändern nichts. Heute zählt.",
+        "en": "Missed is missed. Explanations change nothing. Today counts."
+      }
+    },
+    "deload_woche": {
+      "standard": {
+        "de": "Deload-Woche: halbe Satzzahl, gleiche Gewichte. Dein Körper holt sich zurück, was die letzten Wochen gekostet haben.",
+        "en": "Deload week: half the sets, same weights. Your body takes back what the last weeks cost."
+      },
+      "knallhart": {
+        "de": "Deload. Halbe Sätze, gleiche Gewichte, volle Konzentration. Wer hier überzieht, zahlt nächsten Monat.",
+        "en": "Deload. Half the sets, same weights, full focus. Overdoing it here is paid for next month."
+      }
+    },
+    "block_abgeschlossen": {
+      "standard": {
+        "de": "Block abgeschlossen. Der nächste startet mit den Gewichten, die du dir erarbeitet hast.",
+        "en": "Block complete. The next one starts with the weights you earned."
+      },
+      "knallhart": {
+        "de": "Block durch. Neuer Block, gleiche Übungen, mehr Gewicht. So läuft das.",
+        "en": "Block done. New block, same exercises, more weight. That's how this works."
+      }
+    },
+    "level_up_angebot": {
+      "standard": {
+        "de": "Deine Zahlen steigen konstant. Willst du auf Fortgeschritten wechseln? Mehr Volumen, näher ans Limit.",
+        "en": "Your numbers are climbing consistently. Want to switch to Intermediate? More volume, closer to the limit."
+      },
+      "knallhart": {
+        "de": "Du bist dem Anfängerplan entwachsen. Fortgeschritten heißt mehr Volumen und weniger Puffer. Bereit?",
+        "en": "You've outgrown the beginner plan. Intermediate means more volume and less margin. Ready?"
+      }
+    },
+    "streak_verloren": {
+      "standard": {
+        "de": "Streak zurück auf null. Die Arbeit der letzten Wochen bleibt trotzdem deine.",
+        "en": "Streak back to zero. The work of the last weeks is still yours."
+      },
+      "knallhart": {
+        "de": "Streak weg. Die Zahl ist neu bei null, du nicht. Bau sie wieder auf.",
+        "en": "Streak gone. The number is back at zero, you're not. Build it again."
+      }
+    },
+    "onboarding_willkommen": {
+      "standard": {
+        "de": "Willkommen bei unbroken. Ein paar Fragen, dann steht dein Plan.",
+        "en": "Welcome to unbroken. A few questions, then your plan is ready."
+      },
+      "knallhart": {
+        "de": "Willkommen bei unbroken. Ein paar Fragen, dann gibt es keine Ausreden mehr.",
+        "en": "Welcome to unbroken. A few questions, then there are no excuses left."
+      }
+    },
+    "sicherheitshinweis_schmerz": {
+      "standard": {
+        "de": "Stechender Schmerz, Schwindel oder Druck in der Brust heißt: sofort abbrechen. Das gilt in jedem Ton.",
+        "en": "Stabbing pain, dizziness or pressure in the chest means: stop immediately. That applies in every tone."
+      },
+      "knallhart": {
+        "de": "Stechender Schmerz, Schwindel oder Druck in der Brust heißt: sofort abbrechen. Das gilt in jedem Ton.",
+        "en": "Stabbing pain, dizziness or pressure in the chest means: stop immediately. That applies in every tone."
+      }
+    }
+  }
+}

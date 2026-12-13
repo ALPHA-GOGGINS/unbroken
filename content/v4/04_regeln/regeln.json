@@ -1,0 +1,1359 @@
+{
+  "_hinweis_ids": {
+    "de": "WICHTIG: Alle ID-Felder (uebung_id, slot, plan_id, vorlage, Tagescodes wie U1 oder PA, Regel-IDs wie R07, Baustein-IDs wie DH01, Modul-IDs wie M05) sind reine Datenfelder für die Programmierung. Sie werden dem Nutzer NIEMALS angezeigt. Im UI immer die Felder unter 'anzeige' bzw. die Texte mit 'de'/'en' verwenden.",
+    "en": "IMPORTANT: all ID fields (uebung_id, slot, plan_id, vorlage, day codes such as U1 or PA, rule IDs such as R07, snippet IDs such as DH01, module IDs such as M05) are internal data fields for the implementation. They are NEVER shown to the user. In the UI always use the fields under 'anzeige' or the texts with 'de'/'en'."
+  },
+  "tier": 3,
+  "auswertungsreihenfolge": {
+    "de": "Nach 'prioritaet' aufsteigend. Niedrigere Zahl gewinnt. Eine Übung, die in dieser Woche bereits von einer Regel mit höherer Priorität verändert wurde, wird von den Progressionsregeln (R10–R14) nicht mehr angefasst.",
+    "en": "By 'prioritaet' ascending. Lower number wins. An exercise already changed this week by a higher-priority rule is not touched again by the progression rules (R10–R14)."
+  },
+  "regeln": [
+    {
+      "regel_id": "R01",
+      "tier": 3,
+      "prioritaet": 1,
+      "kategorie": "sicherheit",
+      "kategorie_anzeige": {
+        "de": "sicherheit",
+        "en": "safety"
+      },
+      "name": {
+        "de": "Schmerz gemeldet",
+        "en": "Pain reported"
+      },
+      "ausloeser": "feedback_uebung",
+      "bedingung_text": {
+        "de": "Nutzer meldet bei einer Übung „Schmerz“ (Gelenk, stechend) und wählt eine Körperstelle.",
+        "en": "User reports \"pain\" on an exercise (joint, stabbing) and selects a body area."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "uebung.feedback",
+            "op": "==",
+            "wert": "schmerz"
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Übung sofort gegen die nächste Alternative aus dem Rotationspool desselben Slots tauschen. Für diesen Slot 14 Tage keine Progression. Hinweis anzeigen. Bei zweiter Meldung derselben Körperstelle innerhalb von 14 Tagen: Slot pausieren und deutlicher Hinweis auf Arzt/Physio.",
+        "en": "Immediately swap the exercise for the next alternative from the same slot's rotation pool. No progression for that slot for 14 days. Show a notice. On a second report for the same body area within 14 days: pause the slot and show a clear doctor/physio notice."
+      },
+      "aktion": {
+        "typ": "uebung_tauschen",
+        "progression_sperren_tage": 14,
+        "eskalation_bei_wiederholung": true
+      },
+      "textbausteine": [],
+      "mental_modul": "M13",
+      "user_bestaetigung": false,
+      "cooldown_tage": 0,
+      "begruendung_intern": "Schmerz in Gelenken ist ein Warnsignal, kein Trainingsreiz. Ausweichen statt durchziehen erhält die Trainierbarkeit.",
+      "nachricht": {
+        "standard": {
+          "de": "Wir tauschen die Übung aus und steigern hier erstmal nicht weiter. Wenn der Schmerz länger als eine Woche bleibt, nachts auftritt oder etwas anschwillt: bitte ärztlich abklären lassen.",
+          "en": "We are swapping the exercise and will not increase load here for now. If the pain lasts longer than a week, occurs at night or something swells: please get it checked by a doctor."
+        },
+        "knallhart": {
+          "de": "Wir tauschen die Übung aus und steigern hier erstmal nicht weiter. Wenn der Schmerz länger als eine Woche bleibt, nachts auftritt oder etwas anschwillt: bitte ärztlich abklären lassen.",
+          "en": "We are swapping the exercise and will not increase load here for now. If the pain lasts longer than a week, occurs at night or something swells: please get it checked by a doctor."
+        }
+      }
+    },
+    {
+      "regel_id": "R02",
+      "tier": 3,
+      "prioritaet": 2,
+      "kategorie": "comeback",
+      "kategorie_anzeige": {
+        "de": "comeback",
+        "en": "comeback"
+      },
+      "name": {
+        "de": "Pause 5–13 Tage / 3 verpasste Einheiten",
+        "en": "Break of 5–13 days / 3 missed sessions"
+      },
+      "ausloeser": "plan_geladen",
+      "bedingung_text": {
+        "de": "3 geplante Einheiten in Folge verpasst ODER 5 bis 13 Tage keine Einheit.",
+        "en": "3 planned sessions missed in a row OR 5 to 13 days without a session."
+      },
+      "bedingung": {
+        "eines": [
+          {
+            "metrik": "einheiten_verpasst_in_folge",
+            "op": ">=",
+            "wert": 3
+          },
+          {
+            "metrik": "tage_seit_letzter_einheit",
+            "op": "zwischen",
+            "wert": [
+              5,
+              13
+            ]
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Nächste 7 Tage: Satzzahl × 0,8 (abrunden, mindestens 2 bei main/sec), Gewichte unverändert, keine Progression in dieser Woche.",
+        "en": "Next 7 days: sets × 0.8 (round down, minimum 2 for main/sec), weights unchanged, no progression this week."
+      },
+      "aktion": {
+        "typ": "volumen_anpassen",
+        "saetze_faktor": 0.8,
+        "dauer_tage": 7,
+        "progression": false
+      },
+      "textbausteine": [
+        "CB02"
+      ],
+      "mental_modul": null,
+      "user_bestaetigung": false,
+      "cooldown_tage": 7,
+      "begruendung_intern": "Nach so kurzer Pause ist kaum Kraft verloren. Das reduzierte Volumen dient dem Wiedereinstieg und weniger Muskelkater, nicht dem Muskelerhalt."
+    },
+    {
+      "regel_id": "R03",
+      "tier": 3,
+      "prioritaet": 2,
+      "kategorie": "comeback",
+      "kategorie_anzeige": {
+        "de": "comeback",
+        "en": "comeback"
+      },
+      "name": {
+        "de": "Pause 14–27 Tage",
+        "en": "Break of 14–27 days"
+      },
+      "ausloeser": "plan_geladen",
+      "bedingung_text": {
+        "de": "14 bis 27 Tage keine Einheit.",
+        "en": "14 to 27 days without a session."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "tage_seit_letzter_einheit",
+            "op": "zwischen",
+            "wert": [
+              14,
+              27
+            ]
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Comeback-Woche: 1 Satz weniger pro Übung, Gewichte −10 % (Körpergewicht: eine Stufe zurück), Ziel-RIR 3. Danach normaler Blockverlauf.",
+        "en": "Comeback week: one set fewer per exercise, weights −10 % (bodyweight: one stage back), target RIR 3. Then the normal block continues."
+      },
+      "aktion": {
+        "typ": "comeback_woche",
+        "saetze_delta": -1,
+        "gewicht_faktor": 0.9,
+        "stufe_delta": -1,
+        "rir": "3",
+        "dauer_tage": 7
+      },
+      "textbausteine": [
+        "CB04"
+      ],
+      "mental_modul": null,
+      "user_bestaetigung": false,
+      "cooldown_tage": 14,
+      "begruendung_intern": "Nach zwei bis vier Wochen Pause sinkt vor allem die Belastungstoleranz, weniger die Muskelmasse. Reduzierter Wiedereinstieg senkt Verletzungs- und Abbruchrisiko."
+    },
+    {
+      "regel_id": "R04",
+      "tier": 3,
+      "prioritaet": 2,
+      "kategorie": "comeback",
+      "kategorie_anzeige": {
+        "de": "comeback",
+        "en": "comeback"
+      },
+      "name": {
+        "de": "Pause ab 28 Tagen",
+        "en": "Break of 28 days or more"
+      },
+      "ausloeser": "plan_geladen",
+      "bedingung_text": {
+        "de": "28 Tage oder länger keine Einheit.",
+        "en": "28 days or longer without a session."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "tage_seit_letzter_einheit",
+            "op": ">=",
+            "wert": 28
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Block auf Woche 1 zurücksetzen, Gewichte −20 % bzw. eine Stufe zurück, Onboarding-Check anbieten („Hat sich etwas an Zeit, Ausstattung oder Zielen geändert?“).",
+        "en": "Reset the block to week 1, weights −20 % or one stage back, offer an onboarding check (\"Has anything changed about your time, equipment or goals?\")."
+      },
+      "aktion": {
+        "typ": "neustart",
+        "block_woche": 1,
+        "gewicht_faktor": 0.8,
+        "stufe_delta": -1,
+        "onboarding_check": true
+      },
+      "textbausteine": [
+        "CB05"
+      ],
+      "mental_modul": "M09",
+      "user_bestaetigung": false,
+      "cooldown_tage": 0,
+      "begruendung_intern": "Nach über einem Monat ist ein sauberer Wiedereinstieg sinnvoller als das alte Pensum. Muskelgedächtnis bringt die Leistung schnell zurück."
+    },
+    {
+      "regel_id": "R05",
+      "tier": 3,
+      "prioritaet": 9,
+      "kategorie": "motivation",
+      "kategorie_anzeige": {
+        "de": "motivation",
+        "en": "motivation"
+      },
+      "name": {
+        "de": "Erste Einheit nach Pause erledigt",
+        "en": "First session after a break completed"
+      },
+      "ausloeser": "einheit_abgeschlossen",
+      "bedingung_text": {
+        "de": "Letzte Pause war ≥ 5 Tage und die erste Einheit danach ist abgeschlossen.",
+        "en": "Last break was ≥ 5 days and the first session after it is complete."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "letzte_pause_tage",
+            "op": ">=",
+            "wert": 5
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Textbaustein anzeigen.",
+        "en": "Show a text snippet."
+      },
+      "aktion": {
+        "typ": "nur_text"
+      },
+      "textbausteine": [
+        "CB06"
+      ],
+      "mental_modul": null,
+      "user_bestaetigung": false,
+      "cooldown_tage": 5
+    },
+    {
+      "regel_id": "R06",
+      "tier": 3,
+      "prioritaet": 3,
+      "kategorie": "planstruktur",
+      "kategorie_anzeige": {
+        "de": "planstruktur",
+        "en": "plan structure"
+      },
+      "name": {
+        "de": "Deload fällig",
+        "en": "Deload due"
+      },
+      "ausloeser": "woche_beginnt",
+      "bedingung_text": {
+        "de": "Aktuelle Blockwoche ist die Deload-Woche (Anfänger Woche 8, Fortgeschritten Woche 5).",
+        "en": "Current block week is the deload week (Beginner week 8, Intermediate week 5)."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "block_woche",
+            "op": "==",
+            "wert": "deload_woche"
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Satzzahl × 0,5 (aufrunden, min. 1), gleiche Gewichte, Ziel-RIR 4, keine Progression in dieser Woche.",
+        "en": "Sets × 0.5 (round up, min. 1), same weights, target RIR 4, no progression this week."
+      },
+      "aktion": {
+        "typ": "deload",
+        "saetze_faktor": 0.5,
+        "rir": "4",
+        "progression": false
+      },
+      "textbausteine": [
+        "SG06"
+      ],
+      "mental_modul": null,
+      "user_bestaetigung": false,
+      "cooldown_tage": 0,
+      "begruendung_intern": "Geplante Entlastung gibt Gelenken, Sehnen und Nervensystem Zeit, nachzuziehen. Muskelmasse geht in einer Woche mit halbem Volumen nicht verloren."
+    },
+    {
+      "regel_id": "R07",
+      "tier": 3,
+      "prioritaet": 4,
+      "kategorie": "erholung",
+      "kategorie_anzeige": {
+        "de": "erholung",
+        "en": "recovery"
+      },
+      "name": {
+        "de": "Leistungseinbruch",
+        "en": "Performance drop"
+      },
+      "ausloeser": "einheit_abgeschlossen",
+      "bedingung_text": {
+        "de": "Bei gleichem Gewicht fallen die Wiederholungen einer Übung in 2 Einheiten in Folge um ≥ 20 % ODER mindestens 2 Übungen einer Einheit brechen gleichzeitig ein.",
+        "en": "At the same weight, reps on an exercise fall by ≥ 20 % across 2 consecutive sessions OR at least 2 exercises in one session drop at the same time."
+      },
+      "bedingung": {
+        "eines": [
+          {
+            "metrik": "uebung.wdh_einbruch_prozent_in_folge",
+            "op": ">=",
+            "wert": 20
+          },
+          {
+            "metrik": "einheit.uebungen_mit_einbruch",
+            "op": ">=",
+            "wert": 2
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Nächste 3 Einheiten: 1 Satz weniger pro Übung, keine Progression. Hinweis auf Schlaf und Essen.",
+        "en": "Next 3 sessions: one set fewer per exercise, no progression. Show a note about sleep and food."
+      },
+      "aktion": {
+        "typ": "volumen_anpassen",
+        "saetze_delta": -1,
+        "dauer_einheiten": 3,
+        "progression": false
+      },
+      "textbausteine": [
+        "SG03"
+      ],
+      "mental_modul": "M15",
+      "user_bestaetigung": false,
+      "cooldown_tage": 10,
+      "begruendung_intern": "Sinkende Leistung bei gleichem Gewicht ist meist ein Erholungsproblem, kein Motivationsproblem. Volumen senken statt Willen erhöhen."
+    },
+    {
+      "regel_id": "R08",
+      "tier": 3,
+      "prioritaet": 5,
+      "kategorie": "stagnation",
+      "kategorie_anzeige": {
+        "de": "stagnation",
+        "en": "stagnation"
+      },
+      "name": {
+        "de": "Stagnation: mehrere Übungen",
+        "en": "Stagnation: several exercises"
+      },
+      "ausloeser": "woche_endet",
+      "bedingung_text": {
+        "de": "In derselben Woche stagnieren 3 oder mehr Übungen (keine Steigerung in Wiederholungen oder Gewicht seit 3 Einheiten).",
+        "en": "3 or more exercises stagnate in the same week (no increase in reps or weight for 3 sessions)."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "anzahl_uebungen_stagnierend",
+            "op": ">=",
+            "wert": 3
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Keine Übungswechsel. Stattdessen Hinweis auf Schlaf/Ernährung/Stress und Modul 15 freischalten. Regel R09 in dieser Woche unterdrücken.",
+        "en": "No exercise swaps. Instead show a note on sleep/nutrition/stress and unlock module 15. Suppress rule R09 this week."
+      },
+      "aktion": {
+        "typ": "nur_text",
+        "unterdrueckt": [
+          "R09"
+        ]
+      },
+      "textbausteine": [
+        "SG02"
+      ],
+      "mental_modul": "M15",
+      "user_bestaetigung": false,
+      "cooldown_tage": 14,
+      "begruendung_intern": "Wenn alles gleichzeitig steht, liegt es fast nie an der Übungsauswahl."
+    },
+    {
+      "regel_id": "R09",
+      "tier": 3,
+      "prioritaet": 5,
+      "kategorie": "stagnation",
+      "kategorie_anzeige": {
+        "de": "stagnation",
+        "en": "stagnation"
+      },
+      "name": {
+        "de": "Stagnation: einzelne Übung",
+        "en": "Stagnation: single exercise"
+      },
+      "ausloeser": "einheit_abgeschlossen",
+      "bedingung_text": {
+        "de": "Eine Übung wurde 3 Einheiten in Folge nicht gesteigert (weder Wiederholungen noch Gewicht/Stufe).",
+        "en": "One exercise has not progressed for 3 consecutive sessions (neither reps nor weight/stage)."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "uebung.einheiten_ohne_steigerung",
+            "op": ">=",
+            "wert": 3
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Vorschlag: Übung gegen die nächste Alternative aus dem Rotationspool des Slots tauschen (mit Bestätigung). Bei Körpergewichtsübungen stattdessen Zwischenstufe: 2 Sek Pause im schwersten Punkt.",
+        "en": "Suggestion: swap the exercise for the next alternative from the slot's rotation pool (with confirmation). For bodyweight exercises use an intermediate step instead: 2 sec pause at the hardest point."
+      },
+      "aktion": {
+        "typ": "uebung_rotieren",
+        "quelle": "slots.json → rotation",
+        "bodyweight_alternative": "pause_2_sek"
+      },
+      "textbausteine": [
+        "SG01",
+        "SG05"
+      ],
+      "mental_modul": null,
+      "user_bestaetigung": true,
+      "cooldown_tage": 14,
+      "begruendung_intern": "Ein neuer Reiz durch Variation ist wirksamer als ewig dieselbe stehende Übung."
+    },
+    {
+      "regel_id": "R10",
+      "tier": 3,
+      "prioritaet": 6,
+      "kategorie": "progression",
+      "kategorie_anzeige": {
+        "de": "progression",
+        "en": "progression"
+      },
+      "name": {
+        "de": "Doppelte Progression (Gewicht)",
+        "en": "Double progression (weight)"
+      },
+      "ausloeser": "einheit_abgeschlossen",
+      "bedingung_text": {
+        "de": "Alle Sätze einer Übung haben das obere Ende der Wiederholungsspanne erreicht (Profil Gym oder Home-Gym, schwerste Hantel noch nicht erreicht).",
+        "en": "All sets of an exercise reached the top of the rep range (profile gym or home gym, heaviest dumbbell not yet reached)."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "uebung.alle_saetze_oberes_ende",
+            "op": "==",
+            "wert": true
+          },
+          {
+            "metrik": "profil",
+            "op": "in",
+            "wert": [
+              "gym",
+              "homegym"
+            ]
+          },
+          {
+            "metrik": "uebung.ist_max_gewicht",
+            "op": "==",
+            "wert": false
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Nächste Einheit: Gewicht erhöhen (Unterkörper-Grundübung +2,5–5 kg, Oberkörper +1–2,5 kg, Isolation kleinste verfügbare Stufe), Wiederholungen zurück auf das untere Ende der Spanne.",
+        "en": "Next session: increase weight (lower-body main lift +2.5–5 kg, upper body +1–2.5 kg, isolation smallest available increment), reps back to the bottom of the range."
+      },
+      "aktion": {
+        "typ": "gewicht_erhoehen",
+        "unterkoerper_kg": [
+          2.5,
+          5
+        ],
+        "oberkoerper_kg": [
+          1,
+          2.5
+        ],
+        "wdh_reset": "unteres_ende"
+      },
+      "textbausteine": [],
+      "mental_modul": null,
+      "user_bestaetigung": false,
+      "cooldown_tage": 0,
+      "begruendung_intern": "Leistungsbasierte Progression statt fester Zeitformel: Die Last steigt erst, wenn die Leistung es zeigt."
+    },
+    {
+      "regel_id": "R11",
+      "tier": 3,
+      "prioritaet": 6,
+      "kategorie": "progression",
+      "kategorie_anzeige": {
+        "de": "progression",
+        "en": "progression"
+      },
+      "name": {
+        "de": "Stufen-Progression (Körpergewicht)",
+        "en": "Stage progression (bodyweight)"
+      },
+      "ausloeser": "einheit_abgeschlossen",
+      "bedingung_text": {
+        "de": "Alle Sätze einer Stufen-Übung haben das obere Ende der Wiederholungsspanne erreicht und es gibt eine höhere Stufe.",
+        "en": "All sets of a staged exercise reached the top of the rep range and a higher stage exists."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "uebung.alle_saetze_oberes_ende",
+            "op": "==",
+            "wert": true
+          },
+          {
+            "metrik": "uebung.hat_naechste_stufe",
+            "op": "==",
+            "wert": true
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Nächste Einheit: eine Stufe höher, Wiederholungen zurück auf das untere Ende.",
+        "en": "Next session: one stage up, reps back to the bottom of the range."
+      },
+      "aktion": {
+        "typ": "stufe_erhoehen",
+        "wdh_reset": "unteres_ende"
+      },
+      "textbausteine": [],
+      "mental_modul": null,
+      "user_bestaetigung": false,
+      "cooldown_tage": 0,
+      "begruendung_intern": "Ohne Gewichte läuft Progression über schwerere Varianten (Hebel, Einbeinigkeit, Bewegungsweg)."
+    },
+    {
+      "regel_id": "R12",
+      "tier": 3,
+      "prioritaet": 6,
+      "kategorie": "progression",
+      "kategorie_anzeige": {
+        "de": "progression",
+        "en": "progression"
+      },
+      "name": {
+        "de": "Kein Gewicht / keine Stufe mehr übrig",
+        "en": "No weight / no stage left"
+      },
+      "ausloeser": "einheit_abgeschlossen",
+      "bedingung_text": {
+        "de": "Obere Wiederholungsgrenze erreicht UND schwerste Hantel bzw. letzte Stufe erreicht.",
+        "en": "Top of the rep range reached AND heaviest dumbbell or final stage reached."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "uebung.alle_saetze_oberes_ende",
+            "op": "==",
+            "wert": true
+          },
+          {
+            "eines": [
+              {
+                "metrik": "uebung.ist_max_gewicht",
+                "op": "==",
+                "wert": true
+              },
+              {
+                "metrik": "uebung.hat_naechste_stufe",
+                "op": "==",
+                "wert": false
+              }
+            ]
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Intensitätstechnik in dieser Reihenfolge freischalten: 1) Tempo 3-1-1, 2) zusätzlich 2 Sek Pause im schwersten Punkt, 3) Wiederholungsspanne um 5 erhöhen (Obergrenze 30).",
+        "en": "Unlock intensity techniques in this order: 1) tempo 3-1-1, 2) additionally a 2 sec pause at the hardest point, 3) increase the rep range by 5 (cap 30)."
+      },
+      "aktion": {
+        "typ": "intensitaetstechnik",
+        "stufen": [
+          "tempo_3_1_1",
+          "pause_2_sek",
+          "wdh_spanne_plus_5"
+        ],
+        "wdh_max": 30
+      },
+      "textbausteine": [
+        "SG04"
+      ],
+      "mental_modul": null,
+      "user_bestaetigung": false,
+      "cooldown_tage": 0,
+      "begruendung_intern": "Wiederholungsbereiche von etwa 5 bis 30 wirken ähnlich gut für Muskelaufbau, solange nah am Muskelversagen trainiert wird."
+    },
+    {
+      "regel_id": "R13",
+      "tier": 3,
+      "prioritaet": 6,
+      "kategorie": "progression",
+      "kategorie_anzeige": {
+        "de": "progression",
+        "en": "progression"
+      },
+      "name": {
+        "de": "Einstufung bei Körpergewichtsübung",
+        "en": "Calibrating a bodyweight exercise"
+      },
+      "ausloeser": "einheit_abgeschlossen",
+      "bedingung_text": {
+        "de": "Erste Einheit mit einer Stufen-Übung: erster Satz liegt unter dem unteren Ende (zu schwer) oder mehr als 5 Wiederholungen über dem oberen Ende (zu leicht).",
+        "en": "First session with a staged exercise: the first set is below the bottom of the range (too hard) or more than 5 reps above the top (too easy)."
+      },
+      "bedingung": {
+        "eines": [
+          {
+            "metrik": "uebung.erste_einheit_wdh",
+            "op": "<",
+            "wert": "unteres_ende"
+          },
+          {
+            "metrik": "uebung.erste_einheit_wdh",
+            "op": ">",
+            "wert": "oberes_ende_plus_5"
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Stufe automatisch um 1 nach unten bzw. oben korrigieren und Nutzer kurz informieren.",
+        "en": "Automatically correct the stage by 1 down or up and briefly inform the user."
+      },
+      "aktion": {
+        "typ": "stufe_korrigieren",
+        "delta": [
+          -1,
+          1
+        ]
+      },
+      "textbausteine": [],
+      "mental_modul": null,
+      "user_bestaetigung": false,
+      "cooldown_tage": 0,
+      "begruendung_intern": "Die richtige Startstufe entscheidet, ob Körpergewichtstraining überhaupt im wirksamen Bereich landet."
+    },
+    {
+      "regel_id": "R14",
+      "tier": 3,
+      "prioritaet": 6,
+      "kategorie": "progression",
+      "kategorie_anzeige": {
+        "de": "progression",
+        "en": "progression"
+      },
+      "name": {
+        "de": "Feedback „zu leicht“",
+        "en": "Feedback \"too easy\""
+      },
+      "ausloeser": "feedback_uebung",
+      "bedingung_text": {
+        "de": "Nutzer meldet bei derselben Übung 2 Einheiten in Folge „zu leicht“ (geschätzte RIR ≥ 4).",
+        "en": "User reports \"too easy\" on the same exercise in 2 consecutive sessions (estimated RIR ≥ 4)."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "uebung.feedback_zu_leicht_in_folge",
+            "op": ">=",
+            "wert": 2
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Nächste Einheit: Gewicht eine Stufe hoch bzw. Stufe +1, auch wenn das obere Wiederholungsende noch nicht erreicht ist.",
+        "en": "Next session: one increment up in weight or stage +1, even if the top of the rep range has not been reached."
+      },
+      "aktion": {
+        "typ": "gewicht_erhoehen",
+        "erzwungen": true
+      },
+      "textbausteine": [],
+      "mental_modul": null,
+      "user_bestaetigung": false,
+      "cooldown_tage": 0,
+      "begruendung_intern": "Zu weit vom Muskelversagen entfernt zu trainieren kostet Wachstumsreiz."
+    },
+    {
+      "regel_id": "R15",
+      "tier": 3,
+      "prioritaet": 4,
+      "kategorie": "sicherheit",
+      "kategorie_anzeige": {
+        "de": "sicherheit",
+        "en": "safety"
+      },
+      "name": {
+        "de": "Feedback „zu schwer“",
+        "en": "Feedback \"too hard\""
+      },
+      "ausloeser": "feedback_uebung",
+      "bedingung_text": {
+        "de": "Nutzer meldet bei derselben Übung 2 Einheiten in Folge „zu schwer“ oder schafft das untere Wiederholungsende nicht.",
+        "en": "User reports \"too hard\" on the same exercise in 2 consecutive sessions or fails to reach the bottom of the rep range."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "uebung.feedback_zu_schwer_in_folge",
+            "op": ">=",
+            "wert": 2
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Gewicht −5 bis −10 % bzw. eine Stufe zurück, Technik-Hinweis einblenden.",
+        "en": "Weight −5 to −10 % or one stage back, show a technique note."
+      },
+      "aktion": {
+        "typ": "gewicht_senken",
+        "faktor": 0.925,
+        "stufe_delta": -1
+      },
+      "textbausteine": [
+        "DH05"
+      ],
+      "mental_modul": null,
+      "user_bestaetigung": false,
+      "cooldown_tage": 0,
+      "begruendung_intern": "Zu schwere Lasten verschlechtern Technik und erhöhen das Verletzungsrisiko, ohne mehr Wachstum zu bringen."
+    },
+    {
+      "regel_id": "R16",
+      "tier": 3,
+      "prioritaet": 8,
+      "kategorie": "planstruktur",
+      "kategorie_anzeige": {
+        "de": "planstruktur",
+        "en": "plan structure"
+      },
+      "name": {
+        "de": "Wochentag wird regelmäßig verpasst",
+        "en": "Weekday is regularly missed"
+      },
+      "ausloeser": "woche_endet",
+      "bedingung_text": {
+        "de": "Derselbe Wochentag wurde in 3 der letzten 4 Wochen verpasst.",
+        "en": "The same weekday was missed in 3 of the last 4 weeks."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "wochentag_verpasst_anzahl_4wochen",
+            "op": ">=",
+            "wert": 3
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Vorschlag: diesen Wochentag dauerhaft zum Ruhetag machen und die Einheit auf einen anderen Tag legen. Reihenfolge der Tagesprofile bleibt gleich.",
+        "en": "Suggestion: make this weekday a permanent rest day and move the session to another day. The order of the day templates stays the same."
+      },
+      "aktion": {
+        "typ": "wochenmuster_anpassen",
+        "bestaetigung_noetig": true
+      },
+      "textbausteine": [],
+      "mental_modul": null,
+      "user_bestaetigung": true,
+      "cooldown_tage": 28,
+      "begruendung_intern": "Ein Plan, der zum echten Wochenablauf passt, wird eher eingehalten als einer, der gegen ihn arbeitet.",
+      "nachricht": {
+        "standard": {
+          "de": "Dienstags klappt es bei dir selten. Sollen wir den Tag fest zum Ruhetag machen und die Einheit verschieben?",
+          "en": "Tuesdays rarely work out for you. Shall we make it a fixed rest day and move the session?"
+        },
+        "knallhart": {
+          "de": "Dienstag verlierst du regelmäßig. Entweder du gewinnst ihn zurück oder wir machen ihn offiziell zum Ruhetag. Deine Wahl.",
+          "en": "You lose Tuesday regularly. Either you win it back or we make it an official rest day. Your call."
+        }
+      }
+    },
+    {
+      "regel_id": "R17",
+      "tier": 3,
+      "prioritaet": 7,
+      "kategorie": "planstruktur",
+      "kategorie_anzeige": {
+        "de": "planstruktur",
+        "en": "plan structure"
+      },
+      "name": {
+        "de": "Zeitbudget zu knapp",
+        "en": "Time budget too tight"
+      },
+      "ausloeser": "plan_erstellt",
+      "bedingung_text": {
+        "de": "Geschätzte Dauer einer Einheit überschreitet das im Profil hinterlegte Zeitbudget.",
+        "en": "The estimated duration of a session exceeds the time budget in the profile."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "einheit.dauer_geschaetzt_min",
+            "op": ">",
+            "wert": "profil.zeitbudget_min"
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "1) Antagonisten-Supersätze bilden (Drücken + Ziehen, Quadrizeps + Beinbeuger), 2) falls immer noch zu lang: Übungen mit Rolle „acc“ von hinten streichen, Rumpfübung zuletzt. Übungen mit Rolle „main“ und „sec“ bleiben immer erhalten.",
+        "en": "1) Build antagonist supersets (press + pull, quads + hamstrings), 2) if still too long: drop exercises with role \"acc\" from the back, core exercise last. Exercises with role \"main\" and \"sec\" always stay."
+      },
+      "aktion": {
+        "typ": "einheit_kuerzen",
+        "reihenfolge": [
+          "supersaetze",
+          "acc_streichen",
+          "core_streichen"
+        ],
+        "nie_streichen": [
+          "main",
+          "sec"
+        ]
+      },
+      "textbausteine": [],
+      "mental_modul": null,
+      "user_bestaetigung": false,
+      "cooldown_tage": 0,
+      "begruendung_intern": "Grundübungen liefern den größten Teil des Reizes. Lieber kurz und vollständig als lang und ausgelassen."
+    },
+    {
+      "regel_id": "R18",
+      "tier": 3,
+      "prioritaet": 9,
+      "kategorie": "motivation",
+      "kategorie_anzeige": {
+        "de": "motivation",
+        "en": "motivation"
+      },
+      "name": {
+        "de": "Streak-Meilenstein",
+        "en": "Streak milestone"
+      },
+      "ausloeser": "tag_abgeschlossen",
+      "bedingung_text": {
+        "de": "Streak erreicht 3, 7, 14, 30, 40, 66 oder 100 Tage.",
+        "en": "Streak reaches 3, 7, 14, 30, 40, 66 or 100 days."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "streak_tage",
+            "op": "in",
+            "wert": [
+              3,
+              7,
+              14,
+              30,
+              40,
+              66,
+              100
+            ]
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Passenden Meilenstein-Textbaustein anzeigen, Eintrag automatisch fürs Cookie Jar vorschlagen.",
+        "en": "Show the matching milestone snippet, automatically suggest a Cookie Jar entry."
+      },
+      "aktion": {
+        "typ": "meilenstein",
+        "cookie_jar_vorschlag": true
+      },
+      "textbausteine": [
+        "ST01",
+        "ST02",
+        "ST03",
+        "ST04",
+        "ST05",
+        "ST06",
+        "ST07"
+      ],
+      "mental_modul": null,
+      "user_bestaetigung": false,
+      "cooldown_tage": 0,
+      "begruendung_intern": "Sichtbare Erfolge stärken die Selbstwirksamkeit – die stärkste Quelle für Durchhaltevermögen."
+    },
+    {
+      "regel_id": "R19",
+      "tier": 3,
+      "prioritaet": 6,
+      "kategorie": "progression",
+      "kategorie_anzeige": {
+        "de": "progression",
+        "en": "progression"
+      },
+      "name": {
+        "de": "14er-Streak: Steigerung prüfen",
+        "en": "14-day streak: check for an increase"
+      },
+      "ausloeser": "tag_abgeschlossen",
+      "bedingung_text": {
+        "de": "Streak = 14 Tage UND mindestens die Hälfte der Übungen wurde in den letzten 14 Tagen gesteigert UND keine Schmerzmeldung in diesem Zeitraum.",
+        "en": "Streak = 14 days AND at least half of the exercises progressed in the last 14 days AND no pain reports in that period."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "streak_tage",
+            "op": "==",
+            "wert": 14
+          },
+          {
+            "metrik": "anteil_uebungen_mit_progression_14t",
+            "op": ">=",
+            "wert": 0.5
+          },
+          {
+            "metrik": "schmerzmeldungen_14t",
+            "op": "==",
+            "wert": 0
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Angebot (mit Bestätigung): +1 Satz bei der ersten Übung jeder Einheit für den Rest des Blocks, oder – nach mindestens einem abgeschlossenen Block – Wechsel auf Level „Fortgeschritten“.",
+        "en": "Offer (with confirmation): +1 set on the first exercise of each session for the rest of the block, or – after at least one completed block – a switch to level \"Intermediate\"."
+      },
+      "aktion": {
+        "typ": "steigerung_anbieten",
+        "optionen": [
+          "saetze_plus_1_main",
+          "level_upgrade"
+        ]
+      },
+      "textbausteine": [],
+      "mental_modul": null,
+      "user_bestaetigung": true,
+      "cooldown_tage": 0,
+      "begruendung_intern": "Eine Streak zeigt Konsistenz, nicht Belastbarkeit. Mehr Volumen nur, wenn auch die Leistungsdaten mitziehen."
+    },
+    {
+      "regel_id": "R20",
+      "tier": 3,
+      "prioritaet": 9,
+      "kategorie": "motivation",
+      "kategorie_anzeige": {
+        "de": "motivation",
+        "en": "motivation"
+      },
+      "name": {
+        "de": "Mental-Aufgabe mehrfach offen",
+        "en": "Mental task repeatedly open"
+      },
+      "ausloeser": "tag_abgeschlossen",
+      "bedingung_text": {
+        "de": "Mental-Aufgabe an 3 Tagen in Folge nicht erledigt (nur wenn Mental-Modul aktiviert ist).",
+        "en": "Mental task not completed on 3 consecutive days (only if the mental module is enabled)."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "mental_offen_in_folge",
+            "op": ">=",
+            "wert": 3
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Textbaustein anzeigen und für den nächsten Tag die Mini-Version der Aufgabe vorschlagen (max. 5 Minuten).",
+        "en": "Show a text snippet and suggest the mini version of the task for the next day (max. 5 minutes)."
+      },
+      "aktion": {
+        "typ": "aufgabe_verkleinern",
+        "dauer_max_min": 5
+      },
+      "textbausteine": [
+        "DH02"
+      ],
+      "mental_modul": null,
+      "user_bestaetigung": false,
+      "cooldown_tage": 7
+    },
+    {
+      "regel_id": "R21",
+      "tier": 3,
+      "prioritaet": 9,
+      "kategorie": "motivation",
+      "kategorie_anzeige": {
+        "de": "motivation",
+        "en": "motivation"
+      },
+      "name": {
+        "de": "Woche unter 50 Prozent",
+        "en": "Week below 50 percent"
+      },
+      "ausloeser": "woche_endet",
+      "bedingung_text": {
+        "de": "Weniger als die Hälfte der geplanten Einheiten der Woche erledigt.",
+        "en": "Fewer than half of the week's planned sessions completed."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "woche.erledigt_anteil",
+            "op": "<",
+            "wert": 0.5
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Wochenabschluss-Text anzeigen, zum Wochenstart Neustart-Text.",
+        "en": "Show the week-end snippet, and the restart snippet at the start of the week."
+      },
+      "aktion": {
+        "typ": "nur_text"
+      },
+      "textbausteine": [
+        "DH03",
+        "DH07"
+      ],
+      "mental_modul": "M04",
+      "user_bestaetigung": false,
+      "cooldown_tage": 7
+    },
+    {
+      "regel_id": "R22",
+      "tier": 3,
+      "prioritaet": 9,
+      "kategorie": "motivation",
+      "kategorie_anzeige": {
+        "de": "motivation",
+        "en": "motivation"
+      },
+      "name": {
+        "de": "Wochenmitte, Woche hängt",
+        "en": "Mid-week, week is slipping"
+      },
+      "ausloeser": "tag_beginnt",
+      "bedingung_text": {
+        "de": "Mitte der Woche (Tag 4 des Wochenmusters) und mindestens 2 Einheiten der Woche noch offen.",
+        "en": "Middle of the week (day 4 of the weekly pattern) and at least 2 sessions still open."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "woche.tag_index",
+            "op": "==",
+            "wert": 4
+          },
+          {
+            "metrik": "woche.offene_einheiten",
+            "op": ">=",
+            "wert": 2
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Textbaustein anzeigen.",
+        "en": "Show a text snippet."
+      },
+      "aktion": {
+        "typ": "nur_text"
+      },
+      "textbausteine": [
+        "DH01"
+      ],
+      "mental_modul": null,
+      "user_bestaetigung": false,
+      "cooldown_tage": 7
+    },
+    {
+      "regel_id": "R23",
+      "tier": 3,
+      "prioritaet": 9,
+      "kategorie": "motivation",
+      "kategorie_anzeige": {
+        "de": "motivation",
+        "en": "motivation"
+      },
+      "name": {
+        "de": "App länger nicht geöffnet",
+        "en": "App not opened for a while"
+      },
+      "ausloeser": "taeglich",
+      "bedingung_text": {
+        "de": "App seit 5 Tagen nicht geöffnet (nur wenn Benachrichtigungen erlaubt sind).",
+        "en": "App not opened for 5 days (only if notifications are allowed)."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "app_nicht_geoeffnet_tage",
+            "op": ">=",
+            "wert": 5
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Eine Erinnerung senden, danach 14 Tage Ruhe.",
+        "en": "Send one reminder, then stay quiet for 14 days."
+      },
+      "aktion": {
+        "typ": "nur_text"
+      },
+      "textbausteine": [
+        "DH04"
+      ],
+      "mental_modul": null,
+      "user_bestaetigung": false,
+      "cooldown_tage": 14
+    },
+    {
+      "regel_id": "R24",
+      "tier": 3,
+      "prioritaet": 9,
+      "kategorie": "motivation",
+      "kategorie_anzeige": {
+        "de": "motivation",
+        "en": "motivation"
+      },
+      "name": {
+        "de": "Einheit unvollständig",
+        "en": "Session incomplete"
+      },
+      "ausloeser": "einheit_abgeschlossen",
+      "bedingung_text": {
+        "de": "Weniger als die Hälfte der geplanten Sätze geloggt, Einheit aber beendet.",
+        "en": "Fewer than half of the planned sets logged, but the session was ended."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "einheit.saetze_anteil",
+            "op": "<",
+            "wert": 0.5
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Einheit zählt als erledigt (Streak bleibt), für die nicht geloggten Übungen greift keine Progression.",
+        "en": "The session counts as completed (streak stays), no progression for the exercises that were not logged."
+      },
+      "aktion": {
+        "typ": "teilweise_werten",
+        "progression_nur_geloggte": true
+      },
+      "textbausteine": [
+        "DH06"
+      ],
+      "mental_modul": null,
+      "user_bestaetigung": false,
+      "cooldown_tage": 0
+    },
+    {
+      "regel_id": "R25",
+      "tier": 3,
+      "prioritaet": 8,
+      "kategorie": "system",
+      "kategorie_anzeige": {
+        "de": "system",
+        "en": "system"
+      },
+      "name": {
+        "de": "Keine Gewichte geloggt",
+        "en": "No weights logged"
+      },
+      "ausloeser": "woche_endet",
+      "bedingung_text": {
+        "de": "Seit 14 Tagen wurden keine Gewichte oder Wiederholungen eingetragen.",
+        "en": "No weights or reps have been entered for 14 days."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "tage_ohne_leistungslog",
+            "op": ">=",
+            "wert": 14
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Hinweis anzeigen: Ohne Logs kann die automatische Progression nicht greifen.",
+        "en": "Show a notice: without logs, automatic progression cannot work."
+      },
+      "aktion": {
+        "typ": "nur_text"
+      },
+      "textbausteine": [],
+      "mental_modul": null,
+      "user_bestaetigung": false,
+      "cooldown_tage": 21,
+      "nachricht": {
+        "standard": {
+          "de": "Du hakst ab, trägst aber keine Gewichte ein. Ohne diese Zahlen kann dein Plan nicht automatisch steigern – zwei Sekunden pro Satz reichen.",
+          "en": "You are ticking sessions off but not entering weights. Without those numbers your plan cannot progress automatically – two seconds per set is enough."
+        },
+        "knallhart": {
+          "de": "Abhaken allein bringt dich nicht weiter. Ohne Zahlen keine Progression. Trag die Sätze ein.",
+          "en": "Ticking boxes alone gets you nowhere. No numbers, no progression. Log your sets."
+        }
+      }
+    },
+    {
+      "regel_id": "R26",
+      "tier": 3,
+      "prioritaet": 2,
+      "kategorie": "challenge",
+      "kategorie_anzeige": {
+        "de": "challenge",
+        "en": "challenge"
+      },
+      "name": {
+        "de": "Challenge: Tag verpasst",
+        "en": "Challenge: day missed"
+      },
+      "ausloeser": "tag_endet",
+      "bedingung_text": {
+        "de": "40-Tage-Challenge läuft und der freigeschaltete Tag wurde bis Ende des Kalendertags nicht abgeschlossen.",
+        "en": "The 40-day challenge is running and the unlocked day was not completed by the end of the calendar day."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "challenge.aktiv",
+            "op": "==",
+            "wert": true
+          },
+          {
+            "metrik": "challenge.tag_offen_am_tagesende",
+            "op": "==",
+            "wert": true
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Soft-Modus (Standard): Streak zurück auf 0, der Tag bleibt offen und wird nachgeholt. Hardcore-Modus (nur wenn vorher aktiviert): Challenge startet wieder bei Tag 1.",
+        "en": "Soft mode (default): streak back to 0, the day stays open and is made up. Hardcore mode (only if activated beforehand): the challenge restarts at day 1."
+      },
+      "aktion": {
+        "typ": "challenge_verpasst",
+        "soft": {
+          "streak": 0,
+          "tag_bleibt_offen": true
+        },
+        "hardcore": {
+          "reset_auf_tag": 1
+        }
+      },
+      "textbausteine": [
+        "CB01",
+        "CB07"
+      ],
+      "mental_modul": "M04",
+      "user_bestaetigung": false,
+      "cooldown_tage": 0,
+      "begruendung_intern": "Harte Resets erzeugen den Alles-oder-nichts-Effekt und damit Abbrüche. Deshalb ist der weiche Modus Standard und Härte eine freiwillige Entscheidung."
+    },
+    {
+      "regel_id": "R27",
+      "tier": 3,
+      "prioritaet": 3,
+      "kategorie": "challenge",
+      "kategorie_anzeige": {
+        "de": "challenge",
+        "en": "challenge"
+      },
+      "name": {
+        "de": "Challenge abgeschlossen",
+        "en": "Challenge completed"
+      },
+      "ausloeser": "tag_abgeschlossen",
+      "bedingung_text": {
+        "de": "Tag 40 der Challenge abgeschlossen.",
+        "en": "Day 40 of the challenge completed."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "challenge.tag",
+            "op": "==",
+            "wert": 40
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Abzeichen „40 Days Unbroken“ vergeben, Cookie-Jar-Eintrag vorschlagen, Übergang in den regulären 4-Tage-Plan anbieten (Gewichte und Stufen werden übernommen), Level und Trainingstage neu abfragen.",
+        "en": "Award the \"40 Days Unbroken\" badge, suggest a Cookie Jar entry, offer the transition into the regular 4-day plan (weights and stages carry over), re-ask level and training days."
+      },
+      "aktion": {
+        "typ": "challenge_abschluss",
+        "badge": "40_days_unbroken",
+        "uebergang": "4tage_plan"
+      },
+      "textbausteine": [
+        "ST05"
+      ],
+      "mental_modul": null,
+      "user_bestaetigung": false,
+      "cooldown_tage": 0
+    },
+    {
+      "regel_id": "R28",
+      "tier": 3,
+      "prioritaet": 9,
+      "kategorie": "system",
+      "kategorie_anzeige": {
+        "de": "system",
+        "en": "system"
+      },
+      "name": {
+        "de": "Wochenauswertung",
+        "en": "Weekly review"
+      },
+      "ausloeser": "woche_endet",
+      "bedingung_text": {
+        "de": "Jede Woche zum Wochenende, sobald mindestens eine Woche Daten vorliegt.",
+        "en": "Every week at the weekend, as soon as at least one week of data exists."
+      },
+      "bedingung": {
+        "alle": [
+          {
+            "metrik": "woche.abgeschlossen",
+            "op": "==",
+            "wert": true
+          }
+        ]
+      },
+      "aktion_text": {
+        "de": "Wochenbericht bauen: Kennzahlen + genau ein Textbaustein nach Priorität (Sicherheit > Comeback > Stagnation > Durchhänger > Meilenstein).",
+        "en": "Build the weekly report: key figures + exactly one text snippet by priority (safety > comeback > stagnation > slump > milestone)."
+      },
+      "aktion": {
+        "typ": "wochenbericht",
+        "vorlage": "wochenauswertung",
+        "max_textbausteine": 1
+      },
+      "textbausteine": [
+        "SG07"
+      ],
+      "mental_modul": null,
+      "user_bestaetigung": false,
+      "cooldown_tage": 0,
+      "begruendung_intern": "Ein Feedback pro Woche wird gelesen. Fünf Hinweise gleichzeitig werden ignoriert."
+    }
+  ]
+}
