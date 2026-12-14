@@ -3,6 +3,19 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "../supabase";
 
 
+// Supabase liefert Fehler nur auf Englisch: die häufigsten übersetzen
+function authError(msg, de) {
+  if (!de || !msg) return msg;
+  const m = msg.toLowerCase();
+  if (m.includes("invalid login credentials")) return "E-Mail oder Passwort stimmt nicht.";
+  if (m.includes("email not confirmed")) return "Bitte bestätige zuerst deine E-Mail-Adresse (Link in der Bestätigungsmail).";
+  if (m.includes("already registered")) return "Für diese E-Mail gibt es schon ein Konto. Log dich ein.";
+  if (m.includes("password should be at least")) return "Das Passwort muss mindestens 6 Zeichen haben.";
+  if (m.includes("valid email") || m.includes("invalid format")) return "Bitte gib eine gültige E-Mail-Adresse ein.";
+  if (m.includes("rate limit") || m.includes("too many")) return "Zu viele Versuche. Warte kurz und probier es dann noch mal.";
+  return msg;
+}
+
 export default function PageLogin({ lang }) {
   const [mode, setMode]       = useState("login");
   const [email, setEmail]     = useState("");
@@ -17,11 +30,11 @@ export default function PageLogin({ lang }) {
     setLoading(true); setError(null); setMessage(null);
     if (mode === "login") {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) setError(error.message);
+      if (error) setError(authError(error.message, de));
       else navigate("/plan");
     } else {
       const { error } = await supabase.auth.signUp({ email, password });
-      if (error) setError(error.message);
+      if (error) setError(authError(error.message, de));
       else setMessage(de?"Bestätigungs-E-Mail gesendet. Schau auch im Spam-Ordner nach (von noreply@mail.app.supabase.io).":"Confirmation email sent. Check your spam folder too (from noreply@mail.app.supabase.io).");
     }
     setLoading(false);
@@ -39,11 +52,11 @@ export default function PageLogin({ lang }) {
       </div>
       <form className="panel auth-form" onSubmit={e => { e.preventDefault(); if (!loading) handle(); }}>
         <label className="field">
-          <span className="field-label">Email</span>
-          <input className="input" type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="your@email.com"/>
+          <span className="field-label">{de ? "E-Mail" : "Email"}</span>
+          <input className="input" type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder={de ? "deine@email.com" : "your@email.com"}/>
         </label>
         <label className="field">
-          <span className="field-label">Password</span>
+          <span className="field-label">{de ? "Passwort" : "Password"}</span>
           <input className="input" type="password" autoComplete={mode==="login"?"current-password":"new-password"} value={password} onChange={e=>setPassword(e.target.value)} placeholder="••••••••"/>
         </label>
         {error && <div className="notice notice-error">{error}</div>}

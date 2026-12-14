@@ -43,7 +43,7 @@ export const FEATURES = [
   {
     id: "extended_tracking",
     tierLevel: TIER_OPERATOR,
-    de: "Erweitertes Tracking (Mood, Sleep, Energy)",
+    de: "Erweitertes Tracking (Stimmung, Schlaf, Energie)",
     en: "Extended tracking (mood, sleep, energy)",
   },
   {
@@ -61,7 +61,7 @@ export const FEATURES = [
   {
     id: "early_access",
     tierLevel: TIER_OPERATOR,
-    de: "Early Access zu neuen Features",
+    de: "Früher Zugang zu neuen Funktionen",
     en: "Early access to new features",
   },
 
@@ -69,7 +69,7 @@ export const FEATURES = [
   {
     id: "auto_adjust",
     tierLevel: TIER_UNBROKEN,
-    de: "Automatisierte Plan-Anpassung (regelbasiert, reagiert auf deine Streak/Ausfälle)",
+    de: "Automatisierte Plan-Anpassung (regelbasiert, reagiert auf deine Serie und Ausfälle)",
     en: "Automated plan adjustment (rule-based, reacts to your streak/misses)",
   },
   {
@@ -81,7 +81,7 @@ export const FEATURES = [
   {
     id: "exclusive_challenges",
     tierLevel: TIER_UNBROKEN,
-    de: "Exclusive Challenges",
+    de: "Exklusive Challenges",
     en: "Exclusive challenges",
   },
   {
@@ -97,7 +97,7 @@ export const TIERS = [
     level: TIER_RECRUIT,
     key: "recruit",
     name: "Recruit",
-    price: "4,99€",
+    price: "4,99 €",
     priceEn: "€4.99",
     period: { de: "/ Monat", en: "/ month" },
   },
@@ -105,7 +105,7 @@ export const TIERS = [
     level: TIER_OPERATOR,
     key: "operator",
     name: "Operator",
-    price: "9,99€",
+    price: "9,99 €",
     priceEn: "€9.99",
     period: { de: "/ Monat", en: "/ month" },
   },
@@ -113,7 +113,7 @@ export const TIERS = [
     level: TIER_UNBROKEN,
     key: "unbroken",
     name: "Unbroken",
-    price: "14,99€",
+    price: "14,99 €",
     priceEn: "€14.99",
     period: { de: "/ Monat", en: "/ month" },
   },

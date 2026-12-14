@@ -958,7 +958,7 @@ button:disabled { cursor: not-allowed; }
 
 .auth { width: 100%; max-width: 440px; margin: 0 auto; }
 .auth-head { text-align: left; margin-bottom: 28px; }
-.auth-title { font-family: var(--font-display); font-weight: 600; font-size: 40px; line-height: 1.05; letter-spacing: 0.01em; }
+.auth-title { font-family: var(--font-display); font-weight: 600; font-size: 40px; line-height: 1.05; letter-spacing: 0.01em; text-transform: uppercase; }
 .auth-sub { margin-top: 8px; color: var(--muted); font-size: 15px; }
 .auth-form { display: flex; flex-direction: column; gap: 18px; }
 .auth-switch { padding-top: 18px; border-top: 1px solid var(--line); }
@@ -1217,6 +1217,8 @@ body, #root, .ub-shell { background: transparent; }
 /* ---------- Header ---------- */
 
 .ub-header {
+  /* Deckend: Ohne Blur (z. B. Chrome ohne Hardwarebeschleunigung) schien der Seitentext sonst durch */
+  background: #0A0A0A;
   backdrop-filter: saturate(160%) blur(16px);
   -webkit-backdrop-filter: saturate(160%) blur(16px);
 }
@@ -1296,6 +1298,9 @@ body, #root, .ub-shell { background: transparent; }
 }
 /* Die "40" als großes, nur umrandetes Zeichen im Hintergrund */
 .concept-aside { position: relative; overflow: hidden; }
+/* Ab Desktop wieder sticky: sonst verschiebt top: 108px den Kasten nach unten in den Footer.
+   Der Abstand oben kommt jetzt als margin, damit der Kasten neben dem Text beginnt und das Grid ihn mitzählt. */
+@media (min-width: 960px) { .concept-aside { position: sticky; margin-top: 108px; } }
 .concept-aside::after {
   content: "40";
   position: absolute;
@@ -1731,10 +1736,25 @@ body, #root, .ub-shell { background: transparent; }
 .mb-article { max-width: 64ch; }
 .mb-article-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1; color: var(--text); margin: 18px 0 6px; }
 .mb-article-body { margin-top: 22px; display: flex; flex-direction: column; gap: 16px; font-size: 16px; line-height: 1.75; color: var(--text-2); }
+.mb-article-body p, .mb-article-body ul, .mb-article-body ol, .mb-article-body h3 { margin: 0; }
+.mb-article-body strong { color: var(--text); font-weight: 600; }
+/* Markdown aus den Inhalten (src/Md.jsx) */
+.md-list { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.md-list li { position: relative; padding-left: 22px; }
+ul.md-list li::before { content: ""; position: absolute; left: 4px; top: 0.75em; width: 8px; height: 1px; background: var(--text); opacity: 0.7; }
+ol.md-list { counter-reset: md; }
+ol.md-list li { counter-increment: md; }
+ol.md-list li::before { content: counter(md) "."; position: absolute; left: 0; font-family: var(--font-mono); font-size: 0.85em; color: var(--muted); }
+.md-h { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--text); }
+.mb-note-text { display: flex; flex-direction: column; gap: 8px; }
+.mb-note strong, .mb-task strong, .mb-weeknote strong { color: var(--text); font-weight: 600; }
 
 .mb-settings { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; padding: 22px; border: 1px solid var(--line-strong); border-radius: 16px; }
 .mb-seg { display: flex; flex-wrap: wrap; width: 100%; }
 .mb-seg button { flex: 1 1 auto; min-width: 48px; padding: 0 14px; }
+/* Auf schmalen Handys alle Optionen in einer Reihe statt „Körpergewicht“ allein in Zeile 2 */
+@media (max-width: 480px) { .mb-seg button { flex: 1 1 0; min-width: 0; padding: 0 4px; font-size: 12px; letter-spacing: 0; } }
+.mb-disclaimer::first-letter { text-transform: uppercase; }
 .mb-disclaimer { margin-top: 18px; font-size: 12px; line-height: 1.6; color: var(--muted); max-width: 64ch; }
 .mb-admin { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line-strong); }
 .mb-admin summary { cursor: pointer; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; }

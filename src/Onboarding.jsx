@@ -140,7 +140,7 @@ export default function Onboarding({ user, onDone }) {
         </div>
 
         <div className="onb-step">
-          {lang === "de" ? `Schritt ${step + 1} von ${steps.length} — Lass uns dein Profil erstellen.` : `Step ${step + 1} of ${steps.length} — Let's build your profile.`}
+          {lang === "de" ? `Schritt ${step + 1} von ${steps.length} – Lass uns dein Profil erstellen.` : `Step ${step + 1} of ${steps.length} — Let's build your profile.`}
         </div>
 
         <div className="progress">

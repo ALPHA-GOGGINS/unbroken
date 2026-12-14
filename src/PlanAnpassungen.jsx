@@ -1,6 +1,7 @@
 import { tx } from "./tx";
 import { dateTxt } from "./engine/plan.js";
 import "./plan-anpassungen.css";
+import Md from "./Md";
 
 // Anzeige des flexiblen Plans in "Mein Bereich": aktive Anpassungen, Vorschläge, Verlauf.
 
@@ -78,7 +79,7 @@ export function PlanCard({ anp, volumen = [], pausiert = [], sessions = [], toda
       )}
       {props.map((p) => (
         <div key={p.id} className="pa-prop">
-          <p>{tx(p.text, l)}</p>
+          <p><Md inline text={tx(p.text, l)} /></p>
           <div className="pa-actions">
             {p.optionen.map((o, i) => (
               <button key={o.id} type="button" className={`btn btn-sm ${i === 0 ? "btn-primary" : "btn-outline"}`} onClick={() => onAnswer(p.id, o.id)}>{tx(o.label, l)}</button>
@@ -115,7 +116,7 @@ export function PlanHistory({ anp, l, onReset }) {
           {list.slice(0, 12).map((v, i) => (
             <li key={i}>
               <span className="mb-dim mb-small">{dateTxt(v.datum, l)}</span>
-              <span>{tx(v.text, l)}</span>
+              <span><Md inline text={tx(v.text, l)} /></span>
             </li>
           ))}
         </ul>
