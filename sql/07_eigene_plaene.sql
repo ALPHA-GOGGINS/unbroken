@@ -1,8 +1,8 @@
 -- UNBROKEN: Eigene Plaene bauen, Uebungen tauschen, Satzarten.
 -- Automatisch erzeugt mit: node scripts/build-content.mjs  (Quelle: content/uebungsbibliothek)
 -- Einmal komplett im Supabase SQL-Editor ausfuehren. Mehrfaches Ausfuehren schadet nicht.
--- Voraussetzung: sql/05_flexibler_plan.sql wurde schon ausgefuehrt.
--- Wenn der Editor beim Einfuegen Leerzeilen kaputt macht: sql/06_eigene_plaene_kompakt.sql nehmen.
+-- Voraussetzung: sql/05_flexibler_plan.sql und sql/06_flamme.sql wurden schon ausgefuehrt.
+-- Wenn der Editor beim Einfuegen Leerzeilen kaputt macht: sql/07_eigene_plaene_kompakt.sql nehmen.
 
 -- 1) Selbst gebauter Plan je Nutzer (gleiches Format wie die fertigen Plaene)
 alter table public.user_progress add column if not exists eigener_plan jsonb;

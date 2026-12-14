@@ -95,7 +95,7 @@ export function useProgress(userId) {
       .then(({ error }) => { if (error) console.error("plan_anpassungen:", error.message); });
   }, [userId]);
 
-  // Selbst gebauter Plan: eigene Spalte (sql/06_eigene_plaene.sql), eigene Abfrage wie bei saveAnp.
+  // Selbst gebauter Plan: eigene Spalte (sql/07_eigene_plaene.sql), eigene Abfrage wie bei saveAnp.
   const saveOwnPlan = useCallback((plan) => {
     progressRef.current = { ...progressRef.current, eigener_plan: plan };
     setProgress(progressRef.current);

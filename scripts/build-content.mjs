@@ -1,8 +1,8 @@
 // Erzeugt aus content/v4 drei Dateien:
 //   sql/03_import_content_v4.sql  – Import aller Pläne und Inhalte nach Supabase
 //   sql/05_flexibler_plan.sql     – Spalte für den flexiblen Plan + Tauschdaten (Rotation, Übungsnamen)
-//   sql/06_eigene_plaene.sql      – Spalte für eigene Pläne + Übungsbibliothek (426 Übungen)
-//   sql/06_eigene_plaene_kompakt.sql – dasselbe ohne Kommentare und Leerzeilen (für den Supabase-Editor)
+//   sql/07_eigene_plaene.sql      – Spalte für eigene Pläne + Übungsbibliothek (426 Übungen)
+//   sql/07_eigene_plaene_kompakt.sql – dasselbe ohne Kommentare und Leerzeilen (für den Supabase-Editor)
 //   src/engine/uebungsnamen.js    – Namen aller Übungen der Bibliothek für das Dashboard
 //   src/previewData.js            – kleine Auswahl echter Inhalte für die Handy-Vorschau
 // Aufruf: node scripts/build-content.mjs
@@ -135,8 +135,8 @@ const n06 = Object.keys(bib.uebungen).length;
 const sql06 = `-- UNBROKEN: Eigene Plaene bauen, Uebungen tauschen, Satzarten.
 -- Automatisch erzeugt mit: node scripts/build-content.mjs  (Quelle: content/uebungsbibliothek)
 -- Einmal komplett im Supabase SQL-Editor ausfuehren. Mehrfaches Ausfuehren schadet nicht.
--- Voraussetzung: sql/05_flexibler_plan.sql wurde schon ausgefuehrt.
--- Wenn der Editor beim Einfuegen Leerzeilen kaputt macht: sql/06_eigene_plaene_kompakt.sql nehmen.
+-- Voraussetzung: sql/05_flexibler_plan.sql und sql/06_flamme.sql wurden schon ausgefuehrt.
+-- Wenn der Editor beim Einfuegen Leerzeilen kaputt macht: sql/07_eigene_plaene_kompakt.sql nehmen.
 
 -- 1) Selbst gebauter Plan je Nutzer (gleiches Format wie die fertigen Plaene)
 alter table public.user_progress add column if not exists eigener_plan jsonb;
@@ -152,11 +152,11 @@ select column_name as ergebnis from information_schema.columns where table_name 
 union all
 select doc_id || ' ' || (select count(*) from jsonb_object_keys(daten->'uebungen')) from content_docs where doc_id = 'uebungsbibliothek';
 `;
-writeFileSync(join(ROOT, "sql/06_eigene_plaene.sql"), sql06);
+writeFileSync(join(ROOT, "sql/07_eigene_plaene.sql"), sql06);
 // Kompakt: keine Kommentare, keine Leerzeilen, jede Anweisung auf einer Zeile.
 const kompakt = sql06.split("\n").filter((z) => z.trim() && !z.trim().startsWith("--")).join("\n")
   .replace(/\n(?!(alter|INSERT|select) )/g, " ") + "\n";
-writeFileSync(join(ROOT, "sql/06_eigene_plaene_kompakt.sql"), kompakt);
+writeFileSync(join(ROOT, "sql/07_eigene_plaene_kompakt.sql"), kompakt);
 
 const namen = Object.entries(bib.uebungen)
   .sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true }))

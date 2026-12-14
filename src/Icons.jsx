@@ -1,0 +1,52 @@
+// Schlanke Linien-Icons für "Mein Bereich" (24er Raster, Farbe über currentColor).
+
+const P = {
+  heute: <><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z" /></>,
+  woche: <><rect x="3.5" y="5" width="17" height="15" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" /><circle cx="8.5" cy="14.5" r="1" fill="currentColor" /><circle cx="12" cy="14.5" r="1" fill="currentColor" /></>,
+  fortschritt: <><path d="M4 20V4M4 20h16" /><path d="m7.5 15 4-4.5 3 3L20 7" /><path d="M16 7h4v4" /></>,
+  kopf: <><path d="M12 5.5a3.5 3.5 0 0 0-6.6 1.7A3.5 3.5 0 0 0 4 13.4 3.5 3.5 0 0 0 7.5 19 3 3 0 0 0 12 19.5z" /><path d="M12 5.5a3.5 3.5 0 0 1 6.6 1.7A3.5 3.5 0 0 1 20 13.4 3.5 3.5 0 0 1 16.5 19 3 3 0 0 1 12 19.5z" /><path d="M12 5.5v14" /></>,
+  plan: <><path d="m12 3 9 5-9 5-9-5z" /><path d="m3 12.5 9 5 9-5" /><path d="m3 16.5 9 5 9-5" opacity=".55" /></>,
+  glocke: <><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></>,
+  pokal: <><path d="M7 4h10v5a5 5 0 0 1-10 0z" /><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5" /><path d="M12 14v3.5M8.5 20.5h7M9.5 17.5h5" /></>,
+  haken: <><path d="m5 12.5 4.5 4.5L19 7.5" /></>,
+  mond: <><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z" /></>,
+  hantel: <><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11" /></>,
+  stern: <><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" /></>,
+  ziel: <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="1" fill="currentColor" /></>,
+  schild: <><path d="M12 3 5 6v5.5c0 4.3 3 7.7 7 9.5 4-1.8 7-5.2 7-9.5V6z" /></>,
+  einstellungen: <><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></>,
+};
+
+export function Icon({ name, size = 18, className = "", title }) {
+  return (
+    <svg className={`ub-icon ${className}`} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden={title ? undefined : "true"} role={title ? "img" : undefined}>
+      {title && <title>{title}</title>}
+      {P[name]}
+    </svg>
+  );
+}
+
+// Flamme mit Farbverlauf. `an` = brennt, `stufe` 0–4 macht sie größer und heller.
+export function FlameIcon({ an = true, stufe = 1, size = 22, className = "" }) {
+  const id = `ubf${stufe}${an ? 1 : 0}`;
+  return (
+    <svg className={`ub-flame${an ? " is-an" : ""} ub-flame-s${stufe} ${className}`} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+      <defs>
+        <linearGradient id={id} x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor={stufe >= 4 ? "#FF3D7F" : "#FF4B3A"} />
+          <stop offset=".55" stopColor="#FF8A1F" />
+          <stop offset="1" stopColor={stufe >= 3 ? "#FFE27A" : "#FFC247"} />
+        </linearGradient>
+      </defs>
+      {an ? (
+        <>
+          <path fill={`url(#${id})`} d="M12 2.2c.6 2.9 2.6 4.6 4.3 6.5 1.6 1.8 2.9 3.8 2.9 6.6A7.2 7.2 0 0 1 12 22.4a7.2 7.2 0 0 1-7.2-7.1c0-2.4 1-4.3 2.5-5.9.3 1.5 1 2.6 2.2 3.2-.3-3.6.7-7.3 2.5-10.4z" />
+          <path fill="#FFF3D1" opacity=".9" d="M12 12.2c.4 1.4 1.4 2.2 2.1 3.1.6.8 1 1.6 1 2.6a3.1 3.1 0 0 1-6.2 0c0-1.5.8-2.6 1.8-3.4.1.6.4 1 .8 1.3-.1-1.3.1-2.5.5-3.6z" />
+        </>
+      ) : (
+        <path fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" d="M12 2.2c.6 2.9 2.6 4.6 4.3 6.5 1.6 1.8 2.9 3.8 2.9 6.6A7.2 7.2 0 0 1 12 22.4a7.2 7.2 0 0 1-7.2-7.1c0-2.4 1-4.3 2.5-5.9.3 1.5 1 2.6 2.2 3.2-.3-3.6.7-7.3 2.5-10.4z" />
+      )}
+    </svg>
+  );
+}
