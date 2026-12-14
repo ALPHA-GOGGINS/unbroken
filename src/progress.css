@@ -1,0 +1,93 @@
+/* Fortschritts-Dashboard in "Mein Bereich" (Mattschwarz). Nutzt die Variablen aus styles.css. */
+
+.pg-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 18px; }
+.pg-top .pg-seg { width: auto; min-width: 220px; display: grid; grid-template-columns: 1fr 1fr; }
+.pg-top .pg-seg button { min-height: 38px; }
+
+.pg-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-bottom: 28px; border: 1px solid var(--line-strong); border-radius: 16px; overflow: hidden; background: var(--line-strong); }
+@media (min-width: 760px) { .pg-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pg-kpi { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; background: var(--surface); min-width: 0; }
+.pg-kpi-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.pg-kpi-val { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 3.6vw, 40px); line-height: 1; letter-spacing: -0.02em; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pg-kpi-val small { font-size: 0.5em; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+.pg-delta { font-size: 12px; line-height: 1.4; color: var(--muted); }
+.pg-delta.is-up { color: var(--text); }
+
+.pg-col-main, .pg-col-side { display: grid; gap: 20px; min-width: 0; }
+.pg-card { min-width: 0; }
+.pg-sub { margin: 6px 0 14px; }
+.pg-note { margin-top: 10px; }
+.pg-hl { color: var(--text); font-weight: 600; }
+
+.pg-metrics { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 6px; }
+
+/* Balkendiagramm */
+.pg-chart { margin-top: 8px; }
+.pg-readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-height: 26px; margin-bottom: 10px; font-size: 15px; color: var(--text); font-variant-numeric: tabular-nums; }
+.pg-bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; height: 180px; border-bottom: 1px solid var(--line-strong); }
+.pg-col { display: flex; flex-direction: column; min-width: 0; cursor: pointer; outline: none; padding: 0 4px; border-radius: 6px 6px 0 0; }
+.pg-col:hover, .pg-col.is-sel, .pg-col:focus-visible { background: var(--accent-soft); }
+.pg-col:focus-visible { box-shadow: inset 0 0 0 1px var(--line-hover); }
+.pg-plot { position: relative; flex: 1; }
+.pg-fill, .pg-ghost { position: absolute; left: 18%; right: 18%; bottom: 0; border-radius: 4px 4px 0 0; }
+.pg-fill { background: var(--line-hover); transition: height .3s var(--ease); }
+.pg-col.is-sel .pg-fill, .pg-col.is-now .pg-fill { background: var(--text); }
+.pg-ghost { border: 1px dashed var(--line-hover); border-bottom: 0; }
+.pg-col { position: relative; }
+.pg-x { position: absolute; left: 0; right: 0; top: 100%; padding-top: 8px; font: 11px var(--font-mono); color: var(--muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pg-bars { margin-bottom: 30px; }
+.pg-col.is-sel .pg-x { color: var(--text); }
+.pg-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 4px; }
+.pg-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.pg-key { display: inline-block; width: 14px; height: 10px; border-radius: 2px 2px 0 0; }
+.pg-key.is-fill { background: var(--text); }
+.pg-key.is-ghost { border: 1px dashed var(--line-hover); border-bottom: 0; }
+
+/* Beständigkeit */
+.pg-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; max-width: 560px; }
+.pg-gcol { display: grid; grid-template-rows: repeat(7, auto); gap: 5px; }
+.pg-cell { display: block; aspect-ratio: 1; max-height: 34px; border-radius: 4px; background: var(--bg-raised); border: 1px solid var(--line); }
+.pg-legend .pg-cell { width: 12px; height: 12px; }
+.pg-cell.is-erledigt { background: var(--text); border-color: transparent; }
+.pg-cell.is-verpasst { background: none; border: 1px solid var(--line-hover); background-image: linear-gradient(135deg, transparent 45%, var(--line-hover) 45%, var(--line-hover) 55%, transparent 55%); }
+.pg-cell.is-ruhe { background: none; border: 1px dashed var(--line-strong); }
+.pg-cell.is-offen { background: none; border: 2px solid var(--text); }
+.pg-cell.is-zukunft, .pg-cell.is-vor_start { background: none; border-color: transparent; }
+.pg-grid + .pg-legend { margin-top: 14px; }
+
+/* Rekorde */
+.pg-reclist, .pg-mslist, .pg-badges { list-style: none; margin: 0; padding: 0; }
+.pg-rec { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.pg-rec:first-child { border-top: 0; }
+.pg-rec-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pg-rec-name { font-weight: 600; color: var(--text); font-size: 15px; }
+.pg-rec-val { display: flex; flex-direction: column; align-items: flex-end; text-align: right; flex: none; }
+.pg-rec-val b { font-family: var(--font-display); font-size: 22px; letter-spacing: -0.01em; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* Meilensteine */
+.pg-ms-head { margin: 16px 0 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; }
+.pg-ms { padding: 10px 0; border-top: 1px solid var(--line); }
+.pg-ms:first-child { border-top: 0; padding-top: 0; }
+.pg-ms .mb-bar { margin-top: 8px; }
+.pg-ms p { margin: 6px 0 0; }
+.pg-ms-row { display: flex; justify-content: space-between; gap: 12px; }
+.pg-ms-name { font-weight: 600; color: var(--text); }
+.pg-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.pg-badge { display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg-raised); }
+.pg-badge-mark { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--text); color: var(--accent-ink); font-size: 12px; font-weight: 700; }
+.pg-badge-name { font-weight: 600; color: var(--text); font-size: 14px; line-height: 1.3; }
+
+.pg-gwrap { display: flex; gap: 8px; max-width: 600px; }
+.pg-gwrap .pg-grid { flex: 1; min-width: 0; }
+.pg-gdays { display: grid; grid-template-rows: repeat(7, 1fr); gap: 5px; font: 10px var(--font-mono); color: var(--muted); }
+.pg-gdays span { display: flex; align-items: center; }
+
+@media (max-width: 600px) {
+  .pg-x-pre { display: none; }
+  .pg-kpi { padding: 16px; }
+  .pg-grid, .pg-gcol { gap: 3px; }
+  .pg-gdays { gap: 3px; }
+  /* Fünf Reiter passen so auf schmale Handys */
+  .mb .mb-tabs { display: flex; width: 100%; }
+  .mb .mb-tabs button { flex: 1 1 auto; padding: 10px 8px; font-size: 13px; }
+}
