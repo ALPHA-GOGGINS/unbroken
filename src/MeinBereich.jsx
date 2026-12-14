@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "./supabase";
 import { tx } from "./tx";
 import AdminContent from "./AdminContent";
+import Progress from "./Progress";
 import { useProgress } from "./useProgress";
 import { isoDay, addDays, weekdayIdx, weekStart, dayNrOf } from "./engine/dates.js";
 import { moduleStatus, weeklySuggestion } from "./engine/mental.js";
@@ -19,7 +20,7 @@ const PLAN_KEY = "ub_plan_wahl";
 
 const T = {
   de: {
-    tabs: [["heute", "Heute"], ["woche", "Woche"], ["kopf", "Kopf"], ["plan", "Plan"]],
+    tabs: [["heute", "Heute"], ["woche", "Woche"], ["fortschritt", "Fortschritt"], ["kopf", "Kopf"], ["plan", "Plan"]],
     greet: (h) => (h < 11 ? "Guten Morgen" : h < 18 ? "Hallo" : "Guten Abend"),
     day: (n) => `Tag ${n}`,
     today: "HEUTE",
@@ -95,7 +96,7 @@ const T = {
     lastRun: (d) => `Letzter Lauf: ${d}`,
   },
   en: {
-    tabs: [["heute", "Today"], ["woche", "Week"], ["kopf", "Mind"], ["plan", "Plan"]],
+    tabs: [["heute", "Today"], ["woche", "Week"], ["fortschritt", "Progress"], ["kopf", "Mind"], ["plan", "Plan"]],
     greet: (h) => (h < 11 ? "Good morning" : h < 18 ? "Hello" : "Good evening"),
     day: (n) => `Day ${n}`,
     today: "TODAY",
@@ -636,6 +637,10 @@ export default function MeinBereich({ lang, profile }) {
             )}
           </section>
         </div>
+      )}
+
+      {state === "ok" && tab === "fortschritt" && (
+        <Progress lang={l} sessions={sessions} muster={muster} start={start} today={today} showKg={showKg} />
       )}
 
       {tab === "kopf" && (
