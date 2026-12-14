@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "./supabase";
 import { isoDay, addDays } from "./engine/dates.js";
 import { evaluate } from "./engine/run.js";
+import { normAnp } from "./engine/plan.js";
 
 // Daten für "Mein Bereich" in Supabase: Fortschritt, Einheiten, Mitteilungen.
 // Ältere Werte aus localStorage (Startdatum, Planwahl) werden beim ersten Laden übernommen.
@@ -12,7 +13,7 @@ export function useProgress(userId) {
   const [progress, setProgress] = useState(null);
   const [sessions, setSessions] = useState([]);
   const [notes, setNotes] = useState([]);
-  const [rules, setRules] = useState({ regeln: [], bausteine: [] });
+  const [rules, setRules] = useState({ regeln: [], bausteine: [], tausch: null });
   const [ready, setReady] = useState(false);
   const progressRef = useRef(null);
   const sessionsRef = useRef([]);
@@ -27,7 +28,7 @@ export function useProgress(userId) {
         supabase.from("user_progress").select("*").eq("user_id", userId).maybeSingle(),
         supabase.from("training_sessions").select("*").eq("user_id", userId).gte("datum", addDays(today, -180)).order("datum"),
         supabase.from("notifications").select("*").eq("user_id", userId).order("created_at", { ascending: false }).limit(40),
-        supabase.from("content_docs").select("doc_id, daten").in("doc_id", ["regeln", "textbausteine"]),
+        supabase.from("content_docs").select("doc_id, daten").in("doc_id", ["regeln", "textbausteine", "plan_tausch"]),
       ]);
       if (off) return;
       let prog = p.data;
@@ -43,7 +44,7 @@ export function useProgress(userId) {
         if (ins.data) prog = ins.data;
       }
       const docs = Object.fromEntries((d.data || []).map((r) => [r.doc_id, r.daten]));
-      setRules({ regeln: docs.regeln?.regeln || [], bausteine: docs.textbausteine?.bausteine || [] });
+      setRules({ regeln: docs.regeln?.regeln || [], bausteine: docs.textbausteine?.bausteine || [], tausch: docs.plan_tausch || null });
       progressRef.current = prog;
       sessionsRef.current = s.data || [];
       setProgress(prog);
@@ -82,6 +83,15 @@ export function useProgress(userId) {
     return Promise.resolve();
   }, [userId]);
 
+  // Flexibler Plan: eigene Abfrage, damit ein Fehler (z. B. Spalte fehlt, sql/05 noch nicht ausgeführt)
+  // den Rest des Fortschritts nicht blockiert. Lokal gilt die Änderung trotzdem sofort.
+  const saveAnp = useCallback((anp) => {
+    progressRef.current = { ...progressRef.current, plan_anpassungen: anp };
+    setProgress(progressRef.current);
+    return supabase.from("user_progress").update({ plan_anpassungen: anp }).eq("user_id", userId)
+      .then(({ error }) => { if (error) console.error("plan_anpassungen:", error.message); });
+  }, [userId]);
+
   // Regel-Engine laufen lassen und Ergebnis speichern.
   const runEngine = useCallback(async (triggers, ctx) => {
     const p = progressRef.current;
@@ -94,10 +104,13 @@ export function useProgress(userId) {
       mentalDone: p.mental_erledigt || [],
       regeln: rules.regeln, bausteine: rules.bausteine,
       events: p.module_freigeschaltet || {}, regelLog: p.regel_log || {},
+      anpassungen: normAnp(p.plan_anpassungen),
+      planCtx: ctx.planCtx ? { ...ctx.planCtx, db: rules.tausch } : null,
     }, triggers);
     const patch = { regel_log: res.log, module_freigeschaltet: res.events };
     if (triggers.some((t) => t.typ === "plan_geladen")) patch.letzter_lauf = today;
     await patchProgress(patch);
+    if (ctx.planCtx && JSON.stringify(res.anpassungen) !== JSON.stringify(normAnp(p.plan_anpassungen))) await saveAnp(res.anpassungen);
     if (res.notes.length) {
       const rows = res.notes.map((n) => ({ ...n, user_id: userId }));
       const ins = await supabase.from("notifications").insert(rows).select();
@@ -105,7 +118,7 @@ export function useProgress(userId) {
       setNotes((old) => [...saved.reverse(), ...old]);
     }
     return res;
-  }, [rules, patchProgress, userId]);
+  }, [rules, patchProgress, saveAnp, userId]);
 
   const markNotesRead = useCallback(() => {
     const open = notes.filter((n) => !n.gelesen_at);
@@ -115,5 +128,5 @@ export function useProgress(userId) {
     supabase.from("notifications").update({ gelesen_at: ts }).eq("user_id", userId).is("gelesen_at", null).then(() => {});
   }, [notes, userId]);
 
-  return { ready, progress, sessions, notes, rules, patchProgress, saveSession, runEngine, markNotesRead };
+  return { ready, progress, sessions, notes, rules, patchProgress, saveSession, saveAnp, runEngine, markNotesRead };
 }

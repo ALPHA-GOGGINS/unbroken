@@ -1,0 +1,17 @@
+/* Flexibler Plan in "Mein Bereich" */
+.pa-card { margin-bottom: 16px; padding: 18px 20px; border: 1px solid var(--text); border-radius: 16px; background: var(--surface); display: flex; flex-direction: column; gap: 12px; }
+.pa-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pa-list li { font-size: 14px; line-height: 1.5; color: var(--text-2); padding-left: 14px; position: relative; }
+.pa-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 1px; background: var(--text); }
+.pa-list b { color: var(--text); font-weight: 600; }
+.pa-prop { padding-top: 12px; border-top: 1px solid var(--line); }
+.pa-card > .mb-label + .pa-prop { padding-top: 0; border-top: 0; }
+.pa-list + .pa-prop { padding-top: 12px; border-top: 1px solid var(--line); }
+.pa-prop p { font-size: 15px; line-height: 1.55; color: var(--text); margin: 0 0 12px; }
+.pa-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pa-ex { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--text-2); }
+.pa-tag { padding: 2px 7px; border: 1px solid var(--line-hover); border-radius: 8px; font: 700 10px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+.pa-tech { flex-basis: 100%; color: var(--muted); }
+.pa-history ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.pa-history li { display: grid; grid-template-columns: 52px 1fr; gap: 10px; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+.mb-note.is-vorschlag { border-color: var(--text); }

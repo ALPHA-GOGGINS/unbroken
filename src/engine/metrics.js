@@ -2,7 +2,8 @@
 // Reine Funktionen, laufen im Browser und im Cron-Job.
 //
 // sessions: [{ datum, vorlage, abgeschlossen, saetze_geplant, saetze_erledigt,
-//              uebungen: [{ nr, slot, uebung_id, saetze: [{ done, wdh, kg }], feedback, stelle }] }]
+//              uebungen: [{ nr, slot, uebung_id, basis, rolle, wdh, saetze: [{ done, wdh, kg }], feedback, stelle }] }]
+// basis = Übung im Originalplan (bleibt gleich, wenn der flexible Plan tauscht oder die Stufe ändert).
 
 import { addDays, diffDays, weekdayIdx, weekStart } from "./dates.js";
 
@@ -27,6 +28,27 @@ function perfOf(u) {
 }
 const exKey = (u) => u.uebung_id || `${u.slot}_${u.nr}`;
 
+// "8-10" -> [8, 10], "12" -> [12, 12]
+export function parseWdh(w) {
+  const s = String(w ?? "");
+  const r = s.match(/(\d+)\s*[-–]\s*(\d+)/);
+  if (r) return [Number(r[1]), Number(r[2])];
+  const n = s.match(/\d+/);
+  return n ? [Number(n[0]), Number(n[0])] : null;
+}
+
+// Wie oft in Folge zuletzt dasselbe Feedback für diese Übung kam (neueste Einheit zuerst).
+function feedbackInFolge(sessions, uebungId, fb) {
+  let n = 0;
+  for (const s of [...sessions].sort((a, b) => (a.datum < b.datum ? 1 : -1))) {
+    const u = (s.uebungen || []).find((x) => x.uebung_id === uebungId);
+    if (!u || !u.feedback) continue;
+    if (u.feedback !== fb) break;
+    n++;
+  }
+  return n;
+}
+
 // Leistungsverlauf je Übung aus abgeschlossenen Einheiten, älteste zuerst.
 export function exerciseHistory(sessions) {
   const hist = {};
@@ -41,6 +63,8 @@ export function exerciseHistory(sessions) {
 }
 const improved = (prev, cur) => cur.kg > prev.kg || (cur.kg === prev.kg && cur.reps > prev.reps);
 const dropPct = (prev, cur) => (cur.kg === prev.kg && prev.reps > 0 ? ((prev.reps - cur.reps) / prev.reps) * 100 : null);
+
+export const improvedEntry = (prev, cur) => improved(prev, cur);
 
 export function exerciseMetrics(entries = []) {
   let ohne = 0;
@@ -122,7 +146,7 @@ export function computeMetrics(ctx, event = {}) {
     m["challenge.tag_offen_am_tagesende"] = !!(t.geplant && !t.erledigt);
   }
 
-  m.block_woche = ctx.blockWeek;
+  m.block_woche = ctx.deload ? "deload_woche" : ctx.blockWeek;
   m.profil = ctx.equipment;
   m.app_nicht_geoeffnet_tage = ctx.letzteOeffnung ? diffDays(today, ctx.letzteOeffnung.slice(0, 10)) : 0;
 
@@ -131,20 +155,84 @@ export function computeMetrics(ctx, event = {}) {
   const stagn = Object.values(hist).map(exerciseMetrics).filter((x) => (x["uebung.einheiten_ohne_steigerung"] ?? 0) >= 3).length;
   m.anzahl_uebungen_stagnierend = stagn;
 
+  // Anteil der Übungen, die in den letzten 14 Tagen besser geworden sind
+  const c14 = addDays(today, -13);
+  let mitDaten = 0, besser = 0;
+  for (const e of Object.values(hist)) {
+    const recent = e.filter((x) => x.datum >= c14);
+    if (!recent.length) continue;
+    const prev = e.filter((x) => x.datum < c14).pop() || recent[0];
+    const last = recent[recent.length - 1];
+    if (prev === last) continue;
+    mitDaten++;
+    if (improved(prev, last)) besser++;
+  }
+  if (mitDaten) m.anteil_uebungen_mit_progression_14t = besser / mitDaten;
+
+  // Schmerzmeldungen der letzten 14 Tage (beim Feedback nur dieselbe Körperstelle)
+  const pains = sessions.filter((s) => s.datum >= c14).flatMap((s) => s.uebungen || []).filter((u) => u.feedback === "schmerz");
+  m.schmerzmeldungen_14t = pains.length;
+
+  // Wochentag, der in den letzten 4 Wochen am häufigsten ausgefallen ist (nur wenn sonst trainiert wird)
+  const from28 = [addDays(today, -28), start].sort().pop();
+  if (from28 <= yesterday) {
+    const t28 = timeline({ muster, sessions, from: from28, to: yesterday });
+    const cnt = Array(7).fill(0);
+    t28.forEach((t) => { if (t.geplant && !t.erledigt) cnt[weekdayIdx(t.datum)]++; });
+    if (t28.filter((t) => t.erledigt).length >= 3) {
+      const max = Math.max(...cnt);
+      m.wochentag_verpasst_anzahl_4wochen = max;
+      m._wochentag = cnt.indexOf(max);
+    }
+  }
+
+  // Tage ohne eingetragene Wiederholungen oder Gewichte, obwohl abgehakt wird
+  if (last && diffDays(today, last) <= 7) {
+    const logged = sessions.filter((s) => (s.uebungen || []).some((u) => (u.saetze || []).some((x) => Number(x?.wdh) > 0 || Number(x?.kg) > 0)))
+      .map((s) => s.datum).sort().pop();
+    m.tage_ohne_leistungslog = diffDays(today, logged || start);
+  }
+
+  const exIndex = ctx.exIndex || {};
+  const refOf = (u) => ({ nr: u.nr, slot: u.slot, uebung_id: u.uebung_id, basis: u.basis || u.uebung_id });
+
   if (event.session) {
     const s = event.session;
     m["einheit.saetze_anteil"] = s.saetze_geplant ? (s.saetze_erledigt || 0) / s.saetze_geplant : 1;
-    const ue = (s.uebungen || []).map((u) => exerciseMetrics(hist[exKey(u)]));
+    const ue = (s.uebungen || []).map((u) => {
+      const x = exerciseMetrics(hist[exKey(u)]);
+      const ex = exIndex[u.basis || u.uebung_id];
+      const r = parseWdh(u.wdh || ex?.wdh);
+      const sets = u.saetze || [];
+      const done = sets.filter((z) => z?.done && Number(z.wdh) > 0);
+      x._ref = refOf(u);
+      if (r) {
+        x["uebung.alle_saetze_oberes_ende"] = sets.length > 0 && done.length === sets.length && done.every((z) => Number(z.wdh) >= r[1]);
+        x.unteres_ende = r[0];
+        x.oberes_ende_plus_5 = r[1] + 5;
+      }
+      if (ex?.stufen?.length && !ex.getauscht) {
+        x["uebung.hat_naechste_stufe"] = (ex.start_stufe || 1) < ex.stufen.length;
+        if ((hist[exKey(u)] || []).length === 1 && done.length) x["uebung.erste_einheit_wdh"] = Math.round(done.reduce((a, z) => a + Number(z.wdh), 0) / done.length);
+      } else if (ex) {
+        x["uebung.ist_max_gewicht"] = false;
+      }
+      return x;
+    });
     m["einheit.uebungen_mit_einbruch"] = ue.filter((x) => (x._letzter_einbruch ?? 0) >= 20).length;
     m._uebungen = ue;
   }
 
   // Feedback
   if (event.typ === "feedback_uebung") {
-    m._uebungen = [{ "uebung.feedback": event.feedback }];
-    const cutoff = addDays(today, -13);
-    m.schmerzmeldungen_14t = sessions.filter((s) => s.datum >= cutoff)
-      .flatMap((s) => s.uebungen || []).filter((u) => u.feedback === "schmerz" && (!event.stelle || u.stelle === event.stelle)).length;
+    const u = event.uebung || {};
+    m._uebungen = [{
+      "uebung.feedback": event.feedback,
+      "uebung.feedback_zu_leicht_in_folge": u.uebung_id ? feedbackInFolge(sessions, u.uebung_id, "zu_leicht") : undefined,
+      "uebung.feedback_zu_schwer_in_folge": u.uebung_id ? feedbackInFolge(sessions, u.uebung_id, "zu_schwer") : undefined,
+      _ref: u.uebung_id ? refOf(u) : undefined,
+    }];
+    if (event.stelle) m.schmerzmeldungen_14t = pains.filter((x) => x.stelle === event.stelle).length;
   }
   return m;
 }
