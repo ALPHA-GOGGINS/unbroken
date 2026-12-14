@@ -6,6 +6,7 @@
 // basis = Übung im Originalplan (bleibt gleich, wenn der flexible Plan tauscht oder die Stufe ändert).
 
 import { addDays, diffDays, weekdayIdx, weekStart } from "./dates.js";
+import { isWarmup, isWork } from "./bibliothek.js";
 
 const plannedOn = (muster, iso) => muster?.[weekdayIdx(iso)]?.vorlage || null;
 
@@ -22,7 +23,11 @@ export function timeline({ muster, sessions, from, to }) {
 }
 
 function perfOf(u) {
-  const sets = (u.saetze || []).filter((s) => s && s.done && Number(s.wdh) > 0);
+  // Leistung = Arbeitssätze. Aufwärm-, Drop- und Back-off-Sätze verfälschen den Vergleich sonst
+  // (ein zusätzlicher Dropsatz wäre sonst schon eine "Steigerung").
+  const ok = (s) => s && s.done && Number(s.wdh) > 0;
+  let sets = (u.saetze || []).filter((s) => ok(s) && isWork(s));
+  if (!sets.length) sets = (u.saetze || []).filter((s) => ok(s) && !isWarmup(s));
   if (!sets.length) return null;
   return { kg: Math.max(0, ...sets.map((s) => Number(s.kg) || 0)), reps: sets.reduce((a, s) => a + Number(s.wdh), 0) };
 }
@@ -203,7 +208,8 @@ export function computeMetrics(ctx, event = {}) {
       const x = exerciseMetrics(hist[exKey(u)]);
       const ex = exIndex[u.basis || u.uebung_id];
       const r = parseWdh(u.wdh || ex?.wdh);
-      const sets = u.saetze || [];
+      // Für "alle Sätze oben" nur Arbeitssätze: Aufwärm-, Drop- und Back-off-Sätze bremsen die Steigerung nicht
+      const sets = (u.saetze || []).filter(isWork);
       const done = sets.filter((z) => z?.done && Number(z.wdh) > 0);
       x._ref = refOf(u);
       if (r) {

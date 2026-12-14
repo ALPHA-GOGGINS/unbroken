@@ -1,0 +1,174 @@
+// Übungsbibliothek (content/uebungsbibliothek, in Supabase als content_docs 'uebungsbibliothek').
+// Reine Funktionen: Tausch-Pool, Ausstattungsfilter, Übungen für selbst gebaute Pläne, Satzarten.
+// IDs (uebung_id, muster, mg, equipment) sind Datenfelder und werden nie angezeigt.
+
+// ---------- Satzarten ----------
+// art fehlt oder "normal" = Arbeitssatz. Aufwärmsätze zählen nicht für Volumen, Rekorde und Regeln.
+export const SATZARTEN = ["normal", "aufwaermen", "drop", "backoff"];
+export const SATZART_TEXT = {
+  normal: { de: "Arbeitssatz", en: "Working set" },
+  aufwaermen: { de: "Aufwärmsatz", en: "Warm-up set" },
+  drop: { de: "Dropsatz", en: "Drop set" },
+  backoff: { de: "Back-off-Satz", en: "Back-off set" },
+};
+// Kurze Namen für die Auswahl beim Loggen
+export const SATZART_OPTION = {
+  normal: { de: "Normal", en: "Normal" },
+  aufwaermen: { de: "Aufwärmen", en: "Warm-up" },
+  drop: { de: "Drop", en: "Drop" },
+  backoff: { de: "Back-off", en: "Back-off" },
+};
+// Ein Buchstabe für die Satz-Chips (A = Aufwärmen, D = Drop, B = Back-off)
+export const SATZART_KURZ = {
+  aufwaermen: { de: "A", en: "W" },
+  drop: { de: "D", en: "D" },
+  backoff: { de: "B", en: "B" },
+};
+export const FAILURE_TEXT = { de: "Bis zum Muskelversagen", en: "To failure" };
+
+export const isWarmup = (s) => s?.art === "aufwaermen";
+export const isWork = (s) => !s?.art || s.art === "normal";
+// Sätze, die für Fortschritt zählen (alles außer Aufwärmen)
+export const countsSet = (s) => !!s && !isWarmup(s);
+
+// ---------- Datenbank ----------
+// Tauschdaten aus v4 (Rotation je Slot) + Bibliothek. Die Bibliothek liefert Namen und Hinweise
+// für alle 426 Übungen; bei gleichen IDs gewinnt sie (präzisere Namen, z. B. „(Gürtel)“).
+export function mergeDb(tausch, bib) {
+  if (!tausch && !bib) return null;
+  const uebungen = { ...(tausch?.uebungen || {}) };
+  Object.entries(bib?.uebungen || {}).forEach(([id, u]) => {
+    uebungen[id] = { ...(uebungen[id] || {}), anzeige: u.anzeige, hinweis: u.hinweis, einheit: u.einheit, pro_seite: u.pro_seite, muskeln: u.muskeln };
+  });
+  return { slots: tausch?.slots || {}, fortgeschritten: tausch?.fortgeschritten || [], uebungen, bib: bib || null };
+}
+
+// Profil des Plans -> Profil der Bibliothek
+export const PROFIL = { gym: "gym", homegym: "homegym", bodyweight: "bodyweight" };
+
+// Passt die Übung zur Ausstattung? ausstattung: Liste der vorhandenen Tags oder null (= ganzes Profil).
+export function fits(u, profil, ausstattung) {
+  if (!u) return false;
+  if (profil && !(u.profile || []).includes(profil)) return false;
+  if (ausstattung?.length) return (u.equipment || []).every((t) => ausstattung.includes(t));
+  return true;
+}
+
+const byLevelName = (l) => (a, b) => (a.u.level - b.u.level) || String(a.u.anzeige?.[l] || "").localeCompare(String(b.u.anzeige?.[l] || ""), l);
+
+// Gleichwertige Alternativen: gleiches Bewegungsmuster und gleiche Muskelgruppe, passende Ausstattung.
+// breit = alle Übungen der Muskelgruppe.
+export function swapPool(bib, id, { profil, ausstattung, breit = false, l = "de", ohne = [] } = {}) {
+  const base = bib?.uebungen?.[id];
+  if (!base) return [];
+  const skip = new Set([id, ...ohne]);
+  // Ähnlichste zuerst: gleiches Muster, gemeinsame Ausstattung, ähnliches Level, dann Name
+  const eq = new Set(base.equipment || []);
+  const score = (u) => (u.muster === base.muster ? 0 : 100) - 10 * (u.equipment || []).filter((t) => eq.has(t)).length
+    + (!eq.size && (u.equipment || []).length ? 5 : 0) + 12 * Math.abs((u.level || 1) - (base.level || 1));
+  return Object.entries(bib.uebungen)
+    .filter(([k, u]) => !skip.has(k) && u.mg === base.mg && (breit || u.muster === base.muster) && fits(u, profil, ausstattung))
+    .map(([k, u]) => ({ id: k, u, s: score(u) }))
+    .sort((a, b) => a.s - b.s || byLevelName(l)(a, b));
+}
+
+// Suche für den Plan-Baukasten
+export function search(bib, { q = "", mg = null, profil, ausstattung, l = "de" } = {}) {
+  const s = q.trim().toLowerCase();
+  return Object.entries(bib?.uebungen || {})
+    .filter(([, u]) => (!mg || u.mg === mg) && fits(u, profil, ausstattung)
+      && (!s || `${u.anzeige?.de} ${u.anzeige?.en} ${u.muskeln?.[l] || ""}`.toLowerCase().includes(s)))
+    .map(([id, u]) => ({ id, u }))
+    .sort(byLevelName(l));
+}
+
+// Ausstattung, die im Profil vorkommt (für die Auswahl „Was hast du?“)
+export function profilEquipment(bib, profil) {
+  const used = new Set();
+  Object.values(bib?.uebungen || {}).forEach((u) => { if ((u.profile || []).includes(profil)) (u.equipment || []).forEach((t) => used.add(t)); });
+  return Object.keys(bib?.equipment || {}).filter((t) => used.has(t));
+}
+
+// ---------- Selbst gebaute Pläne ----------
+const GRUND = new Set(["HPUSH", "IPUSH", "VPUSH", "VPULL", "HROW", "SQ", "HINGE", "DIP", "LUNGE", "QUAD2", "GLUTE"]);
+const DEFAULT_WDH = { wdh: "8-12", sek: "30-45", min: "5-10" };
+const UNIT_TXT = { wdh: { de: "", en: "" }, sek: { de: " Sek.", en: " sec" }, min: { de: " Min.", en: " min" } };
+const PAUSEN = { 60: { de: "1 Min", en: "1 min" }, 90: { de: "1–2 Min", en: "1–2 min" }, 120: { de: "2 Min", en: "2 min" }, 150: { de: "2–3 Min", en: "2–3 min" }, 180: { de: "3 Min", en: "3 min" } };
+export const PAUSE_OPTIONEN = [60, 90, 120, 150, 180];
+export const pauseTxt = (sek) => PAUSEN[sek] || { de: `${Math.round(sek / 60)} Min`, en: `${Math.round(sek / 60)} min` };
+
+export function saetzeWdhTxt(ex) {
+  const u = UNIT_TXT[ex.einheit] || UNIT_TXT.wdh;
+  const seite = ex.pro_seite ? { de: " je Seite", en: " per side" } : { de: "", en: "" };
+  const auf = ex.aufwaermen ? { de: ` + ${ex.aufwaermen} Aufwärm`, en: ` + ${ex.aufwaermen} warm-up` } : { de: "", en: "" };
+  return { de: `${ex.saetze} × ${ex.wdh}${u.de}${seite.de}${auf.de}`, en: `${ex.saetze} × ${ex.wdh}${u.en}${seite.en}${auf.en}` };
+}
+
+// Neue Übung aus der Bibliothek für einen eigenen Trainingstag
+export function libExercise(bib, id, nr) {
+  const u = bib.uebungen[id];
+  const ex = {
+    nr, uebung_id: id, slot: u.muster, rolle: "acc", eigen: true,
+    saetze: 3, wdh: DEFAULT_WDH[u.einheit] || "8-12", einheit: u.einheit, pro_seite: !!u.pro_seite, aufwaermen: 0,
+    pause: { sekunden: 90, anzeige: pauseTxt(90) },
+    hinweis: u.hinweis, technik: null,
+    anzeige: { uebung: u.anzeige, muskeln: u.muskeln, slot: bib.bewegungsmuster?.[u.muster] },
+  };
+  ex.anzeige.saetze_wdh = saetzeWdhTxt(ex);
+  return ex;
+}
+
+// Rollen, Nummern, Anzeige und Dauer neu berechnen (nach jeder Änderung im Baukasten)
+export function normalizeDay(tag) {
+  // Erste Grundübung des Tages = Hauptübung, weitere Grundübungen = sekundär, Rest = Zusatz.
+  // Übungen aus einer Vorlage behalten ihre Rolle.
+  let hatMain = false;
+  const uebungen = (tag.uebungen || []).map((e, i) => {
+    let rolle = e.rolle;
+    if (e.eigen) rolle = GRUND.has(e.slot) ? (hatMain ? "sec" : "main") : "acc";
+    if (rolle === "main") hatMain = true;
+    const ex = { ...e, nr: i + 1, rolle, pause: { sekunden: e.pause?.sekunden || 90, anzeige: pauseTxt(e.pause?.sekunden || 90) } };
+    ex.anzeige = { ...(e.anzeige || {}), saetze_wdh: saetzeWdhTxt(ex) };
+    return ex;
+  });
+  const sek = uebungen.reduce((a, e) => a + (e.saetze + (e.aufwaermen || 0)) * ((e.pause?.sekunden || 90) + 40), 0);
+  return { ...tag, uebungen, dauer_min_geschaetzt: Math.max(10, Math.round((sek / 60 + 5) / 5) * 5) };
+}
+
+const REST = { typ: "ruhe", vorlage: null, anzeige: { de: "Ruhetag", en: "Rest day" } };
+
+// Wochenmuster aus der Zuordnung Wochentag -> Trainingstag-ID (oder null)
+export function buildMuster(plan, zuordnung) {
+  return Array.from({ length: 7 }, (_, i) => {
+    const id = zuordnung[i];
+    const tag = id && plan.trainingstage[id];
+    return tag ? { position: i + 1, vorlage: id, typ: "training", anzeige: tag.anzeige } : { position: i + 1, ...REST };
+  });
+}
+
+export function emptyOwnPlan(name) {
+  return {
+    plan_id: "eigen", eigen: true, version: 1,
+    anzeige: { titel: name, split: name, begruendung: null },
+    block: { wochen: 8, deload_woche: 8, wochen_modifikatoren: [] },
+    trainingstage: {},
+    wochenmuster: Array.from({ length: 7 }, (_, i) => ({ position: i + 1, ...REST })),
+  };
+}
+
+// Vorlage als Startpunkt kopieren
+export function fromTemplate(plan, name) {
+  const p = emptyOwnPlan(name);
+  p.trainingstage = JSON.parse(JSON.stringify(plan.trainingstage || {}));
+  p.wochenmuster = (plan.wochenmuster || []).map((w, i) => ({ ...w, position: i + 1 }));
+  p.block = { ...(plan.block || p.block) };
+  p.vorlage = plan.plan_id;
+  return p;
+}
+
+// Neue ID für einen Trainingstag: T1, T2, …
+export function nextDayId(plan) {
+  let n = 1;
+  while (plan.trainingstage[`T${n}`]) n++;
+  return `T${n}`;
+}

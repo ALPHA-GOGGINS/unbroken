@@ -5,9 +5,11 @@
 import { addDays, diffDays, weekStart } from "./dates.js";
 import { timeline } from "./metrics.js";
 import { UEBUNGEN } from "./uebungsnamen.js";
+import { countsSet } from "./bibliothek.js";
 
 const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
-const doneSets = (u) => (u.saetze || []).filter((s) => s && s.done);
+// Aufwärmsätze zählen nicht für Sätze, Volumen und Rekorde.
+const doneSets = (u) => (u.saetze || []).filter((s) => s && s.done && countsSet(s));
 const unitOf = (u) => UEBUNGEN[u.uebung_id]?.[2] || "wdh";
 
 // Summen einer Einheit: Sätze, Wiederholungen (nur Wdh-Übungen), Volumen (kg × Wdh).
