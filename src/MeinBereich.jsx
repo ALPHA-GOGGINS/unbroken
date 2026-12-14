@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "./supabase";
 import { tx } from "./tx";
 import AdminContent from "./AdminContent";
@@ -10,6 +10,9 @@ import { pendingTriggers } from "./engine/run.js";
 import { GRUND, SCHMERZ_TEXT } from "./engine/effects.js";
 import { normAnp, effectiveDay, effectiveMuster, effectiveIndex, answerProposal } from "./engine/plan.js";
 import { PlanCard, ExerciseChanges, PlanHistory } from "./PlanAnpassungen";
+import { Icon } from "./Icons";
+import { FlameChip, FlamePanel, IgniteToast } from "./Flamme";
+import { besuch, neuere, flammenStatus } from "./engine/flamme.js";
 
 // "Mein Bereich" im Mattschwarz-Design. Liest Plan und Inhalte aus Supabase (Content-Paket v4).
 // Fortschritt, Einheiten und Mitteilungen liegen in Supabase (sql/04_mental_engine.sql).
@@ -19,6 +22,8 @@ const EQUIPMENT_FROM_PROFILE = { gym: "gym", home_gym: "homegym", bodyweight: "b
 const LEVEL_FROM_PROFILE = { beginner: "anfaenger", intermediate: "fortgeschritten", experienced: "fortgeschritten" };
 
 const PLAN_KEY = "ub_plan_wahl";
+const FLAMME_KEY = "ub_flamme";
+const TAB_ICON = { heute: "heute", woche: "woche", fortschritt: "fortschritt", kopf: "kopf", plan: "plan" };
 
 const T = {
   de: {
@@ -298,7 +303,7 @@ function Session({ tag, sess, l, t, label, readOnly, showKg, onChange, onFinish,
         {readOnly && <p className="mb-dim mb-small" style={{ marginTop: 12 }}>{t.previewOnly}</p>}
         {!readOnly && (sess.abgeschlossen ? (
           <div className="mb-finished">
-            {t.finishedDone}
+            <span><Icon name="haken" size={16} /> {t.finishedDone}</span>
             <button type="button" className="mb-link" onClick={onReopen}>{t.reopen}</button>
           </div>
         ) : count > 0 && (
@@ -325,7 +330,7 @@ function MindTask({ challenge, dayNr, l, t, done, onToggle }) {
   if (!day) return null;
   return (
     <div className={`mb-task${done ? " is-done" : ""}`}>
-      <div className="mb-label">{t.task}</div>
+      <div className="mb-label mb-ic-mind"><Icon name="kopf" size={14} />{t.task}</div>
       <p className="mb-task-text">{tx(day.mental_aufgabe?.text, l)}</p>
       <div className="mb-task-foot">
         <span className="mb-dim mb-small">{t.challenge(cDay)}</span>
@@ -335,7 +340,7 @@ function MindTask({ challenge, dayNr, l, t, done, onToggle }) {
       </div>
       {day.meilenstein && (
         <div className="mb-milestone">
-          <div className="mb-label">{t.milestone}</div>
+          <div className="mb-label"><Icon name="pokal" size={14} />{t.milestone}</div>
           <p>{tx(day.meilenstein.standard, l)}</p>
         </div>
       )}
@@ -371,7 +376,7 @@ function Modules({ status, tierOk, l, t, onOpen }) {
     <div>
       {tierOk && (
         <div className="mb-suggest">
-          <div className="mb-label">{t.suggestion}</div>
+          <div className="mb-label mb-ic-mind"><Icon name="stern" size={14} />{t.suggestion}</div>
           {sugg ? (
             <button type="button" className="mb-suggest-btn" onClick={() => onOpen(sugg.id)}>
               <span className="mb-mod-title">{tx(sugg.modul.anzeige?.titel, l)}</span>
@@ -381,7 +386,7 @@ function Modules({ status, tierOk, l, t, onOpen }) {
           ) : <p className="mb-dim mb-small">{t.allRead}</p>}
         </div>
       )}
-      <div className="mb-label" style={{ marginTop: 24 }}>{t.modules}</div>
+      <div className="mb-label mb-ic-mind" style={{ marginTop: 24 }}><Icon name="kopf" size={14} />{t.modules}</div>
       <p className="mb-dim mb-small" style={{ margin: "6px 0 14px" }}>{tierOk ? t.unlockedNew(openCount, status.length) : t.tierLock}</p>
       <ul className="mb-modlist">
         {visible.map((s, i) => (
@@ -405,7 +410,7 @@ function Inbox({ notes, l, t, onClose, onModule }) {
   return (
     <div className="mb-inbox" role="dialog" aria-label={t.inbox}>
       <div className="mb-card-top">
-        <span className="mb-label">{t.inbox}</span>
+        <span className="mb-label mb-ic-week"><Icon name="glocke" size={14} />{t.inbox}</span>
         <button type="button" className="mb-link" onClick={onClose}>{t.close}</button>
       </div>
       {!notes.length && <p className="mb-dim mb-small" style={{ marginTop: 12 }}>{t.inboxEmpty}</p>}
@@ -565,6 +570,23 @@ export default function MeinBereich({ lang, profile }) {
   };
   const sessionProps = { l, t, showKg, onChange: (s) => saveSession(s), onFinish: finish, onReopen: () => saveSession({ ...todaySess, abgeschlossen: false }, { now: true }), onFeedback: feedback, onOpenModule: openModule };
 
+  // Tägliche Flamme: erster Besuch des Tages zündet sie an (src/engine/flamme.js).
+  // Gespeichert in user_progress.flamme (sql/06_flamme.sql), lokale Kopie als Rückfall.
+  const [flame, setFlame] = useState(null);
+  const [flameOpen, setFlameOpen] = useState(false);
+  const [ignite, setIgnite] = useState(null);
+  const flameRan = useRef(false);
+  useEffect(() => {
+    if (flameRan.current || !ready || !progress) return;
+    flameRan.current = true;
+    const res = besuch(neuere(progress.flamme, read(FLAMME_KEY, null)), today);
+    setFlame(res.flamme);
+    try { localStorage.setItem(FLAMME_KEY, JSON.stringify(res.flamme)); } catch { /* egal */ }
+    if (res.neu) { patchProgress({ flamme: res.flamme }); setIgnite(res); }
+  }, [ready, progress, today, patchProgress]);
+  const flameSt = useMemo(() => (flame ? flammenStatus(flame, today) : null), [flame, today]);
+  const closeIgnite = useCallback(() => setIgnite(null), []);
+
   if (!ready) return <div className="mb"><p className="mb-dim">{t.loading}</p></div>;
 
   return (
@@ -576,10 +598,13 @@ export default function MeinBereich({ lang, profile }) {
           {plan && <p className="mb-dim">{tx(plan.anzeige?.titel, l)}</p>}
         </div>
         <div className="mb-top-right">
-          <button type="button" className={`mb-bell${unread ? " has-unread" : ""}`} aria-expanded={inbox}
-            onClick={() => { setInbox((v) => !v); if (!inbox) markNotesRead(); }}>
-            {t.inbox}{unread > 0 && <span className="mb-count">{unread}</span>}
-          </button>
+          <div className="mb-top-actions">
+            {flameSt && <FlameChip st={flameSt} l={l} open={flameOpen} onClick={() => { setFlameOpen((v) => !v); setInbox(false); }} />}
+            <button type="button" className={`mb-bell${unread ? " has-unread" : ""}`} aria-expanded={inbox}
+              onClick={() => { setInbox((v) => !v); setFlameOpen(false); if (!inbox) markNotesRead(); }}>
+              <Icon name="glocke" size={16} />{t.inbox}{unread > 0 && <span className="mb-count">{unread}</span>}
+            </button>
+          </div>
           <div className="mb-weekstrip" aria-hidden="true">
             {t.short.map((d, i) => {
               const w = muster[i];
@@ -595,11 +620,13 @@ export default function MeinBereich({ lang, profile }) {
         </div>
       </header>
 
+      {flameOpen && flameSt && <FlamePanel st={flameSt} l={l} onClose={() => setFlameOpen(false)} />}
+      {ignite && <IgniteToast ev={ignite} l={l} onClose={closeIgnite} />}
       {inbox && <Inbox notes={notes} l={l} t={t} onClose={() => setInbox(false)} onModule={openModule} />}
 
       <nav className="mb-tabs" aria-label="Mein Bereich">
         {t.tabs.map(([id, label]) => (
-          <button key={id} type="button" className={tab === id ? "is-on" : ""} aria-pressed={tab === id} onClick={() => { setTab(id); setOpenId(null); }}>{label}</button>
+          <button key={id} type="button" className={tab === id ? "is-on" : ""} aria-pressed={tab === id} data-tab={id} onClick={() => { setTab(id); setOpenId(null); }}><Icon name={TAB_ICON[id]} size={16} /><span className="mb-tab-txt">{label}</span></button>
         ))}
       </nav>
 
@@ -615,7 +642,7 @@ export default function MeinBereich({ lang, profile }) {
               <Session tag={todayTag} sess={todaySess} {...sessionProps} />
             ) : (
               <div className="mb-card">
-                <span className="mb-label">{t.today}</span>
+                <span className="mb-label"><Icon name="mond" size={14} className="mb-rest-ic" />{t.today}</span>
                 <h2 className="mb-session-title">{t.restTitle}</h2>
                 <p className="mb-dim">{t.restText}</p>
                 {nextEntry && <p className="mb-small" style={{ marginTop: 12 }}>{t.nextUp}: <b>{tx(nextEntry.anzeige, l)}</b></p>}
@@ -631,7 +658,7 @@ export default function MeinBereich({ lang, profile }) {
       {state === "ok" && tab === "woche" && (
         <div className="mb-grid">
           <section>
-            <div className="mb-label">{t.week}</div>
+            <div className="mb-label mb-ic-week"><Icon name="woche" size={14} />{t.week}</div>
             <p className="mb-dim mb-small" style={{ margin: "6px 0 14px" }}>{t.weekNote}</p>
             <ul className="mb-weeklist">
               {muster.map((w, i) => (
@@ -640,7 +667,8 @@ export default function MeinBereich({ lang, profile }) {
                     className={`mb-wrow${w.typ === "ruhe" ? " is-rest" : ""}${i === todayIdx ? " is-today" : ""}${i === weekSel ? " is-sel" : ""}`}
                     onClick={() => setWeekSel(i)}>
                     <span className="mb-wrow-day">{t.weekdays[i]}</span>
-                    <span className="mb-wrow-name">{tx(w.anzeige, l)}{doneSet.has(addDays(wkStart, i)) ? " ✓" : ""}</span>
+                    <Icon name={w.typ === "ruhe" ? "mond" : "hantel"} size={16} className="mb-wrow-ic" />
+                    <span className="mb-wrow-name">{tx(w.anzeige, l)}{doneSet.has(addDays(wkStart, i)) && <span className="mb-wrow-done" aria-label="✓"><Icon name="haken" size={16} /></span>}</span>
                     {w.vorlage && <span className="mb-dim mb-small">~{dayOn(w.vorlage, addDays(wkStart, i))?.dauer_min_geschaetzt} Min</span>}
                   </button>
                 </li>
@@ -655,6 +683,7 @@ export default function MeinBereich({ lang, profile }) {
                     sess={sessions.find((s) => s.datum === addDays(wkStart, weekSel) && s.vorlage === selEntry.vorlage) || emptySession(addDays(wkStart, weekSel), selEntry.vorlage, selTag)} />
             ) : (
               <div className="mb-card">
+                <span className="mb-label"><Icon name="mond" size={14} className="mb-rest-ic" />{t.weekdays[weekSel]}</span>
                 <h2 className="mb-session-title">{t.rest}</h2>
                 <p className="mb-dim">{t.restText}</p>
               </div>
@@ -683,7 +712,7 @@ export default function MeinBereich({ lang, profile }) {
           <section>
             {plan && (
               <div className="mb-card">
-                <div className="mb-label">{t.planTitle}</div>
+                <div className="mb-label mb-ic-plan"><Icon name="plan" size={14} />{t.planTitle}</div>
                 <h2 className="mb-session-title">{tx(plan.anzeige?.split, l)}</h2>
                 <p className="mb-dim">{tx(plan.anzeige?.begruendung, l)}</p>
                 <p className="mb-small" style={{ marginTop: 12 }}>{t.block(plan.block.wochen, plan.block.deload_woche)}</p>
@@ -691,7 +720,7 @@ export default function MeinBereich({ lang, profile }) {
               </div>
             )}
             <div className="mb-settings" style={{ marginTop: 20 }}>
-              <div className="mb-label">{t.notify}</div>
+              <div className="mb-label mb-ic-week"><Icon name="glocke" size={14} />{t.notify}</div>
               <label className="mb-toggle">
                 <input type="checkbox" disabled={tier < 2} checked={!!progress?.mail_woechentlich} onChange={(e) => patchProgress({ mail_woechentlich: e.target.checked })} />
                 <span>{t.mailWeekly}</span>
@@ -702,7 +731,7 @@ export default function MeinBereich({ lang, profile }) {
             {disclaimer && <p className="mb-disclaimer">{tx(disclaimer.lang, l)}</p>}
           </section>
           <aside className="mb-settings">
-            <div className="mb-label">{t.choose}</div>
+            <div className="mb-label mb-ic-plan"><Icon name="einstellungen" size={14} />{t.choose}</div>
             <p className="mb-dim mb-small">{t.chooseHint}</p>
             <Segmented options={t.equipment} value={choice.equipment} onChange={(v) => setChoiceKey("equipment", v)} />
             <Segmented options={t.levels} value={choice.level} onChange={(v) => setChoiceKey("level", v)} />
