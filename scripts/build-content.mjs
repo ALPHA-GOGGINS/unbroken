@@ -1,6 +1,9 @@
 // Erzeugt aus content/v4 drei Dateien:
 //   sql/03_import_content_v4.sql  – Import aller Pläne und Inhalte nach Supabase
 //   sql/05_flexibler_plan.sql     – Spalte für den flexiblen Plan + Tauschdaten (Rotation, Übungsnamen)
+//   sql/07_eigene_plaene.sql      – Spalte für eigene Pläne + Übungsbibliothek (426 Übungen)
+//   sql/07_eigene_plaene_kompakt.sql – dasselbe ohne Kommentare und Leerzeilen (für den Supabase-Editor)
+//   src/engine/uebungsnamen.js    – Namen aller Übungen der Bibliothek für das Dashboard
 //   src/previewData.js            – kleine Auswahl echter Inhalte für die Handy-Vorschau
 // Aufruf: node scripts/build-content.mjs
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
@@ -103,6 +106,69 @@ select doc_id from content_docs where doc_id = 'plan_tausch';
 `;
 writeFileSync(join(ROOT, "sql/05_flexibler_plan.sql"), sql05);
 
+// ---------- Eigene Pläne: Übungsbibliothek ----------
+// Quelle: content/uebungsbibliothek (v1.0, Obermenge der 146 Übungen aus v4). Abgeleitete
+// Anzeige-Felder (muster_anzeige, level_anzeige …) fallen weg, der Code liest sie aus den Wörterbüchern.
+const ascii = (s) => s.replace(/[\u007f-￿]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
+const bibSrc = JSON.parse(readFileSync(join(ROOT, "content/uebungsbibliothek/uebungsbibliothek.json"), "utf8"));
+const bib = {
+  version: bibSrc.version,
+  muskelgruppen: bibSrc.muskelgruppen,
+  bewegungsmuster: bibSrc.bewegungsmuster,
+  level: bibSrc.level,
+  einheiten: bibSrc.einheiten,
+  equipment: bibSrc.equipment,
+  profile: Object.fromEntries(Object.entries(bibSrc.profile).map(([k, v]) => [k, { anzeige: v.anzeige, equipment: v.equipment }])),
+  uebungen: {},
+};
+for (const u of Object.values(bibSrc.uebungen)) {
+  bib.uebungen[u.uebung_id] = {
+    anzeige: u.anzeige, hinweis: u.hinweis, muskeln: u.muskeln_anzeige,
+    mg: u.muskelgruppe, muster: u.muster, level: u.level, einheit: u.einheit, pro_seite: !!u.pro_seite,
+    equipment: u.equipment, profile: u.profile,
+  };
+}
+const fehlt = Object.keys(db).filter((id) => !bib.uebungen[id]);
+if (fehlt.length) throw new Error(`Übungen aus v4 fehlen in der Bibliothek: ${fehlt.join(", ")}`);
+if (JSON.stringify(bib).includes("$cd$")) throw new Error("Trennzeichen $cd$ kommt im Inhalt vor");
+const n06 = Object.keys(bib.uebungen).length;
+const sql06 = `-- UNBROKEN: Eigene Plaene bauen, Uebungen tauschen, Satzarten.
+-- Automatisch erzeugt mit: node scripts/build-content.mjs  (Quelle: content/uebungsbibliothek)
+-- Einmal komplett im Supabase SQL-Editor ausfuehren. Mehrfaches Ausfuehren schadet nicht.
+-- Voraussetzung: sql/05_flexibler_plan.sql und sql/06_flamme.sql wurden schon ausgefuehrt.
+-- Wenn der Editor beim Einfuegen Leerzeilen kaputt macht: sql/07_eigene_plaene_kompakt.sql nehmen.
+
+-- 1) Selbst gebauter Plan je Nutzer (gleiches Format wie die fertigen Plaene)
+alter table public.user_progress add column if not exists eigener_plan jsonb;
+
+-- 2) Uebungsbibliothek v${bib.version}: ${n06} Uebungen mit Namen, Hinweisen, Muskelgruppe, Bewegungsmuster, Ausstattung
+INSERT INTO content_docs (doc_id, tier_min, daten)
+VALUES ('uebungsbibliothek', 1, $cd$${ascii(JSON.stringify(bib))}$cd$::jsonb)
+ON CONFLICT (doc_id)
+DO UPDATE SET daten = EXCLUDED.daten, tier_min = EXCLUDED.tier_min, updated_at = now();
+
+-- Kontrolle: sollte zwei Zeilen liefern, "eigener_plan" und "uebungsbibliothek ${n06}"
+select column_name as ergebnis from information_schema.columns where table_name = 'user_progress' and column_name = 'eigener_plan'
+union all
+select doc_id || ' ' || (select count(*) from jsonb_object_keys(daten->'uebungen')) from content_docs where doc_id = 'uebungsbibliothek';
+`;
+writeFileSync(join(ROOT, "sql/07_eigene_plaene.sql"), sql06);
+// Kompakt: keine Kommentare, keine Leerzeilen, jede Anweisung auf einer Zeile.
+const kompakt = sql06.split("\n").filter((z) => z.trim() && !z.trim().startsWith("--")).join("\n")
+  .replace(/\n(?!(alter|INSERT|select) )/g, " ") + "\n";
+writeFileSync(join(ROOT, "sql/07_eigene_plaene_kompakt.sql"), kompakt);
+
+const namen = Object.entries(bib.uebungen)
+  .sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true }))
+  .map(([id, u]) => `  ${JSON.stringify(id)}: [${JSON.stringify(u.anzeige.de)}, ${JSON.stringify(u.anzeige.en)}, ${JSON.stringify(u.einheit)}],`);
+writeFileSync(join(ROOT, "src/engine/uebungsnamen.js"),
+`// Automatisch erzeugt mit: node scripts/build-content.mjs (Quelle: content/uebungsbibliothek)
+// uebung_id: [Name DE, Name EN, Einheit (wdh | sek | min)]. IDs nie anzeigen, nur die Namen.
+export const UEBUNGEN = {
+${namen.join("\n")}
+};
+`);
+
 // ---------- Vorschau ----------
 const plan = read("02_trainingsplaene/fertige_plaene/gym/anfaenger_4tage.json");
 const challenge = read("02_trainingsplaene/challenge_40_tage/challenge_40_tage.json");
@@ -125,4 +191,4 @@ const preview = {
 writeFileSync(join(ROOT, "src/previewData.js"),
   "// Automatisch erzeugt mit: node scripts/build-content.mjs (Quelle: content/v4). Nicht von Hand bearbeiten.\n" +
   "export default " + JSON.stringify(preview, null, 2) + ";\n");
-console.log("ok:", plans.length, "Pläne,", docs.length, "Dokumente,", Object.keys(tausch.uebungen).length, "Tauschübungen");
+console.log("ok:", plans.length, "Pläne,", docs.length, "Dokumente,", Object.keys(tausch.uebungen).length, "Tauschübungen,", n06, "Übungen in der Bibliothek");

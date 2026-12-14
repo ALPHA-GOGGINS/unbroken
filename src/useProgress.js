@@ -3,6 +3,7 @@ import { supabase } from "./supabase";
 import { isoDay, addDays } from "./engine/dates.js";
 import { evaluate } from "./engine/run.js";
 import { normAnp } from "./engine/plan.js";
+import { mergeDb } from "./engine/bibliothek.js";
 
 // Daten für "Mein Bereich" in Supabase: Fortschritt, Einheiten, Mitteilungen.
 // Ältere Werte aus localStorage (Startdatum, Planwahl) werden beim ersten Laden übernommen.
@@ -13,7 +14,7 @@ export function useProgress(userId) {
   const [progress, setProgress] = useState(null);
   const [sessions, setSessions] = useState([]);
   const [notes, setNotes] = useState([]);
-  const [rules, setRules] = useState({ regeln: [], bausteine: [], tausch: null });
+  const [rules, setRules] = useState({ regeln: [], bausteine: [], tausch: null, bib: null });
   const [ready, setReady] = useState(false);
   const progressRef = useRef(null);
   const sessionsRef = useRef([]);
@@ -28,7 +29,7 @@ export function useProgress(userId) {
         supabase.from("user_progress").select("*").eq("user_id", userId).maybeSingle(),
         supabase.from("training_sessions").select("*").eq("user_id", userId).gte("datum", addDays(today, -180)).order("datum"),
         supabase.from("notifications").select("*").eq("user_id", userId).order("created_at", { ascending: false }).limit(40),
-        supabase.from("content_docs").select("doc_id, daten").in("doc_id", ["regeln", "textbausteine", "plan_tausch"]),
+        supabase.from("content_docs").select("doc_id, daten").in("doc_id", ["regeln", "textbausteine", "plan_tausch", "uebungsbibliothek"]),
       ]);
       if (off) return;
       let prog = p.data;
@@ -44,7 +45,9 @@ export function useProgress(userId) {
         if (ins.data) prog = ins.data;
       }
       const docs = Object.fromEntries((d.data || []).map((r) => [r.doc_id, r.daten]));
-      setRules({ regeln: docs.regeln?.regeln || [], bausteine: docs.textbausteine?.bausteine || [], tausch: docs.plan_tausch || null });
+      // tausch: Rotation aus v4 + alle Übungen der Bibliothek (Namen, Hinweise, Tausch-Pool)
+      setRules({ regeln: docs.regeln?.regeln || [], bausteine: docs.textbausteine?.bausteine || [],
+        tausch: mergeDb(docs.plan_tausch, docs.uebungsbibliothek), bib: docs.uebungsbibliothek || null });
       progressRef.current = prog;
       sessionsRef.current = s.data || [];
       setProgress(prog);
@@ -92,6 +95,14 @@ export function useProgress(userId) {
       .then(({ error }) => { if (error) console.error("plan_anpassungen:", error.message); });
   }, [userId]);
 
+  // Selbst gebauter Plan: eigene Spalte (sql/07_eigene_plaene.sql), eigene Abfrage wie bei saveAnp.
+  const saveOwnPlan = useCallback((plan) => {
+    progressRef.current = { ...progressRef.current, eigener_plan: plan };
+    setProgress(progressRef.current);
+    return supabase.from("user_progress").update({ eigener_plan: plan }).eq("user_id", userId)
+      .then(({ error }) => { if (error) console.error("eigener_plan:", error.message); return !error; });
+  }, [userId]);
+
   // Regel-Engine laufen lassen und Ergebnis speichern.
   const runEngine = useCallback(async (triggers, ctx) => {
     const p = progressRef.current;
@@ -128,5 +139,5 @@ export function useProgress(userId) {
     supabase.from("notifications").update({ gelesen_at: ts }).eq("user_id", userId).is("gelesen_at", null).then(() => {});
   }, [notes, userId]);
 
-  return { ready, progress, sessions, notes, rules, patchProgress, saveSession, saveAnp, runEngine, markNotesRead };
+  return { ready, progress, sessions, notes, rules, patchProgress, saveSession, saveAnp, saveOwnPlan, runEngine, markNotesRead };
 }

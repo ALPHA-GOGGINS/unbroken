@@ -63,8 +63,10 @@ export default async function handler(req, res) {
       const l = p.sprache === "en" ? "en" : "de";
       const log = p.mail_log || {};
       const wahl = p.plan_wahl || {};
-      const { data: planRow } = await db.from("training_plans").select("daten")
-        .eq("equipment", wahl.equipment || "gym").eq("level", wahl.level || "anfaenger").eq("tage", Number(wahl.tage) || 4).maybeSingle();
+      // Selbst gebauter Plan (sql/06) oder Vorlage
+      const { data: planRow } = wahl.modus === "eigen" && p.eigener_plan ? { data: { daten: p.eigener_plan } }
+        : await db.from("training_plans").select("daten")
+          .eq("equipment", wahl.equipment || "gym").eq("level", wahl.level || "anfaenger").eq("tage", Number(wahl.tage) || 4).maybeSingle();
       const { data: sessions } = await db.from("training_sessions").select("*").eq("user_id", p.user_id).gte("datum", addDays(today, -60));
       const ctx = { start: p.start_datum, today, muster: planRow?.daten?.wochenmuster || [], sessions: sessions || [], mentalDone: p.mental_erledigt || [] };
       const { data: authUser } = await db.auth.admin.getUserById(p.user_id);
