@@ -4,6 +4,9 @@
 //   was die App noch nicht tut (z. B. Übung tauschen, Volumen senken).
 
 export const TEXT_REGELN = new Set(["R05", "R08", "R18", "R20", "R21", "R22", "R23", "R24", "R26", "R27"]);
+// Regeln ohne Textbaustein, deren eigene Nachricht als Hinweis kommt.
+// Planändernde Regeln (Übung tauschen, Volumen, Tag verschieben) schreiben ihre Mitteilung in src/engine/plan.js.
+export const NACHRICHT_REGELN = new Set(["R25"]);
 
 export const GRUND = {
   sicherheit: { de: "Weil du Schmerz gemeldet hast.", en: "Because you reported pain." },
@@ -32,6 +35,7 @@ const TITEL = {
   comeback: { de: "Willkommen zurück", en: "Welcome back" },
   challenge: { de: "40 Days Unbroken", en: "40 Days Unbroken" },
   meilenstein: { de: "Meilenstein", en: "Milestone" },
+  system: { de: "Fortschritt", en: "Progress" },
 };
 
 const STREAK_BAUSTEIN = { 3: "ST01", 7: "ST02", 14: "ST03", 30: "ST04", 40: "ST05", 66: "ST06", 100: "ST07" };
@@ -83,6 +87,11 @@ export function effectsFor(fired, metrics, ctx) {
         titel: { de: "Neues Mental-Modul für dich", en: "New mental module for you" },
         text: { de: `„${t.de}“ ist ab jetzt offen. ${g.de}`, en: `"${t.en}" is open now. ${g.en}` },
       });
+    }
+
+    if (tier >= 3 && NACHRICHT_REGELN.has(r.regel_id)) {
+      const v = r.nachricht?.[tone] || r.nachricht?.standard;
+      if (v?.de && v?.en) notes.push({ art: "hinweis", regel_id: r.regel_id, modul_id: null, titel: TITEL[r.kategorie] || TITEL.motivation, text: { de: v.de, en: v.en } });
     }
 
     if (tier >= 3 && TEXT_REGELN.has(r.regel_id)) {

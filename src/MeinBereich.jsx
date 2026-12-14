@@ -7,6 +7,8 @@ import { isoDay, addDays, weekdayIdx, weekStart, dayNrOf } from "./engine/dates.
 import { moduleStatus, weeklySuggestion } from "./engine/mental.js";
 import { pendingTriggers } from "./engine/run.js";
 import { GRUND, SCHMERZ_TEXT } from "./engine/effects.js";
+import { normAnp, effectiveDay, effectiveMuster, effectiveIndex, answerProposal } from "./engine/plan.js";
+import { PlanCard, ExerciseChanges, PlanHistory } from "./PlanAnpassungen";
 
 // "Mein Bereich" im Mattschwarz-Design. Liest Plan und Inhalte aus Supabase (Content-Paket v4).
 // Fortschritt, Einheiten und Mitteilungen liegen in Supabase (sql/04_mental_engine.sql).
@@ -180,7 +182,7 @@ function emptySession(datum, vorlage, tag, planId) {
   return {
     datum, vorlage, plan_id: planId || null, abgeschlossen: false,
     saetze_geplant: tag.uebungen.reduce((a, e) => a + (e.saetze || 1), 0), saetze_erledigt: 0,
-    uebungen: tag.uebungen.map((e) => ({ nr: e.nr, slot: e.slot, uebung_id: e.uebung_id, saetze: Array.from({ length: e.saetze || 1 }, () => ({ done: false })), feedback: null, stelle: null })),
+    uebungen: tag.uebungen.map((e) => ({ nr: e.nr, slot: e.slot, uebung_id: e.uebung_id, basis: e.basis || e.uebung_id, rolle: e.rolle, wdh: e.wdh, saetze: Array.from({ length: e.saetze || 1 }, () => ({ done: false })), feedback: null, stelle: null })),
   };
 }
 const countDone = (sess) => sess.uebungen.reduce((a, u) => a + u.saetze.filter((x) => x?.done).length, 0);
@@ -201,6 +203,7 @@ function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onFeedback, onOpenMo
         <span className="mb-ex-sets">{tx(a.saetze_wdh, l)}{a.stufe ? ` · ${tx(a.stufe, l)}` : ""}</span>
         <span className="mb-ex-chev" aria-hidden="true">{open ? "−" : "+"}</span>
       </button>
+      <ExerciseChanges ex={ex} l={l} />
       <div className="mb-ex-row">
         <div className="mb-setchips" role="group" aria-label={t.setsDone(count, sets.length)}>
           {sets.map((st, i) => (
@@ -227,7 +230,7 @@ function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onFeedback, onOpenMo
                   <label><input type="number" inputMode="numeric" min="0" value={st?.wdh ?? ""} placeholder="–"
                     onChange={(e) => onSet(i, { wdh: e.target.value === "" ? null : Number(e.target.value), done: e.target.value !== "" || !!st?.done })} /> {t.reps}</label>
                   {showKg && (
-                    <label><input type="number" inputMode="decimal" min="0" step="0.5" value={st?.kg ?? ""} placeholder="–"
+                    <label><input type="number" inputMode="decimal" min="0" step="0.5" value={st?.kg ?? ""} placeholder={ex.ziel_kg ? String(ex.ziel_kg) : "–"}
                       onChange={(e) => onSet(i, { kg: e.target.value === "" ? null : Number(e.target.value) })} /> {t.kg}</label>
                   )}
                 </div>
@@ -438,7 +441,7 @@ export default function MeinBereich({ lang, profile }) {
   const t = T[l];
   const today = isoDay();
   const tier = sessionTier(profile);
-  const { ready, progress, sessions, notes, rules, patchProgress, saveSession, runEngine, markNotesRead } = useProgress(profile?.id);
+  const { ready, progress, sessions, notes, rules, patchProgress, saveSession, saveAnp, runEngine, markNotesRead } = useProgress(profile?.id);
   const start = progress?.start_datum || today;
   const dayNr = dayNrOf(start, today);
 
@@ -479,10 +482,19 @@ export default function MeinBereich({ lang, profile }) {
   }, []);
 
   const mods = useMemo(() => docs.mental_module?.module || [], [docs]);
-  const muster = useMemo(() => plan?.wochenmuster || [], [plan]);
-  const blockWeek = plan ? ((Math.floor((dayNr - 1) / 7)) % plan.block.wochen) + 1 : 1;
-  const engineCtx = useMemo(() => ({ muster, equipment: choice.equipment, blockWeek, tier, tone: profile?.tone === "knallhart" ? "knallhart" : "standard", mods }),
-    [muster, choice.equipment, blockWeek, tier, profile?.tone, mods]);
+  // Flexibler Plan: Anpassungen aus der Regel-Engine (src/engine/plan.js)
+  const anp = useMemo(() => normAnp(progress?.plan_anpassungen), [progress?.plan_anpassungen]);
+  const db = rules.tausch;
+  const muster = useMemo(() => effectiveMuster(plan, anp), [plan, anp]);
+  const blockStart = anp.block_start && anp.block_start > start ? anp.block_start : start;
+  const blockWeek = plan ? ((Math.floor((dayNrOf(blockStart, today) - 1) / 7)) % plan.block.wochen) + 1 : 1;
+  const deload = !!plan?.block?.wochen_modifikatoren?.find((w) => w.woche === blockWeek)?.deload;
+  const exIndex = useMemo(() => effectiveIndex(plan, anp, { datum: today, db }), [plan, anp, today, db]);
+  const engineCtx = useMemo(() => ({
+    muster, equipment: choice.equipment, blockWeek, deload, tier, tone: profile?.tone === "knallhart" ? "knallhart" : "standard", mods, exIndex,
+    planCtx: plan ? { plan, level: choice.level, tage: choice.tage, blockStart } : null,
+  }), [muster, choice.equipment, choice.level, choice.tage, blockWeek, deload, tier, profile?.tone, mods, exIndex, plan, blockStart]);
+  const dayOn = (vorlage, datum) => (vorlage && plan?.trainingstage?.[vorlage] ? effectiveDay(plan.trainingstage[vorlage], anp, { datum, db, sessions }) : null);
 
   // Sprache für Mails merken
   useEffect(() => {
@@ -505,14 +517,14 @@ export default function MeinBereich({ lang, profile }) {
   };
 
   const todayEntry = muster[todayIdx];
-  const todayTag = todayEntry?.vorlage ? plan?.trainingstage?.[todayEntry.vorlage] : null;
+  const todayTag = dayOn(todayEntry?.vorlage, today);
   const todaySess = todayTag
     ? sessions.find((s) => s.datum === today && s.vorlage === todayEntry.vorlage) || emptySession(today, todayEntry.vorlage, todayTag, plan?.plan_id)
     : null;
   const nextEntry = muster.slice(todayIdx + 1).concat(muster.slice(0, todayIdx)).find((w) => w.vorlage);
   const weekMod = plan?.block?.wochen_modifikatoren?.find((w) => w.woche === blockWeek);
   const selEntry = muster[weekSel];
-  const selTag = selEntry?.vorlage ? plan?.trainingstage?.[selEntry.vorlage] : null;
+  const selTag = dayOn(selEntry?.vorlage, addDays(weekStart(today), weekSel));
   const disclaimer = docs.ui_labels?.disclaimer;
   const showKg = choice.equipment !== "bodyweight";
   const doneSet = useMemo(() => new Set(sessions.filter((s) => s.abgeschlossen).map((s) => s.datum)), [sessions]);
@@ -532,7 +544,18 @@ export default function MeinBereich({ lang, profile }) {
   const feedback = async (ex, fb, stelle) => {
     const s = { ...todaySess, uebungen: todaySess.uebungen.map((u) => (u.nr === ex.nr ? { ...u, feedback: fb, stelle } : u)) };
     await saveSession(s, { now: true });
-    if (fb !== "passt") runEngine([{ typ: "feedback_uebung", key: `${today}_${s.vorlage}_${ex.nr}_${fb}_${stelle || ""}`, feedback: fb, stelle }], engineCtx);
+    if (fb !== "passt") runEngine([{ typ: "feedback_uebung", key: `${today}_${s.vorlage}_${ex.nr}_${fb}_${stelle || ""}`, feedback: fb, stelle,
+      uebung: { nr: ex.nr, slot: ex.slot, uebung_id: ex.uebung_id, basis: ex.basis || ex.uebung_id } }], engineCtx);
+  };
+  // Vorschlag des flexiblen Plans beantworten. Gilt sofort, außer die heutige Einheit läuft schon.
+  const answer = (id, optionId) => {
+    const started = todaySess && (todaySess.abgeschlossen || countDone(todaySess) > 0);
+    const res = answerProposal(anp, id, optionId, { today, ab: started ? addDays(today, 1) : today });
+    saveAnp(res.anp);
+    res.ui.forEach((op) => {
+      if (op.typ === "plan_wahl") patchProgress({ plan_wahl: { ...choice, ...op.patch } });
+      if (op.typ === "tab") setTab(op.tab);
+    });
   };
   const toggleMental = () => {
     const list = new Set(progress?.mental_erledigt || []);
@@ -586,6 +609,7 @@ export default function MeinBereich({ lang, profile }) {
         <div className="mb-grid">
           <section>
             {weekMod?.hinweis && tx(weekMod.hinweis, l) && <p className="mb-weeknote">{tx(weekMod.hinweis, l)}</p>}
+            <PlanCard anp={anp} volumen={todayTag?.volumen || []} pausiert={todayTag?.pausiert || []} sessions={sessions} today={today} l={l} onAnswer={answer} />
             {todayTag ? (
               <Session tag={todayTag} sess={todaySess} {...sessionProps} />
             ) : (
@@ -616,7 +640,7 @@ export default function MeinBereich({ lang, profile }) {
                     onClick={() => setWeekSel(i)}>
                     <span className="mb-wrow-day">{t.weekdays[i]}</span>
                     <span className="mb-wrow-name">{tx(w.anzeige, l)}{doneSet.has(addDays(wkStart, i)) ? " ✓" : ""}</span>
-                    {w.vorlage && <span className="mb-dim mb-small">~{plan.trainingstage[w.vorlage]?.dauer_min_geschaetzt} Min</span>}
+                    {w.vorlage && <span className="mb-dim mb-small">~{dayOn(w.vorlage, addDays(wkStart, i))?.dauer_min_geschaetzt} Min</span>}
                   </button>
                 </li>
               ))}
@@ -669,6 +693,7 @@ export default function MeinBereich({ lang, profile }) {
               </label>
               <p className="mb-dim mb-small">{tier >= 2 ? t.mailHint : t.mailTier}</p>
             </div>
+            <div style={{ marginTop: 20 }}><PlanHistory anp={anp} l={l} onReset={() => saveAnp(normAnp(null))} /></div>
             {disclaimer && <p className="mb-disclaimer">{tx(disclaimer.lang, l)}</p>}
           </section>
           <aside className="mb-settings">
