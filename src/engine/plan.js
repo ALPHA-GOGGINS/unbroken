@@ -14,6 +14,7 @@
 
 import { addDays, diffDays, weekStart } from "./dates.js";
 import { parseWdh } from "./metrics.js";
+import { swapPool, isWarmup } from "./bibliothek.js";
 
 export const UNTERKOERPER = new Set(["SQ", "QUAD2", "LUNGE", "QISO", "HCURL", "HINGE", "GLUTE", "CALF"]);
 // Assistierte Übungen: mehr kg heißt hier leichter. Gewichtsregeln lassen sie aus.
@@ -86,6 +87,9 @@ export function effectiveExercise(ex, anp, { datum, db, vol = [] }) {
     out.uebung_id = st.tausch;
     out.getauscht = true;
     out.anzeige.uebung = u.anzeige;
+    if (u.muskeln) out.anzeige.muskeln = u.muskeln;
+    if (u.einheit && u.einheit !== (ex.einheit || "wdh")) { out.einheit = u.einheit; out.wdh = u.einheit === "wdh" ? "8-12" : u.einheit === "sek" ? "30-45" : "5-10"; }
+    if (u.pro_seite !== undefined) out.pro_seite = u.pro_seite;
     out.hinweis = u.hinweis || null;
     out.technik = null;
     out.stufen = undefined;
@@ -191,7 +195,7 @@ function lastKg(sessions, uebungId) {
   if (ASSISTIERT.has(uebungId)) return null;
   for (const s of [...sessions].sort((a, b) => (a.datum < b.datum ? 1 : -1))) {
     const u = (s.uebungen || []).find((x) => x.uebung_id === uebungId);
-    const kg = Math.max(0, ...((u?.saetze || []).filter((x) => x?.done).map((x) => Number(x.kg) || 0)));
+    const kg = Math.max(0, ...((u?.saetze || []).filter((x) => x?.done && !isWarmup(x)).map((x) => Number(x.kg) || 0)));
     if (kg > 0) return kg;
   }
   return null;
@@ -257,7 +261,12 @@ export function planOps(fired, metrics, anpIn, ctx) {
     const avoid = new Set([currentId, ...(anp.uebung[ex.uebung_id] || []).map((x) => x.weg).filter(Boolean)]);
     // Fortgeschrittene Varianten nur für Fortgeschrittene bei Grundübungen, nie direkt nach einer assistierten Übung
     if (ctx.level !== "fortgeschritten" || ex.rolle !== "main" || ASSISTIERT.has(currentId)) [...(db?.fortgeschritten || []), ...ZUSATZGEWICHT].forEach((id) => avoid.add(id));
-    if (!rot.length) return null;
+    // Ohne Rotation (eigene Pläne, Muster ohne Pool): gleichwertige Übung aus der Bibliothek
+    if (!rot.length || !rot.some((c) => !avoid.has(c))) {
+      const pool = swapPool(db?.bib, currentId, { profil: ctx.equipment, ausstattung: ctx.ausstattung, ohne: [...avoid] })
+        .filter((x) => x.u.level <= (ctx.level === "fortgeschritten" ? 2 : 1));
+      return pool[0]?.id || null;
+    }
     const i = rot.indexOf(currentId);
     for (let k = 1; k <= rot.length; k++) {
       const c = rot[(Math.max(i, -1) + k + rot.length) % rot.length];

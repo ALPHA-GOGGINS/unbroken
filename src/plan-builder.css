@@ -1,0 +1,96 @@
+/* Eigene Pläne, Tausch, Satzarten in "Mein Bereich" */
+.pb { display: flex; flex-direction: column; gap: 14px; }
+.pb-section { margin-top: 10px; }
+.pb-input { padding: 9px 11px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--bg); color: var(--text); font: 500 14px var(--font-body); min-width: 0; }
+.pb-input:focus { outline: 2px solid var(--text); outline-offset: 1px; }
+select.pb-input { cursor: pointer; }
+.pb-field { display: flex; flex-direction: column; gap: 8px; }
+.pb-name { font: 600 18px var(--font-display); width: 100%; }
+.pb-day { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.pb-day-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
+.pb-dayname { font: 600 16px var(--font-display); flex: 1; }
+.pb-exlist { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; }
+.pb-ex { padding: 12px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.pb-ex-top { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start; }
+.pb-ex-nr { font: 600 12px var(--font-mono); color: var(--muted); padding-top: 3px; }
+.pb-ex-name { display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
+.pb-ex-name b { font-weight: 600; color: var(--text); }
+.pb-ex-actions { display: flex; gap: 4px; }
+.pb-icon { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line-strong); background: none; color: var(--text-2); font: 600 14px var(--font-mono); cursor: pointer; }
+.pb-icon:disabled { opacity: 0.3; cursor: default; }
+.pb-ex-fields { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 16px; padding-left: 30px; }
+.pb-ex-fields label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.pb-wdh { width: 72px; font-family: var(--font-mono); }
+.pb-step { display: inline-flex; align-items: center; border: 1px solid var(--line-strong); border-radius: 10px; height: 38px; }
+.pb-step button { width: 32px; height: 100%; border: 0; background: none; color: var(--text); font: 600 16px var(--font-mono); cursor: pointer; }
+.pb-step button:disabled { opacity: 0.3; cursor: default; }
+.pb-step b { min-width: 22px; text-align: center; font: 600 14px var(--font-mono); color: var(--text); }
+.pb-week ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.pb-week li { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 12px; font-size: 14px; }
+.pb-save { display: flex; gap: 10px; flex-wrap: wrap; }
+.pb-start { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+.pb-start .mb-link { align-self: flex-start; }
+
+/* Auswahl Vorlage / selbst bauen */
+.pb-mode { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; padding: 20px; border: 1px solid var(--text); border-radius: 16px; background: var(--surface); }
+.pb-mode-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 640px) { .pb-mode-grid { grid-template-columns: 1fr 1fr; } }
+.pb-mode-btn { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg); color: var(--text-2); text-align: left; font: inherit; font-size: 14px; line-height: 1.5; cursor: pointer; }
+.pb-mode-btn b { color: var(--text); font: 600 16px var(--font-display); }
+.pb-mode-btn:hover { border-color: var(--line-hover); }
+.pb-mode-btn.is-on { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.pb-summary { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.pb-summary li { display: grid; grid-template-columns: 32px 1fr; gap: 8px; }
+.pb-summary li.is-rest span:last-child { color: var(--muted); }
+
+/* Bibliothek und Tausch (Bottom-Sheet auf dem Handy, Dialog auf dem Desktop) */
+.pb-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, 0.66); display: flex; align-items: flex-end; justify-content: center; }
+.pb-sheet { width: 100%; max-height: 86vh; overflow-y: auto; padding: 20px 20px 28px; border: 1px solid var(--line-strong); border-radius: 18px 18px 0 0; background: var(--bg-raised); display: flex; flex-direction: column; gap: 12px; }
+@media (min-width: 760px) {
+  .pb-overlay { align-items: center; }
+  .pb-sheet { width: 620px; max-height: 80vh; border-radius: 18px; }
+}
+.pb-sheet-head { display: flex; justify-content: space-between; align-items: center; position: sticky; top: -20px; padding: 4px 0 8px; background: var(--bg-raised); z-index: 1; }
+.pb-sheet > .pb-input { width: 100%; }
+.pb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pb-lib { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.pb-lib-row { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name right" "meta right" "eq right"; gap: 2px 12px; width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; text-align: left; font: inherit; cursor: pointer; }
+.pb-lib-row:hover .pb-lib-name { text-decoration: underline; text-underline-offset: 3px; }
+.pb-lib-name { grid-area: name; font-size: 15px; font-weight: 600; color: var(--text); }
+.pb-lib-meta { grid-area: meta; font-size: 13px; color: var(--text-2); }
+.pb-lib-eq { grid-area: eq; font-size: 12px; color: var(--muted); }
+.pb-lib-right { grid-area: right; align-self: center; font: 600 13px var(--font-mono); color: var(--text); }
+.pb-lib-row.is-on .pb-lib-right { color: var(--muted); }
+.pb-swap-now { margin: 0; font: 600 17px var(--font-display); color: var(--text); }
+.pb-equip { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin-top: 18px; }
+
+/* Satzarten beim Loggen */
+.mb-chip { position: relative; }
+.mb-chip.is-warm { border-style: dashed; }
+.mb-chip.is-warm.is-on { background: transparent; border: 1px solid var(--text); color: var(--text); }
+.mb-chip[data-art]::before { content: attr(data-art); position: absolute; top: -7px; left: -5px; padding: 0 4px; border-radius: 5px; background: var(--bg); border: 1px solid var(--line-hover); color: var(--text); font: 700 9px/13px var(--font-mono); }
+.mb-chip.is-drop, .mb-chip.is-backoff { border-radius: 18px; }
+.mb-chip.is-fail::after { content: ""; position: absolute; top: -3px; right: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--signal); border: 2px solid var(--bg); }
+.mb-setrow .mb-art { width: auto; min-width: 120px; padding: 7px 8px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg); color: var(--text); font: 500 13px var(--font-body); }
+.mb-fail { padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 16px; background: none; color: var(--muted); font: 600 12px var(--font-body); cursor: pointer; }
+.mb-fail.is-on { border-color: var(--signal); color: var(--signal); }
+.mb-setdel { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line-strong); background: none; color: var(--muted); cursor: pointer; font: 600 13px var(--font-mono); }
+.mb-setadd { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.mb-ex-tools { display: flex; flex-wrap: wrap; gap: 14px; }
+.mb-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); }
+.mb-faildot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--signal); vertical-align: middle; }
+.mb-fail-ph, .mb-setdel-ph { display: none; }
+@media (max-width: 640px) {
+  .mb-setlog .mb-setrow { display: grid; grid-template-columns: minmax(0, 1fr) 52px 60px 74px 28px; gap: 6px; align-items: center; }
+  .mb-fail-ph, .mb-setdel-ph { display: block; }
+  .mb-setrow .mb-art { min-width: 0; width: 100%; padding: 7px 4px; font-size: 12px; }
+  .mb-setrow .mb-unit { display: none; }
+  .mb-setrow label { display: block; width: 100%; min-width: 0; }
+  .mb-setrow input { width: 100%; padding-right: 4px; }
+  .mb-fail { padding: 6px 4px; font-size: 11px; }
+  .mb-ex-more { padding: 12px 10px; }
+}
+@media (max-width: 760px) {
+  .pb-sheet .pb-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .pb-sheet .pb-chips .mb-pill { flex: 0 0 auto; }
+}

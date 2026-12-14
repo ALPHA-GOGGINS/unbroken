@@ -10,6 +10,8 @@ import { pendingTriggers } from "./engine/run.js";
 import { GRUND, SCHMERZ_TEXT } from "./engine/effects.js";
 import { normAnp, effectiveDay, effectiveMuster, effectiveIndex, answerProposal } from "./engine/plan.js";
 import { PlanCard, ExerciseChanges, PlanHistory } from "./PlanAnpassungen";
+import { ModeChoice, PlanBuilder, SwapSheet, EquipmentPicker, OwnPlanCard, pbT } from "./PlanBuilder";
+import { SATZARTEN, SATZART_TEXT, SATZART_KURZ, SATZART_OPTION, FAILURE_TEXT, isWarmup, PROFIL } from "./engine/bibliothek.js";
 
 // "Mein Bereich" im Mattschwarz-Design. Liest Plan und Inhalte aus Supabase (Content-Paket v4).
 // Fortschritt, Einheiten und Mitteilungen liegen in Supabase (sql/04_mental_engine.sql).
@@ -55,6 +57,7 @@ const T = {
     block: (w, d) => `${w}-Wochen-Block · Entlastung in Woche ${d}`,
     weekHint: (w) => `Woche ${w}`,
     choose: "PLAN WÄHLEN",
+    where_: "WO TRAINIERST DU?",
     chooseHint: "Kommt aus deinem Onboarding. Als Admin kannst du hier jede Kombination testen.",
     equipment: [["gym", "Gym"], ["homegym", "Home-Gym"], ["bodyweight", "Körpergewicht"]],
     levels: [["anfaenger", "Anfänger"], ["fortgeschritten", "Fortgeschritten"]],
@@ -65,7 +68,11 @@ const T = {
     admin: "Inhalte prüfen (nur Admin)",
     loading: "Lädt …",
     noPlan: "Für diese Kombination gibt es keinen Plan.",
-    reps: "Wdh.", kg: "kg", set: (n) => `Satz ${n}`,
+    reps: "Wdh.", kg: "kg", set: (n) => `Satz ${n}`, sec: "Sek.", mins: "Min.",
+    setType: "Satzart", failure: "Versagen", removeSet: "Satz entfernen", oneSet: "Satz",
+    swap: "Übung tauschen",
+    swapped: (a, b) => `${a} statt ${b}.`,
+    swapBack: (a) => `Wieder ${a}.`,
     howWas: "Wie war die Übung?",
     fb: [["zu_leicht", "Zu leicht"], ["passt", "Passt"], ["zu_schwer", "Zu schwer"], ["schmerz", "Schmerz"]],
     where: "Wo tut es weh?",
@@ -131,6 +138,7 @@ const T = {
     block: (w, d) => `${w}-week block · deload in week ${d}`,
     weekHint: (w) => `Week ${w}`,
     choose: "CHOOSE PLAN",
+    where_: "WHERE DO YOU TRAIN?",
     chooseHint: "Comes from your onboarding. As admin you can test any combination here.",
     equipment: [["gym", "Gym"], ["homegym", "Home gym"], ["bodyweight", "Bodyweight"]],
     levels: [["anfaenger", "Beginner"], ["fortgeschritten", "Advanced"]],
@@ -141,7 +149,11 @@ const T = {
     admin: "Check content (admin only)",
     loading: "Loading …",
     noPlan: "There is no plan for this combination.",
-    reps: "reps", kg: "kg", set: (n) => `Set ${n}`,
+    reps: "reps", kg: "kg", set: (n) => `Set ${n}`, sec: "sec", mins: "min",
+    setType: "Set type", failure: "Failure", removeSet: "Remove set", oneSet: "Set",
+    swap: "Swap exercise",
+    swapped: (a, b) => `${a} instead of ${b}.`,
+    swapBack: (a) => `Back to ${a}.`,
     howWas: "How did it feel?",
     fb: [["zu_leicht", "Too easy"], ["passt", "Right"], ["zu_schwer", "Too hard"], ["schmerz", "Pain"]],
     where: "Where does it hurt?",
@@ -179,24 +191,40 @@ const read = (k, fallback) => { try { const v = localStorage.getItem(k); return 
 
 const sessionTier = (profile) => profile?.tier || (profile?.is_admin ? 3 : 0);
 
+// Geplante Sätze einer Übung: Aufwärmsätze (eigene Pläne) vor den Arbeitssätzen.
+// Satz: { done, wdh, kg, art?: "aufwaermen" | "drop" | "backoff", failure?: true, extra?: true }
+const plannedSets = (e) => [
+  ...Array.from({ length: e.aufwaermen || 0 }, () => ({ done: false, art: "aufwaermen" })),
+  ...Array.from({ length: e.saetze || 1 }, () => ({ done: false })),
+];
+const logEntry = (e) => ({ nr: e.nr, slot: e.slot, uebung_id: e.uebung_id, basis: e.basis || e.uebung_id, rolle: e.rolle, wdh: e.wdh, saetze: plannedSets(e), feedback: null, stelle: null });
+// Aufwärmsätze zählen nicht für Fortschritt und Abschluss
+const countDone = (sess) => sess.uebungen.reduce((a, u) => a + u.saetze.filter((x) => x?.done && !isWarmup(x)).length, 0);
+const countPlanned = (sess) => sess.uebungen.reduce((a, u) => a + u.saetze.filter((x) => !isWarmup(x)).length, 0);
 function emptySession(datum, vorlage, tag, planId) {
-  return {
-    datum, vorlage, plan_id: planId || null, abgeschlossen: false,
-    saetze_geplant: tag.uebungen.reduce((a, e) => a + (e.saetze || 1), 0), saetze_erledigt: 0,
-    uebungen: tag.uebungen.map((e) => ({ nr: e.nr, slot: e.slot, uebung_id: e.uebung_id, basis: e.basis || e.uebung_id, rolle: e.rolle, wdh: e.wdh, saetze: Array.from({ length: e.saetze || 1 }, () => ({ done: false })), feedback: null, stelle: null })),
-  };
+  const s = { datum, vorlage, plan_id: planId || null, abgeschlossen: false, saetze_erledigt: 0, uebungen: tag.uebungen.map(logEntry) };
+  return { ...s, saetze_geplant: countPlanned(s) };
 }
-const countDone = (sess) => sess.uebungen.reduce((a, u) => a + u.saetze.filter((x) => x?.done).length, 0);
 
-// ---------- Übung: Sätze, Wiederholungen, Gewicht, Feedback ----------
-function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onFeedback, onOpenModule }) {
+// ---------- Übung: Sätze, Wiederholungen, Gewicht, Satzart, Feedback ----------
+function chipText(st, i, sets, l) {
+  if (st?.done && st.wdh) return st.wdh;
+  if (isWarmup(st)) return tx(SATZART_KURZ.aufwaermen, l);
+  if (st?.art === "drop" || st?.art === "backoff") return tx(SATZART_KURZ[st.art], l);
+  return sets.slice(0, i + 1).filter((x) => !isWarmup(x)).length;
+}
+
+function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onAddSet, onRemoveSet, onFeedback, onOpenModule, onSwap }) {
   const [open, setOpen] = useState(false);
   const [askArea, setAskArea] = useState(false);
   const a = ex.anzeige || {};
-  const sets = log?.saetze || Array.from({ length: ex.saetze || 1 }, () => ({ done: false }));
-  const count = sets.filter((x) => x?.done).length;
-  const complete = count === sets.length;
+  const sets = log?.saetze || plannedSets(ex);
+  const counted = sets.filter((x) => !isWarmup(x));
+  const count = counted.filter((x) => x?.done).length;
+  const complete = count === counted.length && sets.every((x) => x?.done || isWarmup(x));
   const pain = log?.feedback === "schmerz";
+  const unit = ex.einheit === "sek" ? t.sec : ex.einheit === "min" ? t.mins : t.reps;
+  const hasTypes = sets.some((x) => x?.art && x.art !== "normal") || sets.some((x) => x?.failure);
   return (
     <li className={`mb-ex${complete ? " is-done" : ""}`}>
       <button type="button" className="mb-ex-head" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
@@ -206,15 +234,26 @@ function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onFeedback, onOpenMo
       </button>
       <ExerciseChanges ex={ex} l={l} />
       <div className="mb-ex-row">
-        <div className="mb-setchips" role="group" aria-label={t.setsDone(count, sets.length)}>
+        <div className="mb-setchips" role="group" aria-label={t.setsDone(count, counted.length)}>
           {sets.map((st, i) => (
-            <button key={i} type="button" disabled={readOnly} className={`mb-chip${st?.done ? " is-on" : ""}`} aria-pressed={!!st?.done} onClick={() => onSet(i, { done: !st?.done })}>
-              {st?.done && st.wdh ? st.wdh : i + 1}
+            <button key={i} type="button" disabled={readOnly}
+              className={`mb-chip${st?.done ? " is-on" : ""}${isWarmup(st) ? " is-warm" : ""}${st?.art === "drop" ? " is-drop" : ""}${st?.art === "backoff" ? " is-backoff" : ""}${st?.failure ? " is-fail" : ""}`}
+              aria-pressed={!!st?.done} data-art={st?.art && st.art !== "normal" ? tx(SATZART_KURZ[st.art], l) : undefined} title={`${tx(SATZART_TEXT[st?.art || "normal"], l)}${st?.failure ? ` · ${tx(FAILURE_TEXT, l)}` : ""}`}
+              onClick={() => onSet(i, { done: !st?.done })}>
+              {chipText(st, i, sets, l)}
             </button>
           ))}
         </div>
         <span className="mb-ex-rest">{t.rest_} {tx(ex.pause?.anzeige, l)}</span>
       </div>
+      {hasTypes && (
+        <div className="mb-legend">
+          {sets.some(isWarmup) && <span>{tx(SATZART_KURZ.aufwaermen, l)} = {tx(SATZART_TEXT.aufwaermen, l)}</span>}
+          {sets.some((x) => x?.art === "drop") && <span>D = {tx(SATZART_TEXT.drop, l)}</span>}
+          {sets.some((x) => x?.art === "backoff") && <span>B = {tx(SATZART_TEXT.backoff, l)}</span>}
+          {sets.some((x) => x?.failure) && <span><i className="mb-faildot" /> {tx(FAILURE_TEXT, l)}</span>}
+        </div>
+      )}
       {pain && (
         <div className="mb-safety" role="status">
           <b>{tx(SCHMERZ_TEXT.titel, l)}.</b> {tx(SCHMERZ_TEXT.text, l)}{" "}
@@ -227,15 +266,28 @@ function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onFeedback, onOpenMo
             <div className="mb-setlog">
               {sets.map((st, i) => (
                 <div key={i} className="mb-setrow">
-                  <span className="mb-dim mb-small">{t.set(i + 1)}</span>
-                  <label><input type="number" inputMode="numeric" min="0" value={st?.wdh ?? ""} placeholder="–"
-                    onChange={(e) => onSet(i, { wdh: e.target.value === "" ? null : Number(e.target.value), done: e.target.value !== "" || !!st?.done })} /> {t.reps}</label>
+                  <select className="mb-art" aria-label={t.setType} value={st?.art || "normal"} onChange={(e) => onSet(i, { art: e.target.value === "normal" ? null : e.target.value })}>
+                    {SATZARTEN.map((k) => <option key={k} value={k}>{tx(SATZART_OPTION[k], l)}</option>)}
+                  </select>
+                  <label><input type="number" inputMode="numeric" min="0" value={st?.wdh ?? ""} placeholder={unit} aria-label={unit}
+                    onChange={(e) => onSet(i, { wdh: e.target.value === "" ? null : Number(e.target.value), done: e.target.value !== "" || !!st?.done })} /> <span className="mb-unit">{unit}</span></label>
                   {showKg && (
-                    <label><input type="number" inputMode="decimal" min="0" step="0.5" value={st?.kg ?? ""} placeholder={ex.ziel_kg ? String(ex.ziel_kg) : "–"}
-                      onChange={(e) => onSet(i, { kg: e.target.value === "" ? null : Number(e.target.value) })} /> {t.kg}</label>
+                    <label><input type="number" inputMode="decimal" min="0" step="0.5" value={st?.kg ?? ""} placeholder={ex.ziel_kg && !isWarmup(st) ? String(ex.ziel_kg) : t.kg} aria-label={t.kg}
+                      onChange={(e) => onSet(i, { kg: e.target.value === "" ? null : Number(e.target.value) })} /> <span className="mb-unit">{t.kg}</span></label>
                   )}
+                  {!isWarmup(st) && (
+                    <button type="button" className={`mb-fail${st?.failure ? " is-on" : ""}`} aria-pressed={!!st?.failure}
+                      title={tx(FAILURE_TEXT, l)} onClick={() => onSet(i, { failure: !st?.failure })}>{t.failure}</button>
+                  )}
+                  {isWarmup(st) && <span className="mb-fail-ph" />}
+                  {st?.extra ? <button type="button" className="mb-setdel" aria-label={t.removeSet} onClick={() => onRemoveSet(i)}>×</button> : <span className="mb-setdel-ph" />}
                 </div>
               ))}
+              <div className="mb-setadd">
+                <button type="button" className="mb-pill" onClick={() => onAddSet("aufwaermen")}>+ {tx(SATZART_TEXT.aufwaermen, l)}</button>
+                <button type="button" className="mb-pill" onClick={() => onAddSet("normal")}>+ {t.oneSet}</button>
+                <button type="button" className="mb-pill" onClick={() => onAddSet("drop")}>+ {tx(SATZART_TEXT.drop, l)}</button>
+              </div>
               <div className="mb-label" style={{ marginTop: 6 }}>{t.howWas}</div>
               <div className="mb-fb">
                 {t.fb.map(([id, label]) => (
@@ -255,10 +307,11 @@ function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onFeedback, onOpenMo
               )}
             </div>
           )}
+          {onSwap && <div className="mb-ex-tools"><button type="button" className="mb-link" onClick={onSwap}>{t.swap}</button></div>}
           {ex.hinweis && <p>{tx(ex.hinweis, l)}</p>}
           {ex.technik && <p><b>{t.technique}:</b> {tx(ex.technik, l)}</p>}
           {a.muskeln && <p className="mb-dim"><b>{t.muscles}:</b> {tx(a.muskeln, l)}</p>}
-          {ex.stufen?.length > 0 && (
+          {ex.stufen?.length > 0 && !ex.getauscht && (
             <div className="mb-steps">
               <div className="mb-label">{t.progression}</div>
               <ol>
@@ -277,14 +330,26 @@ function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onFeedback, onOpenMo
   );
 }
 
-function Session({ tag, sess, l, t, label, readOnly, showKg, onChange, onFinish, onReopen, onFeedback, onOpenModule }) {
-  const total = sess.saetze_geplant;
+function Session({ tag, sess, l, t, label, readOnly, showKg, onChange, onFinish, onReopen, onFeedback, onOpenModule, onSwap }) {
+  const total = countPlanned(sess) || sess.saetze_geplant || 0;
   const count = countDone(sess);
-  const setPatch = (nr, i, patch) => {
-    const uebungen = sess.uebungen.map((u) => (u.nr !== nr ? u : { ...u, saetze: u.saetze.map((x, j) => (j === i ? { ...x, ...patch } : x)) }));
+  const editSets = (nr, fn) => {
+    const ex = tag.uebungen.find((e) => e.nr === nr);
+    const has = sess.uebungen.some((u) => u.nr === nr);
+    const base = has ? sess.uebungen : [...sess.uebungen, logEntry(ex)];
+    const uebungen = base.map((u) => (u.nr !== nr ? u : { ...u, saetze: fn(u.saetze) }));
     const next = { ...sess, uebungen };
-    onChange({ ...next, saetze_erledigt: countDone(next) });
+    onChange({ ...next, saetze_erledigt: countDone(next), saetze_geplant: countPlanned(next) });
   };
+  const setPatch = (nr, i, patch) => editSets(nr, (s) => s.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  // Aufwärmsätze vor den ersten Arbeitssatz, alles andere ans Ende
+  const addSet = (nr, art) => editSets(nr, (s) => {
+    const neu = { done: false, extra: true, ...(art !== "normal" ? { art } : {}) };
+    if (art !== "aufwaermen") return [...s, neu];
+    const k = s.findIndex((x) => !isWarmup(x));
+    return k < 0 ? [...s, neu] : [...s.slice(0, k), neu, ...s.slice(k)];
+  });
+  const removeSet = (nr, i) => editSets(nr, (s) => s.filter((_, j) => j !== i));
   return (
     <>
       <div className="mb-card">
@@ -294,7 +359,7 @@ function Session({ tag, sess, l, t, label, readOnly, showKg, onChange, onFinish,
         </div>
         <h2 className="mb-session-title">{tx(tag.anzeige, l)}</h2>
         <div className="mb-dim mb-small">{t.meta(tag.uebungen.length, tag.dauer_min_geschaetzt)}</div>
-        <div className="mb-bar"><span style={{ width: `${(count / total) * 100}%` }} /></div>
+        <div className="mb-bar"><span style={{ width: `${total ? Math.min(100, (count / total) * 100) : 0}%` }} /></div>
         {readOnly && <p className="mb-dim mb-small" style={{ marginTop: 12 }}>{t.previewOnly}</p>}
         {!readOnly && (sess.abgeschlossen ? (
           <div className="mb-finished">
@@ -302,16 +367,21 @@ function Session({ tag, sess, l, t, label, readOnly, showKg, onChange, onFinish,
             <button type="button" className="mb-link" onClick={onReopen}>{t.reopen}</button>
           </div>
         ) : count > 0 && (
-          <button type="button" className={`btn ${count === total ? "btn-primary" : "btn-outline"} btn-sm mb-finish`} onClick={onFinish}>
-            {count === total ? t.finish : t.finishPartial(count, total)}
+          <button type="button" className={`btn ${count >= total ? "btn-primary" : "btn-outline"} btn-sm mb-finish`} onClick={onFinish}>
+            {count >= total ? t.finish : t.finishPartial(count, total)}
           </button>
         ))}
       </div>
       <ul className="mb-exlist">
-        {tag.uebungen.map((ex) => (
-          <Exercise key={ex.nr} ex={ex} log={sess.uebungen.find((u) => u.nr === ex.nr)} l={l} t={t} readOnly={readOnly || sess.abgeschlossen} showKg={showKg}
-            onSet={(i, patch) => setPatch(ex.nr, i, patch)} onFeedback={(fb, stelle) => onFeedback(ex, fb, stelle)} onOpenModule={onOpenModule} />
-        ))}
+        {tag.uebungen.map((ex) => {
+          const log = sess.uebungen.find((u) => u.nr === ex.nr);
+          return (
+            <Exercise key={`${ex.nr}_${ex.uebung_id}`} ex={ex} log={log} l={l} t={t} readOnly={readOnly || sess.abgeschlossen} showKg={showKg}
+              onSet={(i, patch) => setPatch(ex.nr, i, patch)} onAddSet={(art) => addSet(ex.nr, art)} onRemoveSet={(i) => removeSet(ex.nr, i)}
+              onFeedback={(fb, stelle) => onFeedback(ex, fb, stelle)} onOpenModule={onOpenModule}
+              onSwap={onSwap && !sess.abgeschlossen ? () => onSwap(ex, log) : null} />
+          );
+        })}
       </ul>
     </>
   );
@@ -442,7 +512,7 @@ export default function MeinBereich({ lang, profile }) {
   const t = T[l];
   const today = isoDay();
   const tier = sessionTier(profile);
-  const { ready, progress, sessions, notes, rules, patchProgress, saveSession, saveAnp, runEngine, markNotesRead } = useProgress(profile?.id);
+  const { ready, progress, sessions, notes, rules, patchProgress, saveSession, saveAnp, saveOwnPlan, runEngine, markNotesRead } = useProgress(profile?.id);
   const start = progress?.start_datum || today;
   const dayNr = dayNrOf(start, today);
 
@@ -453,10 +523,17 @@ export default function MeinBereich({ lang, profile }) {
   };
   const choice = progress?.plan_wahl || read(PLAN_KEY, null) || fallbackChoice;
   const setChoiceKey = (k, v) => patchProgress({ plan_wahl: { ...choice, [k]: v } });
+  // Eigener Plan (sql/06) statt Vorlage, wenn gewählt und gespeichert
+  const ownPlan = progress?.eigener_plan && Object.keys(progress.eigener_plan.trainingstage || {}).length ? progress.eigener_plan : null;
+  const useOwn = choice.modus === "eigen" && !!ownPlan;
+  const profil = PROFIL[choice.equipment] || "gym";
+  const ausstattung = choice.ausstattung || null;
+  const bib = rules.bib;
 
-  const [plan, setPlan] = useState(null);
+  const [tpl, setTpl] = useState(null);
+  const [building, setBuilding] = useState(false);
+  const [swapFor, setSwapFor] = useState(null);
   const [docs, setDocs] = useState({});
-  const [state, setState] = useState("loading");
   const [tab, setTab] = useState("heute");
   const [openId, setOpenId] = useState(null);
   const [inbox, setInbox] = useState(false);
@@ -464,18 +541,22 @@ export default function MeinBereich({ lang, profile }) {
   const [weekSel, setWeekSel] = useState(todayIdx);
   const choiceKey = `${choice.equipment}_${choice.level}_${choice.tage}`;
 
+  // Vorlage immer laden: als Plan oder als Startpunkt für den Baukasten
+  const [tplState, setTplState] = useState("loading");
   useEffect(() => {
     let off = false;
-    setState("loading");
+    setTplState("loading");
     const [equipment, level, tage] = choiceKey.split("_");
     supabase.from("training_plans").select("daten")
       .eq("equipment", equipment).eq("level", level).eq("tage", Number(tage)).maybeSingle()
       .then(({ data, error }) => {
         if (off) return;
-        if (error || !data) { setPlan(null); setState("missing"); } else { setPlan(data.daten); setState("ok"); }
+        if (error || !data) { setTpl(null); setTplState("missing"); } else { setTpl(data.daten); setTplState("ok"); }
       });
     return () => { off = true; };
   }, [choiceKey]);
+  const plan = useOwn ? ownPlan : tpl;
+  const state = useOwn ? "ok" : tplState;
 
   useEffect(() => {
     supabase.from("content_docs").select("doc_id, daten").in("doc_id", ["mental_module", "challenge_40_tage", "ui_labels"])
@@ -493,8 +574,8 @@ export default function MeinBereich({ lang, profile }) {
   const exIndex = useMemo(() => effectiveIndex(plan, anp, { datum: today, db }), [plan, anp, today, db]);
   const engineCtx = useMemo(() => ({
     muster, equipment: choice.equipment, blockWeek, deload, tier, tone: profile?.tone === "knallhart" ? "knallhart" : "standard", mods, exIndex,
-    planCtx: plan ? { plan, level: choice.level, tage: choice.tage, blockStart } : null,
-  }), [muster, choice.equipment, choice.level, choice.tage, blockWeek, deload, tier, profile?.tone, mods, exIndex, plan, blockStart]);
+    planCtx: plan ? { plan, level: choice.level, tage: choice.tage, blockStart, ausstattung } : null,
+  }), [muster, choice.equipment, choice.level, choice.tage, blockWeek, deload, tier, profile?.tone, mods, exIndex, plan, blockStart, ausstattung]);
   const dayOn = (vorlage, datum) => (vorlage && plan?.trainingstage?.[vorlage] ? effectiveDay(plan.trainingstage[vorlage], anp, { datum, db, sessions }) : null);
 
   // Sprache für Mails merken
@@ -563,7 +644,47 @@ export default function MeinBereich({ lang, profile }) {
     if (list.has(today)) list.delete(today); else list.add(today);
     patchProgress({ mental_erledigt: [...list].sort().slice(-120) });
   };
-  const sessionProps = { l, t, showKg, onChange: (s) => saveSession(s), onFinish: finish, onReopen: () => saveSession({ ...todaySess, abgeschlossen: false }, { now: true }), onFeedback: feedback, onOpenModule: openModule };
+  // Übung tauschen (Vorlage und eigener Plan). Gilt sofort, wenn die Übung heute noch nicht begonnen ist,
+  // sonst ab morgen. Wird wie eine Anpassung des flexiblen Plans gespeichert (regel "NUTZER").
+  const swapInfo = swapFor && (() => {
+    const basis = swapFor.ex.basis || swapFor.ex.uebung_id;
+    const log = todaySess?.uebungen.find((u) => (u.basis || u.uebung_id) === basis);
+    return { log, sofort: !log || !log.saetze.some((x) => x?.done) };
+  })();
+  const doSwap = (uid, zurueck) => {
+    const { ex } = swapFor;
+    const basis = ex.basis || ex.uebung_id;
+    const ab = swapInfo.sofort ? today : addDays(today, 1);
+    const alt = ex.anzeige?.uebung || {};
+    const neu = bib?.uebungen?.[uid]?.anzeige || {};
+    const text = zurueck
+      ? { de: T.de.swapBack(neu.de), en: T.en.swapBack(neu.en) }
+      : { de: T.de.swapped(neu.de, alt.de), en: T.en.swapped(neu.en, alt.en) };
+    const next = normAnp(anp);
+    next.uebung[basis] = [...(next.uebung[basis] || []).filter((r) => !(r.regel === "NUTZER" && r.ab === ab)),
+      { ab, regel: "NUTZER", prio: 0, tausch: uid, stufe: null, technik: null, kg_ziel: null, weg: ex.uebung_id }].slice(-12);
+    next.verlauf = [{ datum: today, regel: "NUTZER", text }, ...next.verlauf].slice(0, 40);
+    saveAnp(next);
+    // Heutige Einheit: Log der Übung auf die neue Übung umstellen, solange noch nichts abgehakt ist
+    const log = swapInfo.log;
+    if (swapInfo.sofort && log && sessions.some((x) => x.datum === today && x.vorlage === todaySess.vorlage)) {
+      saveSession({ ...todaySess, uebungen: todaySess.uebungen.map((u) => (u === log ? { ...u, uebung_id: uid } : u)) }, { now: true });
+    }
+    setSwapFor(null);
+  };
+  const pickMode = (modus) => {
+    patchProgress({ plan_wahl: { ...choice, modus } });
+    if (modus === "eigen" && !ownPlan) { setTab("plan"); setBuilding(true); }
+  };
+  const saveOwn = async (p) => {
+    await saveOwnPlan(p);
+    // Verschobene Tage des flexiblen Plans gehören zum alten Wochenmuster
+    if (anp.muster?.plan_id === "eigen") saveAnp({ ...anp, muster: null });
+    patchProgress({ plan_wahl: { ...choice, modus: "eigen" } });
+    setBuilding(false);
+  };
+  const sessionProps = { l, t, showKg, onChange: (s) => saveSession(s), onFinish: finish, onReopen: () => saveSession({ ...todaySess, abgeschlossen: false }, { now: true }), onFeedback: feedback, onOpenModule: openModule,
+    onSwap: bib ? (ex) => setSwapFor({ ex, datum: today }) : null };
 
   if (!ready) return <div className="mb"><p className="mb-dim">{t.loading}</p></div>;
 
@@ -609,6 +730,7 @@ export default function MeinBereich({ lang, profile }) {
       {state === "ok" && tab === "heute" && (
         <div className="mb-grid">
           <section>
+            {!choice.modus && <ModeChoice l={l} value={null} onPick={pickMode} />}
             {weekMod?.hinweis && tx(weekMod.hinweis, l) && <p className="mb-weeknote">{tx(weekMod.hinweis, l)}</p>}
             <PlanCard anp={anp} volumen={todayTag?.volumen || []} pausiert={todayTag?.pausiert || []} sessions={sessions} today={today} l={l} onAnswer={answer} />
             {todayTag ? (
@@ -652,6 +774,7 @@ export default function MeinBereich({ lang, profile }) {
               weekSel === todayIdx
                 ? <Session tag={selTag} sess={todaySess} {...sessionProps} />
                 : <Session key={`w_${weekSel}`} tag={selTag} label={t.weekdays[weekSel]} readOnly {...sessionProps}
+                    onSwap={bib && addDays(wkStart, weekSel) > today ? (ex) => setSwapFor({ ex, datum: addDays(wkStart, weekSel) }) : null}
                     sess={sessions.find((s) => s.datum === addDays(wkStart, weekSel) && s.vorlage === selEntry.vorlage) || emptySession(addDays(wkStart, weekSel), selEntry.vorlage, selTag)} />
             ) : (
               <div className="mb-card">
@@ -678,16 +801,31 @@ export default function MeinBereich({ lang, profile }) {
         </div>
       )}
 
-      {tab === "plan" && (
+      {tab === "plan" && building && (
+        <PlanBuilder bib={bib} initial={ownPlan} template={tpl} profil={profil} ausstattung={ausstattung} l={l}
+          onSave={saveOwn} onCancel={() => setBuilding(false)} />
+      )}
+
+      {tab === "plan" && !building && (
         <div className="mb-grid">
           <section>
-            {plan && (
+            <ModeChoice l={l} value={choice.modus === "eigen" ? "eigen" : "vorlage"} onPick={pickMode} />
+            {choice.modus === "eigen" && ownPlan && <OwnPlanCard plan={ownPlan} l={l} onEdit={() => setBuilding(true)} />}
+            {choice.modus === "eigen" && !ownPlan && (
+              <div className="mb-card">
+                <div className="mb-label">{pbT(l).ownCard}</div>
+                <p className="mb-dim" style={{ margin: "8px 0 14px" }}>{pbT(l).ownText}</p>
+                <button type="button" className="btn btn-primary btn-sm" onClick={() => setBuilding(true)}>{pbT(l).ownTitle}</button>
+              </div>
+            )}
+            {choice.modus !== "eigen" && tpl && (
               <div className="mb-card">
                 <div className="mb-label">{t.planTitle}</div>
-                <h2 className="mb-session-title">{tx(plan.anzeige?.split, l)}</h2>
-                <p className="mb-dim">{tx(plan.anzeige?.begruendung, l)}</p>
-                <p className="mb-small" style={{ marginTop: 12 }}>{t.block(plan.block.wochen, plan.block.deload_woche)}</p>
-                <p className="mb-dim mb-small" style={{ marginTop: 6 }}>{tx(plan.anzeige?.level_beschreibung, l)}</p>
+                <h2 className="mb-session-title">{tx(tpl.anzeige?.split, l)}</h2>
+                <p className="mb-dim">{tx(tpl.anzeige?.begruendung, l)}</p>
+                <p className="mb-small" style={{ marginTop: 12 }}>{t.block(tpl.block.wochen, tpl.block.deload_woche)}</p>
+                <p className="mb-dim mb-small" style={{ marginTop: 6 }}>{tx(tpl.anzeige?.level_beschreibung, l)}</p>
+                {bib && <button type="button" className="mb-link" style={{ marginTop: 12 }} onClick={() => setBuilding(true)}>{pbT(l).copyTpl}</button>}
               </div>
             )}
             <div className="mb-settings" style={{ marginTop: 20 }}>
@@ -702,17 +840,28 @@ export default function MeinBereich({ lang, profile }) {
             {disclaimer && <p className="mb-disclaimer">{tx(disclaimer.lang, l)}</p>}
           </section>
           <aside className="mb-settings">
-            <div className="mb-label">{t.choose}</div>
-            <p className="mb-dim mb-small">{t.chooseHint}</p>
-            <Segmented options={t.equipment} value={choice.equipment} onChange={(v) => setChoiceKey("equipment", v)} />
-            <Segmented options={t.levels} value={choice.level} onChange={(v) => setChoiceKey("level", v)} />
-            <div className="mb-dim mb-small">{t.daysPerWeek}</div>
-            <Segmented options={[3, 4, 5, 6, 7].map((n) => [n, String(n)])} value={choice.tage} onChange={(v) => setChoiceKey("tage", v)} />
+            <div className="mb-label">{choice.modus === "eigen" ? t.where_ : t.choose}</div>
+            {choice.modus !== "eigen" && <p className="mb-dim mb-small">{t.chooseHint}</p>}
+            <Segmented options={t.equipment} value={choice.equipment} onChange={(v) => patchProgress({ plan_wahl: { ...choice, equipment: v, ausstattung: null } })} />
+            {choice.modus !== "eigen" && (
+              <>
+                <Segmented options={t.levels} value={choice.level} onChange={(v) => setChoiceKey("level", v)} />
+                <div className="mb-dim mb-small">{t.daysPerWeek}</div>
+                <Segmented options={[3, 4, 5, 6, 7].map((n) => [n, String(n)])} value={choice.tage} onChange={(v) => setChoiceKey("tage", v)} />
+              </>
+            )}
+            <EquipmentPicker bib={bib} profil={profil} value={ausstattung} l={l} onChange={(v) => setChoiceKey("ausstattung", v)} />
             <div className="mb-label" style={{ marginTop: 18 }}>{t.startDate}</div>
             <p className="mb-dim mb-small">{new Date(start + "T00:00:00").toLocaleDateString(l === "de" ? "de-DE" : "en-GB")} · {t.startHint}</p>
             <button type="button" className="btn btn-outline btn-sm" onClick={() => patchProgress({ start_datum: today })}>{t.restart}</button>
           </aside>
         </div>
+      )}
+
+      {swapFor && bib && (
+        <SwapSheet bib={bib} ex={swapFor.ex} original={swapFor.ex.getauscht ? swapFor.ex.basis : null}
+          profil={profil} ausstattung={ausstattung} l={l} sofort={swapInfo?.sofort}
+          onPick={doSwap} onClose={() => setSwapFor(null)} />
       )}
 
       {profile?.is_admin && tab === "plan" && (
