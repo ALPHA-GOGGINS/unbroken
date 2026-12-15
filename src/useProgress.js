@@ -67,6 +67,14 @@ export function useProgress(userId) {
       .then(({ error }) => { if (error) console.error("user_progress:", error.message); });
   }, [userId]);
 
+  // Flamme: eigene Abfrage, damit sie nie an einer anderen Spalte scheitert. Schlägt das Speichern fehl
+  // (Spalte fehlt, offline), bleibt die lokale Kopie und wird beim nächsten Öffnen erneut abgeglichen.
+  const saveFlame = useCallback((flamme) => {
+    progressRef.current = { ...progressRef.current, flamme };
+    return supabase.from("user_progress").update({ flamme }).eq("user_id", userId)
+      .then(({ error }) => { if (error) console.error("flamme:", error.message); return !error; });
+  }, [userId]);
+
   // Einheit lokal sofort, in Supabase leicht verzögert speichern.
   const saveSession = useCallback((sess, { now = false } = {}) => {
     const row = { ...sess, user_id: userId, updated_at: new Date().toISOString() };
@@ -144,5 +152,5 @@ export function useProgress(userId) {
     supabase.from("notifications").update({ gelesen_at: ts }).eq("user_id", userId).is("gelesen_at", null).then(() => {});
   }, [notes, userId]);
 
-  return { ready, progress, sessions, notes, rules, patchProgress, saveSession, saveAnp, saveOwnPlan, runEngine, markNotesRead };
+  return { ready, progress, sessions, notes, rules, patchProgress, saveFlame, saveSession, saveAnp, saveOwnPlan, runEngine, markNotesRead };
 }
