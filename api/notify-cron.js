@@ -8,7 +8,7 @@ import { createClient } from "@supabase/supabase-js";
 import { addDays, diffDays, weekdayIdx, weekStart, dayNrOf } from "../src/engine/dates.js";
 import { computeMetrics } from "../src/engine/metrics.js";
 import { moduleStatus, weeklySuggestion } from "../src/engine/mental.js";
-import { layout, para, label, sendMail } from "./_mail.js";
+import { layout, para, label, sendMail, mdPlain } from "./_mail.js";
 
 const tx = (v, l) => (v && typeof v === "object" ? v[l] ?? v.de ?? "" : v ?? "");
 const berlinToday = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
@@ -101,7 +101,7 @@ export default async function handler(req, res) {
           const de = l === "de";
           const heading = de ? "Dein Plan wartet." : "Your plan is waiting.";
           const html = layout({ lang: l, heading, blocks: [para(v[l])], cta: { href: "/plan", label: de ? "Weitermachen" : "Pick it back up" }, userId: p.user_id });
-          if (!dry) await sendMail({ to: email, subject: heading, html, text: `${heading}\n\n${v[l]}` });
+          if (!dry) await sendMail({ to: email, subject: heading, html, text: `${heading}\n\n${mdPlain(v[l])}` });
           patch.r23 = today;
           report.push({ user: p.user_id, mail: "erinnerung" });
         }

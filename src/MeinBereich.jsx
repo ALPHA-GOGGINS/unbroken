@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "./supabase";
 import { tx } from "./tx";
+import Md from "./Md";
 import AdminContent from "./AdminContent";
 import Progress from "./Progress";
 import { useProgress } from "./useProgress";
@@ -313,7 +314,7 @@ function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onAddSet, onRemoveSe
             </div>
           )}
           {onSwap && <div className="mb-ex-tools"><button type="button" className="mb-link" onClick={onSwap}>{t.swap}</button></div>}
-          {ex.hinweis && <p>{tx(ex.hinweis, l)}</p>}
+          {ex.hinweis && <p><Md inline text={tx(ex.hinweis, l)} /></p>}
           {ex.technik && <p><b>{t.technique}:</b> {tx(ex.technik, l)}</p>}
           {a.muskeln && <p className="mb-dim"><b>{t.muscles}:</b> {tx(a.muskeln, l)}</p>}
           {ex.stufen?.length > 0 && !ex.getauscht && (
@@ -401,7 +402,7 @@ function MindTask({ challenge, dayNr, l, t, done, onToggle }) {
   return (
     <div className={`mb-task${done ? " is-done" : ""}`}>
       <div className="mb-label mb-ic-mind"><Icon name="kopf" size={14} />{t.task}</div>
-      <p className="mb-task-text">{tx(day.mental_aufgabe?.text, l)}</p>
+      <p className="mb-task-text"><Md inline text={tx(day.mental_aufgabe?.text, l)} /></p>
       <div className="mb-task-foot">
         <span className="mb-dim mb-small">{t.challenge(cDay)}</span>
         {onToggle && (
@@ -411,7 +412,7 @@ function MindTask({ challenge, dayNr, l, t, done, onToggle }) {
       {day.meilenstein && (
         <div className="mb-milestone">
           <div className="mb-label"><Icon name="pokal" size={14} />{t.milestone}</div>
-          <p>{tx(day.meilenstein.standard, l)}</p>
+          <p><Md inline text={tx(day.meilenstein.standard, l)} /></p>
         </div>
       )}
     </div>
@@ -424,15 +425,13 @@ function ModuleReader({ mod, l, t, onBack }) {
       <button type="button" className="mb-link" onClick={onBack}>← {t.back}</button>
       <h2 className="mb-article-title">{tx(mod.anzeige?.titel, l)}</h2>
       <p className="mb-dim">{tx(mod.anzeige?.untertitel, l)} · {t.read(tx(mod.lesezeit_min, l))}</p>
-      <div className="mb-article-body">
-        {tx(mod.text, l).split(/\n\s*\n/).map((p, i) => <p key={i}>{p}</p>)}
-      </div>
+      <Md className="mb-article-body" text={tx(mod.text, l)} />
     </article>
   );
 }
 
 function reasonLabel(s, t, l) {
-  if (s.grund === "ereignis") return `${t.reason.ereignis} · ${tx(GRUND[s.kategorie], l)}`;
+  if (s.grund === "ereignis") return [t.reason.ereignis, tx(GRUND[s.kategorie], l)].filter(Boolean).join(" · ");
   if (s.grund === "zeitplan") return t.reason.zeitplan(s.tag);
   return t.reason[s.grund] || "";
 }
@@ -491,7 +490,7 @@ function Inbox({ notes, l, t, onClose, onModule }) {
               <b>{tx(n.titel, l)}</b>
               <span className="mb-dim mb-small">{new Date(n.created_at).toLocaleDateString(l === "de" ? "de-DE" : "en-GB")}</span>
             </div>
-            <p>{tx(n.text, l)}</p>
+            <Md className="mb-note-text" text={tx(n.text, l)} />
             {n.modul_id && <button type="button" className="mb-link" onClick={() => onModule(n.modul_id)}>{t.toModule}</button>}
           </li>
         ))}
@@ -758,7 +757,7 @@ export default function MeinBereich({ lang, profile }) {
         <div className="mb-grid">
           <section>
             {!choice.modus && <ModeChoice l={l} value={null} onPick={pickMode} />}
-            {weekMod?.hinweis && tx(weekMod.hinweis, l) && <p className="mb-weeknote">{tx(weekMod.hinweis, l)}</p>}
+            {weekMod?.hinweis && tx(weekMod.hinweis, l) && <p className="mb-weeknote"><Md inline text={tx(weekMod.hinweis, l)} /></p>}
             <PlanCard anp={anp} volumen={todayTag?.volumen || []} pausiert={todayTag?.pausiert || []} sessions={sessions} today={today} l={l} onAnswer={answer} />
             {todayTag ? (
               <Session tag={todayTag} sess={todaySess} {...sessionProps} />

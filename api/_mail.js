@@ -27,7 +27,10 @@ export function layout({ lang, heading, blocks, cta, userId }) {
     </div>
   </div>`;
 }
-export const para = (txt) => `<p style="font-size:15px;line-height:1.7;color:#C9C7C1;margin:0 0 14px;">${esc(txt)}</p>`;
+// **fett** aus den Inhalten als <strong>, Zeilenumbrüche als <br> (statt roher Sternchen in der Mail)
+const mdHtml = (txt) => esc(txt).replace(/\*\*([^*\n]+?)\*\*/g, '<strong style="color:#F4F2EE;">$1</strong>').replace(/\n/g, "<br>");
+export const mdPlain = (txt) => String(txt ?? "").replace(/\*\*([^*\n]+?)\*\*/g, "$1");
+export const para = (txt) => `<p style="font-size:15px;line-height:1.7;color:#C9C7C1;margin:0 0 14px;">${mdHtml(txt)}</p>`;
 export const label = (txt) => `<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;color:#77756F;margin:22px 0 8px;text-transform:uppercase;">${esc(txt)}</div>`;
 
 export async function sendMail({ to, subject, html, text }) {

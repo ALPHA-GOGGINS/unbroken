@@ -61,7 +61,7 @@ export default function PagePricing({ lang }) {
         <h1 className="t-h1">{de ? "DEIN LEVEL." : "YOUR LEVEL."}</h1>
         <p className="t-lead">
           {de
-            ? "Drei Stufen, ein Ziel: dranbleiben. Alle Tiers sind aktuell noch nicht buchbar — trag dich auf die Warteliste ein und du bekommst als Erster Zugang, sobald es losgeht."
+            ? "Drei Stufen, ein Ziel: dranbleiben. Alle Stufen sind aktuell noch nicht buchbar – trag dich auf die Warteliste ein und du bekommst als Erster Zugang, sobald es losgeht."
             : "Three tiers, one goal: staying consistent. None of these are bookable yet — join the waitlist and be first in line the moment it launches."}
         </p>
         <div className="rule" />
