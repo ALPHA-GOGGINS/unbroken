@@ -3,8 +3,8 @@
     "de": "WICHTIG: uebung_id (P6, BW31, CH14 …), muster (HPUSH …), muskelgruppe (quadrizeps …), level (1–3) und equipment-Tags sind reine Datenfelder. Sie werden dem Nutzer NIEMALS angezeigt. Im UI immer die Felder mit 'anzeige' im Namen verwenden, jeweils mit 'de' oder 'en' je nach Spracheinstellung.",
     "en": "IMPORTANT: uebung_id (P6, BW31, CH14 …), muster (HPUSH …), muskelgruppe (quadrizeps …), level (1–3) and equipment tags are internal data fields. They are NEVER shown to the user. In the UI always use the fields with 'anzeige' in the name, with 'de' or 'en' depending on the language setting."
   },
-  "version": "1.0",
-  "stand": "2026-12-14",
+  "version": "1.1",
+  "stand": "2026-12-15",
   "anzahl": 426,
   "hinweis": {
     "de": "Obermenge der Übungsdatenbank aus Content-Paket v4: alle 146 bisherigen IDs sind unverändert enthalten, 245 Übungen sind neu. Jede Übung trägt die Profile, zu denen sie passt – eine Übung kann in mehreren stehen.",
@@ -280,8 +280,8 @@
       "en": "Medicine ball"
     },
     "klimmzugstange": {
-      "de": "Klimmzugstange / Türreck",
-      "en": "Pull-up bar / doorway bar"
+      "de": "Klimmzugstange",
+      "en": "Pull-up bar"
     },
     "baender": {
       "de": "Widerstandsbänder",
@@ -328,12 +328,12 @@
       "en": "Stair step"
     },
     "rucksack": {
-      "de": "Rucksack / Wasserflaschen",
-      "en": "Backpack / water bottles"
+      "de": "Rucksack oder Wasserflaschen",
+      "en": "Backpack or water bottles"
     },
     "sofa": {
-      "de": "Sofa oder Bett",
-      "en": "Sofa or bed"
+      "de": "Sofa",
+      "en": "Sofa"
     },
     "wand": {
       "de": "Freie Wand",
@@ -355,19 +355,16 @@
         "en": "Gym"
       },
       "beschreibung": {
-        "de": "Alles, was in einem normalen Fitnessstudio steht: Langhantel, Rack, Maschinen, Kabelzug, Kurzhanteln.",
-        "en": "Everything found in a normal gym: barbell, rack, machines, cable station, dumbbells."
+        "de": "Alles, was in einem normalen Fitnessstudio steht: Langhantel, Rack, Maschinen, Kabelzug, Kurzhanteln. Keine Möbel und keine Haushaltsgegenstände.",
+        "en": "Everything found in a normal gym: barbell, rack, machines, cable station, dumbbells. No furniture or household items."
       },
       "equipment": [
         "ab_wheel",
         "baender",
         "bank",
         "bank_schraeg",
-        "bett",
         "box",
-        "buecher",
         "dipstation",
-        "glatter_boden",
         "gym",
         "handtuch",
         "kettlebell",
@@ -376,15 +373,10 @@
         "langhantel",
         "medizinball",
         "rack",
-        "rucksack",
         "schlingentrainer",
-        "sofa",
         "springseil",
-        "stabiler_tisch",
-        "stuehle",
         "stufe",
         "trap_bar",
-        "tuer",
         "wand"
       ]
     },
@@ -428,15 +420,13 @@
         "en": "Bodyweight Only"
       },
       "beschreibung": {
-        "de": "Nur Körpergewicht und Haushaltsgegenstände: Tisch, Stühle, Tür, Handtuch, Treppe, Rucksack, Sofa, Wand, Bücher.",
-        "en": "Bodyweight and household items only: table, chairs, door, towel, stairs, backpack, sofa, wall, books."
+        "de": "Nur dein Körper, ohne Zusatzgewicht. Als Hilfsmittel zählen Möbel und Dinge aus der Wohnung: Tisch, Stühle, Tür, Sofa, Bett, Handtuch, Treppenstufe, Wand.",
+        "en": "Just your body, no added weight. Furniture and household items count as aids: table, chairs, door, sofa, bed, towel, stair step, wall."
       },
       "equipment": [
         "bett",
-        "buecher",
         "glatter_boden",
         "handtuch",
-        "rucksack",
         "sofa",
         "stabiler_tisch",
         "stuehle",
@@ -509,7 +499,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -573,7 +562,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -1594,9 +1582,7 @@
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "CH26": {
@@ -1909,7 +1895,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -2532,9 +2517,7 @@
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "CH34": {
@@ -2585,15 +2568,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "CH42": {
@@ -2701,7 +2682,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -3468,9 +3448,7 @@
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "A7": {
@@ -3715,7 +3693,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -3904,7 +3881,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -4211,7 +4187,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -4335,7 +4310,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -4399,7 +4373,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -4452,8 +4425,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         },
         {
@@ -4523,7 +4496,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -4634,8 +4606,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -4772,7 +4744,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -4839,7 +4810,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -4892,8 +4862,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -4950,8 +4920,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -5419,8 +5389,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -5639,8 +5609,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -5860,7 +5830,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -5913,8 +5882,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -6042,7 +6011,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -6152,8 +6120,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -6325,8 +6293,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -6577,7 +6545,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -6636,7 +6603,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -6695,7 +6661,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -6754,7 +6719,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -6864,8 +6828,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -6928,7 +6892,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -6981,8 +6944,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -7039,8 +7002,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -7098,20 +7061,19 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         },
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -7350,7 +7312,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -7410,7 +7371,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -7569,15 +7529,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "EX20": {
@@ -7628,15 +7586,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "BA29": {
@@ -7796,15 +7752,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "EX22": {
@@ -8674,15 +8628,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "SH07": {
@@ -8733,15 +8685,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "P6": {
@@ -9146,7 +9096,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -9810,7 +9759,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -9861,15 +9809,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "EX12": {
@@ -9911,12 +9857,20 @@
         "de": "Wiederholungen",
         "en": "reps"
       },
-      "equipment": [],
-      "equipment_anzeige": [],
+      "equipment": [
+        "rucksack"
+      ],
+      "equipment_anzeige": [
+        {
+          "tag": "rucksack",
+          "anzeige": {
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
+          }
+        }
+      ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "BW17": {
@@ -9971,7 +9925,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -10495,7 +10448,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -10843,15 +10795,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "SH26": {
@@ -11022,7 +10972,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -11365,7 +11314,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -11422,7 +11370,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -11479,7 +11426,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -11536,7 +11482,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -11881,15 +11826,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "EX18": {
@@ -11940,15 +11883,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "BW44": {
@@ -11999,15 +11940,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "L8": {
@@ -12525,7 +12464,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -12648,7 +12586,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -12760,7 +12697,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -12866,7 +12802,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -13038,7 +12973,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -13199,15 +13133,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "BW19": {
@@ -13564,7 +13496,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -13742,7 +13673,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -13983,7 +13913,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -14202,15 +14131,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "AR32": {
@@ -14423,8 +14350,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         },
         {
@@ -15168,15 +15095,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "BW56": {
@@ -15282,7 +15207,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -15448,7 +15372,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -15622,7 +15545,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -15747,7 +15669,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -15808,15 +15729,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "LG10": {
@@ -15876,8 +15795,8 @@
         "en": "Deficit Reverse Lunges"
       },
       "hinweis": {
-        "de": "Vorderer Fuß auf Buch oder Stufe – größerer Bewegungsweg.",
-        "en": "Front foot on a book or step – larger range of motion."
+        "de": "Vorderer Fuß auf einer Treppenstufe – größerer Bewegungsweg.",
+        "en": "Front foot on a stair step – larger range of motion."
       },
       "muskelgruppe": "quadrizeps",
       "muskelgruppe_anzeige": {
@@ -15911,14 +15830,14 @@
         "en": "reps"
       },
       "equipment": [
-        "buecher"
+        "stufe"
       ],
       "equipment_anzeige": [
         {
-          "tag": "buecher",
+          "tag": "stufe",
           "anzeige": {
-            "de": "Bücherstapel",
-            "en": "Stack of books"
+            "de": "Treppenstufe",
+            "en": "Stair step"
           }
         }
       ],
@@ -16257,7 +16176,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -16485,15 +16403,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "LG01": {
@@ -16955,7 +16871,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -17071,7 +16986,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -17281,13 +17195,12 @@
         {
           "tag": "sofa",
           "anzeige": {
-            "de": "Sofa oder Bett",
-            "en": "Sofa or bed"
+            "de": "Sofa",
+            "en": "Sofa"
           }
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -17454,15 +17367,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "BW67": {
@@ -17527,7 +17438,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -17594,7 +17504,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -17648,15 +17557,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "B7": {
@@ -17871,15 +17778,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "BA35": {
@@ -17994,13 +17899,12 @@
         {
           "tag": "sofa",
           "anzeige": {
-            "de": "Sofa oder Bett",
-            "en": "Sofa or bed"
+            "de": "Sofa",
+            "en": "Sofa"
           }
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -18051,13 +17955,12 @@
         {
           "tag": "sofa",
           "anzeige": {
-            "de": "Sofa oder Bett",
-            "en": "Sofa or bed"
+            "de": "Sofa",
+            "en": "Sofa"
           }
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -18479,13 +18382,12 @@
         {
           "tag": "sofa",
           "anzeige": {
-            "de": "Sofa oder Bett",
-            "en": "Sofa or bed"
+            "de": "Sofa",
+            "en": "Sofa"
           }
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -18538,13 +18440,12 @@
         {
           "tag": "sofa",
           "anzeige": {
-            "de": "Sofa oder Bett",
-            "en": "Sofa or bed"
+            "de": "Sofa",
+            "en": "Sofa"
           }
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -18842,7 +18743,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -19351,7 +19251,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -19779,7 +19678,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -20351,15 +20249,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "CO24": {
@@ -20422,7 +20318,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -20486,7 +20381,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -20732,15 +20626,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "CO19": {
@@ -20940,8 +20832,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -21516,7 +21408,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -21686,7 +21577,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -21808,7 +21698,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -22159,15 +22048,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "BW87": {
@@ -22310,15 +22197,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "CO13": {
@@ -22519,8 +22404,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -22575,8 +22460,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -22633,8 +22518,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -23312,15 +23197,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "CD14": {
@@ -24662,7 +24545,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -24760,13 +24642,12 @@
         {
           "tag": "sofa",
           "anzeige": {
-            "de": "Sofa oder Bett",
-            "en": "Sofa or bed"
+            "de": "Sofa",
+            "en": "Sofa"
           }
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]

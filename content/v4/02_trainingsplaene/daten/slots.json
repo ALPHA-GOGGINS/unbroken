@@ -94,7 +94,9 @@
                 "anfaenger": 1,
                 "fortgeschritten": 2
               },
-              "benoetigt": []
+              "benoetigt": [
+                "buecher"
+              ]
             }
           ],
           "alt": [
@@ -118,7 +120,6 @@
               "ids": [
                 "BW01",
                 "BW02",
-                "BW03",
                 "BW05",
                 "BW06"
               ],
@@ -186,7 +187,10 @@
                 "anfaenger": 1,
                 "fortgeschritten": 2
               },
-              "benoetigt": []
+              "benoetigt": [
+                "buecher",
+                "stuehle"
+              ]
             }
           ],
           "rotation": [
@@ -199,14 +203,15 @@
               "typ": "stufen",
               "ids": [
                 "BW02",
-                "BW04",
-                "BW07"
+                "BW04"
               ],
               "start": {
                 "anfaenger": 1,
-                "fortgeschritten": 2
+                "fortgeschritten": 1
               },
-              "benoetigt": []
+              "benoetigt": [
+                "stuehle"
+              ]
             }
           ]
         }
@@ -294,7 +299,10 @@
                 "anfaenger": 0,
                 "fortgeschritten": 1
               },
-              "benoetigt": []
+              "benoetigt": [
+                "stuehle",
+                "wand"
+              ]
             }
           ],
           "alt": [
@@ -325,7 +333,10 @@
                 "anfaenger": 0,
                 "fortgeschritten": 1
               },
-              "benoetigt": []
+              "benoetigt": [
+                "stuehle",
+                "wand"
+              ]
             }
           ]
         }
@@ -470,13 +481,6 @@
           "standard": [
             {
               "typ": "uebung",
-              "id": "BW16",
-              "benoetigt": [
-                "rucksack"
-              ]
-            },
-            {
-              "typ": "uebung",
               "id": "BW17",
               "benoetigt": []
             }
@@ -552,7 +556,9 @@
                 "anfaenger": 0,
                 "fortgeschritten": 1
               },
-              "benoetigt": []
+              "benoetigt": [
+                "stuehle"
+              ]
             }
           ],
           "alt": [
@@ -583,7 +589,9 @@
                 "anfaenger": 0,
                 "fortgeschritten": 1
               },
-              "benoetigt": []
+              "benoetigt": [
+                "stuehle"
+              ]
             }
           ]
         }
@@ -799,22 +807,6 @@
         "bodyweight": {
           "standard": [
             {
-              "typ": "stufen",
-              "ids": [
-                "BW30",
-                "BW31",
-                "BW32"
-              ],
-              "start": {
-                "anfaenger": 0,
-                "fortgeschritten": 1
-              },
-              "benoetigt": [
-                "klimmzugstange",
-                "rucksack"
-              ]
-            },
-            {
               "typ": "uebung",
               "id": "BW38",
               "benoetigt": [
@@ -926,7 +918,8 @@
                 "fortgeschritten": 2
               },
               "benoetigt": [
-                "stabiler_tisch"
+                "stabiler_tisch",
+                "stuehle"
               ]
             },
             {
@@ -979,7 +972,8 @@
                 "fortgeschritten": 2
               },
               "benoetigt": [
-                "stabiler_tisch"
+                "stabiler_tisch",
+                "stuehle"
               ]
             },
             {
@@ -1079,16 +1073,13 @@
             {
               "typ": "stufen",
               "ids": [
-                "BW40",
-                "BW41"
+                "BW40"
               ],
               "start": {
                 "anfaenger": 0,
-                "fortgeschritten": 1
+                "fortgeschritten": 0
               },
-              "benoetigt": [
-                "rucksack"
-              ]
+              "benoetigt": []
             },
             {
               "typ": "uebung",
@@ -1167,13 +1158,6 @@
           "standard": [
             {
               "typ": "uebung",
-              "id": "BW43",
-              "benoetigt": [
-                "rucksack"
-              ]
-            },
-            {
-              "typ": "uebung",
               "id": "BW42",
               "benoetigt": [
                 "stabiler_tisch"
@@ -1229,13 +1213,6 @@
         },
         "bodyweight": {
           "standard": [
-            {
-              "typ": "uebung",
-              "id": "BW44",
-              "benoetigt": [
-                "rucksack"
-              ]
-            },
             {
               "typ": "uebung",
               "id": "BW45",
@@ -1339,7 +1316,10 @@
                 "anfaenger": 0,
                 "fortgeschritten": 3
               },
-              "benoetigt": []
+              "benoetigt": [
+                "stuehle",
+                "tuer"
+              ]
             }
           ]
         }
@@ -1407,7 +1387,8 @@
                 "fortgeschritten": 2
               },
               "benoetigt": [
-                "rucksack"
+                "rucksack",
+                "stuehle"
               ]
             }
           ],
@@ -1422,16 +1403,14 @@
               "typ": "stufen",
               "ids": [
                 "BW56",
-                "BW57",
-                "BW58",
-                "BW59"
+                "BW57"
               ],
               "start": {
                 "anfaenger": 0,
-                "fortgeschritten": 2
+                "fortgeschritten": 1
               },
               "benoetigt": [
-                "rucksack"
+                "stuehle"
               ]
             },
             {
@@ -1444,7 +1423,9 @@
                 "anfaenger": 0,
                 "fortgeschritten": 1
               },
-              "benoetigt": []
+              "benoetigt": [
+                "stuehle"
+              ]
             }
           ]
         }
@@ -1529,7 +1510,10 @@
                 "anfaenger": 0,
                 "fortgeschritten": 1
               },
-              "benoetigt": []
+              "benoetigt": [
+                "stuehle",
+                "stufe"
+              ]
             }
           ]
         }
@@ -1574,7 +1558,10 @@
                 "anfaenger": 0,
                 "fortgeschritten": 1
               },
-              "benoetigt": []
+              "benoetigt": [
+                "tuer",
+                "wand"
+              ]
             }
           ]
         },
@@ -1591,7 +1578,10 @@
                 "anfaenger": 0,
                 "fortgeschritten": 1
               },
-              "benoetigt": []
+              "benoetigt": [
+                "tuer",
+                "wand"
+              ]
             }
           ]
         }
@@ -1770,17 +1760,13 @@
             {
               "typ": "stufen",
               "ids": [
-                "BW69",
-                "BW70",
-                "BW71"
+                "BW69"
               ],
               "start": {
                 "anfaenger": 0,
-                "fortgeschritten": 1
+                "fortgeschritten": 0
               },
-              "benoetigt": [
-                "rucksack"
-              ]
+              "benoetigt": []
             },
             {
               "typ": "uebung",
@@ -1839,7 +1825,9 @@
                 "anfaenger": 1,
                 "fortgeschritten": 2
               },
-              "benoetigt": []
+              "benoetigt": [
+                "sofa"
+              ]
             }
           ]
         },
@@ -1857,7 +1845,9 @@
                 "anfaenger": 1,
                 "fortgeschritten": 2
               },
-              "benoetigt": []
+              "benoetigt": [
+                "sofa"
+              ]
             }
           ]
         }
@@ -1950,15 +1940,13 @@
               "typ": "stufen",
               "ids": [
                 "BW76",
-                "BW77",
-                "BW78"
+                "BW77"
               ],
               "start": {
                 "anfaenger": 1,
                 "fortgeschritten": 1
               },
               "benoetigt": [
-                "rucksack",
                 "stufe"
               ]
             },
@@ -2180,13 +2168,6 @@
         },
         "bodyweight": {
           "standard": [
-            {
-              "typ": "uebung",
-              "id": "R3",
-              "benoetigt": [
-                "klimmzugstange"
-              ]
-            },
             {
               "typ": "uebung",
               "id": "BW85",
