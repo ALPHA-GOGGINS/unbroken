@@ -10,10 +10,11 @@ import { moduleStatus, weeklySuggestion } from "./engine/mental.js";
 import { pendingTriggers } from "./engine/run.js";
 import { GRUND, SCHMERZ_TEXT } from "./engine/effects.js";
 import { normAnp, effectiveDay, effectiveMuster, effectiveIndex, answerProposal } from "./engine/plan.js";
-import { PlanCard, ExerciseChanges, PlanHistory } from "./PlanAnpassungen";
-import { ModeChoice, PlanBuilder, SwapSheet, EquipmentPicker, OwnPlanCard, pbT } from "./PlanBuilder";
-import { SATZARTEN, SATZART_TEXT, SATZART_KURZ, SATZART_OPTION, FAILURE_TEXT, isWarmup, PROFIL } from "./engine/bibliothek.js";
-import { Icon } from "./Icons";
+import { PlanCard, ExerciseChanges } from "./PlanAnpassungen";
+import { SwapSheet, EquipmentPicker, Sheet } from "./PlanBuilder";
+import PlanTab from "./PlanTab";
+import { SATZARTEN, SATZART_TEXT, SATZART_KURZ, SATZART_OPTION, FAILURE_TEXT, isWarmup, PROFIL, editableCopy } from "./engine/bibliothek.js";
+import { Icon, FlameIcon } from "./Icons";
 import { FlameChip, FlamePanel, IgniteToast } from "./Flamme";
 import { besuch, neuere, flammenStatus } from "./engine/flamme.js";
 
@@ -26,11 +27,11 @@ const LEVEL_FROM_PROFILE = { beginner: "anfaenger", intermediate: "fortgeschritt
 
 const PLAN_KEY = "ub_plan_wahl";
 const FLAMME_KEY = "ub_flamme";
-const TAB_ICON = { heute: "heute", woche: "woche", fortschritt: "fortschritt", kopf: "kopf", plan: "plan" };
+const TAB_ICON = { heute: "heute", fortschritt: "fortschritt", kopf: "kopf", plan: "plan" };
 
 const T = {
   de: {
-    tabs: [["heute", "Heute"], ["woche", "Woche"], ["fortschritt", "Fortschritt"], ["kopf", "Kopf"], ["plan", "Plan"]],
+    tabs: [["heute", "Heute"], ["plan", "Plan"], ["fortschritt", "Fortschritt"], ["kopf", "Kopf"]],
     greet: (h) => (h < 11 ? "Guten Morgen" : h < 18 ? "Hallo" : "Guten Abend"),
     day: (n) => `Tag ${n}`,
     today: "HEUTE",
@@ -47,10 +48,10 @@ const T = {
     level: (a, b) => `Stufe ${a} von ${b}`,
     finished: "Einheit erledigt. Stark.",
     reset: "Zurücksetzen",
-    week: "DEINE WOCHE",
-    weekNote: "Tipp einen Tag an, um die Einheit zu sehen.",
     weekdays: ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"],
     short: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
+    legTrain: "Training", legFlame: "Flamme",
+    dayState: { done: "Training erledigt", missed: "Training verpasst", rest: "Ruhetag", open: "Training geplant", flame: "Flamme an" },
     task: "AUFGABE FÜR DEN KOPF",
     challenge: (n) => `40 Days Unbroken · Tag ${n} von 40`,
     milestone: "MEILENSTEIN",
@@ -59,15 +60,18 @@ const T = {
     locked: (n) => `ab Tag ${n}`,
     read: (n) => `${n} Min lesen`,
     back: "Zurück",
-    planTitle: "DEIN PLAN",
-    block: (w, d) => `${w}-Wochen-Block · Entlastung in Woche ${d}`,
     weekHint: (w) => `Woche ${w}`,
-    choose: "PLAN WÄHLEN",
+    setup: "Setup",
+    setupTitle: "TRAININGS-SETUP",
     where_: "WO TRAINIERST DU?",
-    chooseHint: "Kommt aus deinem Onboarding. Als Admin kannst du hier jede Kombination testen.",
+    levelLabel: "ERFAHRUNG",
+    daysLabel: "TRAININGSTAGE PRO WOCHE",
+    chooseHint: "Daraus wählen wir die passende Vorlage. Als Admin kannst du hier jede Kombination testen.",
+    ownNote: "Du hast den Plan angepasst. Eine andere Vorlage ersetzt ihn, du kannst aber jederzeit zurück.",
+    backToOwn: "Zurück zu deinem angepassten Plan",
+    planFrom: (e, lv, n) => `${e} · ${lv} · ${n} Tage`,
     equipment: [["gym", "Gym"], ["homegym", "Home-Gym"], ["bodyweight", "Körpergewicht"]],
     levels: [["anfaenger", "Anfänger"], ["fortgeschritten", "Fortgeschritten"]],
-    daysPerWeek: "Tage pro Woche",
     startDate: "STARTDATUM",
     startHint: "Ab hier zählen Tag, Challenge und Mental-Module.",
     restart: "Heute neu starten",
@@ -108,10 +112,11 @@ const T = {
     engine: "Regel-Engine (nur Admin)",
     engineRun: "Jetzt prüfen",
     engineNone: "Bisher hat keine Regel gefeuert.",
+    engineUnnamed: "Regel ohne Namen",
     lastRun: (d) => `Letzter Lauf: ${d}`,
   },
   en: {
-    tabs: [["heute", "Today"], ["woche", "Week"], ["fortschritt", "Progress"], ["kopf", "Mind"], ["plan", "Plan"]],
+    tabs: [["heute", "Today"], ["plan", "Plan"], ["fortschritt", "Progress"], ["kopf", "Mind"]],
     greet: (h) => (h < 11 ? "Good morning" : h < 18 ? "Hello" : "Good evening"),
     day: (n) => `Day ${n}`,
     today: "TODAY",
@@ -128,10 +133,10 @@ const T = {
     level: (a, b) => `Level ${a} of ${b}`,
     finished: "Session done. Strong.",
     reset: "Reset",
-    week: "YOUR WEEK",
-    weekNote: "Tap a day to see its session.",
     weekdays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     short: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
+    legTrain: "Training", legFlame: "Flame",
+    dayState: { done: "Session done", missed: "Session missed", rest: "Rest day", open: "Session planned", flame: "Flame lit" },
     task: "TASK FOR YOUR MIND",
     challenge: (n) => `40 Days Unbroken · day ${n} of 40`,
     milestone: "MILESTONE",
@@ -140,15 +145,18 @@ const T = {
     locked: (n) => `from day ${n}`,
     read: (n) => `${n} min read`,
     back: "Back",
-    planTitle: "YOUR PLAN",
-    block: (w, d) => `${w}-week block · deload in week ${d}`,
     weekHint: (w) => `Week ${w}`,
-    choose: "CHOOSE PLAN",
+    setup: "Setup",
+    setupTitle: "TRAINING SETUP",
     where_: "WHERE DO YOU TRAIN?",
-    chooseHint: "Comes from your onboarding. As admin you can test any combination here.",
+    levelLabel: "EXPERIENCE",
+    daysLabel: "TRAINING DAYS PER WEEK",
+    chooseHint: "We pick the matching template from this. As admin you can test any combination here.",
+    ownNote: "You've adjusted your plan. Another template replaces it, but you can always go back.",
+    backToOwn: "Back to your adjusted plan",
+    planFrom: (e, lv, n) => `${e} · ${lv} · ${n} days`,
     equipment: [["gym", "Gym"], ["homegym", "Home gym"], ["bodyweight", "Bodyweight"]],
     levels: [["anfaenger", "Beginner"], ["fortgeschritten", "Advanced"]],
-    daysPerWeek: "Days per week",
     startDate: "START DATE",
     startHint: "Day count, challenge and mental modules count from here.",
     restart: "Restart today",
@@ -189,6 +197,7 @@ const T = {
     engine: "Rule engine (admin only)",
     engineRun: "Check now",
     engineNone: "No rule has fired yet.",
+    engineUnnamed: "Unnamed rule",
     lastRun: (d) => `Last run: ${d}`,
   },
 };
@@ -336,14 +345,23 @@ function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onAddSet, onRemoveSe
   );
 }
 
+// Log zu einer Übung des Tages. Der Plan kann sich nach dem Loggen ändern (Reihenfolge, neue Übung),
+// deshalb zählt die Übung selbst, nicht nur ihre Nummer.
+const sameEx = (u, ex) => (u.basis || u.uebung_id) === (ex.basis || ex.uebung_id) || u.uebung_id === ex.uebung_id;
+const logFor = (sess, ex) => sess.uebungen.find((u) => u.nr === ex.nr && sameEx(u, ex)) || sess.uebungen.find((u) => sameEx(u, ex));
+
 function Session({ tag, sess, l, t, label, readOnly, showKg, onChange, onFinish, onReopen, onFeedback, onOpenModule, onSwap }) {
-  const total = countPlanned(sess) || sess.saetze_geplant || 0;
-  const count = countDone(sess);
+  // Gezählt wird gegen die Übungen, die heute im Plan stehen (der Plan kann nach dem Loggen bearbeitet werden)
+  const logs = tag.uebungen.map((ex) => logFor(sess, ex));
+  const total = tag.uebungen.reduce((a, ex, i) => a + (logs[i]?.saetze || plannedSets(ex)).filter((x) => !isWarmup(x)).length, 0);
+  const count = logs.reduce((a, lg) => a + (lg ? lg.saetze.filter((x) => x?.done && !isWarmup(x)).length : 0), 0);
   const editSets = (nr, fn) => {
     const ex = tag.uebungen.find((e) => e.nr === nr);
-    const has = sess.uebungen.some((u) => u.nr === nr);
-    const base = has ? sess.uebungen : [...sess.uebungen, logEntry(ex)];
-    const uebungen = base.map((u) => (u.nr !== nr ? u : { ...u, saetze: fn(u.saetze) }));
+    const log = logFor(sess, ex);
+    const neu = log ? null : { ...logEntry(ex) };
+    const base = log ? sess.uebungen : [...sess.uebungen, neu];
+    const target = log || neu;
+    const uebungen = base.map((u) => (u !== target ? u : { ...u, nr: ex.nr, saetze: fn(u.saetze) }));
     const next = { ...sess, uebungen };
     onChange({ ...next, saetze_erledigt: countDone(next), saetze_geplant: countPlanned(next) });
   };
@@ -380,7 +398,7 @@ function Session({ tag, sess, l, t, label, readOnly, showKg, onChange, onFinish,
       </div>
       <ul className="mb-exlist">
         {tag.uebungen.map((ex) => {
-          const log = sess.uebungen.find((u) => u.nr === ex.nr);
+          const log = logFor(sess, ex);
           return (
             <Exercise key={`${ex.nr}_${ex.uebung_id}`} ex={ex} log={log} l={l} t={t} readOnly={readOnly || sess.abgeschlossen} showKg={showKg}
               onSet={(i, patch) => setPatch(ex.nr, i, patch)} onAddSet={(art) => addSet(ex.nr, art)} onRemoveSet={(i) => removeSet(ex.nr, i)}
@@ -535,14 +553,14 @@ export default function MeinBereich({ lang, profile }) {
   const bib = rules.bib;
 
   const [tpl, setTpl] = useState(null);
-  const [building, setBuilding] = useState(false);
+  const [setupOpen, setSetupOpen] = useState(false);
   const [swapFor, setSwapFor] = useState(null);
   const [docs, setDocs] = useState({});
   const [tab, setTab] = useState("heute");
   const [openId, setOpenId] = useState(null);
   const [inbox, setInbox] = useState(false);
   const todayIdx = weekdayIdx(today);
-  const [weekSel, setWeekSel] = useState(todayIdx);
+  const [planSel, setPlanSel] = useState(todayIdx);
   const choiceKey = `${choice.equipment}_${choice.level}_${choice.tage}`;
 
   // Vorlage immer laden: als Plan oder als Startpunkt für den Baukasten
@@ -580,7 +598,8 @@ export default function MeinBereich({ lang, profile }) {
     muster, equipment: choice.equipment, blockWeek, deload, tier, tone: profile?.tone === "knallhart" ? "knallhart" : "standard", mods, exIndex,
     planCtx: plan ? { plan, level: choice.level, tage: choice.tage, blockStart, ausstattung } : null,
   }), [muster, choice.equipment, choice.level, choice.tage, blockWeek, deload, tier, profile?.tone, mods, exIndex, plan, blockStart, ausstattung]);
-  const dayOn = (vorlage, datum) => (vorlage && plan?.trainingstage?.[vorlage] ? effectiveDay(plan.trainingstage[vorlage], anp, { datum, db, sessions }) : null);
+  // Ein Trainingstag ohne Übungen (gerade im Plan-Reiter geleert) zählt als Ruhetag
+  const dayOn = (vorlage, datum) => (vorlage && plan?.trainingstage?.[vorlage]?.uebungen?.length ? effectiveDay(plan.trainingstage[vorlage], anp, { datum, db, sessions }) : null);
 
   // Sprache für Mails merken
   useEffect(() => {
@@ -609,8 +628,6 @@ export default function MeinBereich({ lang, profile }) {
     : null;
   const nextEntry = muster.slice(todayIdx + 1).concat(muster.slice(0, todayIdx)).find((w) => w.vorlage);
   const weekMod = plan?.block?.wochen_modifikatoren?.find((w) => w.woche === blockWeek);
-  const selEntry = muster[weekSel];
-  const selTag = dayOn(selEntry?.vorlage, addDays(weekStart(today), weekSel));
   const disclaimer = docs.ui_labels?.disclaimer;
   const showKg = choice.equipment !== "bodyweight";
   const doneSet = useMemo(() => new Set(sessions.filter((s) => s.abgeschlossen).map((s) => s.datum)), [sessions]);
@@ -628,7 +645,9 @@ export default function MeinBereich({ lang, profile }) {
     ], engineCtx);
   };
   const feedback = async (ex, fb, stelle) => {
-    const s = { ...todaySess, uebungen: todaySess.uebungen.map((u) => (u.nr === ex.nr ? { ...u, feedback: fb, stelle } : u)) };
+    const log = logFor(todaySess, ex);
+    const uebungen = log ? todaySess.uebungen.map((u) => (u === log ? { ...u, feedback: fb, stelle } : u)) : [...todaySess.uebungen, { ...logEntry(ex), feedback: fb, stelle }];
+    const s = { ...todaySess, uebungen };
     await saveSession(s, { now: true });
     if (fb !== "passt") runEngine([{ typ: "feedback_uebung", key: `${today}_${s.vorlage}_${ex.nr}_${fb}_${stelle || ""}`, feedback: fb, stelle,
       uebung: { nr: ex.nr, slot: ex.slot, uebung_id: ex.uebung_id, basis: ex.basis || ex.uebung_id } }], engineCtx);
@@ -676,17 +695,26 @@ export default function MeinBereich({ lang, profile }) {
     }
     setSwapFor(null);
   };
-  const pickMode = (modus) => {
-    patchProgress({ plan_wahl: { ...choice, modus } });
-    if (modus === "eigen" && !ownPlan) { setTab("plan"); setBuilding(true); }
+  // Plan direkt bearbeiten (Plan-Reiter). Die erste Änderung an einer Vorlage macht daraus eine eigene Kopie,
+  // gespeichert wie ein selbst gebauter Plan (user_progress.eigener_plan, plan_id "eigen").
+  const editPlan = (fn) => {
+    const base = useOwn ? ownPlan : tpl ? editableCopy(tpl) : null;
+    if (!base) return;
+    const next = fn(JSON.parse(JSON.stringify(base)));
+    next.version = (base.version || 1) + 1;
+    saveOwnPlan(next);
+    if (!useOwn) {
+      patchProgress({ plan_wahl: { ...choice, modus: "eigen" } });
+      // Verschobene Tage des flexiblen Plans gehören zum alten Wochenmuster
+      if (anp.muster) saveAnp({ ...anp, muster: null });
+    }
   };
-  const saveOwn = async (p) => {
-    await saveOwnPlan(p);
-    // Verschobene Tage des flexiblen Plans gehören zum alten Wochenmuster
-    if (anp.muster?.plan_id === "eigen") saveAnp({ ...anp, muster: null });
-    patchProgress({ plan_wahl: { ...choice, modus: "eigen" } });
-    setBuilding(false);
+  const restoreTemplate = () => {
+    if (anp.muster) saveAnp({ ...anp, muster: null });
+    patchProgress({ plan_wahl: { ...choice, modus: "vorlage" } });
   };
+  // Andere Vorlage im Setup: gilt sofort als Plan. Ein angepasster Plan bleibt gespeichert (Zurück-Knopf).
+  const pickTemplate = (k, v) => patchProgress({ plan_wahl: { ...choice, [k]: v, modus: "vorlage", ...(k === "equipment" ? { ausstattung: null } : {}) } });
   const sessionProps = { l, t, showKg, onChange: (s) => saveSession(s), onFinish: finish, onReopen: () => saveSession({ ...todaySess, abgeschlossen: false }, { now: true }), onFeedback: feedback, onOpenModule: openModule,
     onSwap: bib ? (ex) => setSwapFor({ ex, datum: today }) : null };
 
@@ -705,9 +733,16 @@ export default function MeinBereich({ lang, profile }) {
     if (res.neu) { patchProgress({ flamme: res.flamme }); setIgnite(res); }
   }, [ready, progress, today, patchProgress]);
   const flameSt = useMemo(() => (flame ? flammenStatus(flame, today) : null), [flame, today]);
+  const flameDays = useMemo(() => new Set(flame?.tage || []), [flame]);
   const closeIgnite = useCallback(() => setIgnite(null), []);
 
   if (!ready) return <div className="mb"><p className="mb-dim">{t.loading}</p></div>;
+
+  const goPlanDay = (i) => { setTab("plan"); setOpenId(null); setPlanSel(i); };
+  const labelOf = (list, v) => (list.find(([k]) => k === v) || [])[1] || "";
+  const choiceText = t.planFrom(labelOf(t.equipment, choice.equipment), labelOf(t.levels, choice.level), choice.tage);
+  const todayStarted = !!todaySess && (todaySess.abgeschlossen || countDone(todaySess) > 0);
+  const doneDays = new Set(muster.map((_, i) => i).filter((i) => doneSet.has(addDays(wkStart, i))));
 
   return (
     <div className="mb">
@@ -722,20 +757,32 @@ export default function MeinBereich({ lang, profile }) {
             {flameSt && <FlameChip st={flameSt} l={l} open={flameOpen} onClick={() => { setFlameOpen((v) => !v); setInbox(false); }} />}
             <button type="button" className={`mb-bell${unread ? " has-unread" : ""}`} aria-expanded={inbox}
               onClick={() => { setInbox((v) => !v); setFlameOpen(false); if (!inbox) markNotesRead(); }}>
-              <Icon name="glocke" size={16} />{t.inbox}{unread > 0 && <span className="mb-count">{unread}</span>}
+              <Icon name="glocke" size={16} /><span className="mb-bell-txt">{t.inbox}</span>{unread > 0 && <span className="mb-count">{unread}</span>}
+            </button>
+            <button type="button" className="mb-gear" aria-label={t.setupTitle} title={t.setupTitle} onClick={() => setSetupOpen(true)}>
+              <Icon name="zahnrad" size={17} />
             </button>
           </div>
-          <div className="mb-weekstrip" aria-hidden="true">
+          {/* Kreis = Training (grün erledigt, gepunktet verpasst, gestrichelt Ruhetag), kleine Flamme = an dem Tag da gewesen.
+              Antippen öffnet den Tag im Plan-Reiter. */}
+          <div className="mb-weekstrip">
             {t.short.map((d, i) => {
               const w = muster[i];
               const iso = addDays(wkStart, i);
-              const cls = !w ? "" : w.typ === "ruhe" ? "is-rest" : doneSet.has(iso) ? "is-past" : i < todayIdx ? "is-missed" : "";
+              const state = !w ? "" : !dayOn(w.vorlage, iso) ? "rest" : doneSet.has(iso) ? "done" : i < todayIdx ? "missed" : "open";
+              const cls = { rest: "is-rest", done: "is-past", missed: "is-missed" }[state] || "";
+              const lit = flameDays.has(iso);
+              const label = `${t.weekdays[i]}: ${[state && t.dayState[state], lit && t.dayState.flame].filter(Boolean).join(" · ")}`;
               return (
-                <div key={d} className={`mb-wd ${cls}${i === todayIdx ? " is-today" : ""}`}>
-                  <span>{d}</span><i />
-                </div>
+                <button type="button" key={d} className={`mb-wd ${cls}${i === todayIdx ? " is-today" : ""}${lit ? " is-lit" : ""}`} title={label} aria-label={label} onClick={() => goPlanDay(i)}>
+                  <span aria-hidden="true">{d}</span><i aria-hidden="true">{lit && <FlameIcon an stufe={1} size={13} />}</i>
+                </button>
               );
             })}
+          </div>
+          <div className="mb-wd-legend" aria-hidden="true">
+            <span><i className="mb-wd-leg-train" />{t.legTrain}</span>
+            <span><FlameIcon an stufe={1} size={11} />{t.legFlame}</span>
           </div>
         </div>
       </header>
@@ -746,17 +793,19 @@ export default function MeinBereich({ lang, profile }) {
 
       <nav className="mb-tabs" aria-label="Mein Bereich">
         {t.tabs.map(([id, label]) => (
-          <button key={id} type="button" className={tab === id ? "is-on" : ""} aria-pressed={tab === id} data-tab={id} onClick={() => { setTab(id); setOpenId(null); }}><Icon name={TAB_ICON[id]} size={16} /><span className="mb-tab-txt">{label}</span></button>
+          <button key={id} type="button" className={tab === id ? "is-on" : ""} aria-pressed={tab === id} data-tab={id}
+            onClick={() => { setTab(id); setOpenId(null); if (id === "plan" && tab !== "plan") setPlanSel(todayIdx); }}>
+            <Icon name={TAB_ICON[id]} size={16} /><span className="mb-tab-txt">{label}</span>
+          </button>
         ))}
       </nav>
 
-      {state === "loading" && <p className="mb-dim">{t.loading}</p>}
-      {state === "missing" && tab !== "plan" && tab !== "kopf" && <p className="mb-dim">{t.noPlan}</p>}
+      {state === "loading" && tab !== "kopf" && <p className="mb-dim">{t.loading}</p>}
+      {state === "missing" && tab !== "kopf" && <p className="mb-dim">{t.noPlan}</p>}
 
       {state === "ok" && tab === "heute" && (
         <div className="mb-grid">
           <section>
-            {!choice.modus && <ModeChoice l={l} value={null} onPick={pickMode} />}
             {weekMod?.hinweis && tx(weekMod.hinweis, l) && <p className="mb-weeknote"><Md inline text={tx(weekMod.hinweis, l)} /></p>}
             <PlanCard anp={anp} volumen={todayTag?.volumen || []} pausiert={todayTag?.pausiert || []} sessions={sessions} today={today} l={l} onAnswer={answer} />
             {todayTag ? (
@@ -776,42 +825,11 @@ export default function MeinBereich({ lang, profile }) {
         </div>
       )}
 
-      {state === "ok" && tab === "woche" && (
-        <div className="mb-grid">
-          <section>
-            <div className="mb-label mb-ic-week"><Icon name="woche" size={14} />{t.week}</div>
-            <p className="mb-dim mb-small" style={{ margin: "6px 0 14px" }}>{t.weekNote}</p>
-            <ul className="mb-weeklist">
-              {muster.map((w, i) => (
-                <li key={i}>
-                  <button type="button"
-                    className={`mb-wrow${w.typ === "ruhe" ? " is-rest" : ""}${i === todayIdx ? " is-today" : ""}${i === weekSel ? " is-sel" : ""}`}
-                    onClick={() => setWeekSel(i)}>
-                    <span className="mb-wrow-day">{t.weekdays[i]}</span>
-                    <Icon name={w.typ === "ruhe" ? "mond" : "hantel"} size={16} className="mb-wrow-ic" />
-                    <span className="mb-wrow-name">{tx(w.anzeige, l)}{doneSet.has(addDays(wkStart, i)) && <span className="mb-wrow-done" aria-label="✓"><Icon name="haken" size={16} /></span>}</span>
-                    {w.vorlage && <span className="mb-dim mb-small">~{dayOn(w.vorlage, addDays(wkStart, i))?.dauer_min_geschaetzt} Min</span>}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-          <section>
-            {selTag ? (
-              weekSel === todayIdx
-                ? <Session tag={selTag} sess={todaySess} {...sessionProps} />
-                : <Session key={`w_${weekSel}`} tag={selTag} label={t.weekdays[weekSel]} readOnly {...sessionProps}
-                    onSwap={bib && addDays(wkStart, weekSel) > today ? (ex) => setSwapFor({ ex, datum: addDays(wkStart, weekSel) }) : null}
-                    sess={sessions.find((s) => s.datum === addDays(wkStart, weekSel) && s.vorlage === selEntry.vorlage) || emptySession(addDays(wkStart, weekSel), selEntry.vorlage, selTag)} />
-            ) : (
-              <div className="mb-card">
-                <span className="mb-label"><Icon name="mond" size={14} className="mb-rest-ic" />{t.weekdays[weekSel]}</span>
-                <h2 className="mb-session-title">{t.rest}</h2>
-                <p className="mb-dim">{t.restText}</p>
-              </div>
-            )}
-          </section>
-        </div>
+      {state === "ok" && tab === "plan" && (
+        <PlanTab plan={plan} isOwn={useOwn} choiceText={choiceText} bib={bib} profil={profil} ausstattung={ausstattung} l={l}
+          todayIdx={todayIdx} sel={planSel} onSel={(i) => { setPlanSel(i); if (window.innerWidth < 900) requestAnimationFrame(() => document.getElementById("pt-detail")?.scrollIntoView({ behavior: "smooth", block: "start" })); }}
+          doneDays={doneDays} started={todayStarted} anp={anp} disclaimer={disclaimer ? tx(disclaimer.lang, l) : null}
+          onEdit={editPlan} onRestore={restoreTemplate} onSetup={() => setSetupOpen(true)} onResetAnp={() => saveAnp(normAnp(null))} />
       )}
 
       {state === "ok" && tab === "fortschritt" && (
@@ -819,101 +837,75 @@ export default function MeinBereich({ lang, profile }) {
       )}
 
       {tab === "kopf" && (
-        <div className="mb-grid">
-          <section>
-            {currentMod && (tier >= 2 || currentMod.modul_id === "M13")
-              ? <ModuleReader mod={currentMod} l={l} t={t} onBack={() => setOpenId(null)} />
-              : <Modules status={status} tierOk={tier >= 2} l={l} t={t} onOpen={openModule} />}
-          </section>
-          <aside><MindTask challenge={docs.challenge_40_tage} dayNr={dayNr} l={l} t={t} done={mentalDone} onToggle={toggleMental} /></aside>
+        <div className="mb-kopf">
+          {currentMod && (tier >= 2 || currentMod.modul_id === "M13")
+            ? <ModuleReader mod={currentMod} l={l} t={t} onBack={() => setOpenId(null)} />
+            : <Modules status={status} tierOk={tier >= 2} l={l} t={t} onOpen={openModule} />}
         </div>
       )}
 
-      {tab === "plan" && building && (
-        <PlanBuilder bib={bib} initial={ownPlan} template={tpl} profil={profil} ausstattung={ausstattung} l={l}
-          onSave={saveOwn} onCancel={() => setBuilding(false)} />
-      )}
-
-      {tab === "plan" && !building && (
-        <div className="mb-grid">
-          <section>
-            <ModeChoice l={l} value={choice.modus === "eigen" ? "eigen" : "vorlage"} onPick={pickMode} />
-            {choice.modus === "eigen" && ownPlan && <OwnPlanCard plan={ownPlan} l={l} onEdit={() => setBuilding(true)} />}
-            {choice.modus === "eigen" && !ownPlan && (
-              <div className="mb-card">
-                <div className="mb-label">{pbT(l).ownCard}</div>
-                <p className="mb-dim" style={{ margin: "8px 0 14px" }}>{pbT(l).ownText}</p>
-                <button type="button" className="btn btn-primary btn-sm" onClick={() => setBuilding(true)}>{pbT(l).ownTitle}</button>
-              </div>
-            )}
-            {choice.modus !== "eigen" && tpl && (
-              <div className="mb-card">
-                <div className="mb-label mb-ic-plan"><Icon name="plan" size={14} />{t.planTitle}</div>
-                <h2 className="mb-session-title">{tx(tpl.anzeige?.split, l)}</h2>
-                <p className="mb-dim">{tx(tpl.anzeige?.begruendung, l)}</p>
-                <p className="mb-small" style={{ marginTop: 12 }}>{t.block(tpl.block.wochen, tpl.block.deload_woche)}</p>
-                <p className="mb-dim mb-small" style={{ marginTop: 6 }}>{tx(tpl.anzeige?.level_beschreibung, l)}</p>
-                {bib && <button type="button" className="mb-link" style={{ marginTop: 12 }} onClick={() => setBuilding(true)}>{pbT(l).copyTpl}</button>}
-              </div>
-            )}
-            <div className="mb-settings" style={{ marginTop: 20 }}>
-              <div className="mb-label mb-ic-week"><Icon name="glocke" size={14} />{t.notify}</div>
+      {setupOpen && (
+        <Sheet label={t.setupTitle} closeLabel={t.close} onClose={() => setSetupOpen(false)}>
+          <div className="mb-setup">
+            <section>
+              <div className="mb-label">{t.where_}</div>
+              <Segmented options={t.equipment} value={choice.equipment} onChange={(v) => pickTemplate("equipment", v)} />
+              <div className="mb-label">{t.levelLabel}</div>
+              <Segmented options={t.levels} value={choice.level} onChange={(v) => pickTemplate("level", v)} />
+              <div className="mb-label">{t.daysLabel}</div>
+              <Segmented options={[3, 4, 5, 6, 7].map((n) => [n, String(n)])} value={choice.tage} onChange={(v) => pickTemplate("tage", v)} />
+              <p className="mb-dim mb-small">{useOwn ? t.ownNote : profile?.is_admin ? t.chooseHint : ""}</p>
+              {!useOwn && ownPlan && (
+                <button type="button" className="btn btn-outline btn-sm" onClick={() => patchProgress({ plan_wahl: { ...choice, modus: "eigen" } })}>
+                  <Icon name="zurueck" size={15} /> {t.backToOwn}
+                </button>
+              )}
+            </section>
+            <section><EquipmentPicker bib={bib} profil={profil} value={ausstattung} l={l} onChange={(v) => setChoiceKey("ausstattung", v)} /></section>
+            <section>
+              <div className="mb-label">{t.startDate}</div>
+              <p className="mb-dim mb-small">{new Date(start + "T00:00:00").toLocaleDateString(l === "de" ? "de-DE" : "en-GB")} · {t.startHint}</p>
+              <button type="button" className="btn btn-outline btn-sm" onClick={() => patchProgress({ start_datum: today })}>{t.restart}</button>
+            </section>
+            <section>
+              <div className="mb-label">{t.notify}</div>
               <label className="mb-toggle">
                 <input type="checkbox" disabled={tier < 2} checked={!!progress?.mail_woechentlich} onChange={(e) => patchProgress({ mail_woechentlich: e.target.checked })} />
                 <span>{t.mailWeekly}</span>
               </label>
               <p className="mb-dim mb-small">{tier >= 2 ? t.mailHint : t.mailTier}</p>
-            </div>
-            <div style={{ marginTop: 20 }}><PlanHistory anp={anp} l={l} onReset={() => saveAnp(normAnp(null))} /></div>
-            {disclaimer && <p className="mb-disclaimer">{tx(disclaimer.lang, l)}</p>}
-          </section>
-          <aside className="mb-settings">
-            <div className="mb-label mb-ic-plan"><Icon name="einstellungen" size={14} />{choice.modus === "eigen" ? t.where_ : t.choose}</div>
-            {choice.modus !== "eigen" && <p className="mb-dim mb-small">{t.chooseHint}</p>}
-            <Segmented options={t.equipment} value={choice.equipment} onChange={(v) => patchProgress({ plan_wahl: { ...choice, equipment: v, ausstattung: null } })} />
-            {choice.modus !== "eigen" && (
-              <>
-                <Segmented options={t.levels} value={choice.level} onChange={(v) => setChoiceKey("level", v)} />
-                <div className="mb-dim mb-small">{t.daysPerWeek}</div>
-                <Segmented options={[3, 4, 5, 6, 7].map((n) => [n, String(n)])} value={choice.tage} onChange={(v) => setChoiceKey("tage", v)} />
-              </>
+            </section>
+            {profile?.is_admin && (
+              <section>
+                <details className="mb-admin">
+                  <summary>{t.engine}</summary>
+                  <div className="mb-engine">
+                    <p className="mb-dim mb-small">{t.lastRun(progress?.letzter_lauf || "–")}</p>
+                    {Object.keys(progress?.regel_log || {}).length === 0 ? <p className="mb-dim mb-small">{t.engineNone}</p> : (
+                      <ul>
+                        {Object.entries(progress.regel_log).sort((a, b) => (a[1].datum < b[1].datum ? 1 : -1)).map(([id, v]) => {
+                          const r = rules.regeln.find((x) => x.regel_id === id);
+                          return <li key={id}>{tx(r?.name, l) || t.engineUnnamed} · <span className="mb-dim">{new Date(v.datum + "T00:00:00").toLocaleDateString(l === "de" ? "de-DE" : "en-GB")}</span></li>;
+                        })}
+                      </ul>
+                    )}
+                    <button type="button" className="btn btn-ghost btn-sm" onClick={() => runEngine(pendingTriggers({ today, start, letzterLauf: progress?.letzter_lauf }), engineCtx)}>{t.engineRun}</button>
+                  </div>
+                </details>
+                <details className="mb-admin">
+                  <summary>{t.admin}</summary>
+                  <div style={{ marginTop: 16 }}><AdminContent lang={lang} /></div>
+                </details>
+              </section>
             )}
-            <EquipmentPicker bib={bib} profil={profil} value={ausstattung} l={l} onChange={(v) => setChoiceKey("ausstattung", v)} />
-            <div className="mb-label" style={{ marginTop: 18 }}>{t.startDate}</div>
-            <p className="mb-dim mb-small">{new Date(start + "T00:00:00").toLocaleDateString(l === "de" ? "de-DE" : "en-GB")} · {t.startHint}</p>
-            <button type="button" className="btn btn-outline btn-sm" onClick={() => patchProgress({ start_datum: today })}>{t.restart}</button>
-          </aside>
-        </div>
+          </div>
+        </Sheet>
       )}
 
       {swapFor && bib && (
         <SwapSheet bib={bib} ex={swapFor.ex} original={swapFor.ex.getauscht ? swapFor.ex.basis : null}
           profil={profil} ausstattung={ausstattung} l={l} sofort={swapInfo?.sofort}
           onPick={doSwap} onClose={() => setSwapFor(null)} />
-      )}
-
-      {profile?.is_admin && tab === "plan" && (
-        <details className="mb-admin">
-          <summary>{t.engine}</summary>
-          <div className="mb-engine">
-            <p className="mb-dim mb-small">{t.lastRun(progress?.letzter_lauf || "–")} · Tier {tier}</p>
-            {Object.keys(progress?.regel_log || {}).length === 0 ? <p className="mb-dim mb-small">{t.engineNone}</p> : (
-              <ul>
-                {Object.entries(progress.regel_log).sort((a, b) => (a[1].datum < b[1].datum ? 1 : -1)).map(([id, v]) => {
-                  const r = rules.regeln.find((x) => x.regel_id === id);
-                  return <li key={id}><code>{id}</code> {tx(r?.name, l)} · {v.datum} · <span className="mb-dim">{v.key}</span></li>;
-                })}
-              </ul>
-            )}
-            <button type="button" className="btn btn-ghost btn-sm" onClick={() => runEngine(pendingTriggers({ today, start, letzterLauf: progress?.letzter_lauf }), engineCtx)}>{t.engineRun}</button>
-          </div>
-        </details>
-      )}
-      {profile?.is_admin && tab === "plan" && (
-        <details className="mb-admin">
-          <summary>{t.admin}</summary>
-          <div style={{ marginTop: 16 }}><AdminContent lang={lang} /></div>
-        </details>
       )}
     </div>
   );

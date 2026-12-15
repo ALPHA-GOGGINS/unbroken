@@ -1,0 +1,240 @@
+import { useState } from "react";
+import { tx } from "./tx";
+import Md from "./Md";
+import { Icon } from "./Icons";
+import { PlanHistory } from "./PlanAnpassungen";
+import { ExercisePicker, SwapSheet, BuilderExercise, pbT } from "./PlanBuilder";
+import { libExercise, normalizeDay, syncMuster, setWeekday, addTrainingDay } from "./engine/bibliothek.js";
+
+// Plan-Reiter in "Mein Bereich": deine Woche. Tag antippen und direkt bearbeiten.
+// Egal ob Vorlage oder eigener Plan: die erste Änderung an einer Vorlage macht daraus still eine eigene Kopie
+// (das erledigt onEdit in MeinBereich). "Original wiederherstellen" holt die Vorlage zurück.
+
+const T = {
+  de: {
+    label: "DEIN PLAN",
+    adjusted: "Von dir angepasst",
+    template: "Vorlage",
+    block: (w, d) => `${w}-Wochen-Block · Entlastung in Woche ${d}`,
+    change: "Vorlage wechseln",
+    restore: "Original wiederherstellen",
+    restoreAsk: "Deine Änderungen an Übungen und Tagen gehen verloren. Geloggte Einheiten bleiben.",
+    restoreYes: "Ja, zurücksetzen",
+    no: "Abbrechen",
+    week: "DEINE WOCHE",
+    weekHint: "Tipp einen Tag an und bearbeite ihn direkt.",
+    weekdays: ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"],
+    today: "Heute",
+    meta: (n, min) => `${n} ${n === 1 ? "Übung" : "Übungen"} · ca. ${min} Min`,
+    empty: "Noch keine Übungen",
+    dayName: "Name des Tages",
+    alsoOn: (d) => `Gleiche Einheit auch am ${d}. Änderungen gelten für beide Tage.`,
+    add: "Übung hinzufügen",
+    noEx: "Dieser Tag hat noch keine Übungen. Füg die erste hinzu, sonst bleibt er ein Ruhetag.",
+    toRest: "Zum Ruhetag machen",
+    rest: "Ruhetag",
+    restText: "Erholung gehört zum Plan. Willst du an diesem Tag trotzdem trainieren?",
+    trainHere: "Hier trainieren",
+    newDay: "Neuer Trainingstag",
+    newDayName: (n) => ({ de: `Trainingstag ${n}`, en: `Training day ${n}` }),
+    runningToday: "Deine Einheit von heute hast du schon begonnen. Änderungen an diesem Tag siehst du dort sofort, bereits abgehakte Sätze bleiben.",
+  },
+  en: {
+    label: "YOUR PLAN",
+    adjusted: "Adjusted by you",
+    template: "Template",
+    block: (w, d) => `${w}-week block · deload in week ${d}`,
+    change: "Change template",
+    restore: "Restore original",
+    restoreAsk: "Your changes to exercises and days will be lost. Logged sessions stay.",
+    restoreYes: "Yes, reset",
+    no: "Cancel",
+    week: "YOUR WEEK",
+    weekHint: "Tap a day and edit it right away.",
+    weekdays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    today: "Today",
+    meta: (n, min) => `${n} ${n === 1 ? "exercise" : "exercises"} · approx. ${min} min`,
+    empty: "No exercises yet",
+    dayName: "Day name",
+    alsoOn: (d) => `Same session on ${d} too. Changes apply to both days.`,
+    add: "Add exercise",
+    noEx: "This day has no exercises yet. Add the first one, otherwise it stays a rest day.",
+    toRest: "Make it a rest day",
+    rest: "Rest day",
+    restText: "Recovery is part of the plan. Want to train on this day anyway?",
+    trainHere: "Train here",
+    newDay: "New training day",
+    newDayName: (n) => ({ de: `Trainingstag ${n}`, en: `Training day ${n}` }),
+    runningToday: "You've already started today's session. Changes to this day show up there right away, ticked sets stay.",
+  },
+};
+
+function WeekRow({ i, w, day, sel, isToday, done, l, t, onSel }) {
+  const n = day?.uebungen?.length || 0;
+  const training = !!day;
+  return (
+    <li>
+      <button type="button" onClick={() => onSel(i)} aria-pressed={sel}
+        className={`pt-row${training ? "" : " is-rest"}${sel ? " is-sel" : ""}${isToday ? " is-today" : ""}`}>
+        <span className="pt-row-day">{t.weekdays[i].slice(0, 2)}<i>{isToday ? t.today : ""}</i></span>
+        <span className="pt-row-main">
+          <b>{tx(training ? day.anzeige : w?.anzeige, l) || t.rest}</b>
+          <span>{training ? (n ? t.meta(n, day.dauer_min_geschaetzt) : t.empty) : ""}</span>
+        </span>
+        <span className="pt-row-end" aria-hidden="true">
+          {done ? <Icon name="haken" size={16} className="pt-done" /> : <Icon name={training ? "hantel" : "mond"} size={16} />}
+        </span>
+      </button>
+    </li>
+  );
+}
+
+function DayEditor({ plan, dayId, wd, isToday, started, bib, profil, ausstattung, l, t, onEdit }) {
+  const pt = pbT(l);
+  const [openEx, setOpenEx] = useState(null);
+  const [picker, setPicker] = useState(false);
+  const [swap, setSwap] = useState(null);
+  const day = plan.trainingstage[dayId];
+  const list = day.uebungen || [];
+  const others = plan.wochenmuster.map((w, k) => (w.vorlage === dayId && k !== wd ? t.weekdays[k] : null)).filter(Boolean);
+  const setDay = (fn) => onEdit((p) => syncMuster({ ...p, trainingstage: { ...p.trainingstage, [dayId]: normalizeDay(fn(p.trainingstage[dayId])) } }));
+  const setEx = (fn) => setDay((d) => ({ ...d, uebungen: fn(d.uebungen || []) }));
+  const swapEx = swap !== null ? list[swap] : null;
+  return (
+    <div className="mb-card pt-day">
+      <div className="mb-label pt-day-label">{t.weekdays[wd]}{isToday && <span className="pt-today-dot">{t.today}</span>}</div>
+      <input className="pt-dayname" aria-label={t.dayName} value={tx(day.anzeige, l)} maxLength={32}
+        onChange={(e) => setDay((d) => ({ ...d, anzeige: { ...(typeof d.anzeige === "object" ? d.anzeige : {}), [l]: e.target.value } }))} />
+      <p className="mb-dim mb-small">{list.length ? t.meta(list.length, day.dauer_min_geschaetzt) : t.empty}</p>
+      {others.length > 0 && <p className="pt-note">{t.alsoOn(others.join(", "))}</p>}
+      {isToday && started && <p className="pt-note">{t.runningToday}</p>}
+      {!list.length && <p className="mb-dim mb-small" style={{ marginTop: 10 }}>{t.noEx}</p>}
+      <ol className="pb-exlist">
+        {list.map((ex, i) => (
+          <BuilderExercise key={`${ex.uebung_id}_${i}`} ex={ex} i={i} n={list.length} l={l} t={pt}
+            open={openEx === i} onToggle={() => setOpenEx(openEx === i ? null : i)}
+            onPatch={(patch) => setEx((xs) => xs.map((x, k) => (k === i ? { ...x, ...patch } : x)))}
+            onMove={(d) => { setEx((xs) => { const ys = [...xs]; const [m] = ys.splice(i, 1); ys.splice(i + d, 0, m); return ys; }); setOpenEx(i + d); }}
+            onRemove={() => { setEx((xs) => xs.filter((_, k) => k !== i)); setOpenEx(null); }}
+            onSwap={() => setSwap(i)} />
+        ))}
+      </ol>
+      {bib && (
+        <button type="button" className="pt-add" onClick={() => setPicker(true)}>
+          <Icon name="plus" size={18} />{t.add}
+        </button>
+      )}
+      <div className="pt-day-foot">
+        <button type="button" className="mb-link" onClick={() => onEdit((p) => setWeekday(p, wd, null))}>{t.toRest}</button>
+      </div>
+      {picker && (
+        <ExercisePicker bib={bib} profil={profil} ausstattung={ausstattung} l={l} onClose={() => setPicker(false)}
+          onPick={(uid) => setEx((xs) => [...xs, libExercise(bib, uid, xs.length + 1)])} />
+      )}
+      {swapEx && (
+        <SwapSheet bib={bib} ex={swapEx} profil={profil} ausstattung={ausstattung} l={l} onClose={() => setSwap(null)}
+          onPick={(uid) => {
+            setEx((xs) => xs.map((x, k) => {
+              if (k !== swap) return x;
+              const neu = libExercise(bib, uid, x.nr);
+              // Rolle der Vorlage behalten (Hauptübung bleibt Hauptübung), Satzzahl und Pause auch
+              return { ...neu, eigen: !!x.eigen, rolle: x.rolle || neu.rolle, saetze: x.saetze, aufwaermen: x.aufwaermen || 0, pause: x.pause,
+                wdh: neu.einheit === (x.einheit || "wdh") ? x.wdh : neu.wdh };
+            }));
+            setSwap(null);
+          }} />
+      )}
+    </div>
+  );
+}
+
+function RestPanel({ plan, wd, isToday, l, t, onEdit }) {
+  const w = plan.wochenmuster[wd];
+  const days = Object.values(plan.trainingstage || {});
+  return (
+    <div className="mb-card pt-day is-rest">
+      <div className="mb-label pt-day-label">{t.weekdays[wd]}{isToday && <span className="pt-today-dot">{t.today}</span>}</div>
+      <h2 className="pt-rest-title"><Icon name="mond" size={20} />{tx(w?.anzeige, l) || t.rest}</h2>
+      <p className="mb-dim">{t.restText}</p>
+      <div className="mb-label" style={{ marginTop: 18 }}>{t.trainHere}</div>
+      <div className="pt-pick">
+        {days.map((d) => (
+          <button key={d.id} type="button" className="pt-pick-btn" onClick={() => onEdit((p) => setWeekday(p, wd, d.id))}>
+            <b>{tx(d.anzeige, l)}</b><span>{t.meta(d.uebungen?.length || 0, d.dauer_min_geschaetzt)}</span>
+          </button>
+        ))}
+        <button type="button" className="pt-pick-btn is-new" onClick={() => onEdit((p) => {
+          const { plan: q, id } = addTrainingDay(p, t.newDayName(days.length + 1));
+          return setWeekday(q, wd, id);
+        })}>
+          <b><Icon name="plus" size={16} />{t.newDay}</b>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default function PlanTab({ plan, isOwn, choiceText, bib, profil, ausstattung, l, todayIdx, sel, onSel, doneDays, started, anp, disclaimer,
+  onEdit, onRestore, onSetup, onResetAnp }) {
+  const t = T[l] || T.de;
+  const [ask, setAsk] = useState(false);
+  if (!plan) return null;
+  const dayOf = (i) => {
+    const w = plan.wochenmuster?.[i];
+    return w?.vorlage ? plan.trainingstage?.[w.vorlage] || null : null;
+  };
+  const selW = plan.wochenmuster?.[sel];
+  const selDay = dayOf(sel);
+  const canRestore = isOwn && !!plan.vorlage;
+  return (
+    <div className="pt">
+      <div className="pt-head">
+        <div className="pt-head-text">
+          <div className="mb-label mb-ic-plan"><Icon name="plan" size={14} />{t.label}</div>
+          <h2 className="pt-title">{tx(plan.anzeige?.split || plan.anzeige?.titel, l)}</h2>
+          {plan.anzeige?.begruendung && <p className="mb-dim pt-why"><Md inline text={tx(plan.anzeige.begruendung, l)} /></p>}
+          <div className="pt-tags">
+            {choiceText && <span className="pt-tag">{choiceText}</span>}
+            {plan.block?.wochen && <span className="pt-tag">{t.block(plan.block.wochen, plan.block.deload_woche)}</span>}
+            {isOwn && <span className="pt-tag is-own">{t.adjusted}</span>}
+          </div>
+        </div>
+        <div className="pt-head-actions">
+          <button type="button" className="btn btn-outline btn-sm" onClick={onSetup}><Icon name="zahnrad" size={15} /> {t.change}</button>
+          {canRestore && !ask && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setAsk(true)}><Icon name="zurueck" size={15} /> {t.restore}</button>}
+        </div>
+      </div>
+      {ask && (
+        <div className="pt-confirm" role="alertdialog">
+          <p>{t.restoreAsk}</p>
+          <div className="pt-confirm-actions">
+            <button type="button" className="btn btn-primary btn-sm" onClick={() => { setAsk(false); onRestore(); }}>{t.restoreYes}</button>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => setAsk(false)}>{t.no}</button>
+          </div>
+        </div>
+      )}
+
+      <div className="pt-grid">
+        <section className="pt-week">
+          <div className="mb-label mb-ic-week"><Icon name="woche" size={14} />{t.week}</div>
+          <p className="mb-dim mb-small pt-week-hint">{t.weekHint}</p>
+          <ul className="pt-rows">
+            {Array.from({ length: 7 }, (_, i) => (
+              <WeekRow key={i} i={i} w={plan.wochenmuster?.[i]} day={dayOf(i)} sel={i === sel} isToday={i === todayIdx}
+                done={doneDays?.has(i)} l={l} t={t} onSel={onSel} />
+            ))}
+          </ul>
+        </section>
+        <section className="pt-detail" id="pt-detail">
+          {selDay
+            ? <DayEditor key={`${selW.vorlage}_${sel}`} plan={plan} dayId={selW.vorlage} wd={sel} isToday={sel === todayIdx} started={started}
+                bib={bib} profil={profil} ausstattung={ausstattung} l={l} t={t} onEdit={onEdit} />
+            : <RestPanel plan={plan} wd={sel} isToday={sel === todayIdx} l={l} t={t} onEdit={onEdit} />}
+        </section>
+      </div>
+
+      <div className="pt-history"><PlanHistory anp={anp} l={l} onReset={onResetAnp} /></div>
+      {disclaimer && <p className="mb-disclaimer">{disclaimer}</p>}
+    </div>
+  );
+}

@@ -57,8 +57,8 @@ function ComingSoonPage({ lang }) {
         </h2>
         <p className="hero-body">
           {de
-            ? "Dein Plan für heute, deine Woche und dein Fortschritt. Die Übungen und die Tagesaufgabe stammen aus einem echten Plan (Gym, Anfänger, 4 Tage). Tipp dich durch."
-            : "Today's plan, your week and your progress. The exercises and the daily task come from a real plan (gym, beginner, 4 days). Tap through it."}
+            ? "Dein Training für heute, deine Woche, dein Fortschritt, die Mental-Module und deine tägliche Flamme. Übungen, Tagesaufgabe und Module stammen aus einem echten Plan (Gym, Anfänger, 4 Tage). Tipp dich durch."
+            : "Today's session, your week, your progress, the mental modules and your daily flame. Exercises, daily task and modules come from a real plan (gym, beginner, 4 days). Tap through it."}
         </p>
       </div>
       <PhonePreview lang={lang} />

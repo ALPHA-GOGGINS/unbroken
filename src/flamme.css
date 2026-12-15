@@ -157,3 +157,13 @@
   .mb .mb-tabs button { padding: 10px 12px; gap: 6px; }
   .mb .mb-tabs button .mb-tab-txt { font-size: 13px; }
 }
+
+/* Wochenpunkte im Kopf: Kreis = Training, kleine Flamme = an dem Tag da gewesen (gleiche Quelle wie "Letzte 14 Tage"). */
+.mb .mb-wd i { position: relative; }
+.mb .mb-wd i .ub-flame { position: absolute; right: -6px; bottom: -5px; padding: 1px; border-radius: 50%; background: var(--bg, #0A0A0A); box-sizing: content-box; }
+.mb .mb-wd.is-lit.is-today i .ub-flame { animation: fl-flicker 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
+.mb .mb-wd-legend { display: flex; gap: 14px; justify-content: flex-end; font: 500 10px var(--font-mono); letter-spacing: .04em; color: var(--muted); margin-top: -6px; }
+.mb .mb-wd-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.mb .mb-wd-leg-train { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--c-done) 30%, transparent); border: 1px solid color-mix(in srgb, var(--c-done) 70%, transparent); }
+@media (max-width: 700px) { .mb .mb-wd-legend { justify-content: flex-start; } }
+@media (prefers-reduced-motion: reduce) { .mb .mb-wd.is-lit.is-today i .ub-flame { animation: none; } }

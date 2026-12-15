@@ -218,23 +218,55 @@ if (sql08.split("\n").some((z) => (z.match(/\$(cd|pl)\$/g) || []).length > 2)) t
 writeFileSync(join(ROOT, "sql/08_ausstattung.sql"), sql08);
 
 // ---------- Vorschau ----------
+// Klickbare Handy-Vorschau von "Mein Bereich" (src/PhonePreview.jsx) auf der Startseite und der Warteliste.
+// Wichtig: Wenn sich "Mein Bereich" ändert, die Vorschau mitziehen (siehe CLAUDE.md).
+const { moduleStatus } = await import("../src/engine/mental.js");
 const plan = read("02_trainingsplaene/fertige_plaene/gym/anfaenger_4tage.json");
 const challenge = read("02_trainingsplaene/challenge_40_tage/challenge_40_tage.json");
 const mental = read("03_mental_module/mental_module.json");
-// Vorschau zeigt Donnerstag (4. Tag im Wochenmuster) als "heute"
+// Vorschau zeigt Donnerstag (4. Tag im Wochenmuster) der 2. Woche als "heute", also Tag 11.
 const HEUTE = 3;
+const TAG_NR = 7 + HEUTE + 1;
+const WOCHE = 2;
 const tag = plan.trainingstage[plan.wochenmuster[HEUTE].vorlage];
+const status = moduleStatus({ mods: mental.module, dayNr: TAG_NR, start: "2026-01-05", today: "2026-01-15" });
+const erstes = status[0].modul;
+// Auszug mit Fettdruck (Markdown), damit die Vorschau zeigt, wie Modultexte aussehen
+const absaetze = (l) => erstes.text[l].split(/\n\n+/);
+const auszug = (l) => { const a = absaetze(l); const i = a.findIndex((x) => x.startsWith("**")); return a.slice(Math.max(0, i), Math.max(0, i) + 2).join("\n\n"); };
 const preview = {
   heuteIndex: HEUTE,
-  plan: { titel: plan.anzeige.titel, split: plan.anzeige.split },
+  tagNr: TAG_NR,
+  woche: WOCHE,
+  plan: {
+    titel: plan.anzeige.titel,
+    split: plan.anzeige.split,
+    begruendung: plan.anzeige.begruendung,
+    wochen: plan.block.wochen,
+    deload: plan.block.deload_woche,
+    hinweis: plan.block.wochen_modifikatoren.find((w) => w.woche === WOCHE)?.hinweis || null,
+  },
   heute: {
     name: tag.anzeige,
     dauer: tag.dauer_min_geschaetzt,
-    uebungen: tag.uebungen.map((u) => ({ name: u.anzeige.uebung, saetze: u.anzeige.saetze_wdh, pause: u.pause.anzeige })),
+    uebungen: tag.uebungen.map((u) => ({ name: u.anzeige.uebung, saetze: u.anzeige.saetze_wdh, anzahl: u.saetze, pause: u.pause.anzeige })),
   },
-  woche: plan.wochenmuster.map((w) => ({ typ: w.typ, name: w.anzeige })),
-  aufgabe: challenge.tage[HEUTE].mental_aufgabe.text,
-  modul: [...mental.module].sort((a, b) => a.reihenfolge - b.reihenfolge)[0].anzeige,
+  wochenplan: plan.wochenmuster.map((w) => ({ typ: w.typ, name: w.anzeige, dauer: w.typ === "training" ? plan.trainingstage[w.vorlage]?.dauer_min_geschaetzt ?? null : null })),
+  aufgabe: challenge.tage[TAG_NR - 1].mental_aufgabe.text,
+  module: status.slice(0, 7).map((s) => ({ titel: s.modul.anzeige.titel, untertitel: s.modul.anzeige.untertitel, lesezeit: s.modul.lesezeit_min, tag: s.tag, offen: s.open })),
+  modulAuszug: { de: auszug("de"), en: auszug("en") },
+  modulAnzahl: mental.module.length,
+  // Muskel-Figur im Plan-Reiter: Muskelgruppen, Anzahl passender Übungen (Gym) und ein paar Beispiele je Gruppe
+  muskeln: (() => {
+    const gym = Object.values(bib.uebungen).filter((u) => (u.profile || []).includes("gym"))
+      .sort((a, b) => a.level - b.level || a.anzeige.de.localeCompare(b.anzeige.de, "de"));
+    const anzahl = {}, beispiele = {};
+    for (const u of gym) {
+      anzahl[u.mg] = (anzahl[u.mg] || 0) + 1;
+      if ((beispiele[u.mg] ||= []).length < 4) beispiele[u.mg].push(u.anzeige);
+    }
+    return { gruppen: bib.muskelgruppen, anzahl, beispiele };
+  })(),
 };
 writeFileSync(join(ROOT, "src/previewData.js"),
   "// Automatisch erzeugt mit: node scripts/build-content.mjs (Quelle: content/v4). Nicht von Hand bearbeiten.\n" +
