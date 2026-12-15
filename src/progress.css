@@ -87,7 +87,7 @@
   .pg-kpi { padding: 16px; }
   .pg-grid, .pg-gcol { gap: 3px; }
   .pg-gdays { gap: 3px; }
-  /* Fünf Reiter passen so auf schmale Handys */
+  /* Vier Reiter passen so auf schmale Handys */
   .mb .mb-tabs { display: flex; width: 100%; }
   .mb .mb-tabs button { flex: 1 1 auto; padding: 10px 8px; font-size: 13px; }
 }

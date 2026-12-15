@@ -96,11 +96,16 @@ export function useProgress(userId) {
   }, [userId]);
 
   // Selbst gebauter Plan: eigene Spalte (sql/07_eigene_plaene.sql), eigene Abfrage wie bei saveAnp.
-  const saveOwnPlan = useCallback((plan) => {
+  // Lokal sofort, in Supabase leicht verzögert: im Plan-Reiter wird direkt bearbeitet (auch beim Tippen).
+  const saveOwnPlan = useCallback((plan, { now = false } = {}) => {
     progressRef.current = { ...progressRef.current, eigener_plan: plan };
     setProgress(progressRef.current);
-    return supabase.from("user_progress").update({ eigener_plan: plan }).eq("user_id", userId)
+    clearTimeout(timers.current.eigener_plan);
+    const send = () => supabase.from("user_progress").update({ eigener_plan: progressRef.current.eigener_plan }).eq("user_id", userId)
       .then(({ error }) => { if (error) console.error("eigener_plan:", error.message); return !error; });
+    if (now) return send();
+    timers.current.eigener_plan = setTimeout(send, 700);
+    return Promise.resolve(true);
   }, [userId]);
 
   // Regel-Engine laufen lassen und Ergebnis speichern.

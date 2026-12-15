@@ -127,7 +127,9 @@ export function normalizeDay(tag) {
     let rolle = e.rolle;
     if (e.eigen) rolle = GRUND.has(e.slot) ? (hatMain ? "sec" : "main") : "acc";
     if (rolle === "main") hatMain = true;
-    const ex = { ...e, nr: i + 1, rolle, pause: { sekunden: e.pause?.sekunden || 90, anzeige: pauseTxt(e.pause?.sekunden || 90) } };
+    // Anzeige der Pause aus der Vorlage behalten (z. B. „90–120 Sek“), nur bei neuer Pausenwahl neu setzen
+    const sek = e.pause?.sekunden || 90;
+    const ex = { ...e, nr: i + 1, rolle, pause: { sekunden: sek, anzeige: e.pause?.anzeige || pauseTxt(sek) } };
     ex.anzeige = { ...(e.anzeige || {}), saetze_wdh: saetzeWdhTxt(ex) };
     return ex;
   });
@@ -171,4 +173,36 @@ export function nextDayId(plan) {
   let n = 1;
   while (plan.trainingstage[`T${n}`]) n++;
   return `T${n}`;
+}
+
+// ---------- Plan direkt bearbeiten (Plan-Reiter) ----------
+// Wochenmuster nach einer Änderung auffrischen: Namen der Trainingstage übernehmen,
+// Tage, die es nicht mehr gibt, werden Ruhetage. Aktive Erholung aus Vorlagen bleibt erhalten.
+export function syncMuster(plan) {
+  const wochenmuster = Array.from({ length: 7 }, (_, i) => {
+    const w = plan.wochenmuster?.[i] || { position: i + 1, ...REST };
+    const tag = w.vorlage && plan.trainingstage[w.vorlage];
+    if (tag) return { position: i + 1, vorlage: w.vorlage, typ: "training", anzeige: tag.anzeige };
+    return w.typ && w.typ !== "training" ? { ...w, position: i + 1, vorlage: null } : { position: i + 1, ...REST };
+  });
+  return { ...plan, wochenmuster };
+}
+
+// Wochentag i einem Trainingstag zuordnen (id) oder zum Ruhetag machen (null)
+export function setWeekday(plan, i, id) {
+  const wochenmuster = (plan.wochenmuster || []).map((w, k) => (k !== i ? w : id ? { ...w, vorlage: id, typ: "training" } : { position: i + 1, ...REST }));
+  return syncMuster({ ...plan, wochenmuster });
+}
+
+// Neuer, leerer Trainingstag
+export function addTrainingDay(plan, name) {
+  const id = nextDayId(plan);
+  return { plan: { ...plan, trainingstage: { ...plan.trainingstage, [id]: { id, anzeige: name, uebungen: [], dauer_min_geschaetzt: 10 } } }, id };
+}
+
+// Vorlage in einen eigenen, bearbeitbaren Plan kopieren. Titel und Beschreibung der Vorlage bleiben.
+export function editableCopy(tpl) {
+  const p = fromTemplate(tpl, tpl.anzeige?.titel || "");
+  p.anzeige = { ...p.anzeige, titel: tpl.anzeige?.titel, split: tpl.anzeige?.split, begruendung: tpl.anzeige?.begruendung, level_beschreibung: tpl.anzeige?.level_beschreibung };
+  return p;
 }

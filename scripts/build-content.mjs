@@ -208,6 +208,17 @@ const preview = {
   module: status.slice(0, 7).map((s) => ({ titel: s.modul.anzeige.titel, untertitel: s.modul.anzeige.untertitel, lesezeit: s.modul.lesezeit_min, tag: s.tag, offen: s.open })),
   modulAuszug: { de: auszug("de"), en: auszug("en") },
   modulAnzahl: mental.module.length,
+  // Muskel-Figur im Plan-Reiter: Muskelgruppen, Anzahl passender Übungen (Gym) und ein paar Beispiele je Gruppe
+  muskeln: (() => {
+    const gym = Object.values(bib.uebungen).filter((u) => (u.profile || []).includes("gym"))
+      .sort((a, b) => a.level - b.level || a.anzeige.de.localeCompare(b.anzeige.de, "de"));
+    const anzahl = {}, beispiele = {};
+    for (const u of gym) {
+      anzahl[u.mg] = (anzahl[u.mg] || 0) + 1;
+      if ((beispiele[u.mg] ||= []).length < 4) beispiele[u.mg].push(u.anzeige);
+    }
+    return { gruppen: bib.muskelgruppen, anzahl, beispiele };
+  })(),
 };
 writeFileSync(join(ROOT, "src/previewData.js"),
   "// Automatisch erzeugt mit: node scripts/build-content.mjs (Quelle: content/v4). Nicht von Hand bearbeiten.\n" +
