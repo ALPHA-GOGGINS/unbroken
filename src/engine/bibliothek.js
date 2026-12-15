@@ -46,11 +46,28 @@ export function mergeDb(tausch, bib) {
 // Profil des Plans -> Profil der Bibliothek
 export const PROFIL = { gym: "gym", homegym: "homegym", bodyweight: "bodyweight" };
 
-// Passt die Übung zur Ausstattung? ausstattung: Liste der vorhandenen Tags oder null (= ganzes Profil).
+// Was am Trainingsort selbstverständlich da ist und deshalb nicht abgefragt wird.
+// Im Studio gibt es Wand, Handtuch und Stufen; zu Hause hat jeder eine Wand und ein Handtuch.
+export const IMMER_DA = { gym: ["wand", "handtuch", "stufe"], homegym: ["wand", "handtuch"], bodyweight: ["wand", "handtuch"] };
+// Dinge aus der Wohnung (keine Trainingsgeräte). Im Studio kommen sie nicht vor (Bibliothek v1.1).
+export const HAUSHALT = ["tuer", "sofa", "bett", "stuehle", "stabiler_tisch", "glatter_boden", "stufe", "buecher", "rucksack", "handtuch", "wand"];
+
+// Home-Gym reicht von "Bank und Hanteln" bis zum voll ausgestatteten Raum. Solange die Person nichts
+// ausgewählt hat, gilt diese Grundausstattung (ohne Langhantel, Rack, Maschinen, Trap-Bar, Sprungbox).
+export const GROSSGERAETE = ["langhantel", "rack", "gym", "trap_bar", "box"];
+export const standardAusstattung = (bib, profil) =>
+  profil === "homegym" ? profilEquipment(bib, profil).filter((t) => !GROSSGERAETE.includes(t)) : null;
+
+// Passt die Übung zur Ausstattung? ausstattung: Liste der vorhandenen Tags oder null (= Standard des Profils:
+// Gym und Körpergewicht alles, Home-Gym die Grundausstattung).
 export function fits(u, profil, ausstattung) {
   if (!u) return false;
   if (profil && !(u.profile || []).includes(profil)) return false;
-  if (ausstattung?.length) return (u.equipment || []).every((t) => ausstattung.includes(t));
+  if (!Array.isArray(ausstattung) && profil === "homegym") return !(u.equipment || []).some((t) => GROSSGERAETE.includes(t));
+  if (Array.isArray(ausstattung)) {
+    const immer = IMMER_DA[profil] || [];
+    return (u.equipment || []).every((t) => ausstattung.includes(t) || immer.includes(t));
+  }
   return true;
 }
 
@@ -82,11 +99,18 @@ export function search(bib, { q = "", mg = null, profil, ausstattung, l = "de" }
     .sort(byLevelName(l));
 }
 
-// Ausstattung, die im Profil vorkommt (für die Auswahl „Was hast du?“)
+// Ausstattung, die im Profil vorkommt und abgefragt wird (für die Auswahl „Was hast du?“).
+// Ohne das, was ohnehin da ist (IMMER_DA). Reihenfolge: erst Trainingsgeräte, dann Dinge aus der Wohnung.
 export function profilEquipment(bib, profil) {
   const used = new Set();
   Object.values(bib?.uebungen || {}).forEach((u) => { if ((u.profile || []).includes(profil)) (u.equipment || []).forEach((t) => used.add(t)); });
-  return Object.keys(bib?.equipment || {}).filter((t) => used.has(t));
+  const immer = IMMER_DA[profil] || [];
+  return Object.keys(bib?.equipment || {}).filter((t) => used.has(t) && !immer.includes(t));
+}
+// Dieselbe Liste, getrennt in Trainingsgeräte und Dinge aus der Wohnung
+export function profilEquipmentGruppen(bib, profil) {
+  const tags = profilEquipment(bib, profil);
+  return { geraete: tags.filter((t) => !HAUSHALT.includes(t)), zuhause: tags.filter((t) => HAUSHALT.includes(t)) };
 }
 
 // ---------- Selbst gebaute Pläne ----------

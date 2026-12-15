@@ -79,13 +79,6 @@
       }
     },
     {
-      "tag": "rucksack",
-      "anzeige": {
-        "de": "Rucksack / Wasserflaschen zum Beschweren",
-        "en": "Backpack / water bottles for added load"
-      }
-    },
-    {
       "tag": "sofa",
       "anzeige": {
         "de": "Sofa oder Bett (Füße fixieren)",
@@ -350,13 +343,13 @@
         },
         {
           "nr": 2,
-          "uebung_id": "BW03",
+          "uebung_id": "BW02",
           "slot": "HPUSH",
           "rolle": "sec",
           "anzeige": {
             "uebung": {
-              "de": "Defizit-Liegestütze",
-              "en": "Deficit Push-Ups"
+              "de": "Liegestütze",
+              "en": "Push-Ups"
             },
             "slot": {
               "de": "Horizontales Drücken",
@@ -375,8 +368,8 @@
               "en": "3 × 8-15"
             },
             "stufe": {
-              "de": "Stufe 3 von 5",
-              "en": "Stage 3 of 5"
+              "de": "Stufe 2 von 4",
+              "en": "Stage 2 of 4"
             }
           },
           "saetze": 3,
@@ -391,8 +384,8 @@
             }
           },
           "hinweis": {
-            "de": "Hände auf zwei Bücherstapeln, Brust tiefer als die Hände.",
-            "en": "Hands on two stacks of books, chest lower than the hands."
+            "de": "Hände etwas breiter als die Schultern, Brust bis kurz über den Boden.",
+            "en": "Hands slightly wider than the shoulders, chest to just above the floor."
           },
           "technik": null,
           "benoetigt": [],
@@ -425,19 +418,6 @@
             },
             {
               "stufe": 3,
-              "uebung_id": "BW03",
-              "anzeige": {
-                "de": "Defizit-Liegestütze",
-                "en": "Deficit Push-Ups"
-              },
-              "wdh": "8-15",
-              "hinweis": {
-                "de": "Hände auf zwei Bücherstapeln, Brust tiefer als die Hände.",
-                "en": "Hands on two stacks of books, chest lower than the hands."
-              }
-            },
-            {
-              "stufe": 4,
               "uebung_id": "BW05",
               "anzeige": {
                 "de": "Archer-Liegestütze",
@@ -450,7 +430,7 @@
               }
             },
             {
-              "stufe": 5,
+              "stufe": 4,
               "uebung_id": "BW06",
               "anzeige": {
                 "de": "Pseudo-Planche-Liegestütze",
@@ -463,7 +443,7 @@
               }
             }
           ],
-          "start_stufe": 3
+          "start_stufe": 2
         },
         {
           "nr": 3,
@@ -685,13 +665,13 @@
         },
         {
           "nr": 5,
-          "uebung_id": "BW16",
+          "uebung_id": "BW17",
           "slot": "LAT",
           "rolle": "acc",
           "anzeige": {
             "uebung": {
-              "de": "Seitheben mit Rucksack oder Wasserflaschen",
-              "en": "Lateral Raise with Backpack or Water Bottles"
+              "de": "Seitheben-Isometrie am Türrahmen",
+              "en": "Isometric Lateral Raise in a Doorframe"
             },
             "slot": {
               "de": "Seitheben (seitliche Schulter)",
@@ -706,14 +686,14 @@
               "en": "Side delts"
             },
             "saetze_wdh": {
-              "de": "3 × 12-20",
-              "en": "3 × 12-20"
+              "de": "3 × 20-30 Sek je Seite",
+              "en": "3 × 20-30 sec per side"
             }
           },
           "saetze": 3,
-          "wdh": "12-20",
-          "einheit": "wdh",
-          "pro_seite": false,
+          "wdh": "20-30",
+          "einheit": "sek",
+          "pro_seite": true,
           "pause": {
             "sekunden": 75,
             "anzeige": {
@@ -722,16 +702,16 @@
             }
           },
           "hinweis": {
-            "de": "Gefüllte Flaschen oder Taschen, langsam bis Schulterhöhe.",
-            "en": "Filled bottles or bags, raise slowly to shoulder height."
+            "de": "Handrücken kräftig gegen den Rahmen nach außen drücken.",
+            "en": "Press the back of the hand hard outward against the frame."
           },
           "technik": null,
           "benoetigt": [
             {
-              "tag": "rucksack",
+              "tag": "tuer",
               "anzeige": {
-                "de": "Rucksack / Wasserflaschen zum Beschweren",
-                "en": "Backpack / water bottles for added load"
+                "de": "Stabile Tür",
+                "en": "Sturdy door"
               }
             }
           ]
@@ -839,13 +819,13 @@
       "uebungen": [
         {
           "nr": 1,
-          "uebung_id": "BW70",
+          "uebung_id": "BW69",
           "slot": "HINGE",
           "rolle": "main",
           "anzeige": {
             "uebung": {
-              "de": "Einbeiniges RDL mit Rucksack",
-              "en": "Single-Leg RDL with Backpack"
+              "de": "Einbeiniges Rumänisches Kreuzheben",
+              "en": "Single-Leg Romanian Deadlift"
             },
             "slot": {
               "de": "Hüftbeugen (Hinge)",
@@ -862,10 +842,6 @@
             "saetze_wdh": {
               "de": "4 × 6-12 je Seite",
               "en": "4 × 6-12 per side"
-            },
-            "stufe": {
-              "de": "Stufe 2 von 3",
-              "en": "Stage 2 of 3"
             }
           },
           "saetze": 4,
@@ -880,61 +856,11 @@
             }
           },
           "hinweis": {
-            "de": "Rucksack vor dem Körper halten.",
-            "en": "Hold the backpack in front of the body."
+            "de": "Hüfte nach hinten, Oberkörper und freies Bein bilden eine Linie.",
+            "en": "Hips back, torso and free leg form one line."
           },
           "technik": null,
-          "benoetigt": [
-            {
-              "tag": "rucksack",
-              "anzeige": {
-                "de": "Rucksack / Wasserflaschen zum Beschweren",
-                "en": "Backpack / water bottles for added load"
-              }
-            }
-          ],
-          "stufen": [
-            {
-              "stufe": 1,
-              "uebung_id": "BW69",
-              "anzeige": {
-                "de": "Einbeiniges Rumänisches Kreuzheben",
-                "en": "Single-Leg Romanian Deadlift"
-              },
-              "wdh": "6-12",
-              "hinweis": {
-                "de": "Hüfte nach hinten, Oberkörper und freies Bein bilden eine Linie.",
-                "en": "Hips back, torso and free leg form one line."
-              }
-            },
-            {
-              "stufe": 2,
-              "uebung_id": "BW70",
-              "anzeige": {
-                "de": "Einbeiniges RDL mit Rucksack",
-                "en": "Single-Leg RDL with Backpack"
-              },
-              "wdh": "6-12",
-              "hinweis": {
-                "de": "Rucksack vor dem Körper halten.",
-                "en": "Hold the backpack in front of the body."
-              }
-            },
-            {
-              "stufe": 3,
-              "uebung_id": "BW71",
-              "anzeige": {
-                "de": "Einbeiniges RDL mit Rucksack (3 Sek ablassen)",
-                "en": "Single-Leg RDL with Backpack (3 sec lowering)"
-              },
-              "wdh": "6-12",
-              "hinweis": {
-                "de": "Sehr langsam ablassen, kurz unten halten.",
-                "en": "Lower very slowly, brief hold at the bottom."
-              }
-            }
-          ],
-          "start_stufe": 2
+          "benoetigt": []
         },
         {
           "nr": 2,
@@ -991,13 +917,13 @@
         },
         {
           "nr": 3,
-          "uebung_id": "BW07",
+          "uebung_id": "BW04",
           "slot": "IPUSH",
           "rolle": "sec",
           "anzeige": {
             "uebung": {
-              "de": "Defizit-Liegestütze mit erhöhten Füßen",
-              "en": "Feet-Elevated Deficit Push-Ups"
+              "de": "Liegestütze mit erhöhten Füßen",
+              "en": "Feet-Elevated Push-Ups"
             },
             "slot": {
               "de": "Schräges Drücken",
@@ -1016,8 +942,8 @@
               "en": "3 × 8-15"
             },
             "stufe": {
-              "de": "Stufe 3 von 3",
-              "en": "Stage 3 of 3"
+              "de": "Stufe 2 von 2",
+              "en": "Stage 2 of 2"
             }
           },
           "saetze": 3,
@@ -1032,11 +958,19 @@
             }
           },
           "hinweis": {
-            "de": "Füße erhöht, Hände auf Büchern – maximale Dehnung.",
-            "en": "Feet elevated, hands on books – maximum stretch."
+            "de": "Füße auf Stuhl oder Bett – mehr Last auf obere Brust und Schultern.",
+            "en": "Feet on a chair or bed – more load on upper chest and shoulders."
           },
           "technik": null,
-          "benoetigt": [],
+          "benoetigt": [
+            {
+              "tag": "stuehle",
+              "anzeige": {
+                "de": "Zwei stabile Stühle",
+                "en": "Two stable chairs"
+              }
+            }
+          ],
           "stufen": [
             {
               "stufe": 1,
@@ -1063,32 +997,19 @@
                 "de": "Füße auf Stuhl oder Bett – mehr Last auf obere Brust und Schultern.",
                 "en": "Feet on a chair or bed – more load on upper chest and shoulders."
               }
-            },
-            {
-              "stufe": 3,
-              "uebung_id": "BW07",
-              "anzeige": {
-                "de": "Defizit-Liegestütze mit erhöhten Füßen",
-                "en": "Feet-Elevated Deficit Push-Ups"
-              },
-              "wdh": "8-15",
-              "hinweis": {
-                "de": "Füße erhöht, Hände auf Büchern – maximale Dehnung.",
-                "en": "Feet elevated, hands on books – maximum stretch."
-              }
             }
           ],
-          "start_stufe": 3
+          "start_stufe": 2
         },
         {
           "nr": 4,
-          "uebung_id": "BW58",
+          "uebung_id": "BW57",
           "slot": "QUAD2",
           "rolle": "sec",
           "anzeige": {
             "uebung": {
-              "de": "Bulgarian Split Squat mit Rucksack",
-              "en": "Bulgarian Split Squat with Backpack"
+              "de": "Bulgarian Split Squat (Stuhl)",
+              "en": "Bulgarian Split Squat (chair)"
             },
             "slot": {
               "de": "Zweite Quadrizeps-Übung",
@@ -1107,8 +1028,8 @@
               "en": "3 × 8-15 per side"
             },
             "stufe": {
-              "de": "Stufe 3 von 4",
-              "en": "Stage 3 of 4"
+              "de": "Stufe 2 von 2",
+              "en": "Stage 2 of 2"
             }
           },
           "saetze": 3,
@@ -1123,16 +1044,16 @@
             }
           },
           "hinweis": {
-            "de": "Rucksack mit Büchern beschweren.",
-            "en": "Load the backpack with books."
+            "de": "Hinterer Fuß auf Stuhl oder Sofa, tief runter.",
+            "en": "Rear foot on a chair or sofa, go deep."
           },
           "technik": null,
           "benoetigt": [
             {
-              "tag": "rucksack",
+              "tag": "stuehle",
               "anzeige": {
-                "de": "Rucksack / Wasserflaschen zum Beschweren",
-                "en": "Backpack / water bottles for added load"
+                "de": "Zwei stabile Stühle",
+                "en": "Two stable chairs"
               }
             }
           ],
@@ -1162,45 +1083,19 @@
                 "de": "Hinterer Fuß auf Stuhl oder Sofa, tief runter.",
                 "en": "Rear foot on a chair or sofa, go deep."
               }
-            },
-            {
-              "stufe": 3,
-              "uebung_id": "BW58",
-              "anzeige": {
-                "de": "Bulgarian Split Squat mit Rucksack",
-                "en": "Bulgarian Split Squat with Backpack"
-              },
-              "wdh": "8-15",
-              "hinweis": {
-                "de": "Rucksack mit Büchern beschweren.",
-                "en": "Load the backpack with books."
-              }
-            },
-            {
-              "stufe": 4,
-              "uebung_id": "BW59",
-              "anzeige": {
-                "de": "Bulgarian Split Squat mit Rucksack + Pause",
-                "en": "Bulgarian Split Squat with Backpack + Pause"
-              },
-              "wdh": "8-15",
-              "hinweis": {
-                "de": "2 Sek unten halten.",
-                "en": "Hold 2 sec at the bottom."
-              }
             }
           ],
-          "start_stufe": 3
+          "start_stufe": 2
         },
         {
           "nr": 5,
-          "uebung_id": "BW41",
+          "uebung_id": "BW40",
           "slot": "REAR",
           "rolle": "acc",
           "anzeige": {
             "uebung": {
-              "de": "Reverse Flys mit Rucksack/Flaschen",
-              "en": "Reverse Flyes with Backpack / Bottles"
+              "de": "Y-T-W-Heben (Bauchlage)",
+              "en": "Prone Y-T-W Raises"
             },
             "slot": {
               "de": "Hintere Schulter",
@@ -1217,10 +1112,6 @@
             "saetze_wdh": {
               "de": "3 × 12-20",
               "en": "3 × 12-20"
-            },
-            "stufe": {
-              "de": "Stufe 2 von 2",
-              "en": "Stage 2 of 2"
             }
           },
           "saetze": 3,
@@ -1235,58 +1126,21 @@
             }
           },
           "hinweis": {
-            "de": "Vorgebeugt, Arme seitlich bis Schulterhöhe.",
-            "en": "Bent over, arms out to shoulder height."
+            "de": "Arme als Y, T und W anheben, je 2 Sek halten = 1 Wiederholung.",
+            "en": "Lift the arms as a Y, T and W, holding 2 sec each = one repetition."
           },
           "technik": null,
-          "benoetigt": [
-            {
-              "tag": "rucksack",
-              "anzeige": {
-                "de": "Rucksack / Wasserflaschen zum Beschweren",
-                "en": "Backpack / water bottles for added load"
-              }
-            }
-          ],
-          "stufen": [
-            {
-              "stufe": 1,
-              "uebung_id": "BW40",
-              "anzeige": {
-                "de": "Y-T-W-Heben (Bauchlage)",
-                "en": "Prone Y-T-W Raises"
-              },
-              "wdh": "12-20",
-              "hinweis": {
-                "de": "Arme als Y, T und W anheben, je 2 Sek halten = 1 Wiederholung.",
-                "en": "Lift the arms as a Y, T and W, holding 2 sec each = one repetition."
-              }
-            },
-            {
-              "stufe": 2,
-              "uebung_id": "BW41",
-              "anzeige": {
-                "de": "Reverse Flys mit Rucksack/Flaschen",
-                "en": "Reverse Flyes with Backpack / Bottles"
-              },
-              "wdh": "12-20",
-              "hinweis": {
-                "de": "Vorgebeugt, Arme seitlich bis Schulterhöhe.",
-                "en": "Bent over, arms out to shoulder height."
-              }
-            }
-          ],
-          "start_stufe": 2
+          "benoetigt": []
         },
         {
           "nr": 6,
-          "uebung_id": "BW43",
+          "uebung_id": "BW42",
           "slot": "BIC",
           "rolle": "acc",
           "anzeige": {
             "uebung": {
-              "de": "Rucksack-Curls",
-              "en": "Backpack Curls"
+              "de": "Untergriff-Tisch-Rudern",
+              "en": "Underhand Table Rows"
             },
             "slot": {
               "de": "Bizeps",
@@ -1317,16 +1171,16 @@
             }
           },
           "hinweis": {
-            "de": "Rucksack am Griff, mit Büchern schrittweise schwerer machen.",
-            "en": "Hold the backpack by the handle, add books over time."
+            "de": "Handflächen zu dir – mehr Bizeps.",
+            "en": "Palms towards you – more biceps."
           },
           "technik": null,
           "benoetigt": [
             {
-              "tag": "rucksack",
+              "tag": "stabiler_tisch",
               "anzeige": {
-                "de": "Rucksack / Wasserflaschen zum Beschweren",
-                "en": "Backpack / water bottles for added load"
+                "de": "Sehr stabiler Tisch (für Tisch-Rudern)",
+                "en": "Very stable table (for table rows)"
               }
             }
           ]
@@ -1768,13 +1622,13 @@
         },
         {
           "nr": 5,
-          "uebung_id": "BW16",
+          "uebung_id": "BW17",
           "slot": "LAT",
           "rolle": "acc",
           "anzeige": {
             "uebung": {
-              "de": "Seitheben mit Rucksack oder Wasserflaschen",
-              "en": "Lateral Raise with Backpack or Water Bottles"
+              "de": "Seitheben-Isometrie am Türrahmen",
+              "en": "Isometric Lateral Raise in a Doorframe"
             },
             "slot": {
               "de": "Seitheben (seitliche Schulter)",
@@ -1789,14 +1643,14 @@
               "en": "Side delts"
             },
             "saetze_wdh": {
-              "de": "3 × 12-20",
-              "en": "3 × 12-20"
+              "de": "3 × 20-30 Sek je Seite",
+              "en": "3 × 20-30 sec per side"
             }
           },
           "saetze": 3,
-          "wdh": "12-20",
-          "einheit": "wdh",
-          "pro_seite": false,
+          "wdh": "20-30",
+          "einheit": "sek",
+          "pro_seite": true,
           "pause": {
             "sekunden": 75,
             "anzeige": {
@@ -1805,16 +1659,16 @@
             }
           },
           "hinweis": {
-            "de": "Gefüllte Flaschen oder Taschen, langsam bis Schulterhöhe.",
-            "en": "Filled bottles or bags, raise slowly to shoulder height."
+            "de": "Handrücken kräftig gegen den Rahmen nach außen drücken.",
+            "en": "Press the back of the hand hard outward against the frame."
           },
           "technik": null,
           "benoetigt": [
             {
-              "tag": "rucksack",
+              "tag": "tuer",
               "anzeige": {
-                "de": "Rucksack / Wasserflaschen zum Beschweren",
-                "en": "Backpack / water bottles for added load"
+                "de": "Stabile Tür",
+                "en": "Sturdy door"
               }
             }
           ]
@@ -1846,8 +1700,8 @@
               "en": "3 × 12-20 per side"
             },
             "stufe": {
-              "de": "Stufe 2 von 3",
-              "en": "Stage 2 of 3"
+              "de": "Stufe 2 von 2",
+              "en": "Stage 2 of 2"
             }
           },
           "saetze": 3,
@@ -1900,19 +1754,6 @@
               "hinweis": {
                 "de": "Freie Hand hält sich fest, volle Dehnung unten.",
                 "en": "Free hand holding on, full stretch at the bottom."
-              }
-            },
-            {
-              "stufe": 3,
-              "uebung_id": "BW78",
-              "anzeige": {
-                "de": "Wadenheben einbeinig mit Rucksack",
-                "en": "Single-Leg Calf Raise with Backpack"
-              },
-              "wdh": "12-20",
-              "hinweis": {
-                "de": "Rucksack aufsetzen, langsam arbeiten.",
-                "en": "Put the backpack on, work slowly."
               }
             }
           ],

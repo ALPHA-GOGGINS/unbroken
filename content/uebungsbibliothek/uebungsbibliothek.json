@@ -3,8 +3,8 @@
     "de": "WICHTIG: uebung_id (P6, BW31, CH14 …), muster (HPUSH …), muskelgruppe (quadrizeps …), level (1–3) und equipment-Tags sind reine Datenfelder. Sie werden dem Nutzer NIEMALS angezeigt. Im UI immer die Felder mit 'anzeige' im Namen verwenden, jeweils mit 'de' oder 'en' je nach Spracheinstellung.",
     "en": "IMPORTANT: uebung_id (P6, BW31, CH14 …), muster (HPUSH …), muskelgruppe (quadrizeps …), level (1–3) and equipment tags are internal data fields. They are NEVER shown to the user. In the UI always use the fields with 'anzeige' in the name, with 'de' or 'en' depending on the language setting."
   },
-  "version": "1.0",
-  "stand": "2026-12-14",
+  "version": "1.1",
+  "stand": "2026-12-15",
   "anzahl": 426,
   "hinweis": {
     "de": "Obermenge der Übungsdatenbank aus Content-Paket v4: alle 146 bisherigen IDs sind unverändert enthalten, 245 Übungen sind neu. Jede Übung trägt die Profile, zu denen sie passt – eine Übung kann in mehreren stehen.",
@@ -240,8 +240,8 @@
   },
   "equipment": {
     "gym": {
-      "de": "Gym-Maschinen & Kabelzug",
-      "en": "Gym machines & cable station"
+      "de": "Maschinen & Kabelzug",
+      "en": "Machines & cable station"
     },
     "langhantel": {
       "de": "Langhantel",
@@ -280,8 +280,8 @@
       "en": "Medicine ball"
     },
     "klimmzugstange": {
-      "de": "Klimmzugstange / Türreck",
-      "en": "Pull-up bar / doorway bar"
+      "de": "Klimmzugstange",
+      "en": "Pull-up bar"
     },
     "baender": {
       "de": "Widerstandsbänder",
@@ -328,12 +328,12 @@
       "en": "Stair step"
     },
     "rucksack": {
-      "de": "Rucksack / Wasserflaschen",
-      "en": "Backpack / water bottles"
+      "de": "Rucksack oder Wasserflaschen",
+      "en": "Backpack or water bottles"
     },
     "sofa": {
-      "de": "Sofa oder Bett",
-      "en": "Sofa or bed"
+      "de": "Sofa",
+      "en": "Sofa"
     },
     "wand": {
       "de": "Freie Wand",
@@ -355,8 +355,39 @@
         "en": "Gym"
       },
       "beschreibung": {
-        "de": "Alles, was in einem normalen Fitnessstudio steht: Langhantel, Rack, Maschinen, Kabelzug, Kurzhanteln.",
-        "en": "Everything found in a normal gym: barbell, rack, machines, cable station, dumbbells."
+        "de": "Alles, was in einem normalen Fitnessstudio steht: Langhantel, Rack, Maschinen, Kabelzug, Kurzhanteln. Keine Möbel und keine Haushaltsgegenstände.",
+        "en": "Everything found in a normal gym: barbell, rack, machines, cable station, dumbbells. No furniture or household items."
+      },
+      "equipment": [
+        "ab_wheel",
+        "baender",
+        "bank",
+        "bank_schraeg",
+        "box",
+        "dipstation",
+        "gym",
+        "handtuch",
+        "kettlebell",
+        "klimmzugstange",
+        "kurzhanteln",
+        "langhantel",
+        "medizinball",
+        "rack",
+        "schlingentrainer",
+        "springseil",
+        "stufe",
+        "trap_bar",
+        "wand"
+      ]
+    },
+    "homegym": {
+      "anzeige": {
+        "de": "Home-Gym",
+        "en": "Home Gym"
+      },
+      "beschreibung": {
+        "de": "Eigene Geräte zu Hause, von Bank und Kurzhanteln bis zum voll ausgestatteten Raum mit Langhantel, Rack und Kabelzug. Was vorhanden ist, wählt jede Person selbst aus.",
+        "en": "Your own equipment at home, from a bench and dumbbells to a fully equipped room with barbell, rack and cable station. Each person picks what they actually have."
       },
       "equipment": [
         "ab_wheel",
@@ -388,55 +419,19 @@
         "wand"
       ]
     },
-    "homegym": {
-      "anzeige": {
-        "de": "Home-Gym",
-        "en": "Home Gym"
-      },
-      "beschreibung": {
-        "de": "Kurzhanteln, Bank, Klimmzugstange, Bänder, Kettlebell – plus alles aus dem Körpergewicht-Profil.",
-        "en": "Dumbbells, bench, pull-up bar, bands, kettlebell – plus everything from the bodyweight profile."
-      },
-      "equipment": [
-        "ab_wheel",
-        "baender",
-        "bank",
-        "bank_schraeg",
-        "bett",
-        "buecher",
-        "dipstation",
-        "glatter_boden",
-        "handtuch",
-        "kettlebell",
-        "klimmzugstange",
-        "kurzhanteln",
-        "medizinball",
-        "rucksack",
-        "schlingentrainer",
-        "sofa",
-        "springseil",
-        "stabiler_tisch",
-        "stuehle",
-        "stufe",
-        "tuer",
-        "wand"
-      ]
-    },
     "bodyweight": {
       "anzeige": {
         "de": "Nur Körpergewicht",
         "en": "Bodyweight Only"
       },
       "beschreibung": {
-        "de": "Nur Körpergewicht und Haushaltsgegenstände: Tisch, Stühle, Tür, Handtuch, Treppe, Rucksack, Sofa, Wand, Bücher.",
-        "en": "Bodyweight and household items only: table, chairs, door, towel, stairs, backpack, sofa, wall, books."
+        "de": "Nur dein Körper, ohne Zusatzgewicht. Als Hilfsmittel zählen Möbel und Dinge aus der Wohnung: Tisch, Stühle, Tür, Sofa, Bett, Handtuch, Treppenstufe, Wand.",
+        "en": "Just your body, no added weight. Furniture and household items count as aids: table, chairs, door, sofa, bed, towel, stair step, wall."
       },
       "equipment": [
         "bett",
-        "buecher",
         "glatter_boden",
         "handtuch",
-        "rucksack",
         "sofa",
         "stabiler_tisch",
         "stuehle",
@@ -509,7 +504,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -573,7 +567,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -648,7 +641,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH18": {
@@ -700,13 +694,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "P4": {
@@ -755,13 +750,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "P8": {
@@ -813,13 +809,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "P3": {
@@ -1295,13 +1292,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW01": {
@@ -1403,8 +1401,8 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         },
         {
@@ -1416,7 +1414,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "A1": {
@@ -1490,7 +1489,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW09": {
@@ -1594,9 +1594,7 @@
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "CH26": {
@@ -1706,13 +1704,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH11": {
@@ -1844,7 +1843,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW14": {
@@ -1909,7 +1909,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -2013,13 +2012,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH20": {
@@ -2068,13 +2068,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH21": {
@@ -2123,13 +2124,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH22": {
@@ -2180,13 +2182,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH32": {
@@ -2368,7 +2371,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH08": {
@@ -2426,7 +2430,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH37": {
@@ -2532,9 +2537,7 @@
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "CH34": {
@@ -2585,15 +2588,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "CH42": {
@@ -2701,7 +2702,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -2965,7 +2965,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH30": {
@@ -3164,7 +3165,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH15": {
@@ -3348,13 +3350,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW05": {
@@ -3468,9 +3471,7 @@
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "A7": {
@@ -3650,7 +3651,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW15": {
@@ -3715,7 +3717,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -3839,7 +3840,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH38": {
@@ -3904,7 +3906,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -4146,7 +4147,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "H11": {
@@ -4211,7 +4213,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -4335,7 +4336,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -4399,7 +4399,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -4452,8 +4451,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         },
         {
@@ -4523,7 +4522,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -4577,13 +4575,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA42": {
@@ -4634,8 +4633,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -4772,7 +4771,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -4839,7 +4837,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -4892,8 +4889,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -4950,8 +4947,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -5066,13 +5063,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA13": {
@@ -5248,13 +5246,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "L2": {
@@ -5305,13 +5304,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "L1": {
@@ -5362,13 +5362,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW30": {
@@ -5419,8 +5420,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -5526,13 +5527,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "L3": {
@@ -5584,13 +5586,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA07": {
@@ -5639,8 +5642,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -5860,7 +5863,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -5913,8 +5915,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -5971,13 +5973,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW46": {
@@ -6042,7 +6045,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -6095,13 +6097,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW31": {
@@ -6152,8 +6155,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -6216,7 +6219,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "L4": {
@@ -6274,7 +6278,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA04": {
@@ -6325,8 +6330,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -6398,7 +6403,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA14": {
@@ -6513,13 +6519,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW35": {
@@ -6577,7 +6584,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -6636,7 +6642,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -6695,7 +6700,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -6754,7 +6758,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -6813,7 +6816,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA06": {
@@ -6864,8 +6868,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -6928,7 +6932,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -6981,8 +6984,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -7039,8 +7042,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -7098,20 +7101,19 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         },
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -7171,7 +7173,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA15": {
@@ -7228,7 +7231,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA10": {
@@ -7285,7 +7289,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW36": {
@@ -7350,7 +7355,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -7410,7 +7414,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -7569,15 +7572,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "EX20": {
@@ -7628,15 +7629,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "BA29": {
@@ -7747,7 +7746,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA30": {
@@ -7796,15 +7796,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "EX22": {
@@ -7915,13 +7913,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "EX01": {
@@ -8338,13 +8337,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "SH25": {
@@ -8674,15 +8674,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "SH07": {
@@ -8733,15 +8731,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "P6": {
@@ -8792,13 +8788,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "SH27": {
@@ -9089,7 +9086,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW11": {
@@ -9146,7 +9144,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -9221,7 +9218,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "A6": {
@@ -9287,7 +9285,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "SH10": {
@@ -9530,7 +9529,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "SH08": {
@@ -9588,7 +9588,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "SH15": {
@@ -9749,13 +9750,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "EX13": {
@@ -9810,7 +9812,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -9861,15 +9862,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "EX12": {
@@ -9911,12 +9910,20 @@
         "de": "Wiederholungen",
         "en": "reps"
       },
-      "equipment": [],
-      "equipment_anzeige": [],
+      "equipment": [
+        "rucksack"
+      ],
+      "equipment_anzeige": [
+        {
+          "tag": "rucksack",
+          "anzeige": {
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
+          }
+        }
+      ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "BW17": {
@@ -9971,7 +9978,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -10081,13 +10087,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "SH14": {
@@ -10192,13 +10199,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "SH13": {
@@ -10319,7 +10327,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "SH23": {
@@ -10368,13 +10377,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "SH24": {
@@ -10495,7 +10505,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -10605,13 +10614,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "H15": {
@@ -10720,13 +10730,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA25": {
@@ -10843,15 +10854,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "SH26": {
@@ -11022,7 +11031,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -11074,13 +11082,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "SH18": {
@@ -11365,7 +11374,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -11422,7 +11430,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -11479,7 +11486,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -11536,7 +11542,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -11587,13 +11592,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "AR13": {
@@ -11830,7 +11836,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW43": {
@@ -11881,15 +11888,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "EX18": {
@@ -11940,15 +11945,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "BW44": {
@@ -11999,15 +12002,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "L8": {
@@ -12064,7 +12065,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "AR08": {
@@ -12119,7 +12121,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "AR07": {
@@ -12174,7 +12177,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "AR06": {
@@ -12223,13 +12227,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "AR14": {
@@ -12398,13 +12403,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "AR04": {
@@ -12525,7 +12531,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -12648,7 +12653,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -12760,7 +12764,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -12866,7 +12869,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -13038,7 +13040,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -13089,13 +13090,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "AR15": {
@@ -13144,13 +13146,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "AR24": {
@@ -13199,15 +13202,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "BW19": {
@@ -13305,13 +13306,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH03": {
@@ -13385,7 +13387,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "P10": {
@@ -13564,7 +13567,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -13679,13 +13681,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW21": {
@@ -13742,7 +13745,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -13817,7 +13819,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "AR23": {
@@ -13983,7 +13986,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -14153,7 +14155,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "EX25": {
@@ -14202,15 +14205,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "AR32": {
@@ -14365,13 +14366,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "AR30": {
@@ -14423,8 +14425,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         },
         {
@@ -14596,13 +14598,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "B5": {
@@ -14651,13 +14654,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "LG14": {
@@ -14706,13 +14710,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "H20": {
@@ -14822,13 +14827,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "LG07": {
@@ -14987,13 +14993,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "H28": {
@@ -15168,15 +15175,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "BW56": {
@@ -15282,7 +15287,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -15448,7 +15452,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -15559,13 +15562,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW54": {
@@ -15622,7 +15626,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -15747,7 +15750,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -15808,15 +15810,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "LG10": {
@@ -15876,8 +15876,8 @@
         "en": "Deficit Reverse Lunges"
       },
       "hinweis": {
-        "de": "Vorderer Fuß auf Buch oder Stufe – größerer Bewegungsweg.",
-        "en": "Front foot on a book or step – larger range of motion."
+        "de": "Vorderer Fuß auf einer Treppenstufe – größerer Bewegungsweg.",
+        "en": "Front foot on a stair step – larger range of motion."
       },
       "muskelgruppe": "quadrizeps",
       "muskelgruppe_anzeige": {
@@ -15911,14 +15911,14 @@
         "en": "reps"
       },
       "equipment": [
-        "buecher"
+        "stufe"
       ],
       "equipment_anzeige": [
         {
-          "tag": "buecher",
+          "tag": "stufe",
           "anzeige": {
-            "de": "Bücherstapel",
-            "en": "Stack of books"
+            "de": "Treppenstufe",
+            "en": "Stair step"
           }
         }
       ],
@@ -15976,13 +15976,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "B1": {
@@ -16049,7 +16050,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW52": {
@@ -16149,13 +16151,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW65": {
@@ -16257,7 +16260,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -16368,7 +16370,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "LG19": {
@@ -16485,15 +16488,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "LG01": {
@@ -16559,7 +16560,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "A3": {
@@ -16625,7 +16627,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW55": {
@@ -16837,7 +16840,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "B6": {
@@ -16886,13 +16890,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "LG27": {
@@ -16955,7 +16960,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -17071,7 +17075,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -17281,13 +17284,12 @@
         {
           "tag": "sofa",
           "anzeige": {
-            "de": "Sofa oder Bett",
-            "en": "Sofa or bed"
+            "de": "Sofa",
+            "en": "Sofa"
           }
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -17338,13 +17340,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "LG23": {
@@ -17454,15 +17457,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "BW67": {
@@ -17527,7 +17528,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -17594,7 +17594,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -17648,15 +17647,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "B7": {
@@ -17714,7 +17711,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "EX33": {
@@ -17820,7 +17818,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW71": {
@@ -17871,15 +17870,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "BA35": {
@@ -17945,7 +17942,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW68": {
@@ -17994,13 +17992,12 @@
         {
           "tag": "sofa",
           "anzeige": {
-            "de": "Sofa oder Bett",
-            "en": "Sofa or bed"
+            "de": "Sofa",
+            "en": "Sofa"
           }
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -18051,13 +18048,12 @@
         {
           "tag": "sofa",
           "anzeige": {
-            "de": "Sofa oder Bett",
-            "en": "Sofa or bed"
+            "de": "Sofa",
+            "en": "Sofa"
           }
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -18108,13 +18104,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "LG30": {
@@ -18422,13 +18419,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW73": {
@@ -18479,13 +18477,12 @@
         {
           "tag": "sofa",
           "anzeige": {
-            "de": "Sofa oder Bett",
-            "en": "Sofa or bed"
+            "de": "Sofa",
+            "en": "Sofa"
           }
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -18538,13 +18535,12 @@
         {
           "tag": "sofa",
           "anzeige": {
-            "de": "Sofa oder Bett",
-            "en": "Sofa or bed"
+            "de": "Sofa",
+            "en": "Sofa"
           }
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -18656,13 +18652,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "H26": {
@@ -18842,7 +18839,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -18964,7 +18960,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "LG21": {
@@ -19231,13 +19228,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA37": {
@@ -19296,7 +19294,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "EX09": {
@@ -19351,7 +19350,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -19402,13 +19400,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "EX07": {
@@ -19779,7 +19778,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -20007,13 +20005,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "B9": {
@@ -20062,13 +20061,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW76": {
@@ -20231,13 +20231,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "LG36": {
@@ -20351,15 +20352,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "CO24": {
@@ -20422,7 +20421,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -20486,7 +20484,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym"
       ]
     },
@@ -20630,13 +20627,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW82": {
@@ -20732,15 +20730,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "CO19": {
@@ -20940,8 +20936,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -20996,13 +20992,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CO22": {
@@ -21156,13 +21153,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CO04": {
@@ -21516,7 +21514,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -21686,7 +21683,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -21737,13 +21733,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW81": {
@@ -21808,7 +21805,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -21906,13 +21902,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CO16": {
@@ -22016,7 +22013,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW80": {
@@ -22159,15 +22157,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "BW87": {
@@ -22310,15 +22306,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "CO13": {
@@ -22519,8 +22513,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -22575,8 +22569,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -22633,8 +22627,8 @@
         {
           "tag": "klimmzugstange",
           "anzeige": {
-            "de": "Klimmzugstange / Türreck",
-            "en": "Pull-up bar / doorway bar"
+            "de": "Klimmzugstange",
+            "en": "Pull-up bar"
           }
         }
       ],
@@ -22787,13 +22781,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CD10": {
@@ -22989,13 +22984,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CD03": {
@@ -23257,13 +23253,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CD01": {
@@ -23312,15 +23309,13 @@
         {
           "tag": "rucksack",
           "anzeige": {
-            "de": "Rucksack / Wasserflaschen",
-            "en": "Backpack / water bottles"
+            "de": "Rucksack oder Wasserflaschen",
+            "en": "Backpack or water bottles"
           }
         }
       ],
       "profile": [
-        "gym",
-        "homegym",
-        "bodyweight"
+        "homegym"
       ]
     },
     "CD14": {
@@ -23371,13 +23366,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CD17": {
@@ -23484,7 +23480,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CD06": {
@@ -23642,13 +23639,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "C2": {
@@ -23865,13 +23863,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CD16": {
@@ -24205,13 +24204,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "MO15": {
@@ -24260,13 +24260,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "MO07": {
@@ -24662,7 +24663,6 @@
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]
@@ -24760,13 +24760,12 @@
         {
           "tag": "sofa",
           "anzeige": {
-            "de": "Sofa oder Bett",
-            "en": "Sofa or bed"
+            "de": "Sofa",
+            "en": "Sofa"
           }
         }
       ],
       "profile": [
-        "gym",
         "homegym",
         "bodyweight"
       ]

@@ -88,20 +88,13 @@
       "bank",
       "bank_schraeg",
       "dipstation",
-      "glatter_boden",
       "gym",
-      "handtuch",
       "klimmzugstange",
       "kurzhanteln",
       "langhantel",
       "rack",
-      "rucksack",
-      "sofa",
       "springseil",
-      "stabiler_tisch",
-      "stuehle",
-      "stufe",
-      "tuer"
+      "stufe"
     ],
     "homegym": [
       "kurzhanteln",
@@ -125,7 +118,6 @@
       "handtuch",
       "glatter_boden",
       "stufe",
-      "rucksack",
       "sofa"
     ]
   },

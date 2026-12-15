@@ -63,6 +63,7 @@ select.pb-input { cursor: pointer; }
 .pb-lib-row.is-on .pb-lib-right { color: var(--muted); }
 .pb-swap-now { margin: 0; font: 600 17px var(--font-display); color: var(--text); }
 .pb-equip { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin-top: 18px; }
+.pb-equip-group { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
 
 /* Satzarten beim Loggen */
 .mb-chip { position: relative; }

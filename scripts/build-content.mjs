@@ -3,7 +3,8 @@
 //   sql/05_flexibler_plan.sql     – Spalte für den flexiblen Plan + Tauschdaten (Rotation, Übungsnamen)
 //   sql/07_eigene_plaene.sql      – Spalte für eigene Pläne + Übungsbibliothek (426 Übungen)
 //   sql/07_eigene_plaene_kompakt.sql – dasselbe ohne Kommentare und Leerzeilen (für den Supabase-Editor)
-//   src/engine/uebungsnamen.js    – Namen aller Übungen der Bibliothek für das Dashboard
+//   sql/08_ausstattung.sql        – Korrektur Ausstattung: Bibliothek, Tausch, Vorlagen Gym/Körpergewicht (kompakt)
+//   src/engine/uebungsnamen.js   – Namen aller Übungen der Bibliothek für das Dashboard
 //   src/previewData.js            – kleine Auswahl echter Inhalte für die Handy-Vorschau
 // Aufruf: node scripts/build-content.mjs
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
@@ -168,6 +169,53 @@ export const UEBUNGEN = {
 ${namen.join("\n")}
 };
 `);
+
+// ---------- Ausstattung prüfen ----------
+// Regeln (Entscheidung 15.12.): Im Studio keine Möbel und keine Haushaltsgegenstände, bei
+// "Nur Körpergewicht" kein Zusatzgewicht (Rucksack, Wasserflaschen, Bücher). Bricht den Build ab,
+// wenn Bibliothek, Vorlagen oder Tauschdaten dagegen verstoßen.
+const NICHT_GYM = ["tuer", "sofa", "bett", "stuehle", "stabiler_tisch", "buecher", "rucksack", "glatter_boden"];
+const NICHT_BW = ["rucksack", "buecher"];
+const verbot = { gym: NICHT_GYM, bodyweight: NICHT_BW, homegym: [] };
+const fehler = [];
+for (const [id, u] of Object.entries(bib.uebungen)) {
+  for (const prof of u.profile) if (u.equipment.some((t) => verbot[prof].includes(t))) fehler.push(`${id} im Profil ${prof}`);
+}
+const imProfil = (id, prof) => bib.uebungen[id]?.profile.includes(prof);
+for (const eq of ["bodyweight", "gym", "homegym"]) {
+  for (const f of readdirSync(join(C, "02_trainingsplaene/fertige_plaene", eq))) {
+    const d = read(`02_trainingsplaene/fertige_plaene/${eq}/${f}`);
+    for (const t of Object.values(d.trainingstage)) for (const e of t.uebungen) {
+      [e.uebung_id, ...(e.stufen || []).map((s) => s.uebung_id)].forEach((id) => { if (!imProfil(id, eq)) fehler.push(`${id} in Vorlage ${eq}/${f}`); });
+    }
+  }
+}
+for (const [sid, p] of Object.entries(tausch.slots)) for (const [prof, ids] of Object.entries(p)) ids.forEach((id) => { if (!imProfil(id, prof)) fehler.push(`${id} im Tausch ${sid}/${prof}`); });
+if (fehler.length) throw new Error(`Ausstattung passt nicht zum Profil:\n${fehler.join("\n")}`);
+
+// ---------- Korrektur Ausstattung (sql/08) ----------
+// Eine Anweisung je Zeile, keine Kommentare, nur ASCII: aktualisiert Bibliothek und die Vorlagen
+// für Gym und Körpergewicht (die Tauschdaten aus sql/05 ändern sich dadurch nicht). Mehrfaches Ausführen schadet nicht.
+const plan08 = [];
+// Körpergewicht: ganze Vorlage (Übungen getauscht). Gym: nur die Ausstattungsliste der Vorlage.
+for (const eq of ["bodyweight", "gym"]) {
+  for (const f of readdirSync(join(C, "02_trainingsplaene/fertige_plaene", eq)).sort()) {
+    const d = read(`02_trainingsplaene/fertige_plaene/${eq}/${f}`);
+    if (eq === "gym") {
+      plan08.push(`UPDATE training_plans SET daten = jsonb_set(daten, '{equipment_annahme}', $pl$${ascii(JSON.stringify(d.equipment_annahme))}$pl$::jsonb), updated_at = now() WHERE equipment = 'gym' AND level = '${d.level}' AND tage = ${d.tage_pro_woche};`);
+      continue;
+    }
+    plan08.push(`UPDATE training_plans SET daten = $pl$${ascii(JSON.stringify(d))}$pl$::jsonb, updated_at = now() WHERE equipment = '${eq}' AND level = '${d.level}' AND tage = ${d.tage_pro_woche};`);
+  }
+}
+const doc08 = (id, obj) => `INSERT INTO content_docs (doc_id, tier_min, daten) VALUES ('${id}', 1, $cd$${ascii(JSON.stringify(obj))}$cd$::jsonb) ON CONFLICT (doc_id) DO UPDATE SET daten = EXCLUDED.daten, tier_min = EXCLUDED.tier_min, updated_at = now();`;
+const sql08 = [
+  doc08("uebungsbibliothek", bib),
+  ...plan08,
+  "select 'bibliothek ' || (daten->>'version') as ergebnis from content_docs where doc_id = 'uebungsbibliothek' union all select 'vorlagen ' || count(*) from training_plans where equipment in ('bodyweight', 'gym') and updated_at > now() - interval '10 minutes';",
+].join("\n") + "\n";
+if (sql08.split("\n").some((z) => (z.match(/\$(cd|pl)\$/g) || []).length > 2)) throw new Error("Trennzeichen kommt im Inhalt vor");
+writeFileSync(join(ROOT, "sql/08_ausstattung.sql"), sql08);
 
 // ---------- Vorschau ----------
 // Klickbare Handy-Vorschau von "Mein Bereich" (src/PhonePreview.jsx) auf der Startseite und der Warteliste.

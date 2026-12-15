@@ -72,24 +72,10 @@
       }
     },
     {
-      "tag": "glatter_boden",
-      "anzeige": {
-        "de": "Glatter Boden (Laminat/Fliesen)",
-        "en": "Smooth floor (laminate/tile)"
-      }
-    },
-    {
       "tag": "gym",
       "anzeige": {
         "de": "Gym-Maschinen & Kabelzug",
         "en": "Gym machines & cable station"
-      }
-    },
-    {
-      "tag": "handtuch",
-      "anzeige": {
-        "de": "Handtuch",
-        "en": "Towel"
       }
     },
     {
@@ -121,20 +107,6 @@
       }
     },
     {
-      "tag": "rucksack",
-      "anzeige": {
-        "de": "Rucksack / Wasserflaschen zum Beschweren",
-        "en": "Backpack / water bottles for added load"
-      }
-    },
-    {
-      "tag": "sofa",
-      "anzeige": {
-        "de": "Sofa oder Bett (Füße fixieren)",
-        "en": "Sofa or bed (to anchor the feet)"
-      }
-    },
-    {
       "tag": "springseil",
       "anzeige": {
         "de": "Springseil",
@@ -142,31 +114,10 @@
       }
     },
     {
-      "tag": "stabiler_tisch",
-      "anzeige": {
-        "de": "Sehr stabiler Tisch (für Tisch-Rudern)",
-        "en": "Very stable table (for table rows)"
-      }
-    },
-    {
-      "tag": "stuehle",
-      "anzeige": {
-        "de": "Zwei stabile Stühle",
-        "en": "Two stable chairs"
-      }
-    },
-    {
       "tag": "stufe",
       "anzeige": {
         "de": "Treppenstufe",
         "en": "Stair step"
-      }
-    },
-    {
-      "tag": "tuer",
-      "anzeige": {
-        "de": "Stabile Tür",
-        "en": "Sturdy door"
       }
     }
   ],

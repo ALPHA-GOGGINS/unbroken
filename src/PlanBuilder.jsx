@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { tx } from "./tx";
-import { search, swapPool, profilEquipment, PAUSE_OPTIONEN, pauseTxt } from "./engine/bibliothek.js";
+import { search, swapPool, profilEquipmentGruppen, standardAusstattung, PAUSE_OPTIONEN, pauseTxt } from "./engine/bibliothek.js";
 import MuscleMap from "./MuscleMap";
 import { Icon } from "./Icons";
 import "./plan-builder.css";
@@ -33,8 +33,15 @@ const T = {
     swapFrom: (heute) => (heute ? "Gilt ab sofort." : "Gilt ab der nächsten Einheit, weil du diese Übung heute schon begonnen hast."),
     perSide: "je Seite",
     equipLabel: "DEINE AUSSTATTUNG",
-    equipHint: "Tipp ab, was du nicht hast. Tausch und Bibliothek zeigen dann nur passende Übungen.",
+    equipHint: {
+      gym: "Im Studio gehen wir von voller Ausstattung aus. Fehlt bei dir etwas, tipp es ab. Tausch und Bibliothek zeigen dann nur passende Übungen.",
+      homegym: "Jedes Home-Gym ist anders. Wähl aus, was bei dir wirklich steht. Tausch und Bibliothek zeigen dann nur Übungen, die du machen kannst.",
+      bodyweight: "Nur Körpergewicht, kein Zusatzgewicht. Möbel helfen bei manchen Übungen. Tipp ab, was es bei dir nicht gibt.",
+    },
+    equipGeraete: "Geräte",
+    equipZuhause: "In der Wohnung",
     equipAll: "Alles vorhanden",
+    equipReset: "Auf Grundausstattung zurücksetzen",
     noLib: "Die Übungsbibliothek ist noch nicht geladen. Führe sql/07_eigene_plaene.sql in Supabase aus.",
   },
   en: {
@@ -58,8 +65,15 @@ const T = {
     swapFrom: (heute) => (heute ? "Applies right away." : "Applies from your next session, because you already started this exercise today."),
     perSide: "per side",
     equipLabel: "YOUR EQUIPMENT",
-    equipHint: "Tap off what you don't have. Swaps and the library then only show exercises that fit.",
+    equipHint: {
+      gym: "We assume a fully equipped gym. If yours is missing something, tap it off. Swaps and the library then only show exercises that fit.",
+      homegym: "Every home gym is different. Pick what you actually have. Swaps and the library then only show exercises you can do.",
+      bodyweight: "Bodyweight only, no added weight. Furniture helps with some exercises. Tap off what you don't have.",
+    },
+    equipGeraete: "Equipment",
+    equipZuhause: "At home",
     equipAll: "Everything available",
+    equipReset: "Reset to basic equipment",
     noLib: "The exercise library isn't loaded yet. Run sql/07_eigene_plaene.sql in Supabase.",
   },
 };
@@ -174,24 +188,36 @@ export function SwapSheet({ bib, ex, original, profil, ausstattung, l, sofort, o
 // ---------- Ausstattung ----------
 export function EquipmentPicker({ bib, profil, value, l, onChange }) {
   const t = pbT(l);
-  const tags = useMemo(() => profilEquipment(bib, profil), [bib, profil]);
+  const gruppen = useMemo(() => profilEquipmentGruppen(bib, profil), [bib, profil]);
+  const tags = useMemo(() => [...gruppen.geraete, ...gruppen.zuhause], [gruppen]);
   if (!bib || !tags.length) return null;
-  const has = (k) => !value || value.includes(k);
+  // Ohne Auswahl: Gym und Körpergewicht alles, Home-Gym die Grundausstattung (siehe standardAusstattung)
+  const basis = standardAusstattung(bib, profil) || tags;
+  const has = (k) => (value || basis).includes(k);
   const toggle = (k) => {
-    const cur = value || tags;
+    const cur = value || basis;
     const next = cur.includes(k) ? cur.filter((x) => x !== k) : [...cur, k];
-    onChange(tags.every((x) => next.includes(x)) ? null : next);
+    const gleich = next.length === basis.length && basis.every((x) => next.includes(x));
+    onChange(gleich ? null : next);
   };
+  const chips = (list) => (
+    <div className="pb-chips">
+      {list.map((k) => (
+        <button key={k} type="button" className={`mb-pill${has(k) ? " is-on" : ""}`} aria-pressed={has(k)} onClick={() => toggle(k)}>{tx(bib.equipment[k], l)}</button>
+      ))}
+    </div>
+  );
+  // Überschriften nur, wenn es beide Gruppen gibt (Home-Gym)
+  const beide = gruppen.geraete.length > 0 && gruppen.zuhause.length > 0;
   return (
     <div className="pb-equip">
       <div className="mb-label">{t.equipLabel}</div>
-      <p className="mb-dim mb-small">{t.equipHint}</p>
-      <div className="pb-chips">
-        {tags.map((k) => (
-          <button key={k} type="button" className={`mb-pill${has(k) ? " is-on" : ""}`} aria-pressed={has(k)} onClick={() => toggle(k)}>{tx(bib.equipment[k], l)}</button>
-        ))}
-      </div>
-      {value && <button type="button" className="mb-link" onClick={() => onChange(null)}>{t.equipAll}</button>}
+      <p className="mb-dim mb-small">{t.equipHint[profil] || t.equipHint.homegym}</p>
+      {beide && <div className="pb-equip-group">{t.equipGeraete}</div>}
+      {gruppen.geraete.length > 0 && chips(gruppen.geraete)}
+      {beide && <div className="pb-equip-group">{t.equipZuhause}</div>}
+      {gruppen.zuhause.length > 0 && chips(gruppen.zuhause)}
+      {value && <button type="button" className="mb-link" onClick={() => onChange(null)}>{profil === "homegym" ? t.equipReset : t.equipAll}</button>}
     </div>
   );
 }
