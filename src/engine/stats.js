@@ -133,8 +133,9 @@ function perfectWeeks({ sessions, muster, start, today }) {
   const out = [];
   for (let wk = weekStart(start); addDays(wk, 6) < today; wk = addDays(wk, 7)) {
     const days = timeline({ muster, sessions, from: wk < start ? start : wk, to: addDays(wk, 6) });
-    const geplant = days.filter((t) => t.geplant);
-    if (geplant.length && geplant.every((t) => t.erledigt)) out.push(addDays(wk, 6));
+    // Eine verpasste Einheit, die an einem anderen Tag der Woche erledigt wurde, zählt mit (engine/folge.js)
+    const geplant = days.filter((t) => t.geplant).length;
+    if (geplant && days.filter((t) => t.erledigt).length >= geplant) out.push(addDays(wk, 6));
   }
   return out;
 }

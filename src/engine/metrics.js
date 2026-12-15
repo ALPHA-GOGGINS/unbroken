@@ -132,13 +132,18 @@ export function computeMetrics(ctx, event = {}) {
   const wkEnd = addDays(wk, 6);
   const wkDays = timeline({ muster, sessions, from: wk < start ? start : wk, to: wkEnd < today ? wkEnd : today });
   const geplant = wkDays.filter((t) => t.geplant).length;
-  const erledigt = wkDays.filter((t) => t.geplant && t.erledigt).length;
+  // Der Plan läuft als Reihenfolge (engine/folge.js): Eine verpasste Einheit kann an einem anderen Tag
+  // erledigt werden. Gezählt werden deshalb erledigte Tage der Woche, höchstens so viele wie geplant.
+  const erledigtTage = wkDays.filter((t) => t.erledigt).length;
+  const erledigt = Math.min(geplant, erledigtTage);
   const geplantGesamt = timeline({ muster, sessions, from: wk, to: wkEnd }).filter((t) => t.geplant).length;
   m["woche.geplant"] = geplantGesamt;
   m["woche.erledigt"] = erledigt;
   m["woche.erledigt_anteil"] = geplant ? erledigt / geplant : 1;
   m["woche.abgeschlossen"] = wkEnd < today;
-  m["woche.offene_einheiten"] = timeline({ muster, sessions, from: today, to: wkEnd }).filter((t) => t.geplant && !t.erledigt).length;
+  // Offen = geplante Einheiten der Woche, die noch nicht erledigt sind (egal an welchem Tag)
+  const erledigtWoche = timeline({ muster, sessions, from: wk < start ? start : wk, to: wkEnd }).filter((t) => t.erledigt).length;
+  m["woche.offene_einheiten"] = Math.max(0, geplantGesamt - erledigtWoche);
   m["woche.tag_index"] = weekdayIdx(today) + 1;
 
   // Challenge (40 Tage ab Start)

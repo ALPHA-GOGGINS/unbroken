@@ -135,6 +135,10 @@ Beispieldaten gekennzeichnet.
   dafür existiert noch nicht, nur die Inhalte.
 - Onboarding fehlen aktuell: 7-Tage-Plan-Option, Ton-/Zeitbudget-Abfrage,
   korrektes Mapping von "Erfahrene" auf `anfaenger`/`fortgeschritten`.
+- Plan läuft als Reihenfolge (`src/engine/folge.js`): Eine verpasste Einheit
+  bleibt offen und kommt am nächsten Trainingstag (oder freiwillig an einem
+  Ruhetag) dran, höchstens eine Einheit pro Tag. Vergangene Tage seit der
+  letzten erledigten Einheit lassen sich nachtragen (bis 7 Tage zurück).
 - Tag-für-Tag-Freischaltsequenz, Workout-Logging, die eigentliche
   Regel-Engine (Wenn-Dann-Logik aus `regeln`) sind **noch nicht
   implementiert** — nur die Content-Bibliothek liegt in Supabase.

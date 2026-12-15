@@ -5,7 +5,7 @@ import Md from "./Md";
 import AdminContent from "./AdminContent";
 import Progress from "./Progress";
 import { useProgress } from "./useProgress";
-import { isoDay, addDays, weekdayIdx, weekStart, dayNrOf } from "./engine/dates.js";
+import { isoDay, addDays, diffDays, weekdayIdx, weekStart, dayNrOf } from "./engine/dates.js";
 import { moduleStatus, weeklySuggestion } from "./engine/mental.js";
 import { pendingTriggers } from "./engine/run.js";
 import { GRUND, SCHMERZ_TEXT } from "./engine/effects.js";
@@ -17,6 +17,8 @@ import { SATZARTEN, SATZART_TEXT, SATZART_KURZ, SATZART_OPTION, FAILURE_TEXT, is
 import { Icon, FlameIcon } from "./Icons";
 import { FlameChip, FlamePanel, IgniteToast } from "./Flamme";
 import { besuch, neuere, flammenStatus } from "./engine/flamme.js";
+import { cycleOf, isPlanned, openUnit, upcoming, gapDays } from "./engine/folge.js";
+import { dateTxt } from "./engine/plan.js";
 
 // "Mein Bereich" im Mattschwarz-Design. Liest Plan und Inhalte aus Supabase (Content-Paket v4).
 // Fortschritt, Einheiten und Mitteilungen liegen in Supabase (sql/04_mental_engine.sql).
@@ -91,7 +93,16 @@ const T = {
     finishPartial: (a, b) => `Mit ${a} von ${b} Sätzen abschließen`,
     finishedDone: "Abgeschlossen. Stark.",
     reopen: "Wieder öffnen",
-    previewOnly: "Vorschau. Abhaken geht am jeweiligen Tag.",
+    openSince: (d) => `Diese Einheit ist seit ${d} offen. Dein Plan hat gewartet, die Woche rückt nach.`,
+    restOpen: (u, d, nx) => `${u} ist seit ${d} offen. Du kannst sie heute machen, sonst ist sie ${nx ? `am ${nx}` : "beim nächsten Training"} dran.`,
+    doToday: "Heute machen",
+    nextOn: (u, d) => `${u} · ${d}`,
+    logPastAsk: "Trainiert, aber nicht eingetragen?",
+    logPast: "Einheit nachtragen",
+    logPastTitle: "EINHEIT NACHTRAGEN",
+    logPastHint: "Wähl den Tag, an dem du trainiert hast. Danach geht dein Plan mit der nächsten Einheit weiter.",
+    pastLabel: (d) => `NACHTRAGEN · ${d}`,
+    pastState: { geplant: "Training geplant", ruhe: "Ruhetag", angefangen: "Angefangen" },
     taskDone: "Erledigt",
     taskOpen: "Als erledigt markieren",
     suggestion: "DIESE WOCHE FÜR DICH",
@@ -176,7 +187,16 @@ const T = {
     finishPartial: (a, b) => `Finish with ${a} of ${b} sets`,
     finishedDone: "Finished. Strong.",
     reopen: "Reopen",
-    previewOnly: "Preview. You can tick sets on the day itself.",
+    openSince: (d) => `This session has been open since ${d}. Your plan waited, the rest of the week moves back.`,
+    restOpen: (u, d, nx) => `${u} has been open since ${d}. You can do it today, otherwise it's up ${nx ? `on ${nx}` : "at your next session"}.`,
+    doToday: "Do it today",
+    nextOn: (u, d) => `${u} · ${d}`,
+    logPastAsk: "Trained but didn't log it?",
+    logPast: "Log a past session",
+    logPastTitle: "LOG A PAST SESSION",
+    logPastHint: "Pick the day you trained. Your plan then continues with the next session.",
+    pastLabel: (d) => `LOGGING · ${d}`,
+    pastState: { geplant: "Session planned", ruhe: "Rest day", angefangen: "Started" },
     taskDone: "Done",
     taskOpen: "Mark as done",
     suggestion: "THIS WEEK FOR YOU",
@@ -216,6 +236,8 @@ const logEntry = (e) => ({ nr: e.nr, slot: e.slot, uebung_id: e.uebung_id, basis
 // Aufwärmsätze zählen nicht für Fortschritt und Abschluss
 const countDone = (sess) => sess.uebungen.reduce((a, u) => a + u.saetze.filter((x) => x?.done && !isWarmup(x)).length, 0);
 const countPlanned = (sess) => sess.uebungen.reduce((a, u) => a + u.saetze.filter((x) => !isWarmup(x)).length, 0);
+// Höchstens eine Einheit pro Tag: gibt es (aus älteren Daten) mehrere, zählt die abgeschlossene bzw. die mit den meisten Sätzen.
+const pickSession = (list) => [...list].sort((a, b) => (b.abgeschlossen - a.abgeschlossen) || (countDone(b) - countDone(a)))[0] || null;
 function emptySession(datum, vorlage, tag, planId) {
   const s = { datum, vorlage, plan_id: planId || null, abgeschlossen: false, saetze_erledigt: 0, uebungen: tag.uebungen.map(logEntry) };
   return { ...s, saetze_geplant: countPlanned(s) };
@@ -350,7 +372,7 @@ function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onAddSet, onRemoveSe
 const sameEx = (u, ex) => (u.basis || u.uebung_id) === (ex.basis || ex.uebung_id) || u.uebung_id === ex.uebung_id;
 const logFor = (sess, ex) => sess.uebungen.find((u) => u.nr === ex.nr && sameEx(u, ex)) || sess.uebungen.find((u) => sameEx(u, ex));
 
-function Session({ tag, sess, l, t, label, readOnly, showKg, onChange, onFinish, onReopen, onFeedback, onOpenModule, onSwap }) {
+function Session({ tag, sess, l, t, label, note, noteAction, readOnly, showKg, onChange, onFinish, onReopen, onFeedback, onOpenModule, onSwap }) {
   // Gezählt wird gegen die Übungen, die heute im Plan stehen (der Plan kann nach dem Loggen bearbeitet werden)
   const logs = tag.uebungen.map((ex) => logFor(sess, ex));
   const total = tag.uebungen.reduce((a, ex, i) => a + (logs[i]?.saetze || plannedSets(ex)).filter((x) => !isWarmup(x)).length, 0);
@@ -383,8 +405,8 @@ function Session({ tag, sess, l, t, label, readOnly, showKg, onChange, onFinish,
         </div>
         <h2 className="mb-session-title">{tx(tag.anzeige, l)}</h2>
         <div className="mb-dim mb-small">{t.meta(tag.uebungen.length, tag.dauer_min_geschaetzt)}</div>
+        {note && <div className="mb-shift"><Icon name="verlauf" size={14} /><span>{note}{noteAction}</span></div>}
         <div className="mb-bar"><span style={{ width: `${total ? Math.min(100, (count / total) * 100) : 0}%` }} /></div>
-        {readOnly && <p className="mb-dim mb-small" style={{ marginTop: 12 }}>{t.previewOnly}</p>}
         {!readOnly && (sess.abgeschlossen ? (
           <div className="mb-finished">
             <span><Icon name="haken" size={16} /> {t.finishedDone}</span>
@@ -561,6 +583,9 @@ export default function MeinBereich({ lang, profile }) {
   const [inbox, setInbox] = useState(false);
   const todayIdx = weekdayIdx(today);
   const [planSel, setPlanSel] = useState(todayIdx);
+  const [restTrain, setRestTrain] = useState(false);
+  const [pastOpen, setPastOpen] = useState(false);
+  const [pastDay, setPastDay] = useState(null);
   const choiceKey = `${choice.equipment}_${choice.level}_${choice.tage}`;
 
   // Vorlage immer laden: als Plan oder als Startpunkt für den Baukasten
@@ -621,12 +646,25 @@ export default function MeinBereich({ lang, profile }) {
     if (!progress?.module_gelesen?.[id]) patchProgress({ module_gelesen: { ...(progress?.module_gelesen || {}), [id]: today } });
   };
 
-  const todayEntry = muster[todayIdx];
-  const todayTag = dayOn(todayEntry?.vorlage, today);
-  const todaySess = todayTag
-    ? sessions.find((s) => s.datum === today && s.vorlage === todayEntry.vorlage) || emptySession(today, todayEntry.vorlage, todayTag, plan?.plan_id)
-    : null;
-  const nextEntry = muster.slice(todayIdx + 1).concat(muster.slice(0, todayIdx)).find((w) => w.vorlage);
+  // Plan als Reihenfolge (src/engine/folge.js): Heute ist die nächste offene Einheit dran,
+  // auch wenn ihr Wochentag schon vorbei ist. Höchstens eine Einheit pro Tag.
+  const isTrainingTpl = (v) => !!plan?.trainingstage?.[v]?.uebungen?.length;
+  const cycle = cycleOf(muster, isTrainingTpl);
+  const folge = openUnit({ cycle, sessions, from: blockStart, before: today });
+  const sessOn = (d) => pickSession(sessions.filter((s) => s.datum === d && isTrainingTpl(s.vorlage)));
+  const todayExisting = sessOn(today);
+  const plannedToday = isPlanned(cycle, today);
+  const todayVorlage = todayExisting?.vorlage || (folge && (plannedToday || restTrain) ? folge.vorlage : null);
+  const todayTag = dayOn(todayVorlage, today);
+  const todaySess = todayTag ? todayExisting || emptySession(today, todayVorlage, todayTag, plan?.plan_id) : null;
+  const overdue = !!folge?.seit && folge.seit < today;
+  // Kommende Plantage mit der Einheit, die dort dran ist (die Woche rückt nach, wenn etwas offen war)
+  const afterToday = folge ? (todayExisting ? (folge.idx + 1) % cycle.length : folge.idx) : 0;
+  const ahead = folge ? upcoming({ cycle, startIdx: afterToday, from: addDays(today, 1), to: addDays(today, 7) }) : [];
+  const weekAhead = folge ? upcoming({ cycle, startIdx: todayExisting ? afterToday : folge.idx, from: todayExisting ? addDays(today, 1) : today, to: addDays(weekStart(today), 6) }) : [];
+  const weekStartIdx = folge ? (todayExisting ? afterToday : folge.idx) : 0;
+  const afterWeek = folge ? upcoming({ cycle, startIdx: (weekStartIdx + weekAhead.length) % cycle.length, from: addDays(weekStart(today), 7), to: addDays(weekStart(today), 13) })[0] : null;
+  const nextEntry = ahead[0] ? { ...ahead[0], anzeige: plan.trainingstage[ahead[0].vorlage]?.anzeige } : null;
   const weekMod = plan?.block?.wochen_modifikatoren?.find((w) => w.woche === blockWeek);
   const disclaimer = docs.ui_labels?.disclaimer;
   const showKg = choice.equipment !== "bodyweight";
@@ -636,20 +674,23 @@ export default function MeinBereich({ lang, profile }) {
   const unread = notes.filter((n) => !n.gelesen_at).length;
   const currentMod = openId ? mods.find((m) => m.modul_id === openId) : null;
 
-  const finish = async () => {
-    const s = { ...todaySess, abgeschlossen: true };
+  // Abschließen gilt auch für nachgetragene Einheiten (sess.datum in der Vergangenheit).
+  const finish = async (sess) => {
+    const s = { ...sess, abgeschlossen: true };
+    const past = s.datum !== today;
     await saveSession(s, { now: true });
+    if (past) { setPastDay(null); setPastOpen(false); }
     runEngine([
-      { typ: "einheit_abgeschlossen", key: `${today}_${s.vorlage}`, datum: today, session: s },
-      { typ: "tag_abgeschlossen", key: today },
+      { typ: "einheit_abgeschlossen", key: `${s.datum}_${s.vorlage}`, datum: s.datum, session: s },
+      ...(past ? [] : [{ typ: "tag_abgeschlossen", key: today }]),
     ], engineCtx);
   };
-  const feedback = async (ex, fb, stelle) => {
-    const log = logFor(todaySess, ex);
-    const uebungen = log ? todaySess.uebungen.map((u) => (u === log ? { ...u, feedback: fb, stelle } : u)) : [...todaySess.uebungen, { ...logEntry(ex), feedback: fb, stelle }];
-    const s = { ...todaySess, uebungen };
+  const feedback = async (sess, ex, fb, stelle) => {
+    const log = logFor(sess, ex);
+    const uebungen = log ? sess.uebungen.map((u) => (u === log ? { ...u, feedback: fb, stelle } : u)) : [...sess.uebungen, { ...logEntry(ex), feedback: fb, stelle }];
+    const s = { ...sess, uebungen };
     await saveSession(s, { now: true });
-    if (fb !== "passt") runEngine([{ typ: "feedback_uebung", key: `${today}_${s.vorlage}_${ex.nr}_${fb}_${stelle || ""}`, feedback: fb, stelle,
+    if (fb !== "passt") runEngine([{ typ: "feedback_uebung", key: `${s.datum}_${s.vorlage}_${ex.nr}_${fb}_${stelle || ""}`, feedback: fb, stelle,
       uebung: { nr: ex.nr, slot: ex.slot, uebung_id: ex.uebung_id, basis: ex.basis || ex.uebung_id } }], engineCtx);
   };
   // Vorschlag des flexiblen Plans beantworten. Gilt sofort, außer die heutige Einheit läuft schon.
@@ -715,8 +756,10 @@ export default function MeinBereich({ lang, profile }) {
   };
   // Andere Vorlage im Setup: gilt sofort als Plan. Ein angepasster Plan bleibt gespeichert (Zurück-Knopf).
   const pickTemplate = (k, v) => patchProgress({ plan_wahl: { ...choice, [k]: v, modus: "vorlage", ...(k === "equipment" ? { ausstattung: null } : {}) } });
-  const sessionProps = { l, t, showKg, onChange: (s) => saveSession(s), onFinish: finish, onReopen: () => saveSession({ ...todaySess, abgeschlossen: false }, { now: true }), onFeedback: feedback, onOpenModule: openModule,
-    onSwap: bib ? (ex) => setSwapFor({ ex, datum: today }) : null };
+  // Tauschen ändert den Plan ab heute, deshalb nicht beim Nachtragen
+  const sessionProps = (sess, past = false) => ({ l, t, showKg, onChange: (s) => saveSession(s), onFinish: () => finish(sess),
+    onReopen: () => saveSession({ ...sess, abgeschlossen: false }, { now: true }), onFeedback: (ex, fb, stelle) => feedback(sess, ex, fb, stelle), onOpenModule: openModule,
+    onSwap: bib && !past ? (ex) => setSwapFor({ ex, datum: today }) : null });
 
   // Tägliche Flamme: erster Besuch des Tages zündet sie an (src/engine/flamme.js).
   // Gespeichert in user_progress.flamme (sql/06_flamme.sql), lokale Kopie als Rückfall.
@@ -743,6 +786,25 @@ export default function MeinBereich({ lang, profile }) {
   const choiceText = t.planFrom(labelOf(t.equipment, choice.equipment), labelOf(t.levels, choice.level), choice.tage);
   const todayStarted = !!todaySess && (todaySess.abgeschlossen || countDone(todaySess) > 0);
   const doneDays = new Set(muster.map((_, i) => i).filter((i) => doneSet.has(addDays(wkStart, i))));
+  // Innerhalb einer Woche Wochentag, sonst Datum
+  const dayName = (iso) => (Math.abs(diffDays(today, iso)) < 7 ? t.weekdays[weekdayIdx(iso)] : dateTxt(iso, l));
+  const unitName = (v) => tx(plan?.trainingstage?.[v]?.anzeige, l);
+  // Nachtragen: Tage nach der letzten erledigten Einheit, solange heute noch nichts begonnen ist
+  const gap = folge && !todayStarted ? gapDays({ letzte: folge.letzte, start: blockStart, today }) : [];
+  const pastSel = pastDay && gap.includes(pastDay) ? pastDay : null;
+  const pastExisting = pastSel ? sessOn(pastSel) : null;
+  const pastVorlage = pastExisting?.vorlage || folge?.vorlage;
+  const pastTag = pastSel ? dayOn(pastVorlage, pastSel) : null;
+  const pastSess = pastTag ? pastExisting || emptySession(pastSel, pastVorlage, pastTag, plan?.plan_id) : null;
+  const logPastLink = gap.length > 0 ? (
+    <span className="mb-logpast"> {t.logPastAsk}{" "}
+      <button type="button" className="mb-link" onClick={() => { setPastOpen(true); setPastDay(gap.find((d) => isPlanned(cycle, d)) || gap[0]); }}>{t.logPast}</button>
+    </span>
+  ) : null;
+  const shiftedWeek = weekAhead.some((x) => x.verschoben)
+    ? [...weekAhead.map((x) => ({ wd: weekdayIdx(x.datum), anzeige: plan.trainingstage[x.vorlage]?.anzeige, verschoben: x.verschoben })),
+      ...(afterWeek?.verschoben ? [{ wd: weekdayIdx(afterWeek.datum), anzeige: plan.trainingstage[afterWeek.vorlage]?.anzeige, verschoben: true, naechste: true }] : [])]
+    : null;
 
   return (
     <div className="mb">
@@ -769,7 +831,7 @@ export default function MeinBereich({ lang, profile }) {
             {t.short.map((d, i) => {
               const w = muster[i];
               const iso = addDays(wkStart, i);
-              const state = !w ? "" : !dayOn(w.vorlage, iso) ? "rest" : doneSet.has(iso) ? "done" : i < todayIdx ? "missed" : "open";
+              const state = !w ? "" : doneSet.has(iso) ? "done" : !dayOn(w.vorlage, iso) ? "rest" : i < todayIdx ? "missed" : "open";
               const cls = { rest: "is-rest", done: "is-past", missed: "is-missed" }[state] || "";
               const lit = flameDays.has(iso);
               const label = `${t.weekdays[i]}: ${[state && t.dayState[state], lit && t.dayState.flame].filter(Boolean).join(" · ")}`;
@@ -809,15 +871,22 @@ export default function MeinBereich({ lang, profile }) {
             {weekMod?.hinweis && tx(weekMod.hinweis, l) && <p className="mb-weeknote"><Md inline text={tx(weekMod.hinweis, l)} /></p>}
             <PlanCard anp={anp} volumen={todayTag?.volumen || []} pausiert={todayTag?.pausiert || []} sessions={sessions} today={today} l={l} onAnswer={answer} />
             {todayTag ? (
-              <Session tag={todayTag} sess={todaySess} {...sessionProps} />
+              <Session tag={todayTag} sess={todaySess} {...sessionProps(todaySess)}
+                note={overdue && todaySess.vorlage === folge.vorlage && !todaySess.abgeschlossen ? t.openSince(dayName(folge.seit)) : null} noteAction={logPastLink} />
             ) : (
               <div className="mb-card">
                 <span className="mb-label"><Icon name="mond" size={14} className="mb-rest-ic" />{t.today}</span>
                 <h2 className="mb-session-title">{t.restTitle}</h2>
                 <p className="mb-dim">{t.restText}</p>
-                {nextEntry && <p className="mb-small" style={{ marginTop: 12 }}>{t.nextUp}: <b>{tx(nextEntry.anzeige, l)}</b></p>}
+                {overdue ? (
+                  <>
+                    <div className="mb-shift"><Icon name="verlauf" size={14} /><span>{t.restOpen(unitName(folge.vorlage), dayName(folge.seit), nextEntry ? dayName(nextEntry.datum) : null)}{logPastLink}</span></div>
+                    <button type="button" className="btn btn-outline btn-sm mb-finish" onClick={() => setRestTrain(true)}>{t.doToday}</button>
+                  </>
+                ) : nextEntry && <p className="mb-small" style={{ marginTop: 12 }}>{t.nextUp}: <b>{t.nextOn(tx(nextEntry.anzeige, l), dayName(nextEntry.datum))}</b></p>}
               </div>
             )}
+
           </section>
           <aside>
             <MindTask challenge={docs.challenge_40_tage} dayNr={dayNr} l={l} t={t} done={mentalDone} onToggle={toggleMental} />
@@ -828,7 +897,7 @@ export default function MeinBereich({ lang, profile }) {
       {state === "ok" && tab === "plan" && (
         <PlanTab plan={plan} isOwn={useOwn} choiceText={choiceText} bib={bib} profil={profil} ausstattung={ausstattung} l={l}
           todayIdx={todayIdx} sel={planSel} onSel={(i) => { setPlanSel(i); if (window.innerWidth < 900) requestAnimationFrame(() => document.getElementById("pt-detail")?.scrollIntoView({ behavior: "smooth", block: "start" })); }}
-          doneDays={doneDays} started={todayStarted} anp={anp} disclaimer={disclaimer ? tx(disclaimer.lang, l) : null}
+          doneDays={doneDays} runningId={todayStarted ? todaySess.vorlage : null} shiftedWeek={shiftedWeek} anp={anp} disclaimer={disclaimer ? tx(disclaimer.lang, l) : null}
           onEdit={editPlan} onRestore={restoreTemplate} onSetup={() => setSetupOpen(true)} onResetAnp={() => saveAnp(normAnp(null))} />
       )}
 
@@ -898,6 +967,26 @@ export default function MeinBereich({ lang, profile }) {
                 </details>
               </section>
             )}
+          </div>
+        </Sheet>
+      )}
+
+      {pastOpen && folge && (
+        <Sheet label={t.logPastTitle} closeLabel={t.close} onClose={() => { setPastOpen(false); setPastDay(null); }} wide>
+          <div className="mb-past">
+            <p className="mb-dim mb-small">{t.logPastHint}</p>
+            <div className="mb-pastdays" role="group" aria-label={t.logPastTitle}>
+              {gap.map((d) => {
+                const ex = sessOn(d);
+                const st = ex && countDone(ex) > 0 ? "angefangen" : isPlanned(cycle, d) ? "geplant" : "ruhe";
+                return (
+                  <button key={d} type="button" className={`mb-pastday${pastSel === d ? " is-on" : ""}`} aria-pressed={pastSel === d} onClick={() => setPastDay(d)}>
+                    <b>{t.weekdays[weekdayIdx(d)]}</b><span>{dateTxt(d, l)} · {t.pastState[st]}</span>
+                  </button>
+                );
+              })}
+            </div>
+            {pastSess && <Session key={pastSel} tag={pastTag} sess={pastSess} label={t.pastLabel(`${t.weekdays[weekdayIdx(pastSel)]} ${dateTxt(pastSel, l)}`)} {...sessionProps(pastSess, true)} />}
           </div>
         </Sheet>
       )}
