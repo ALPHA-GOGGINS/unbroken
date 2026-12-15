@@ -240,8 +240,8 @@
   },
   "equipment": {
     "gym": {
-      "de": "Gym-Maschinen & Kabelzug",
-      "en": "Gym machines & cable station"
+      "de": "Maschinen & Kabelzug",
+      "en": "Machines & cable station"
     },
     "langhantel": {
       "de": "Langhantel",
@@ -386,8 +386,8 @@
         "en": "Home Gym"
       },
       "beschreibung": {
-        "de": "Kurzhanteln, Bank, Klimmzugstange, Bänder, Kettlebell – plus alles aus dem Körpergewicht-Profil.",
-        "en": "Dumbbells, bench, pull-up bar, bands, kettlebell – plus everything from the bodyweight profile."
+        "de": "Eigene Geräte zu Hause, von Bank und Kurzhanteln bis zum voll ausgestatteten Raum mit Langhantel, Rack und Kabelzug. Was vorhanden ist, wählt jede Person selbst aus.",
+        "en": "Your own equipment at home, from a bench and dumbbells to a fully equipped room with barbell, rack and cable station. Each person picks what they actually have."
       },
       "equipment": [
         "ab_wheel",
@@ -395,14 +395,18 @@
         "bank",
         "bank_schraeg",
         "bett",
+        "box",
         "buecher",
         "dipstation",
         "glatter_boden",
+        "gym",
         "handtuch",
         "kettlebell",
         "klimmzugstange",
         "kurzhanteln",
+        "langhantel",
         "medizinball",
+        "rack",
         "rucksack",
         "schlingentrainer",
         "sofa",
@@ -410,6 +414,7 @@
         "stabiler_tisch",
         "stuehle",
         "stufe",
+        "trap_bar",
         "tuer",
         "wand"
       ]
@@ -636,7 +641,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH18": {
@@ -688,13 +694,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "P4": {
@@ -743,13 +750,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "P8": {
@@ -801,13 +809,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "P3": {
@@ -1283,13 +1292,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW01": {
@@ -1391,8 +1401,8 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         },
         {
@@ -1404,7 +1414,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "A1": {
@@ -1478,7 +1489,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW09": {
@@ -1692,13 +1704,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH11": {
@@ -1830,7 +1843,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW14": {
@@ -1998,13 +2012,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH20": {
@@ -2053,13 +2068,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH21": {
@@ -2108,13 +2124,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH22": {
@@ -2165,13 +2182,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH32": {
@@ -2353,7 +2371,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH08": {
@@ -2411,7 +2430,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH37": {
@@ -2945,7 +2965,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH30": {
@@ -3144,7 +3165,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH15": {
@@ -3328,13 +3350,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW05": {
@@ -3628,7 +3651,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW15": {
@@ -3816,7 +3840,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH38": {
@@ -4122,7 +4147,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "H11": {
@@ -4549,13 +4575,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA42": {
@@ -5036,13 +5063,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA13": {
@@ -5218,13 +5246,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "L2": {
@@ -5275,13 +5304,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "L1": {
@@ -5332,13 +5362,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW30": {
@@ -5496,13 +5527,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "L3": {
@@ -5554,13 +5586,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA07": {
@@ -5940,13 +5973,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW46": {
@@ -6063,13 +6097,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW31": {
@@ -6184,7 +6219,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "L4": {
@@ -6242,7 +6278,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA04": {
@@ -6366,7 +6403,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA14": {
@@ -6481,13 +6519,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW35": {
@@ -6777,7 +6816,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA06": {
@@ -7133,7 +7173,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA15": {
@@ -7190,7 +7231,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA10": {
@@ -7247,7 +7289,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW36": {
@@ -7703,7 +7746,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA30": {
@@ -7869,13 +7913,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "EX01": {
@@ -8292,13 +8337,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "SH25": {
@@ -8742,13 +8788,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "SH27": {
@@ -9039,7 +9086,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW11": {
@@ -9170,7 +9218,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "A6": {
@@ -9236,7 +9285,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "SH10": {
@@ -9479,7 +9529,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "SH08": {
@@ -9537,7 +9588,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "SH15": {
@@ -9698,13 +9750,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "EX13": {
@@ -10034,13 +10087,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "SH14": {
@@ -10145,13 +10199,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "SH13": {
@@ -10272,7 +10327,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "SH23": {
@@ -10321,13 +10377,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "SH24": {
@@ -10557,13 +10614,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "H15": {
@@ -10672,13 +10730,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA25": {
@@ -11023,13 +11082,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "SH18": {
@@ -11532,13 +11592,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "AR13": {
@@ -11775,7 +11836,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW43": {
@@ -12003,7 +12065,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "AR08": {
@@ -12058,7 +12121,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "AR07": {
@@ -12113,7 +12177,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "AR06": {
@@ -12162,13 +12227,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "AR14": {
@@ -12337,13 +12403,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "AR04": {
@@ -13023,13 +13090,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "AR15": {
@@ -13078,13 +13146,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "AR24": {
@@ -13237,13 +13306,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CH03": {
@@ -13317,7 +13387,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "P10": {
@@ -13610,13 +13681,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW21": {
@@ -13747,7 +13819,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "AR23": {
@@ -14082,7 +14155,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "EX25": {
@@ -14292,13 +14366,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "AR30": {
@@ -14523,13 +14598,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "B5": {
@@ -14578,13 +14654,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "LG14": {
@@ -14633,13 +14710,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "H20": {
@@ -14749,13 +14827,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "LG07": {
@@ -14914,13 +14993,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "H28": {
@@ -15482,13 +15562,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW54": {
@@ -15895,13 +15976,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "B1": {
@@ -15968,7 +16050,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW52": {
@@ -16068,13 +16151,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW65": {
@@ -16286,7 +16370,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "LG19": {
@@ -16475,7 +16560,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "A3": {
@@ -16541,7 +16627,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW55": {
@@ -16753,7 +16840,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "B6": {
@@ -16802,13 +16890,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "LG27": {
@@ -17251,13 +17340,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "LG23": {
@@ -17621,7 +17711,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "EX33": {
@@ -17727,7 +17818,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW71": {
@@ -17850,7 +17942,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW68": {
@@ -18011,13 +18104,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "LG30": {
@@ -18325,13 +18419,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW73": {
@@ -18557,13 +18652,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "H26": {
@@ -18864,7 +18960,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "LG21": {
@@ -19131,13 +19228,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BA37": {
@@ -19196,7 +19294,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "EX09": {
@@ -19301,13 +19400,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "EX07": {
@@ -19905,13 +20005,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "B9": {
@@ -19960,13 +20061,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW76": {
@@ -20129,13 +20231,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "LG36": {
@@ -20524,13 +20627,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW82": {
@@ -20888,13 +20992,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CO22": {
@@ -21048,13 +21153,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CO04": {
@@ -21627,13 +21733,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW81": {
@@ -21795,13 +21902,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CO16": {
@@ -21905,7 +22013,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "BW80": {
@@ -22672,13 +22781,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CD10": {
@@ -22874,13 +22984,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CD03": {
@@ -23142,13 +23253,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CD01": {
@@ -23254,13 +23366,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CD17": {
@@ -23367,7 +23480,8 @@
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CD06": {
@@ -23525,13 +23639,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "C2": {
@@ -23748,13 +23863,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "CD16": {
@@ -24088,13 +24204,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "MO15": {
@@ -24143,13 +24260,14 @@
         {
           "tag": "gym",
           "anzeige": {
-            "de": "Gym-Maschinen & Kabelzug",
-            "en": "Gym machines & cable station"
+            "de": "Maschinen & Kabelzug",
+            "en": "Machines & cable station"
           }
         }
       ],
       "profile": [
-        "gym"
+        "gym",
+        "homegym"
       ]
     },
     "MO07": {

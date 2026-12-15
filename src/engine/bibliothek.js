@@ -52,11 +52,19 @@ export const IMMER_DA = { gym: ["wand", "handtuch", "stufe"], homegym: ["wand", 
 // Dinge aus der Wohnung (keine Trainingsgeräte). Im Studio kommen sie nicht vor (Bibliothek v1.1).
 export const HAUSHALT = ["tuer", "sofa", "bett", "stuehle", "stabiler_tisch", "glatter_boden", "stufe", "buecher", "rucksack", "handtuch", "wand"];
 
-// Passt die Übung zur Ausstattung? ausstattung: Liste der vorhandenen Tags oder null (= ganzes Profil).
+// Home-Gym reicht von "Bank und Hanteln" bis zum voll ausgestatteten Raum. Solange die Person nichts
+// ausgewählt hat, gilt diese Grundausstattung (ohne Langhantel, Rack, Maschinen, Trap-Bar, Sprungbox).
+export const GROSSGERAETE = ["langhantel", "rack", "gym", "trap_bar", "box"];
+export const standardAusstattung = (bib, profil) =>
+  profil === "homegym" ? profilEquipment(bib, profil).filter((t) => !GROSSGERAETE.includes(t)) : null;
+
+// Passt die Übung zur Ausstattung? ausstattung: Liste der vorhandenen Tags oder null (= Standard des Profils:
+// Gym und Körpergewicht alles, Home-Gym die Grundausstattung).
 export function fits(u, profil, ausstattung) {
   if (!u) return false;
   if (profil && !(u.profile || []).includes(profil)) return false;
-  if (ausstattung?.length) {
+  if (!Array.isArray(ausstattung) && profil === "homegym") return !(u.equipment || []).some((t) => GROSSGERAETE.includes(t));
+  if (Array.isArray(ausstattung)) {
     const immer = IMMER_DA[profil] || [];
     return (u.equipment || []).every((t) => ausstattung.includes(t) || immer.includes(t));
   }

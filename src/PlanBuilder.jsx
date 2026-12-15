@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { tx } from "./tx";
 import {
-  search, swapPool, profilEquipmentGruppen, libExercise, normalizeDay, buildMuster, emptyOwnPlan, fromTemplate, nextDayId,
+  search, swapPool, profilEquipmentGruppen, standardAusstattung, libExercise, normalizeDay, buildMuster, emptyOwnPlan, fromTemplate, nextDayId,
   PAUSE_OPTIONEN, pauseTxt,
 } from "./engine/bibliothek.js";
 import "./plan-builder.css";
@@ -60,12 +60,13 @@ const T = {
     equipLabel: "DEINE AUSSTATTUNG",
     equipHint: {
       gym: "Im Studio gehen wir von voller Ausstattung aus. Fehlt bei dir etwas, tipp es ab. Tausch und Bibliothek zeigen dann nur passende Übungen.",
-      homegym: "Tipp ab, was du nicht hast. Tausch und Bibliothek zeigen dann nur passende Übungen.",
+      homegym: "Jedes Home-Gym ist anders. Wähl aus, was bei dir wirklich steht. Tausch und Bibliothek zeigen dann nur Übungen, die du machen kannst.",
       bodyweight: "Nur Körpergewicht, kein Zusatzgewicht. Möbel helfen bei manchen Übungen. Tipp ab, was es bei dir nicht gibt.",
     },
     equipGeraete: "Geräte",
     equipZuhause: "In der Wohnung",
     equipAll: "Alles vorhanden",
+    equipReset: "Auf Grundausstattung zurücksetzen",
     noLib: "Die Übungsbibliothek ist noch nicht geladen. Führe sql/07_eigene_plaene.sql in Supabase aus.",
     ownCard: "DEIN EIGENER PLAN",
     ownMeta: (d, e) => `${d} Trainingstage · ${e} Übungen`,
@@ -121,12 +122,13 @@ const T = {
     equipLabel: "YOUR EQUIPMENT",
     equipHint: {
       gym: "We assume a fully equipped gym. If yours is missing something, tap it off. Swaps and the library then only show exercises that fit.",
-      homegym: "Tap off what you don't have. Swaps and the library then only show exercises that fit.",
+      homegym: "Every home gym is different. Pick what you actually have. Swaps and the library then only show exercises you can do.",
       bodyweight: "Bodyweight only, no added weight. Furniture helps with some exercises. Tap off what you don't have.",
     },
     equipGeraete: "Equipment",
     equipZuhause: "At home",
     equipAll: "Everything available",
+    equipReset: "Reset to basic equipment",
     noLib: "The exercise library isn't loaded yet. Run sql/07_eigene_plaene.sql in Supabase.",
     ownCard: "YOUR OWN PLAN",
     ownMeta: (d, e) => `${d} training days · ${e} exercises`,
@@ -240,11 +242,14 @@ export function EquipmentPicker({ bib, profil, value, l, onChange }) {
   const gruppen = useMemo(() => profilEquipmentGruppen(bib, profil), [bib, profil]);
   const tags = useMemo(() => [...gruppen.geraete, ...gruppen.zuhause], [gruppen]);
   if (!bib || !tags.length) return null;
-  const has = (k) => !value || value.includes(k);
+  // Ohne Auswahl: Gym und Körpergewicht alles, Home-Gym die Grundausstattung (siehe standardAusstattung)
+  const basis = standardAusstattung(bib, profil) || tags;
+  const has = (k) => (value || basis).includes(k);
   const toggle = (k) => {
-    const cur = value || tags;
+    const cur = value || basis;
     const next = cur.includes(k) ? cur.filter((x) => x !== k) : [...cur, k];
-    onChange(tags.every((x) => next.includes(x)) ? null : next);
+    const gleich = next.length === basis.length && basis.every((x) => next.includes(x));
+    onChange(gleich ? null : next);
   };
   const chips = (list) => (
     <div className="pb-chips">
@@ -263,7 +268,7 @@ export function EquipmentPicker({ bib, profil, value, l, onChange }) {
       {gruppen.geraete.length > 0 && chips(gruppen.geraete)}
       {beide && <div className="pb-equip-group">{t.equipZuhause}</div>}
       {gruppen.zuhause.length > 0 && chips(gruppen.zuhause)}
-      {value && <button type="button" className="mb-link" onClick={() => onChange(null)}>{t.equipAll}</button>}
+      {value && <button type="button" className="mb-link" onClick={() => onChange(null)}>{profil === "homegym" ? t.equipReset : t.equipAll}</button>}
     </div>
   );
 }

@@ -42,13 +42,13 @@ Jedes Anzeige-Feld ist ein Objekt mit genau zwei Schlüsseln, `de` und `en`.
 
 | | Gym | Home-Gym | Nur Körpergewicht |
 |---|---|---|---|
-| Übungen | 335 | 313 | 163 |
+| Übungen | 335 | 426 | 163 |
 
 Eine Übung steht in mehreren Profilen, wenn sie dort möglich ist: Liegestütze stehen in allen dreien, Bankdrücken nur im Gym. Die Profile sind nicht getrennte Listen, sondern Filter.
 
 **Profil-Definitionen:**
 - **Gym** — alles: Langhantel, Rack, Maschinen, Kabelzug, Kurzhanteln, Kettlebell, Trap-Bar, Box. **Keine Möbel und keine Haushaltsgegenstände** (Tür, Sofa, Bett, Stühle, Tisch, Bücher, Rucksack, glatter Boden); Wand, Handtuch und Stufe gelten als vorhanden
-- **Home-Gym** — Kurzhanteln, Bank, Schrägbank, Klimmzugstange, Bänder, Kettlebell, Schlingentrainer, Dip-Station, Ab Wheel, Springseil, Medizinball + alles aus dem Körpergewicht-Profil
+- **Home-Gym** — von „Bank und Hanteln“ bis voll ausgestattet: alle Geräte inklusive Langhantel, Rack, Maschinen + alles aus dem Körpergewicht-Profil. Die Person wählt in Mein Bereich, was sie hat; ohne Auswahl gilt die Grundausstattung (ohne Langhantel, Rack, Maschinen, Trap-Bar, Sprungbox)
 - **Nur Körpergewicht** — **kein Zusatzgewicht** (kein Rucksack, keine Wasserflaschen, keine Bücher). Möbel als Hilfsmittel: stabiler Tisch, zwei Stühle, Tür, Handtuch, glatter Boden, Treppenstufe, Sofa, Bett, Wand
 
 **v1.1 (15.12.2026):** 91 Übungen aus Gym entfernt (Möbel/Haushalt), 28 aus Körpergewicht (Zusatzgewicht). „Seitheben mit Wasserflaschen“ hatte keine Ausstattung eingetragen, jetzt Rucksack/Flaschen. „Defizit-Ausfallschritte“ jetzt auf einer Stufe statt auf Büchern. `scripts/build-content.mjs` bricht ab, wenn Bibliothek, Vorlagen oder Tausch gegen diese Regeln verstoßen. Die Übersichten `UEBERSICHT.md`/`nach_*` sind noch Stand v1.0.

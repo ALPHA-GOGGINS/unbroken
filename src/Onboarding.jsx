@@ -17,7 +17,7 @@ const STEPS = {
       question: "Wo trainierst du?",
       options: [
         { id: "gym",        label: "Fitnessstudio",    sub: "Langhantel, Maschinen, volles Equipment" },
-        { id: "home_gym",   label: "Heimstudio",       sub: "Einige Gewichte, begrenztes Equipment" },
+        { id: "home_gym",   label: "Heimstudio",       sub: "Eigene Geräte, von Bank und Hanteln bis voll ausgestattet" },
         { id: "bodyweight", label: "Nur Körpergewicht", sub: "Kein Equipment nötig" },
       ],
     },
@@ -57,7 +57,7 @@ const STEPS = {
       question: "Where do you train?",
       options: [
         { id: "gym",        label: "Full Gym",       sub: "Barbells, machines, full equipment" },
-        { id: "home_gym",   label: "Home Gym",       sub: "Some weights, limited equipment" },
+        { id: "home_gym",   label: "Home Gym",       sub: "Your own gear, from a bench and dumbbells to fully equipped" },
         { id: "bodyweight", label: "Bodyweight only", sub: "No equipment needed" },
       ],
     },
