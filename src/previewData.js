@@ -317,5 +317,427 @@ export default {
     "de": "**Wähle einen Bereich.** Nur einen. Wenn du hier bist, ist es wahrscheinlich Training. Dann ist das dein Bereich für die nächsten vier Wochen. Alles andere darf warten.\n\n**Lass dir die Entscheidungen abnehmen.** Du musst nicht wissen, welche Übungen, wie viele Sätze, welcher Split. Dafür ist dein Plan da. Dein Job: auftauchen und ausführen.",
     "en": "**Choose one area.** Only one. If you are here, it is probably training. Then that is your area for the next four weeks. Everything else can wait.\n\n**Let the decisions be taken off you.** You do not need to know which exercises, how many sets, which split. That is what your plan is for. Your job: show up and execute."
   },
-  "modulAnzahl": 15
+  "modulAnzahl": 15,
+  "muskeln": {
+    "gruppen": {
+      "brust": {
+        "de": "Brust",
+        "en": "Chest"
+      },
+      "ruecken": {
+        "de": "Rücken",
+        "en": "Back"
+      },
+      "nacken_trapez": {
+        "de": "Nacken & Trapez",
+        "en": "Neck & Traps"
+      },
+      "unterer_ruecken": {
+        "de": "Unterer Rücken",
+        "en": "Lower Back"
+      },
+      "schulter_vorne": {
+        "de": "Schulter vorne",
+        "en": "Front Delts"
+      },
+      "schulter_seite": {
+        "de": "Schulter seitlich",
+        "en": "Side Delts"
+      },
+      "schulter_hinten": {
+        "de": "Schulter hinten",
+        "en": "Rear Delts"
+      },
+      "bizeps": {
+        "de": "Bizeps",
+        "en": "Biceps"
+      },
+      "trizeps": {
+        "de": "Trizeps",
+        "en": "Triceps"
+      },
+      "unterarm": {
+        "de": "Unterarme & Griff",
+        "en": "Forearms & Grip"
+      },
+      "quadrizeps": {
+        "de": "Quadrizeps",
+        "en": "Quads"
+      },
+      "beinbeuger": {
+        "de": "Beinbeuger",
+        "en": "Hamstrings"
+      },
+      "po": {
+        "de": "Po",
+        "en": "Glutes"
+      },
+      "adduktoren": {
+        "de": "Adduktoren",
+        "en": "Adductors"
+      },
+      "waden": {
+        "de": "Waden",
+        "en": "Calves"
+      },
+      "rumpf": {
+        "de": "Rumpf",
+        "en": "Core"
+      },
+      "ganzkoerper": {
+        "de": "Ganzkörper & Kondition",
+        "en": "Full Body & Conditioning"
+      },
+      "mobility": {
+        "de": "Mobility & Dehnen",
+        "en": "Mobility & Stretching"
+      }
+    },
+    "anzahl": {
+      "mobility": 17,
+      "po": 22,
+      "adduktoren": 9,
+      "quadrizeps": 42,
+      "schulter_hinten": 14,
+      "ruecken": 55,
+      "brust": 61,
+      "bizeps": 25,
+      "schulter_vorne": 25,
+      "rumpf": 43,
+      "schulter_seite": 13,
+      "trizeps": 22,
+      "beinbeuger": 21,
+      "ganzkoerper": 24,
+      "waden": 10,
+      "nacken_trapez": 8,
+      "unterarm": 10,
+      "unterer_ruecken": 5
+    },
+    "beispiele": {
+      "mobility": [
+        {
+          "de": "90/90-Hüftwechsel",
+          "en": "90/90 Hip Switch"
+        },
+        {
+          "de": "Armkreisen",
+          "en": "Arm Circles"
+        },
+        {
+          "de": "Beinbeuger-Dehnung im Stand",
+          "en": "Standing Hamstring Stretch"
+        },
+        {
+          "de": "Beinschwingen",
+          "en": "Leg Swings"
+        }
+      ],
+      "po": [
+        {
+          "de": "Abduktorenmaschine",
+          "en": "Hip Abduction Machine"
+        },
+        {
+          "de": "Band-Kickbacks",
+          "en": "Band Kickbacks"
+        },
+        {
+          "de": "Beinheben in Bauchlage",
+          "en": "Prone Leg Raise"
+        },
+        {
+          "de": "Clamshells",
+          "en": "Clamshells"
+        }
+      ],
+      "adduktoren": [
+        {
+          "de": "Adduktoren-Pressen mit Handtuch",
+          "en": "Towel Adductor Squeeze"
+        },
+        {
+          "de": "Adduktorenmaschine",
+          "en": "Hip Adduction Machine"
+        },
+        {
+          "de": "Seitlicher Ausfallschritt (Körpergewicht)",
+          "en": "Bodyweight Lateral Lunge"
+        },
+        {
+          "de": "Seitliches Beinheben (unteres Bein)",
+          "en": "Side-Lying Bottom Leg Raise"
+        }
+      ],
+      "quadrizeps": [
+        {
+          "de": "Ausfallschritte rückwärts",
+          "en": "Reverse Lunges"
+        },
+        {
+          "de": "Ausfallschritte rückwärts (Kurzhantel)",
+          "en": "Dumbbell Reverse Lunge"
+        },
+        {
+          "de": "Beinpresse",
+          "en": "Leg Press"
+        },
+        {
+          "de": "Beinstrecker",
+          "en": "Leg Extension"
+        }
+      ],
+      "schulter_hinten": [
+        {
+          "de": "Außenrotation am Kabel",
+          "en": "Cable External Rotation"
+        },
+        {
+          "de": "Außenrotation mit Band",
+          "en": "Band External Rotation"
+        },
+        {
+          "de": "Band-Face-Pulls",
+          "en": "Band Face Pulls"
+        },
+        {
+          "de": "Band-Pull-Apart",
+          "en": "Band Pull-Apart"
+        }
+      ],
+      "ruecken": [
+        {
+          "de": "Band-assistierte Klimmzüge",
+          "en": "Band-Assisted Pull-Ups"
+        },
+        {
+          "de": "Band-Latzug (kniend)",
+          "en": "Kneeling Band Lat Pulldown"
+        },
+        {
+          "de": "Band-Rudern (sitzend)",
+          "en": "Seated Band Row"
+        },
+        {
+          "de": "Band-Rudern (stehend)",
+          "en": "Standing Band Row"
+        }
+      ],
+      "brust": [
+        {
+          "de": "Band-Brustpresse",
+          "en": "Band Chest Press"
+        },
+        {
+          "de": "Band-Flys",
+          "en": "Band Flyes"
+        },
+        {
+          "de": "Bankdrücken (Langhantel)",
+          "en": "Barbell Bench Press"
+        },
+        {
+          "de": "Brustpresse (Maschine)",
+          "en": "Chest Press Machine"
+        }
+      ],
+      "bizeps": [
+        {
+          "de": "Band-Curls",
+          "en": "Band Curls"
+        },
+        {
+          "de": "Hammer-Curls",
+          "en": "Hammer Curls"
+        },
+        {
+          "de": "Hammer-Curls mit Band",
+          "en": "Band Hammer Curls"
+        },
+        {
+          "de": "Handtuch-Curl im Sitzen",
+          "en": "Seated Towel Curl"
+        }
+      ],
+      "schulter_vorne": [
+        {
+          "de": "Band-Frontheben",
+          "en": "Band Front Raise"
+        },
+        {
+          "de": "Band-Schulterdrücken",
+          "en": "Band Overhead Press"
+        },
+        {
+          "de": "Frontheben (Kurzhantel)",
+          "en": "Dumbbell Front Raise"
+        },
+        {
+          "de": "Frontheben mit Scheibe",
+          "en": "Plate Front Raise"
+        }
+      ],
+      "rumpf": [
+        {
+          "de": "Band-Holzhacker",
+          "en": "Band Woodchopper"
+        },
+        {
+          "de": "Band-Pallof-Press",
+          "en": "Band Pallof Press"
+        },
+        {
+          "de": "Bergsteiger (langsam)",
+          "en": "Slow Mountain Climbers"
+        },
+        {
+          "de": "Bicycle Crunch",
+          "en": "Bicycle Crunch"
+        }
+      ],
+      "schulter_seite": [
+        {
+          "de": "Band-Seitheben",
+          "en": "Band Lateral Raise"
+        },
+        {
+          "de": "Seitheben (Kurzhantel)",
+          "en": "Dumbbell Lateral Raise"
+        },
+        {
+          "de": "Seitheben (Maschine)",
+          "en": "Lateral Raise Machine"
+        },
+        {
+          "de": "Seitheben mit Handtuch (Eigenwiderstand)",
+          "en": "Towel Lateral Raise (self-resistance)"
+        }
+      ],
+      "trizeps": [
+        {
+          "de": "Band-Trizepsdrücken",
+          "en": "Band Triceps Pushdown"
+        },
+        {
+          "de": "Band-Überkopf-Trizepsstrecken",
+          "en": "Band Overhead Triceps Extension"
+        },
+        {
+          "de": "Bankdips am Boden",
+          "en": "Bench Dips (floor)"
+        },
+        {
+          "de": "Diamant-Liegestütze (Hände erhöht)",
+          "en": "Diamond Push-Ups (hands elevated)"
+        }
+      ],
+      "beinbeuger": [
+        {
+          "de": "Beinbeuger (liegend oder sitzend)",
+          "en": "Leg Curl (lying or seated)"
+        },
+        {
+          "de": "Beinbeuger mit Band",
+          "en": "Band Leg Curl"
+        },
+        {
+          "de": "Einbeiniges Rumänisches Kreuzheben",
+          "en": "Single-Leg Romanian Deadlift"
+        },
+        {
+          "de": "Gleitende Beinbeuger (beidbeinig)",
+          "en": "Sliding Leg Curls (both legs)"
+        }
+      ],
+      "ganzkoerper": [
+        {
+          "de": "Bergsteiger (schnell)",
+          "en": "Fast Mountain Climbers"
+        },
+        {
+          "de": "Burpees ohne Liegestütz",
+          "en": "Half Burpees"
+        },
+        {
+          "de": "Crosstrainer",
+          "en": "Elliptical Trainer"
+        },
+        {
+          "de": "High Knees",
+          "en": "High Knees"
+        }
+      ],
+      "waden": [
+        {
+          "de": "Einbeiniges Kurzhantel-Wadenheben",
+          "en": "Single-Leg Dumbbell Calf Raise"
+        },
+        {
+          "de": "Seilspringen für Waden",
+          "en": "Jump Rope for Calves"
+        },
+        {
+          "de": "Tibialis-Raises (Schienbein)",
+          "en": "Tibialis Raises"
+        },
+        {
+          "de": "Wadenheben (sitzend)",
+          "en": "Seated Calf Raise"
+        }
+      ],
+      "nacken_trapez": [
+        {
+          "de": "Farmer's Walk",
+          "en": "Farmer's Walk"
+        },
+        {
+          "de": "Nacken-Isometrie (Hand gegen Kopf)",
+          "en": "Isometric Neck Hold"
+        },
+        {
+          "de": "Rucksack-Carry",
+          "en": "Backpack Carry"
+        },
+        {
+          "de": "Rucksack-Shrugs einarmig",
+          "en": "Single-Arm Backpack Shrug"
+        }
+      ],
+      "unterarm": [
+        {
+          "de": "Handgelenk-Curls",
+          "en": "Wrist Curls"
+        },
+        {
+          "de": "Handtuch-Auswringen",
+          "en": "Towel Wring"
+        },
+        {
+          "de": "Reiskübel-Griff",
+          "en": "Rice Bucket Drill"
+        },
+        {
+          "de": "Reverse Handgelenk-Curls",
+          "en": "Reverse Wrist Curls"
+        }
+      ],
+      "unterer_ruecken": [
+        {
+          "de": "Hyperextensions",
+          "en": "Back Extensions"
+        },
+        {
+          "de": "Schwimmer (Bauchlage)",
+          "en": "Prone Swimmers"
+        },
+        {
+          "de": "Superman-Halten",
+          "en": "Superman Hold"
+        },
+        {
+          "de": "Vogel-Hund (Bird Dog)",
+          "en": "Bird Dog"
+        }
+      ]
+    }
+  }
 };

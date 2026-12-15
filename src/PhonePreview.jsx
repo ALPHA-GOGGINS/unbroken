@@ -5,9 +5,11 @@ import { Icon, FlameIcon } from "./Icons";
 import Md from "./Md";
 import "./phone-preview.css";
 import { MEILENSTEINE, flammenStufe } from "./engine/flamme.js";
+import MuscleMap from "./MuscleMap";
 
 // Klickbare Handy-Vorschau von "Mein Bereich" (Startseite und Warteliste).
-// Spiegelt den echten Bereich: Flamme, Wochenpunkte, Reiter mit Farben, Satzarten, Fortschritt, Kopf, Plan.
+// Spiegelt den echten Bereich: Flamme, Wochenpunkte, vier Reiter (Heute, Plan, Fortschritt, Kopf), Satzarten,
+// Plan direkt bearbeiten mit Muskel-Figur.
 // Plan, Übungen, Wochenmuster, Tagesaufgabe und Mental-Module kommen echt aus content/v4
 // (über src/previewData.js, erzeugt mit node scripts/build-content.mjs). Zahlen zu Flamme und Fortschritt sind Beispielwerte.
 // Wenn sich "Mein Bereich" ändert, diese Vorschau mitziehen.
@@ -28,7 +30,7 @@ const TEXT = {
     days: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
     daysLong: ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"],
     legTrain: "Training", legFlame: "Flamme",
-    tabs: ["Heute", "Woche", "Fortschritt", "Kopf", "Plan"],
+    tabs: ["Heute", "Plan", "Fortschritt", "Kopf"],
     todayLabel: "HEUTE",
     sets: (a, b) => `${a}/${b} Sätze`,
     meta: (n, min) => `${n} Übungen · ca. ${min} Min`,
@@ -42,8 +44,6 @@ const TEXT = {
     flameHow: "Jeder Tag, an dem du Mein Bereich öffnest, zählt. Ruhetage auch.",
     last7: "LETZTE 7 TAGE",
     close: "Schließen",
-    week: "DEINE WOCHE",
-    weekTip: "Ruhetage sind eingeplant. Deine Flamme brennt trotzdem weiter.",
     rest: "Ruhetag",
     min: (m) => `~${m} Min`,
     forYou: "DIESE WOCHE FÜR DICH",
@@ -57,12 +57,13 @@ const TEXT = {
     modules: "MENTAL-MODULE",
     modCount: (a, b) => `${a} von ${b} offen · alle 3 Tage ein neues`,
     fromDay: (n) => `ab Tag ${n}`,
-    howTrain: "WIE WILLST DU TRAINIEREN?",
-    modes: [["Fertige Vorlage", "Einer der 30 Pläne, passend zu Ausstattung, Level und Tagen."], ["Selbst bauen", "Trainingstage und Übungen aus über 400 Übungen selbst zusammenstellen."]],
     yourPlan: "DEIN PLAN",
+    planTag: "Gym · Anfänger · 4 Tage",
+    tapDay: "Tipp einen Tag an und bearbeite ihn direkt.",
+    add: "Übung hinzufügen",
+    pickMuscle: "Tipp einen Muskel an",
+    exCount: (n) => `${n} Übungen`,
     block: (w, d) => `${w}-Wochen-Block · Entlastung in Woche ${d}`,
-    adapt: "PLAN PASST SICH AN",
-    adaptText: "Zu schwer gemeldet, Schmerz oder ein verpasster Tag: Dein Plan reagiert und sagt dir, was sich geändert hat.",
     sample: "Beispieldaten",
   },
   en: {
@@ -73,7 +74,7 @@ const TEXT = {
     days: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
     daysLong: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     legTrain: "Training", legFlame: "Flame",
-    tabs: ["Today", "Week", "Progress", "Mind", "Plan"],
+    tabs: ["Today", "Plan", "Progress", "Mind"],
     todayLabel: "TODAY",
     sets: (a, b) => `${a}/${b} sets`,
     meta: (n, min) => `${n} exercises · approx. ${min} min`,
@@ -87,8 +88,6 @@ const TEXT = {
     flameHow: "Every day you open My Area counts. Rest days too.",
     last7: "LAST 7 DAYS",
     close: "Close",
-    week: "YOUR WEEK",
-    weekTip: "Rest days are planned. Your flame keeps burning.",
     rest: "Rest day",
     min: (m) => `~${m} min`,
     forYou: "THIS WEEK FOR YOU",
@@ -102,17 +101,18 @@ const TEXT = {
     modules: "MENTAL MODULES",
     modCount: (a, b) => `${a} of ${b} open · a new one every 3 days`,
     fromDay: (n) => `from day ${n}`,
-    howTrain: "HOW DO YOU WANT TO TRAIN?",
-    modes: [["Ready-made plan", "One of 30 plans, matched to equipment, level and days."], ["Build your own", "Put together training days from more than 400 exercises."]],
     yourPlan: "YOUR PLAN",
+    planTag: "Gym · Beginner · 4 days",
+    tapDay: "Tap a day and edit it right away.",
+    add: "Add exercise",
+    pickMuscle: "Tap a muscle",
+    exCount: (n) => `${n} exercises`,
     block: (w, d) => `${w}-week block · deload in week ${d}`,
-    adapt: "YOUR PLAN ADAPTS",
-    adaptText: "Too hard, pain or a missed day: your plan reacts and tells you what changed.",
     sample: "Sample data",
   },
 };
 
-const TABS = [["heute", "heute"], ["woche", "woche"], ["fortschritt", "fortschritt"], ["kopf", "kopf"], ["plan", "plan"]];
+const TABS = [["heute", "heute"], ["plan", "plan"], ["fortschritt", "fortschritt"], ["kopf", "kopf"]];
 const BENCH = [62.5, 62.5, 65, 65, 67.5, 70, 70, 72.5];
 const WEEKS = [3, 4, 4, 2, 4, 3, 4, 2];
 
@@ -235,31 +235,6 @@ function ScreenToday({ t, l }) {
   );
 }
 
-function ScreenWeek({ t, l }) {
-  const mod = PREVIEW.module[0];
-  return (
-    <>
-      <div className="pp-section pp-c-week"><Icon name="woche" size={11} />{t.week}</div>
-      <ul className="pp-plan">
-        {PREVIEW.wochenplan.map((w, i) => (
-          <li key={i} className={`${w.typ === "ruhe" ? "is-rest" : ""}${i === H ? " is-today" : ""}`}>
-            <span className="pp-plan-day">{t.daysLong[i]}</span>
-            <Icon name={w.typ === "ruhe" ? "mond" : "hantel"} size={12} className="pp-plan-ico" />
-            <span className="pp-plan-name">{tx(w.name, l)}{DONE[i] && <Icon name="haken" size={12} className="pp-ok" />}</span>
-            {w.dauer && <span className="pp-ex-load">{t.min(w.dauer)}</span>}
-          </li>
-        ))}
-      </ul>
-      <p className="pp-note">{t.weekTip}</p>
-      <div className="pp-task pp-task-mind">
-        <div className="pp-label"><Icon name="stern" size={11} />{t.forYou}</div>
-        <p className="pp-task-title">{tx(mod.titel, l)}</p>
-        <p>{tx(mod.untertitel, l)} · {t.read(tx(mod.lesezeit, l))}</p>
-      </div>
-    </>
-  );
-}
-
 function ScreenProgress({ t }) {
   const min = 60, max = 75;
   return (
@@ -288,8 +263,14 @@ function ScreenProgress({ t }) {
 function ScreenMind({ t, l }) {
   const [open, setOpen] = useState(0);
   const mods = PREVIEW.module;
+  const sugg = mods[0];
   return (
     <>
+      <div className="pp-task pp-task-mind pp-suggest">
+        <div className="pp-label"><Icon name="stern" size={11} />{t.forYou}</div>
+        <p className="pp-task-title">{tx(sugg.titel, l)}</p>
+        <p>{tx(sugg.untertitel, l)} · {t.read(tx(sugg.lesezeit, l))}</p>
+      </div>
       <div className="pp-section pp-c-mind"><Icon name="kopf" size={11} />{t.modules}</div>
       <p className="pp-note pp-note-top">{t.modCount(mods.filter((m) => m.offen).length, PREVIEW.modulAnzahl)}</p>
       <ul className="pp-mods">
@@ -311,34 +292,60 @@ function ScreenMind({ t, l }) {
   );
 }
 
+// Plan-Reiter: Woche, Tag antippen, Übungen direkt sehen und über die Figur hinzufügen
 function ScreenPlan({ t, l }) {
-  const [mode, setMode] = useState(0);
+  const [sel, setSel] = useState(H);
+  const [add, setAdd] = useState(false);
+  const [mg, setMg] = useState("brust");
   const p = PREVIEW.plan;
+  const M = PREVIEW.muskeln;
+  const day = PREVIEW.wochenplan[sel];
+  const bib = { muskelgruppen: M.gruppen };
   return (
     <>
-      <div className="pp-section pp-c-plan"><Icon name="plan" size={11} />{t.howTrain}</div>
-      <div className="pp-modes">
-        {t.modes.map(([a, b], i) => (
-          <button key={i} type="button" aria-pressed={mode === i} className={mode === i ? "is-on" : ""} onClick={() => setMode(i)}>
-            <b>{a}</b><span>{b}</span>
-          </button>
-        ))}
-      </div>
-      <div className="pp-card pp-gap">
-        <span className="pp-label">{t.yourPlan}</span>
+      <div className="pp-card">
+        <span className="pp-label pp-c-plan-l"><Icon name="plan" size={11} />{t.yourPlan}</span>
         <div className="pp-title">{tx(p.split, l)}</div>
-        <p className="pp-meta pp-lh">{tx(p.begruendung, l)}</p>
-        <p className="pp-meta pp-strong">{t.block(p.wochen, p.deload)}</p>
+        <div className="pp-tags"><span>{t.planTag}</span><span>{t.block(p.wochen, p.deload)}</span></div>
       </div>
-      <div className="pp-task pp-task-plan">
-        <div className="pp-label"><Icon name="einstellungen" size={11} />{t.adapt}</div>
-        <p>{t.adaptText}</p>
-      </div>
+      <p className="pp-note pp-plan-hint">{t.tapDay}</p>
+      <ul className="pp-plan pp-plan-edit">
+        {PREVIEW.wochenplan.map((w, i) => (
+          <li key={i}>
+            <button type="button" aria-pressed={sel === i} onClick={() => { setSel(i); setAdd(false); }}
+              className={`${w.typ === "ruhe" ? "is-rest" : ""}${i === H ? " is-today" : ""}${sel === i ? " is-sel" : ""}`}>
+              <span className="pp-plan-day">{t.days[i]}</span>
+              <span className="pp-plan-name">{tx(w.name, l)}{DONE[i] && <Icon name="haken" size={12} className="pp-ok" />}</span>
+              {w.dauer && <span className="pp-ex-load">{t.min(w.dauer)}</span>}
+            </button>
+          </li>
+        ))}
+      </ul>
+      {sel === H && day.typ !== "ruhe" && (
+        <div className="pp-card pp-gap pp-dayedit">
+          <span className="pp-label">{t.daysLong[sel]}</span>
+          <div className="pp-title">{tx(PREVIEW.heute.name, l)}</div>
+          <ul className="pp-editlist">
+            {PREVIEW.heute.uebungen.map((e, i) => (
+              <li key={i}><span className="pp-mod-nr">{String(i + 1).padStart(2, "0")}</span><span><b>{tx(e.name, l)}</b><small>{tx(e.saetze, l)} · {t.pause(tx(e.pause, l))}</small></span><Icon name="tauschen" size={11} /></li>
+            ))}
+          </ul>
+          <button type="button" className="pp-add" aria-expanded={add} onClick={() => setAdd((v) => !v)}><Icon name="plus" size={11} />{t.add}</button>
+          {add && (
+            <div className="pp-mm">
+              <MuscleMap bib={bib} value={mg} counts={M.anzahl} l={l} onChange={(v) => setMg(v || "brust")} />
+              <ul className="pp-mm-list">
+                {(M.beispiele[mg] || []).map((n, i) => <li key={i}><span>{tx(n, l)}</span><Icon name="plus" size={10} /></li>)}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
     </>
   );
 }
 
-const SCREENS = { heute: ScreenToday, woche: ScreenWeek, fortschritt: ScreenProgress, kopf: ScreenMind, plan: ScreenPlan };
+const SCREENS = { heute: ScreenToday, plan: ScreenPlan, fortschritt: ScreenProgress, kopf: ScreenMind };
 
 export default function PhonePreview({ lang }) {
   const l = lang === "de" ? "de" : "en";
@@ -365,6 +372,7 @@ export default function PhonePreview({ lang }) {
                 <FlameIcon an stufe={flammenStufe(FLAMME)} size={13} /><b>{FLAMME}</b><span>{t.unit(FLAMME)}</span>
               </button>
               <span className="pp-bell"><Icon name="glocke" size={11} />{t.inbox}</span>
+              <span className="pp-gear" aria-hidden="true"><Icon name="zahnrad" size={11} /></span>
             </div>
             <WeekStrip t={t} />
           </div>
