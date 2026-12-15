@@ -16,7 +16,7 @@ import PlanTab from "./PlanTab";
 import { SATZARTEN, SATZART_TEXT, SATZART_KURZ, SATZART_OPTION, FAILURE_TEXT, isWarmup, PROFIL, editableCopy } from "./engine/bibliothek.js";
 import { Icon, FlameIcon } from "./Icons";
 import { FlameChip, FlamePanel, IgniteToast } from "./Flamme";
-import { besuch, neuere, flammenStatus } from "./engine/flamme.js";
+import { besuch, vereinen, spurenTage, normFlamme, flammenStatus } from "./engine/flamme.js";
 import { cycleOf, isPlanned, openUnit, upcoming, gapDays } from "./engine/folge.js";
 import { dateTxt } from "./engine/plan.js";
 
@@ -556,7 +556,7 @@ export default function MeinBereich({ lang, profile }) {
   const t = T[l];
   const today = isoDay();
   const tier = sessionTier(profile);
-  const { ready, progress, sessions, notes, rules, patchProgress, saveSession, saveAnp, saveOwnPlan, runEngine, markNotesRead } = useProgress(profile?.id);
+  const { ready, progress, sessions, notes, rules, patchProgress, saveFlame, saveSession, saveAnp, saveOwnPlan, runEngine, markNotesRead } = useProgress(profile?.id);
   const start = progress?.start_datum || today;
   const dayNr = dayNrOf(start, today);
 
@@ -766,15 +766,20 @@ export default function MeinBereich({ lang, profile }) {
   const [flame, setFlame] = useState(null);
   const [flameOpen, setFlameOpen] = useState(false);
   const [ignite, setIgnite] = useState(null);
-  const flameRan = useRef(false);
+  const flameDay = useRef(null);
   useEffect(() => {
-    if (flameRan.current || !ready || !progress) return;
-    flameRan.current = true;
-    const res = besuch(neuere(progress.flamme, read(FLAMME_KEY, null)), today);
+    if (flameDay.current === today || !ready || !progress) return;
+    flameDay.current = today;
+    // Nie nur den neueren Stand nehmen: Supabase, lokale Kopie und Spuren (Training, Kopf, Mitteilungen) vereinen.
+    const lokal = read(FLAMME_KEY, null);
+    const spuren = spurenTage({ progress, sessions, notes, today, lokalerTag: (ts) => isoDay(new Date(ts)) });
+    const res = besuch(vereinen([progress.flamme, lokal], spuren), today);
     setFlame(res.flamme);
     try { localStorage.setItem(FLAMME_KEY, JSON.stringify(res.flamme)); } catch { /* egal */ }
-    if (res.neu) { patchProgress({ flamme: res.flamme }); setIgnite(res); }
-  }, [ready, progress, today, patchProgress]);
+    // Immer abgleichen, wenn Supabase etwas anderes hat (z. B. weil ein Speichern vorher scheiterte).
+    if (JSON.stringify(normFlamme(progress.flamme)) !== JSON.stringify(res.flamme)) saveFlame(res.flamme);
+    if (res.neu) setIgnite(res);
+  }, [ready, progress, sessions, notes, today, saveFlame]);
   const flameSt = useMemo(() => (flame ? flammenStatus(flame, today) : null), [flame, today]);
   const flameDays = useMemo(() => new Set(flame?.tage || []), [flame]);
   const closeIgnite = useCallback(() => setIgnite(null), []);
