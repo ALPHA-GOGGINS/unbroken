@@ -1,6 +1,8 @@
 // Automatisch erzeugt mit: node scripts/build-content.mjs (Quelle: content/v4). Nicht von Hand bearbeiten.
 export default {
   "heuteIndex": 3,
+  "tagNr": 11,
+  "woche": 2,
   "plan": {
     "titel": {
       "de": "Gym · Anfänger · 4 Tage/Woche",
@@ -9,6 +11,16 @@ export default {
     "split": {
       "de": "Oberkörper / Unterkörper (2×)",
       "en": "Upper / Lower (2×)"
+    },
+    "begruendung": {
+      "de": "Zwei Oberkörper- und zwei Unterkörpertage – jede Muskelgruppe 2× pro Woche, gute Erholung dazwischen.",
+      "en": "Two upper and two lower days – every muscle group twice a week with a rest day between blocks."
+    },
+    "wochen": 8,
+    "deload": 8,
+    "hinweis": {
+      "de": "Gleiche Gewichte, saubere Ausführung, Wiederholungen steigern.",
+      "en": "Same weights, clean execution, add repetitions."
     }
   },
   "heute": {
@@ -27,6 +39,7 @@ export default {
           "de": "3 × 8-10",
           "en": "3 × 8-10"
         },
+        "anzahl": 3,
         "pause": {
           "de": "2–3 Min",
           "en": "2–3 min"
@@ -41,6 +54,7 @@ export default {
           "de": "3 × 10-12",
           "en": "3 × 10-12"
         },
+        "anzahl": 3,
         "pause": {
           "de": "90–120 Sek",
           "en": "90–120 sec"
@@ -55,6 +69,7 @@ export default {
           "de": "3 × 10-12",
           "en": "3 × 10-12"
         },
+        "anzahl": 3,
         "pause": {
           "de": "90–120 Sek",
           "en": "90–120 sec"
@@ -69,6 +84,7 @@ export default {
           "de": "2 × 12-15",
           "en": "2 × 12-15"
         },
+        "anzahl": 2,
         "pause": {
           "de": "60–90 Sek",
           "en": "60–90 sec"
@@ -83,6 +99,7 @@ export default {
           "de": "2 × 12-20",
           "en": "2 × 12-20"
         },
+        "anzahl": 2,
         "pause": {
           "de": "60–90 Sek",
           "en": "60–90 sec"
@@ -97,6 +114,7 @@ export default {
           "de": "2 × 12-15",
           "en": "2 × 12-15"
         },
+        "anzahl": 2,
         "pause": {
           "de": "60–90 Sek",
           "en": "60–90 sec"
@@ -111,6 +129,7 @@ export default {
           "de": "2 × 10-15",
           "en": "2 × 10-15"
         },
+        "anzahl": 2,
         "pause": {
           "de": "45–60 Sek",
           "en": "45–60 sec"
@@ -118,69 +137,185 @@ export default {
       }
     ]
   },
-  "woche": [
+  "wochenplan": [
     {
       "typ": "training",
       "name": {
         "de": "Oberkörper A",
         "en": "Upper Body A"
-      }
+      },
+      "dauer": 45
     },
     {
       "typ": "training",
       "name": {
         "de": "Unterkörper A",
         "en": "Lower Body A"
-      }
+      },
+      "dauer": 45
     },
     {
       "typ": "ruhe",
       "name": {
         "de": "Ruhetag",
         "en": "Rest day"
-      }
+      },
+      "dauer": null
     },
     {
       "typ": "training",
       "name": {
         "de": "Oberkörper B",
         "en": "Upper Body B"
-      }
+      },
+      "dauer": 45
     },
     {
       "typ": "training",
       "name": {
         "de": "Unterkörper B",
         "en": "Lower Body B"
-      }
+      },
+      "dauer": 45
     },
     {
       "typ": "ruhe",
       "name": {
         "de": "Ruhetag",
         "en": "Rest day"
-      }
+      },
+      "dauer": null
     },
     {
       "typ": "ruhe",
       "name": {
         "de": "Ruhetag",
         "en": "Rest day"
-      }
+      },
+      "dauer": null
     }
   ],
   "aufgabe": {
-    "de": "Bett machen, direkt nach dem Aufstehen, vor allem anderen.",
-    "en": "Make your bed right after getting up, before anything else."
+    "de": "Erledige eine Aufgabe, die seit über einer Woche liegen bleibt.",
+    "en": "Finish a task that has been sitting there for over a week."
   },
-  "modul": {
-    "titel": {
-      "de": "Ich weiß nicht, wo ich anfangen soll",
-      "en": "I Don't Know Where to Start"
+  "module": [
+    {
+      "titel": {
+        "de": "Ich weiß nicht, wo ich anfangen soll",
+        "en": "I Don't Know Where to Start"
+      },
+      "untertitel": {
+        "de": "Die kleinste Version, die trotzdem zählt",
+        "en": "The smallest version that still counts"
+      },
+      "lesezeit": {
+        "de": 2,
+        "en": 2
+      },
+      "tag": 1,
+      "offen": true
     },
-    "untertitel": {
-      "de": "Die kleinste Version, die trotzdem zählt",
-      "en": "The smallest version that still counts"
+    {
+      "titel": {
+        "de": "Motivation ist Wetter, Disziplin ist ein System",
+        "en": "Motivation Is Weather, Discipline Is a System"
+      },
+      "untertitel": {
+        "de": "Warum du aufhören solltest, auf den richtigen Moment zu warten",
+        "en": "Why you should stop waiting for the right moment"
+      },
+      "lesezeit": {
+        "de": 2,
+        "en": 2
+      },
+      "tag": 1,
+      "offen": true
+    },
+    {
+      "titel": {
+        "de": "Schmerz ist nicht gleich Schmerz",
+        "en": "Pain Is Not Just Pain"
+      },
+      "untertitel": {
+        "de": "Wann Härte klug ist und wann sie dumm wird",
+        "en": "When toughness is smart and when it turns stupid"
+      },
+      "lesezeit": {
+        "de": 2,
+        "en": 2
+      },
+      "tag": 1,
+      "offen": true
+    },
+    {
+      "titel": {
+        "de": "Die 40-Prozent-Regel",
+        "en": "The 40 Percent Rule"
+      },
+      "untertitel": {
+        "de": "Dein erstes „Ich kann nicht mehr“ ist selten das letzte",
+        "en": "Your first \"I can't\" is rarely your last"
+      },
+      "lesezeit": {
+        "de": 2,
+        "en": 2
+      },
+      "tag": 4,
+      "offen": true
+    },
+    {
+      "titel": {
+        "de": "Der Accountability Mirror",
+        "en": "The Accountability Mirror"
+      },
+      "untertitel": {
+        "de": "Ehrlichkeit, die unangenehm ist",
+        "en": "Honesty that is uncomfortable"
+      },
+      "lesezeit": {
+        "de": 2,
+        "en": 2
+      },
+      "tag": 7,
+      "offen": true
+    },
+    {
+      "titel": {
+        "de": "Das Cookie Jar",
+        "en": "The Cookie Jar"
+      },
+      "untertitel": {
+        "de": "Beweise gegen die Stimme, die sagt, dass du es nicht kannst",
+        "en": "Evidence against the voice that says you can't"
+      },
+      "lesezeit": {
+        "de": 2,
+        "en": 2
+      },
+      "tag": 10,
+      "offen": true
+    },
+    {
+      "titel": {
+        "de": "Wenn-Dann-Pläne",
+        "en": "If-Then Plans"
+      },
+      "untertitel": {
+        "de": "Entscheide jetzt, was du später machst",
+        "en": "Decide now what you will do later"
+      },
+      "lesezeit": {
+        "de": 2,
+        "en": 2
+      },
+      "tag": 13,
+      "offen": false
     }
-  }
+  ],
+  "modulAuszug": {
+    "de": "**Wähle einen Bereich.** Nur einen. Wenn du hier bist, ist es wahrscheinlich Training. Dann ist das dein Bereich für die nächsten vier Wochen. Alles andere darf warten.\n\n**Lass dir die Entscheidungen abnehmen.** Du musst nicht wissen, welche Übungen, wie viele Sätze, welcher Split. Dafür ist dein Plan da. Dein Job: auftauchen und ausführen.",
+    "en": "**Choose one area.** Only one. If you are here, it is probably training. Then that is your area for the next four weeks. Everything else can wait.\n\n**Let the decisions be taken off you.** You do not need to know which exercises, how many sets, which split. That is what your plan is for. Your job: show up and execute."
+  },
+  "modulAnzahl": 15
 };
