@@ -57,8 +57,8 @@ export default function PageStart({ lang }) {
         </h2>
         <p className="hero-body">
           {de
-            ? "Dein Plan für heute, deine Woche und dein Fortschritt auf einen Blick. Tipp dich durch die Vorschau: Sätze abhaken, Woche ansehen, Fortschritt prüfen."
-            : "Today's plan, your week and your progress at a glance. Tap through the preview: tick off sets, check your week, see your progress."}
+            ? "Dein Training für heute, deine Woche, dein Fortschritt und dein Kopf auf einen Blick. Tipp dich durch die Vorschau: Sätze abhaken, Flamme ansehen, Mental-Modul aufklappen."
+            : "Today's session, your week, your progress and your mind at a glance. Tap through the preview: tick off sets, check your flame, open a mental module."}
         </p>
         <button className="hero-cta" onClick={() => navigate("/warteliste")}>
           <span>

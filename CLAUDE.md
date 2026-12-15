@@ -119,6 +119,15 @@ Admin-Toggle, spätere Feature-Gates lesen von hier):
   Gelegenheit aufgeräumt werden — vorher mit dem Nutzer kurz abstimmen, falls
   unklar ist, welche Version aktuell ist.
 
+## Handy-Vorschau mitziehen
+
+Startseite und Warteliste zeigen eine klickbare Handy-Vorschau von "Mein Bereich"
+(`src/PhonePreview.jsx`, `src/phone-preview.css`, Daten aus `src/previewData.js`,
+erzeugt mit `node scripts/build-content.mjs`). **Jede sichtbare Änderung an
+Mein Bereich (neuer Reiter, Farben, Flamme, Satzarten, Texte) muss im selben PR
+auch in der Vorschau nachgezogen werden.** Beispielzahlen bleiben als
+Beispieldaten gekennzeichnet.
+
 ## Offene, noch nicht entschiedene Punkte
 
 - Freischalt-Kadenz der Mental-Module: README sagt "alle 3 Tage", aber 12 von

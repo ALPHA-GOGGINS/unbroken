@@ -13,7 +13,7 @@ import { normAnp, effectiveDay, effectiveMuster, effectiveIndex, answerProposal 
 import { PlanCard, ExerciseChanges, PlanHistory } from "./PlanAnpassungen";
 import { ModeChoice, PlanBuilder, SwapSheet, EquipmentPicker, OwnPlanCard, pbT } from "./PlanBuilder";
 import { SATZARTEN, SATZART_TEXT, SATZART_KURZ, SATZART_OPTION, FAILURE_TEXT, isWarmup, PROFIL } from "./engine/bibliothek.js";
-import { Icon } from "./Icons";
+import { Icon, FlameIcon } from "./Icons";
 import { FlameChip, FlamePanel, IgniteToast } from "./Flamme";
 import { besuch, neuere, flammenStatus } from "./engine/flamme.js";
 
@@ -51,6 +51,8 @@ const T = {
     weekNote: "Tipp einen Tag an, um die Einheit zu sehen.",
     weekdays: ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"],
     short: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
+    legTrain: "Training", legFlame: "Flamme",
+    dayState: { done: "Training erledigt", missed: "Training verpasst", rest: "Ruhetag", open: "Training geplant", flame: "Flamme an" },
     task: "AUFGABE FÜR DEN KOPF",
     challenge: (n) => `40 Days Unbroken · Tag ${n} von 40`,
     milestone: "MEILENSTEIN",
@@ -132,6 +134,8 @@ const T = {
     weekNote: "Tap a day to see its session.",
     weekdays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     short: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
+    legTrain: "Training", legFlame: "Flame",
+    dayState: { done: "Session done", missed: "Session missed", rest: "Rest day", open: "Session planned", flame: "Flame lit" },
     task: "TASK FOR YOUR MIND",
     challenge: (n) => `40 Days Unbroken · day ${n} of 40`,
     milestone: "MILESTONE",
@@ -705,6 +709,7 @@ export default function MeinBereich({ lang, profile }) {
     if (res.neu) { patchProgress({ flamme: res.flamme }); setIgnite(res); }
   }, [ready, progress, today, patchProgress]);
   const flameSt = useMemo(() => (flame ? flammenStatus(flame, today) : null), [flame, today]);
+  const flameDays = useMemo(() => new Set(flame?.tage || []), [flame]);
   const closeIgnite = useCallback(() => setIgnite(null), []);
 
   if (!ready) return <div className="mb"><p className="mb-dim">{t.loading}</p></div>;
@@ -725,17 +730,25 @@ export default function MeinBereich({ lang, profile }) {
               <Icon name="glocke" size={16} />{t.inbox}{unread > 0 && <span className="mb-count">{unread}</span>}
             </button>
           </div>
-          <div className="mb-weekstrip" aria-hidden="true">
+          {/* Kreis = Training (grün erledigt, gepunktet verpasst, gestrichelt Ruhetag), kleine Flamme = an dem Tag da gewesen. */}
+          <div className="mb-weekstrip">
             {t.short.map((d, i) => {
               const w = muster[i];
               const iso = addDays(wkStart, i);
-              const cls = !w ? "" : w.typ === "ruhe" ? "is-rest" : doneSet.has(iso) ? "is-past" : i < todayIdx ? "is-missed" : "";
+              const state = !w ? "" : w.typ === "ruhe" ? "rest" : doneSet.has(iso) ? "done" : i < todayIdx ? "missed" : "open";
+              const cls = { rest: "is-rest", done: "is-past", missed: "is-missed" }[state] || "";
+              const lit = flameDays.has(iso);
+              const label = `${t.weekdays[i]}: ${[state && t.dayState[state], lit && t.dayState.flame].filter(Boolean).join(" · ")}`;
               return (
-                <div key={d} className={`mb-wd ${cls}${i === todayIdx ? " is-today" : ""}`}>
-                  <span>{d}</span><i />
+                <div key={d} className={`mb-wd ${cls}${i === todayIdx ? " is-today" : ""}${lit ? " is-lit" : ""}`} title={label} aria-label={label}>
+                  <span aria-hidden="true">{d}</span><i aria-hidden="true">{lit && <FlameIcon an stufe={1} size={13} />}</i>
                 </div>
               );
             })}
+          </div>
+          <div className="mb-wd-legend" aria-hidden="true">
+            <span><i className="mb-wd-leg-train" />{t.legTrain}</span>
+            <span><FlameIcon an stufe={1} size={11} />{t.legFlame}</span>
           </div>
         </div>
       </header>
