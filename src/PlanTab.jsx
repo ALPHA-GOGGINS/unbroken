@@ -37,7 +37,11 @@ const T = {
     trainHere: "Hier trainieren",
     newDay: "Neuer Trainingstag",
     newDayName: (n) => ({ de: `Trainingstag ${n}`, en: `Training day ${n}` }),
-    runningToday: "Deine Einheit von heute hast du schon begonnen. Änderungen an diesem Tag siehst du dort sofort, bereits abgehakte Sätze bleiben.",
+    runningToday: "Diese Einheit hast du heute schon begonnen. Änderungen siehst du dort sofort, bereits abgehakte Sätze bleiben.",
+    shiftTitle: "DIESE WOCHE RÜCKT NACH",
+    shiftText: "Eine Einheit ist offen geblieben. Dein Plan läuft als Reihenfolge weiter, so kommen die nächsten Tage:",
+    nextWeek: "nächste Woche",
+    shiftFoot: "Die Wochenansicht unten ist deine Grundwoche. Tage bearbeitest du dort.",
   },
   en: {
     label: "YOUR PLAN",
@@ -65,7 +69,11 @@ const T = {
     trainHere: "Train here",
     newDay: "New training day",
     newDayName: (n) => ({ de: `Trainingstag ${n}`, en: `Training day ${n}` }),
-    runningToday: "You've already started today's session. Changes to this day show up there right away, ticked sets stay.",
+    runningToday: "You've already started this session today. Changes show up there right away, ticked sets stay.",
+    shiftTitle: "THIS WEEK MOVES BACK",
+    shiftText: "A session stayed open. Your plan continues in order, so the next days look like this:",
+    nextWeek: "next week",
+    shiftFoot: "The week below is your base week. Edit days there.",
   },
 };
 
@@ -89,7 +97,7 @@ function WeekRow({ i, w, day, sel, isToday, done, l, t, onSel }) {
   );
 }
 
-function DayEditor({ plan, dayId, wd, isToday, started, bib, profil, ausstattung, l, t, onEdit }) {
+function DayEditor({ plan, dayId, wd, isToday, running, bib, profil, ausstattung, l, t, onEdit }) {
   const pt = pbT(l);
   const [openEx, setOpenEx] = useState(null);
   const [picker, setPicker] = useState(false);
@@ -107,7 +115,7 @@ function DayEditor({ plan, dayId, wd, isToday, started, bib, profil, ausstattung
         onChange={(e) => setDay((d) => ({ ...d, anzeige: { ...(typeof d.anzeige === "object" ? d.anzeige : {}), [l]: e.target.value } }))} />
       <p className="mb-dim mb-small">{list.length ? t.meta(list.length, day.dauer_min_geschaetzt) : t.empty}</p>
       {others.length > 0 && <p className="pt-note">{t.alsoOn(others.join(", "))}</p>}
-      {isToday && started && <p className="pt-note">{t.runningToday}</p>}
+      {running && <p className="pt-note">{t.runningToday}</p>}
       {!list.length && <p className="mb-dim mb-small" style={{ marginTop: 10 }}>{t.noEx}</p>}
       <ol className="pb-exlist">
         {list.map((ex, i) => (
@@ -174,7 +182,7 @@ function RestPanel({ plan, wd, isToday, l, t, onEdit }) {
   );
 }
 
-export default function PlanTab({ plan, isOwn, choiceText, bib, profil, ausstattung, l, todayIdx, sel, onSel, doneDays, started, anp, disclaimer,
+export default function PlanTab({ plan, isOwn, choiceText, bib, profil, ausstattung, l, todayIdx, sel, onSel, doneDays, runningId, shiftedWeek, anp, disclaimer,
   onEdit, onRestore, onSetup, onResetAnp }) {
   const t = T[l] || T.de;
   const [ask, setAsk] = useState(false);
@@ -217,6 +225,20 @@ export default function PlanTab({ plan, isOwn, choiceText, bib, profil, ausstatt
       <div className="pt-grid">
         <section className="pt-week">
           <div className="mb-label mb-ic-week"><Icon name="woche" size={14} />{t.week}</div>
+          {shiftedWeek?.length > 0 && (
+            <div className="pt-shift" role="note">
+              <div className="mb-label"><Icon name="verlauf" size={14} />{t.shiftTitle}</div>
+              <p className="mb-dim mb-small">{t.shiftText}</p>
+              <ul>
+                {shiftedWeek.map((x) => (
+                  <li key={`${x.naechste ? "n" : ""}${x.wd}`} className={`${x.verschoben ? "is-moved" : ""}${x.naechste ? " is-next" : ""}`}>
+                    <span>{t.weekdays[x.wd].slice(0, 2)}</span><b>{tx(x.anzeige, l)}{x.naechste && <small> · {t.nextWeek}</small>}</b>
+                  </li>
+                ))}
+              </ul>
+              <p className="mb-dim mb-small">{t.shiftFoot}</p>
+            </div>
+          )}
           <p className="mb-dim mb-small pt-week-hint">{t.weekHint}</p>
           <ul className="pt-rows">
             {Array.from({ length: 7 }, (_, i) => (
@@ -227,7 +249,7 @@ export default function PlanTab({ plan, isOwn, choiceText, bib, profil, ausstatt
         </section>
         <section className="pt-detail" id="pt-detail">
           {selDay
-            ? <DayEditor key={`${selW.vorlage}_${sel}`} plan={plan} dayId={selW.vorlage} wd={sel} isToday={sel === todayIdx} started={started}
+            ? <DayEditor key={`${selW.vorlage}_${sel}`} plan={plan} dayId={selW.vorlage} wd={sel} isToday={sel === todayIdx} running={!!runningId && runningId === selW.vorlage}
                 bib={bib} profil={profil} ausstattung={ausstattung} l={l} t={t} onEdit={onEdit} />
             : <RestPanel plan={plan} wd={sel} isToday={sel === todayIdx} l={l} t={t} onEdit={onEdit} />}
         </section>

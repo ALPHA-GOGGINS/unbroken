@@ -167,3 +167,22 @@
 .mb .mb-wd-leg-train { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--c-done) 30%, transparent); border: 1px solid color-mix(in srgb, var(--c-done) 70%, transparent); }
 @media (max-width: 700px) { .mb .mb-wd-legend { justify-content: flex-start; } }
 @media (prefers-reduced-motion: reduce) { .mb .mb-wd.is-lit.is-today i .ub-flame { animation: none; } }
+
+/* Plan als Reihenfolge: offene Einheit, Nachtragen (src/engine/folge.js) */
+.mb .mb-shift { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0; padding: 10px 12px; border-radius: 10px;
+  background: color-mix(in srgb, var(--c-week) 9%, transparent); border: 1px solid color-mix(in srgb, var(--c-week) 28%, transparent);
+  font-size: 13px; line-height: 1.5; color: var(--text-2); }
+.mb .mb-shift .ub-icon { flex: none; margin-top: 2px; color: var(--c-week); }
+.mb .mb-logpast { color: var(--text-2); }
+.mb .mb-logpast .mb-link { font-size: 13px; color: var(--text); }
+.mb-past { display: flex; flex-direction: column; gap: 14px; }
+.mb-past .mb-card { margin: 0; }
+.mb-pastdays { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.mb-pastdays::-webkit-scrollbar { display: none; }
+.mb-pastday { flex: none; display: flex; flex-direction: column; gap: 2px; min-width: 132px; padding: 10px 12px; text-align: left; cursor: pointer;
+  border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; }
+.mb-pastday b { font-weight: 600; font-size: 14px; }
+.mb-pastday span { font-size: 12px; color: var(--muted); }
+.mb-pastday:hover { border-color: var(--line-hover); }
+.mb-pastday.is-on { border-color: color-mix(in srgb, var(--c-week) 70%, transparent); background: color-mix(in srgb, var(--c-week) 10%, var(--surface)); }
+.mb-pastday:focus-visible { outline: 2px solid var(--c-week); outline-offset: 2px; }
