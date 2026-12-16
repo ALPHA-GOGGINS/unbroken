@@ -7,7 +7,7 @@ One of the best-researched methods in behavioural psychology starts exactly ther
 
 Why it works: you take the decision out of the moment. Your brain stores the link between situation and action. When the situation occurs, the action is already prepared, almost like a reflex. You no longer have to weigh up whether you feel like it, because you decided long ago.
 
-Incidentally, unbroken works the same way under the hood. The plan has fixed rules that fire automatically when certain situations occur. You can build the same thing for your life outside training.
+[[unbroken]] Incidentally, unbroken works the same way under the hood. The plan has fixed rules that fire automatically when certain situations occur. You can build the same thing for your life outside training.
 
 How to write good if-then plans:
 

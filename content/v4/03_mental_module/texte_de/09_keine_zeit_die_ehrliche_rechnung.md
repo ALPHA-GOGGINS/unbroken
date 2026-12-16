@@ -11,8 +11,6 @@ Dann die Strategien:
 
 **Weniger Tage, dafür fest.** Drei Einheiten, die sicher stattfinden, schlagen fünf, die du halb machst. Der 3-Tage-Ganzkörperplan ist genau dafür gebaut und trifft jede Muskelgruppe mehrmals pro Woche.
 
-**Kürzere Einheiten.** Wenn du in deinem Profil ein kleines Zeitbudget angibst, passt sich dein Plan an: Zusatzübungen fallen weg, Grundübungen bleiben. Du trainierst dann das, was den größten Effekt hat.
-
 **Supersätze.** Zwei Übungen für gegensätzliche Muskeln im Wechsel, zum Beispiel Drücken und Ziehen. Während der eine Muskel arbeitet, erholt sich der andere. Das spart Pausenzeit, ohne die Wirkung zu verlieren.
 
 **Handy weg zwischen den Sätzen.** Timer stellen, Pause einhalten, weitermachen. Das allein spart oft zehn bis fünfzehn Minuten pro Einheit.

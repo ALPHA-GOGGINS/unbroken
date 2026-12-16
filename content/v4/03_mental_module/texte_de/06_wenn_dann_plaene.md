@@ -7,7 +7,7 @@ Eine der am besten untersuchten Methoden der Verhaltenspsychologie setzt genau d
 
 Warum das funktioniert: Du nimmst die Entscheidung aus dem Moment heraus. Dein Gehirn speichert die Verbindung zwischen Situation und Handlung. Tritt die Situation ein, ist die Handlung schon vorbereitet, fast wie ein Reflex. Du musst nicht mehr abwägen, ob du Lust hast, weil du längst entschieden hast.
 
-Übrigens arbeitet unbroken im Hintergrund genauso. Der Plan hat feste Regeln, die automatisch greifen, wenn bestimmte Situationen eintreten. Du kannst dasselbe für dein Leben außerhalb des Trainings bauen.
+[[unbroken]] Übrigens arbeitet unbroken im Hintergrund genauso. Der Plan hat feste Regeln, die automatisch greifen, wenn bestimmte Situationen eintreten. Du kannst dasselbe für dein Leben außerhalb des Trainings bauen.
 
 So formulierst du gute Wenn-Dann-Pläne:
 

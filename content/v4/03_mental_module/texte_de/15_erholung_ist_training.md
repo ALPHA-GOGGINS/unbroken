@@ -11,7 +11,7 @@ Was beim Training wirklich passiert: Im Gym setzt du einen Reiz. Du belastest de
 
 **Deload-Wochen.** Alle paar Wochen kommt eine Woche mit deutlich weniger Sätzen. Viele finden das frustrierend. Aber in diesen Wochen erholen sich Gelenke, Sehnen und Nervensystem, die langsamer mitwachsen als Muskeln. Danach bist du oft stärker als vorher.
 
-Woran du merkst, dass Erholung fehlt: Deine Leistung sinkt über mehrere Einheiten, obwohl du alles gibst. Du bist dauerhaft müde, gereizt oder unmotiviert. Du schläfst schlecht, obwohl du erschöpft bist. Gelenke zwicken häufiger. Wenn mehrere Übungen gleichzeitig stagnieren, liegt es selten am Plan, sondern meistens an Schlaf, Essen oder Stress. unbroken erkennt Leistungseinbrüche automatisch und nimmt dann Volumen raus. Den Rest musst du selbst machen.
+Woran du merkst, dass Erholung fehlt: Deine Leistung sinkt über mehrere Einheiten, obwohl du alles gibst. Du bist dauerhaft müde, gereizt oder unmotiviert. Du schläfst schlecht, obwohl du erschöpft bist. Gelenke zwicken häufiger. Wenn mehrere Übungen gleichzeitig stagnieren, liegt es selten am Plan, sondern meistens an Schlaf, Essen oder Stress. [[unbroken]] unbroken erkennt Leistungseinbrüche automatisch und nimmt dann Volumen raus. Den Rest musst du selbst machen.
 
 Konkret: feste Schlafenszeit, auch am Wochenende ungefähr gleich. Handy eine halbe Stunde vor dem Schlafen weglegen. Genug essen, um dein Training zu unterstützen, denn wer ständig unterversorgt trainiert, baut schlecht auf. Ruhetage locker gestalten: spazieren, dehnen, Rad fahren.
 

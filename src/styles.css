@@ -1718,3 +1718,8 @@ ol.md-list li::before { content: counter(md) "."; position: absolute; left: 0; f
 .mb-engine ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; color: var(--text-2); }
 .mb-engine code { font-family: var(--font-mono); color: var(--text); }
 @media (max-width: 700px) { .mb-top-right { align-items: flex-start; width: 100%; } }
+
+/* Schloss vor Stellen, die nur im Unbroken-Paket gelten (Md: [[unbroken]]) */
+.md-lock { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; padding: 1px 8px 1px 6px; border: 1px solid var(--line-strong); border-radius: 999px;
+  font: 600 11px var(--font-body); letter-spacing: .02em; color: var(--text-2); vertical-align: 1px; white-space: nowrap; }
+.md-lock .ub-icon { flex: none; }

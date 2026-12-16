@@ -11,7 +11,7 @@ What actually happens in training: in the gym you set a stimulus. You load your 
 
 **Deload weeks.** Every few weeks there is a week with clearly fewer sets. Many find that frustrating. But in these weeks joints, tendons and the nervous system recover – they adapt more slowly than muscles. Afterwards you are often stronger than before.
 
-How to notice recovery is missing: your performance drops across several sessions although you are giving everything. You are permanently tired, irritable or unmotivated. You sleep badly even though you are exhausted. Joints twinge more often. When several exercises stall at once, it is rarely the plan – it is usually sleep, food or stress. unbroken detects performance drops automatically and takes volume out. The rest is up to you.
+How to notice recovery is missing: your performance drops across several sessions although you are giving everything. You are permanently tired, irritable or unmotivated. You sleep badly even though you are exhausted. Joints twinge more often. When several exercises stall at once, it is rarely the plan – it is usually sleep, food or stress. [[unbroken]] unbroken detects performance drops automatically and takes volume out. The rest is up to you.
 
 Concretely: a fixed bedtime, roughly the same at weekends. Phone away half an hour before sleep. Eat enough to support your training, because training chronically underfuelled builds poorly. Keep rest days easy: walk, stretch, cycle.
 
