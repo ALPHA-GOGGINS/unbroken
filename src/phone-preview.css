@@ -198,3 +198,14 @@
 .pp-editlist small { line-height: 1.3; }
 .pp-mm .mm-extra .mb-link { display: none; }
 .pp-plan-hint { margin: 12px 0 8px; }
+
+/* Übung antippen: Muskeln der Übung */
+.pp-editlist li.is-open, .pp-editlist li:has(.pp-editrow) { display: block; }
+.pp-editrow { display: grid; grid-template-columns: 18px 1fr auto; gap: 6px; align-items: center; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pp-editrow .ub-icon { color: var(--muted); }
+.pp-editlist .mf { margin-top: 8px; padding: 8px 10px; gap: 10px; border-radius: 10px; }
+.pp-editlist .mf-svg { width: 38px; }
+.pp-editlist .mf-fig figcaption { font-size: 6.5px; }
+.pp-editlist .mf-legend { gap: 6px; }
+.pp-editlist .mf-legend dt { font-size: 7px; }
+.pp-editlist .mf-legend dd { font-size: 10px; }

@@ -4,6 +4,7 @@ import { isoDay, addDays } from "./engine/dates.js";
 import { evaluate } from "./engine/run.js";
 import { normAnp } from "./engine/plan.js";
 import { mergeDb } from "./engine/bibliothek.js";
+import { setMuskelBib } from "./muskelBib";
 
 // Daten für "Mein Bereich" in Supabase: Fortschritt, Einheiten, Mitteilungen.
 // Ältere Werte aus localStorage (Startdatum, Planwahl) werden beim ersten Laden übernommen.
@@ -48,6 +49,7 @@ export function useProgress(userId) {
       // tausch: Rotation aus v4 + alle Übungen der Bibliothek (Namen, Hinweise, Tausch-Pool)
       setRules({ regeln: docs.regeln?.regeln || [], bausteine: docs.textbausteine?.bausteine || [],
         tausch: mergeDb(docs.plan_tausch, docs.uebungsbibliothek), bib: docs.uebungsbibliothek || null });
+      setMuskelBib(docs.uebungsbibliothek || null);
       progressRef.current = prog;
       sessionsRef.current = s.data || [];
       setProgress(prog);

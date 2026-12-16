@@ -5,7 +5,7 @@ import { Icon, FlameIcon } from "./Icons";
 import Md from "./Md";
 import "./phone-preview.css";
 import { MEILENSTEINE, flammenStufe } from "./engine/flamme.js";
-import MuscleMap from "./MuscleMap";
+import MuscleMap, { MuscleFocus } from "./MuscleMap";
 
 // Klickbare Handy-Vorschau von "Mein Bereich" (Startseite und Warteliste).
 // Spiegelt den echten Bereich: Flamme, Wochenpunkte, vier Reiter (Heute, Plan, Fortschritt, Kopf), Satzarten,
@@ -297,6 +297,7 @@ function ScreenPlan({ t, l }) {
   const [sel, setSel] = useState(H);
   const [add, setAdd] = useState(false);
   const [mg, setMg] = useState("brust");
+  const [openEx, setOpenEx] = useState(0);
   const p = PREVIEW.plan;
   const M = PREVIEW.muskeln;
   const day = PREVIEW.wochenplan[sel];
@@ -327,7 +328,12 @@ function ScreenPlan({ t, l }) {
           <div className="pp-title">{tx(PREVIEW.heute.name, l)}</div>
           <ul className="pp-editlist">
             {PREVIEW.heute.uebungen.map((e, i) => (
-              <li key={i}><span className="pp-mod-nr">{String(i + 1).padStart(2, "0")}</span><span><b>{tx(e.name, l)}</b><small>{tx(e.saetze, l)} · {t.pause(tx(e.pause, l))}</small></span><Icon name="tauschen" size={11} /></li>
+              <li key={i} className={openEx === i ? "is-open" : ""}>
+                <button type="button" className="pp-editrow" aria-expanded={openEx === i} onClick={() => setOpenEx(openEx === i ? null : i)}>
+                  <span className="pp-mod-nr">{String(i + 1).padStart(2, "0")}</span><span><b>{tx(e.name, l)}</b><small>{tx(e.saetze, l)} · {t.pause(tx(e.pause, l))}</small></span><Icon name={openEx === i ? "hoch" : "runter"} size={11} />
+                </button>
+                {openEx === i && e.mg && <MuscleFocus u={e} gruppen={M.gruppen} l={l} />}
+              </li>
             ))}
           </ul>
           <button type="button" className="pp-add" aria-expanded={add} onClick={() => setAdd((v) => !v)}><Icon name="plus" size={11} />{t.add}</button>

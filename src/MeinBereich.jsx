@@ -13,6 +13,7 @@ import { normAnp, effectiveDay, effectiveMuster, effectiveIndex, answerProposal 
 import { PlanCard, ExerciseChanges } from "./PlanAnpassungen";
 import { SwapSheet, EquipmentPicker, Sheet } from "./PlanBuilder";
 import PlanTab from "./PlanTab";
+import { ExerciseMuscles } from "./MuscleMap";
 import { SATZARTEN, SATZART_TEXT, SATZART_KURZ, SATZART_OPTION, FAILURE_TEXT, isWarmup, PROFIL, editableCopy } from "./engine/bibliothek.js";
 import { Icon, FlameIcon } from "./Icons";
 import { FlameChip, FlamePanel, IgniteToast } from "./Flamme";
@@ -340,7 +341,7 @@ function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onAddSet, onRemoveSe
           {onSwap && <div className="mb-ex-tools"><button type="button" className="mb-link" onClick={onSwap}>{t.swap}</button></div>}
           {ex.hinweis && <p><Md inline text={tx(ex.hinweis, l)} /></p>}
           {ex.technik && <p><b>{t.technique}:</b> {tx(ex.technik, l)}</p>}
-          {a.muskeln && <p className="mb-dim"><b>{t.muscles}:</b> {tx(a.muskeln, l)}</p>}
+          <ExerciseMuscles id={ex.uebung_id} l={l} fallback={a.muskeln ? <p className="mb-dim"><b>{t.muscles}:</b> {tx(a.muskeln, l)}</p> : null} />
           {ex.stufen?.length > 0 && !ex.getauscht && (
             <div className="mb-steps">
               <div className="mb-label">{t.progression}</div>
