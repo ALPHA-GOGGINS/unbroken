@@ -4,25 +4,30 @@
 
 | Muskelgruppe | Gym | Home-Gym | Bodyweight | gesamt |
 |---|---|---|---|---|
-| Brust | 61 | 40 | 19 | 61 |
-| Rücken | 55 | 38 | 15 | 55 |
-| Nacken & Trapez | 8 | 7 | 5 | 8 |
-| Unterer Rücken | 5 | 4 | 4 | 5 |
-| Schulter vorne | 25 | 18 | 9 | 25 |
-| Schulter seitlich | 13 | 9 | 5 | 13 |
-| Schulter hinten | 14 | 10 | 3 | 14 |
-| Bizeps | 25 | 18 | 8 | 25 |
-| Trizeps | 22 | 16 | 9 | 22 |
-| Unterarme & Griff | 10 | 8 | 5 | 10 |
-| Quadrizeps | 42 | 29 | 21 | 42 |
-| Beinbeuger | 21 | 16 | 13 | 21 |
-| Po | 22 | 16 | 9 | 22 |
-| Adduktoren | 9 | 8 | 6 | 9 |
-| Waden | 10 | 7 | 5 | 10 |
-| Rumpf | 43 | 37 | 27 | 43 |
-| Ganzkörper & Kondition | 24 | 17 | 13 | 24 |
-| Mobility & Dehnen | 17 | 15 | 15 | 17 |
-| **Summe** | **426** | **313** | **191** | **426** |
+| Brust | 51 | 61 | 15 | 61 |
+| Schulter vorne | 23 | 26 | 8 | 26 |
+| Schulter seitlich | 9 | 13 | 3 | 13 |
+| Schulter hinten | 8 | 10 | 2 | 10 |
+| Rotatoren | 3 | 4 | 0 | 4 |
+| Trapez | 5 | 8 | 2 | 8 |
+| Lat | 18 | 21 | 1 | 21 |
+| Rhomboiden | 18 | 31 | 13 | 31 |
+| Unterer Rücken | 7 | 7 | 4 | 7 |
+| Bizeps | 17 | 25 | 5 | 25 |
+| Trizeps | 15 | 22 | 8 | 22 |
+| Unterarme & Griff | 8 | 10 | 4 | 10 |
+| Bauch | 25 | 29 | 18 | 29 |
+| Obliquen | 10 | 14 | 6 | 14 |
+| Gesäß | 15 | 18 | 8 | 18 |
+| Abduktoren | 4 | 4 | 1 | 4 |
+| Adduktoren | 7 | 9 | 6 | 9 |
+| Quadrizeps | 34 | 42 | 18 | 42 |
+| Beinbeuger | 11 | 21 | 10 | 21 |
+| Waden | 8 | 9 | 3 | 9 |
+| Schienbein | 1 | 1 | 1 | 1 |
+| Ganzkörper & Kondition | 23 | 24 | 12 | 24 |
+| Mobility & Dehnen | 15 | 17 | 15 | 17 |
+| **Summe** | **335** | **426** | **163** | **426** |
 
 ## Übungen nach Bewegungsmuster
 

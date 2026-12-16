@@ -16,28 +16,31 @@ const FRONT = [
   ["bizeps", "M140.5 117 C146.5 113 154.5 117 156.5 127 C158.5 139 156.5 153 151.5 163 C145.5 161 141.5 151 139.5 139 C138.5 129 138.5 122 140.5 117 Z"],
   ["unterarm", "M150.5 168 C157 166 162 170 164.5 178 C166.5 190 165.5 204 162.5 220 C161 228 159 233 157 238 L153.5 238 C154.5 222 154.5 204 153 188 C152 180 151.5 174 150.5 168 Z"],
   ["unterarm", "M141 172 C144 168 147 167 149 167.5 C150.5 180 151.5 196 151.5 212 C152 222 152 230 152 238 L148.5 238 C146 226 143 212 141 198 C139.5 186 139.5 177 141 172 Z"],
-  // Rumpf: gerader Bauchmuskel in vier Reihen, schräge Bauchmuskeln, Sägezahnmuskel
-  ["rumpf", "M101.5 123 C106 121.5 111 121.5 114.5 123.5 L114.5 141 C110 142.5 105.5 142.5 101.5 141.5 Z"],
-  ["rumpf", "M101.5 144 C105.5 143.5 110 143.5 114.5 143 L114.5 161.5 C110 162.5 105.5 162.5 101.5 162 Z"],
-  ["rumpf", "M101.5 164.5 C105.5 164.5 110 164.5 114.5 164 L114.5 182 C110 183 105.5 183 101.5 182.5 Z"],
-  ["rumpf", "M101.5 185 L114.5 184.5 C114.5 197 111 209 101.5 221 Z"],
-  ["rumpf", "M117.5 125 C124 126 131 130 134.5 136.5 C136.5 156 134.5 178 128.5 196 C124.5 202 120 206 117 208 C118 182 118.5 150 117.5 125 Z"],
-  ["rumpf", "M135 110 C138.5 113 140 118 139.5 124 C138 128 136 131 134 133 C132 126 131 120 131 115 Z"],
-  ["quadrizeps", "M127 213 C135 214 141 225 141.5 241 C142.5 263 138.5 285 132.5 301 C128.5 305 124.5 303 123.5 297 C124.5 273 124.5 246 127 213 Z"],
+  // Bauch in vier Reihen, Obliquen (schräge Bauchmuskeln mit Sägezahnmuskel)
+  ["bauch", "M101.5 123 C106 121.5 111 121.5 114.5 123.5 L114.5 141 C110 142.5 105.5 142.5 101.5 141.5 Z"],
+  ["bauch", "M101.5 144 C105.5 143.5 110 143.5 114.5 143 L114.5 161.5 C110 162.5 105.5 162.5 101.5 162 Z"],
+  ["bauch", "M101.5 164.5 C105.5 164.5 110 164.5 114.5 164 L114.5 182 C110 183 105.5 183 101.5 182.5 Z"],
+  ["bauch", "M101.5 185 L114.5 184.5 C114.5 197 111 209 101.5 221 Z"],
+  ["obliquen", "M117.5 125 C124 126 131 130 134.5 136.5 C136.5 156 134.5 178 128.5 196 C124.5 202 120 206 117 208 C118 182 118.5 150 117.5 125 Z"],
+  ["obliquen", "M135 110 C138.5 113 140 118 139.5 124 C138 128 136 131 134 133 C132 126 131 120 131 115 Z"],
+  ["abduktoren", "M131 200 C137 203 141.5 211 143 222 C143.5 230 142 236 140 240 C137 230 134 216 131 200 Z"],
+  ["quadrizeps", "M127.5 221 C134 221 139 231 140.5 245 C141.5 265 138 287 132.5 301 C128.5 305 124.5 303 123.5 297 C124.5 273 124.5 248 127.5 221 Z"],
   ["quadrizeps", "M113.5 223 C120 218 125.5 220 125.5 230 C126.5 254 125 278 121.5 297 C117.5 301 113.5 297 112.5 289 C110.5 267 110.5 243 113.5 223 Z"],
   ["quadrizeps", "M106.5 263 C110.5 267 113.5 277 115 293 C114.5 303 110.5 307 106.5 303 C103.5 293 103.5 277 106.5 263 Z"],
   ["adduktoren", "M102.5 231 C106 227 110.5 225.5 113 227.5 C110.5 245 108.5 259 106 269 C103 261 101.5 247 102.5 231 Z"],
   ["waden", "M106 331 C110 327 114 331 114 341 C115 357 113 372 110 385 C106 381 104 365 104 349 C104 341 104 335 106 331 Z"],
+  ["schienbein", "M115.5 333 C119 330.5 122.5 330.5 124 334 C123.5 356 123 378 122.5 399 L116.5 399 C116 378 115.5 356 115.5 333 Z"],
   ["waden", "M128.5 328 C133.5 334 135.5 348 134.5 362 C133.5 374 130.5 384 127.5 392 C124.5 380 123.5 360 124.5 342 C124.5 336 126.5 330 128.5 328 Z"],
 ];
 const BACK = [
-  ["nacken_trapez", "M100.5 47 L108 50 C112 62 124 70 141 76 C131 84 120 96 113 111 C108 124 104 139 100.5 153 Z"],
+  ["nacken_trapez", "M100.5 47 L108 50 C112 62 124 70 141 76 C134 80 126 84 118 88 C112 104 106 126 100.5 153 Z"],
+  ["rhomboiden", "M118.5 90 C121.5 90.5 124 91 126.5 92 C124 100 121.5 107 120 114 C117.5 120 114 126 110.5 131 C110 122 111 112 113 104 C114.5 99 116.5 94 118.5 90 Z"],
   ["schulter_hinten", "M129 84 C137 78 146 79 149.5 83 C152.5 97 151.5 111 148.5 123 C140.5 113 134 100 129 84 Z"],
   ["schulter_seite", "M151.5 82 C156.5 86 159 96 158.5 107 C158 116 154.5 122 150.5 126 C153 113 153.5 98 151.5 82 Z"],
-  // Rücken: Untergrätenmuskel, großer Rundmuskel, breiter Rückenmuskel
-  ["ruecken", "M115 109 C120 97 128 89 134 89 C138.5 99 140.5 109 138.5 118 C130.5 120 121 118 115 112 Z"],
-  ["ruecken", "M122.5 121 L140 120 C142 125 140.5 129 137 131 L124.5 127 Z"],
-  ["ruecken", "M112.5 131 C122 128 133 126 141.5 125 C143.5 140 140.5 157 134.5 173 C128.5 187 120.5 197 112.5 202 C110.5 186 109 160 112.5 131 Z"],
+  // Rotatoren (Untergrätenmuskel, Rundmuskel), Lat
+  ["rotatoren", "M123 104 C126.5 96 131 90 135.5 90 C139.5 99 141 109 139 118 C133 120 127 118 122.5 113 Z"],
+  ["rotatoren", "M122.5 121 L140 120 C142 125 140.5 129 137 131 L124.5 127 Z"],
+  ["lat", "M112.5 131 C122 128 133 126 141.5 125 C143.5 140 140.5 157 134.5 173 C128.5 187 120.5 197 112.5 202 C110.5 186 109 160 112.5 131 Z"],
   ["unterer_ruecken", "M101.5 157 C104.5 154 107.5 155 109.5 161 C111 176 111.5 191 111.5 205 C108 209 104.5 213 101.5 215 Z"],
   ["trizeps", "M140.5 118 C148.5 114 156.5 118 158.5 128 C160.5 142 157.5 156 151.5 166 C145.5 164 141.5 154 139.5 142 C138.5 132 138.5 124 140.5 118 Z"],
   ["unterarm", "M150.5 168 C157 166 162 170 164.5 178 C166.5 190 165.5 204 162.5 220 C161 228 159 233 157 238 L153.5 238 C154.5 222 154.5 204 153 188 C152 180 151.5 174 150.5 168 Z"],
@@ -61,7 +64,6 @@ const STATIC = {
   front: [
     "M149 241 L162 241 C166 249 167.5 258 165 268 C162 276 153.5 276 151 268 C149 259 148.5 250 149 241 Z",
     "M113 404 L126 404 C128 412 135 420 137 427 C134 432 120 432 112.5 429.5 C112 420 112.5 411 113 404 Z",
-    "M115.5 333 C119 330.5 122.5 330.5 124 334 C123.5 356 123 378 122.5 399 L116.5 399 C116 378 115.5 356 115.5 333 Z",
   ],
   back: [
     "M149 241 L162 241 C166 249 167.5 258 165 268 C162 276 153.5 276 151 268 C149 259 148.5 250 149 241 Z",
@@ -81,12 +83,12 @@ const LINES = {
 // "L" = linke Spalte (Punkt auf der gespiegelten Hälfte), "R" = rechte Spalte.
 const ANCHORS = {
   front: [
-    ["nacken_trapez", 121, 71, "L"], ["schulter_vorne", 135, 92, "L"], ["bizeps", 148, 140, "L"], ["rumpf", 108, 152, "L"], ["quadrizeps", 119, 258, "L"],
-    ["schulter_seite", 153, 102, "R"], ["brust", 119, 102, "R"], ["unterarm", 152, 198, "R"], ["adduktoren", 106.5, 246, "R"], ["waden", 129.5, 360, "R"],
+    ["nacken_trapez", 121, 71, "L"], ["schulter_vorne", 135, 92, "L"], ["bizeps", 148, 140, "L"], ["bauch", 108, 152, "L"], ["abduktoren", 137, 220, "L"], ["quadrizeps", 119, 262, "L"],
+    ["schulter_seite", 153, 102, "R"], ["brust", 119, 102, "R"], ["obliquen", 126, 168, "R"], ["unterarm", 152, 198, "R"], ["adduktoren", 106.5, 246, "R"], ["schienbein", 119.5, 365, "R"],
   ],
   back: [
-    ["nacken_trapez", 112, 88, "L"], ["schulter_seite", 155, 104, "L"], ["trizeps", 149, 142, "L"], ["unterer_ruecken", 106, 186, "L"], ["beinbeuger", 128, 284, "L"],
-    ["schulter_hinten", 141, 100, "R"], ["ruecken", 127, 156, "R"], ["unterarm", 152, 198, "R"], ["po", 121, 232, "R"], ["waden", 126, 345, "R"],
+    ["nacken_trapez", 112, 74, "L"], ["rhomboiden", 117, 110, "L"], ["trizeps", 149, 142, "L"], ["unterer_ruecken", 106, 186, "L"], ["beinbeuger", 128, 284, "L"], ["waden", 112, 345, "L"],
+    ["schulter_hinten", 142, 98, "R"], ["rotatoren", 131, 108, "R"], ["lat", 127, 160, "R"], ["unterarm", 152, 198, "R"], ["po", 121, 232, "R"],
   ],
 };
 
@@ -96,11 +98,11 @@ const toStage = (x, y, side) => [TX + (side === "L" ? 200 - x : x) * S, TY + y *
 const TOP = 34, BOTTOM = H - 4, GAP = 43;
 
 // Namen so verteilen, dass sie nahe an ihrem Punkt stehen, sich aber nicht überlappen (Linien kreuzen nicht)
-function layout(list) {
+function layout(list, bottom = BOTTOM) {
   const ys = list.map((a) => Math.max(TOP, a.y));
   for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + GAP);
-  if (ys.length && ys[ys.length - 1] > BOTTOM) {
-    ys[ys.length - 1] = BOTTOM;
+  if (ys.length && ys[ys.length - 1] > bottom) {
+    ys[ys.length - 1] = bottom;
     for (let i = ys.length - 2; i >= 0; i--) ys[i] = Math.min(ys[i], ys[i + 1] - GAP);
   }
   return list.map((a, i) => ({ ...a, ly: ys[i] }));
@@ -183,19 +185,13 @@ export default function MuscleMap({ bib, value, counts, l, onChange }) {
 
   const anchors = useMemo(() => {
     const all = ANCHORS[side].map(([mg, ax, ay, s]) => { const [x, y] = toStage(ax, ay, s); return { mg, x, y, side: s }; });
-    const bySide = (s) => layout(all.filter((a) => a.side === s).sort((a, b) => a.y - b.y));
+    // Links unten bleibt Platz für den Drehknopf
+    const bySide = (s) => layout(all.filter((a) => a.side === s).sort((a, b) => a.y - b.y), s === "L" ? H - 66 : BOTTOM);
     return [...bySide("L"), ...bySide("R")];
   }, [side]);
 
   return (
     <div className="mm">
-      <div className="mm-turn" role="group" aria-label={t.turn}>
-        {["front", "back"].map((s) => (
-          <button key={s} type="button" aria-pressed={side === s} className={side === s ? "is-on" : ""} onClick={() => setSide(s)}>{t[s]}</button>
-        ))}
-        <i className={`mm-turn-knob${side === "back" ? " is-back" : ""}`} aria-hidden="true" />
-      </div>
-
       <div className="mm-stage" style={{ aspectRatio: `${W} / ${H}` }}>
         <svg key={side} className="mm-svg mm-flip" viewBox={`0 0 ${W} ${H}`} role="group" aria-label={t[side]}>
           <defs>
@@ -227,6 +223,15 @@ export default function MuscleMap({ bib, value, counts, l, onChange }) {
             })}
           </g>
         </svg>
+        <div className="mm-turn">
+          <button type="button" className="mm-turn-btn" onClick={() => setSide(side === "front" ? "back" : "front")}
+            aria-label={`${t.turn}: ${t[side === "front" ? "back" : "front"]}`} title={t.turn}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M19.5 9.5A8 8 0 0 0 5.6 7.2" /><path d="M19.8 4.5v5h-5" /><path d="M4.5 14.5a8 8 0 0 0 13.9 2.3" /><path d="M4.2 19.5v-5h5" />
+            </svg>
+          </button>
+          <span className="mm-turn-side" aria-live="polite">{t[side]}</span>
+        </div>
         {anchors.map((a) => {
           const n = counts[a.mg] || 0;
           const on = value === a.mg;
