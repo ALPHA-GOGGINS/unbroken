@@ -459,13 +459,13 @@ function MindTask({ challenge, dayNr, l, t, done, onToggle }) {
   );
 }
 
-function ModuleReader({ mod, l, t, onBack }) {
+function ModuleReader({ mod, l, t, tier, onBack }) {
   return (
     <article className="mb-article">
       <button type="button" className="mb-link" onClick={onBack}>← {t.back}</button>
       <h2 className="mb-article-title">{tx(mod.anzeige?.titel, l)}</h2>
       <p className="mb-dim">{tx(mod.anzeige?.untertitel, l)} · {t.read(tx(mod.lesezeit_min, l))}</p>
-      <Md className="mb-article-body" text={tx(mod.text, l)} />
+      <Md className="mb-article-body" text={tx(mod.text, l)} unlocked={tier >= 3} />
     </article>
   );
 }
@@ -913,7 +913,7 @@ export default function MeinBereich({ lang, profile }) {
       {tab === "kopf" && (
         <div className="mb-kopf">
           {currentMod && (tier >= 2 || currentMod.modul_id === "M13")
-            ? <ModuleReader mod={currentMod} l={l} t={t} onBack={() => setOpenId(null)} />
+            ? <ModuleReader mod={currentMod} l={l} t={t} tier={tier} onBack={() => setOpenId(null)} />
             : <Modules status={status} tierOk={tier >= 2} l={l} t={t} onOpen={openModule} />}
         </div>
       )}

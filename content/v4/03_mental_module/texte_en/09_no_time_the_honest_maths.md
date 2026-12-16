@@ -11,8 +11,6 @@ Then the strategies:
 
 **Fewer days, but fixed.** Three sessions that definitely happen beat five you half do. The 3-day full-body plan is built exactly for this and hits every muscle group several times a week.
 
-**Shorter sessions.** If you enter a small time budget in your profile, your plan adapts: accessory work drops out, the main lifts stay. You then train what has the biggest effect.
-
 **Supersets.** Two exercises for opposing muscles alternated, for example a press and a pull. While one muscle works, the other recovers. That saves rest time without losing effect.
 
 **Phone away between sets.** Set a timer, keep the rest period, continue. That alone often saves ten to fifteen minutes per session.
