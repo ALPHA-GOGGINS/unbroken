@@ -4,7 +4,7 @@ Rule-based, no AI.
 
 | ID (internal) | Prio | If | Then | Snippets | Confirmation |
 |---|---|---|---|---|---|
-| R01 | 1 | User reports "pain" on an exercise (joint, stabbing) and selects a body area. | Immediately swap the exercise for the next alternative from the same slot's rotation pool. No progression for that slot for 14 days. Show a notice. On a second report for the same body area within 14 days: pause the slot and show a clear doctor/physio notice. | – | – |
+| R01 | 1 | User reports "pain" on an exercise (joint, stabbing) and selects a body area. | From the next session swap the exercise for the next alternative from the same slot's rotation pool. No progression for that slot for 14 days. On a second report for the same body area within 14 days: pause the slot for 14 days. | – | – |
 | R02 | 2 | 3 planned sessions missed in a row OR 5 to 13 days without a session. | Next 7 days: sets × 0.8 (round down, minimum 2 for main/sec), weights unchanged, no progression this week. | CB02 | – |
 | R03 | 2 | 14 to 27 days without a session. | Comeback week: one set fewer per exercise, weights −10 % (bodyweight: one stage back), target RIR 3. Then the normal block continues. | CB04 | – |
 | R04 | 2 | 28 days or longer without a session. | Reset the block to week 1, weights −20 % or one stage back, offer an onboarding check ("Has anything changed about your time, equipment or goals?"). | CB05 | – |

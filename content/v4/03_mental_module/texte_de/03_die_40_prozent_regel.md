@@ -11,8 +11,6 @@ Dein Gehirn ist ein Sicherheitsbeauftragter mit deutlich zu viel Vorsicht. Es wi
 
 So wendest du die Regel an, ohne dich zu ruinieren:
 
-**Unterscheide unangenehm von gefährlich.** Brennen im Muskel, schwerer Atem, der Wunsch aufzuhören: unangenehm. Stechender Schmerz im Gelenk, Schwindel, Druck in der Brust, Taubheit: gefährlich. Beim Ersten machst du weiter. Beim Zweiten hörst du sofort auf. Keine Diskussion. Härte, die dich verletzt, ist keine Disziplin, sondern Dummheit mit gutem Marketing.
-
 **Technik ist die Grenze.** Wenn die Wiederholung nur noch mit Schwung, Hohlkreuz oder halbem Bewegungsweg geht, ist der Satz vorbei. Die Regel heißt nicht, Fehler zu wiederholen, bis etwas reißt.
 
 **Verhandle nicht mitten im Satz.** Entscheide vorher, wie viele Wiederholungen du machst. Wenn die Stimme kommt, hat sie nichts mehr zu entscheiden, weil die Entscheidung längst gefallen ist.

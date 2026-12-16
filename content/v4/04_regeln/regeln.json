@@ -37,8 +37,8 @@
         ]
       },
       "aktion_text": {
-        "de": "Übung sofort gegen die nächste Alternative aus dem Rotationspool desselben Slots tauschen. Für diesen Slot 14 Tage keine Progression. Hinweis anzeigen. Bei zweiter Meldung derselben Körperstelle innerhalb von 14 Tagen: Slot pausieren und deutlicher Hinweis auf Arzt/Physio.",
-        "en": "Immediately swap the exercise for the next alternative from the same slot's rotation pool. No progression for that slot for 14 days. Show a notice. On a second report for the same body area within 14 days: pause the slot and show a clear doctor/physio notice."
+        "de": "Übung ab der nächsten Einheit gegen die nächste Alternative aus dem Rotationspool desselben Slots tauschen. Für diesen Slot 14 Tage keine Progression. Bei zweiter Meldung derselben Körperstelle innerhalb von 14 Tagen: Slot 14 Tage pausieren.",
+        "en": "From the next session swap the exercise for the next alternative from the same slot's rotation pool. No progression for that slot for 14 days. On a second report for the same body area within 14 days: pause the slot for 14 days."
       },
       "aktion": {
         "typ": "uebung_tauschen",
@@ -46,18 +46,18 @@
         "eskalation_bei_wiederholung": true
       },
       "textbausteine": [],
-      "mental_modul": "M13",
+      "mental_modul": null,
       "user_bestaetigung": false,
       "cooldown_tage": 0,
       "begruendung_intern": "Schmerz in Gelenken ist ein Warnsignal, kein Trainingsreiz. Ausweichen statt durchziehen erhält die Trainierbarkeit.",
       "nachricht": {
         "standard": {
-          "de": "Wir tauschen die Übung aus und steigern hier erstmal nicht weiter. Wenn der Schmerz länger als eine Woche bleibt, nachts auftritt oder etwas anschwillt: bitte ärztlich abklären lassen.",
-          "en": "We are swapping the exercise and will not increase load here for now. If the pain lasts longer than a week, occurs at night or something swells: please get it checked by a doctor."
+          "de": "Wir tauschen die Übung aus und steigern hier erstmal nicht weiter.",
+          "en": "We are swapping the exercise and will not increase load here for now."
         },
         "knallhart": {
-          "de": "Wir tauschen die Übung aus und steigern hier erstmal nicht weiter. Wenn der Schmerz länger als eine Woche bleibt, nachts auftritt oder etwas anschwillt: bitte ärztlich abklären lassen.",
-          "en": "We are swapping the exercise and will not increase load here for now. If the pain lasts longer than a week, occurs at night or something swells: please get it checked by a doctor."
+          "de": "Wir tauschen die Übung aus und steigern hier erstmal nicht weiter.",
+          "en": "We are swapping the exercise and will not increase load here for now."
         }
       }
     },

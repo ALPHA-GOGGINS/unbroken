@@ -234,22 +234,6 @@ export default {
     },
     {
       "titel": {
-        "de": "Schmerz ist nicht gleich Schmerz",
-        "en": "Pain Is Not Just Pain"
-      },
-      "untertitel": {
-        "de": "Wann Härte klug ist und wann sie dumm wird",
-        "en": "When toughness is smart and when it turns stupid"
-      },
-      "lesezeit": {
-        "de": 2,
-        "en": 2
-      },
-      "tag": 1,
-      "offen": true
-    },
-    {
-      "titel": {
         "de": "Die 40-Prozent-Regel",
         "en": "The 40 Percent Rule"
       },
@@ -311,13 +295,29 @@ export default {
       },
       "tag": 13,
       "offen": false
+    },
+    {
+      "titel": {
+        "de": "Verpasste Tage",
+        "en": "Missed Days"
+      },
+      "untertitel": {
+        "de": "Einmal ist ein Ausrutscher, zweimal ist ein Muster",
+        "en": "Once is a slip, twice is a pattern"
+      },
+      "lesezeit": {
+        "de": 2,
+        "en": 2
+      },
+      "tag": 16,
+      "offen": false
     }
   ],
   "modulAuszug": {
     "de": "**Wähle einen Bereich.** Nur einen. Wenn du hier bist, ist es wahrscheinlich Training. Dann ist das dein Bereich für die nächsten vier Wochen. Alles andere darf warten.\n\n**Lass dir die Entscheidungen abnehmen.** Du musst nicht wissen, welche Übungen, wie viele Sätze, welcher Split. Dafür ist dein Plan da. Dein Job: auftauchen und ausführen.",
     "en": "**Choose one area.** Only one. If you are here, it is probably training. Then that is your area for the next four weeks. Everything else can wait.\n\n**Let the decisions be taken off you.** You do not need to know which exercises, how many sets, which split. That is what your plan is for. Your job: show up and execute."
   },
-  "modulAnzahl": 15,
+  "modulAnzahl": 14,
   "muskeln": {
     "gruppen": {
       "brust": {

@@ -21,6 +21,6 @@ So gehst du konkret damit um:
 
 **Die nächste Einheit wird geschützt.** Uhrzeit festlegen, Tasche packen, jemandem Bescheid sagen. Der Tag nach einem Ausfall ist der wichtigste Trainingstag der Woche.
 
-**Krank ist krank.** Fieber, Infekt, Verletzung: Das ist kein Disziplin-Test. Training mit Fieber ist gefährlich. Dann ist Erholung der Plan.
+**Krank ist krank.** Fieber, Infekt, Verletzung: Das ist kein Disziplin-Test. Dann ist Erholung der Plan.
 
 **Heute:** Wenn gestern oder vorgestern etwas ausgefallen ist, ist heute der Tag. Es muss keine perfekte Einheit sein. Nur eine erledigte.

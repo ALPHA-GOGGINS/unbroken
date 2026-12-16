@@ -4,7 +4,7 @@ Regelbasiert, keine KI.
 
 | ID (intern) | Prio | Wenn | Dann | Bausteine | Bestätigung |
 |---|---|---|---|---|---|
-| R01 | 1 | Nutzer meldet bei einer Übung „Schmerz“ (Gelenk, stechend) und wählt eine Körperstelle. | Übung sofort gegen die nächste Alternative aus dem Rotationspool desselben Slots tauschen. Für diesen Slot 14 Tage keine Progression. Hinweis anzeigen. Bei zweiter Meldung derselben Körperstelle innerhalb von 14 Tagen: Slot pausieren und deutlicher Hinweis auf Arzt/Physio. | – | – |
+| R01 | 1 | Nutzer meldet bei einer Übung „Schmerz“ (Gelenk, stechend) und wählt eine Körperstelle. | Übung ab der nächsten Einheit gegen die nächste Alternative aus dem Rotationspool desselben Slots tauschen. Für diesen Slot 14 Tage keine Progression. Bei zweiter Meldung derselben Körperstelle innerhalb von 14 Tagen: Slot 14 Tage pausieren. | – | – |
 | R02 | 2 | 3 geplante Einheiten in Folge verpasst ODER 5 bis 13 Tage keine Einheit. | Nächste 7 Tage: Satzzahl × 0,8 (abrunden, mindestens 2 bei main/sec), Gewichte unverändert, keine Progression in dieser Woche. | CB02 | – |
 | R03 | 2 | 14 bis 27 Tage keine Einheit. | Comeback-Woche: 1 Satz weniger pro Übung, Gewichte −10 % (Körpergewicht: eine Stufe zurück), Ziel-RIR 3. Danach normaler Blockverlauf. | CB04 | – |
 | R04 | 2 | 28 Tage oder länger keine Einheit. | Block auf Woche 1 zurücksetzen, Gewichte −20 % bzw. eine Stufe zurück, Onboarding-Check anbieten („Hat sich etwas an Zeit, Ausstattung oder Zielen geändert?“). | CB05 | – |

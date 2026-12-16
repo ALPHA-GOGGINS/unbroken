@@ -182,7 +182,7 @@ function RestPanel({ plan, wd, isToday, l, t, onEdit }) {
   );
 }
 
-export default function PlanTab({ plan, isOwn, choiceText, bib, profil, ausstattung, l, todayIdx, sel, onSel, doneDays, runningId, shiftedWeek, anp, disclaimer,
+export default function PlanTab({ plan, isOwn, choiceText, bib, profil, ausstattung, l, todayIdx, sel, onSel, doneDays, runningId, shiftedWeek, anp,
   onEdit, onRestore, onSetup, onResetAnp }) {
   const t = T[l] || T.de;
   const [ask, setAsk] = useState(false);
@@ -256,7 +256,6 @@ export default function PlanTab({ plan, isOwn, choiceText, bib, profil, ausstatt
       </div>
 
       <div className="pt-history"><PlanHistory anp={anp} l={l} onReset={onResetAnp} /></div>
-      {disclaimer && <p className="mb-disclaimer">{disclaimer}</p>}
     </div>
   );
 }

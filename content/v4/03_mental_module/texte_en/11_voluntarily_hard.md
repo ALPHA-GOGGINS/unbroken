@@ -20,7 +20,7 @@ Small, safe examples for everyday life:
 
 None of this is heroic. That is exactly the point. Every day you collect small pieces of evidence that you can tolerate discomfort. And each time, the voice saying "too exhausting" gets a little quieter.
 
-What it is not: self-punishment. Training discomfort does not mean depriving yourself of sleep, skipping meals, training injured or torturing yourself to prove something. That does not make you stronger, it breaks you. The challenge should make you grow, not damage you.
+What it is not: self-punishment. Training discomfort does not mean depriving yourself of sleep, skipping meals or torturing yourself to prove something. That does not make you stronger, it breaks you. The challenge should make you grow, not damage you.
 
 And one more thing: voluntarily hard does not mean despising recovery. The toughest athletes take sleep and rest days more seriously than anyone, because they know that load only works when recovery follows.
 

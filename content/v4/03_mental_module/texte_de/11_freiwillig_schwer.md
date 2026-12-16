@@ -20,7 +20,7 @@ Kleine, sichere Beispiele für den Alltag:
 
 Nichts davon ist heldenhaft. Genau darum geht es. Du sammelst jeden Tag kleine Beweise, dass du Unangenehmes aushältst. Und jedes Mal wird die Stimme, die „zu anstrengend“ sagt, ein bisschen leiser.
 
-Was es nicht ist: Selbstbestrafung. Unbequemlichkeit trainieren heißt nicht, dir Schlaf zu entziehen, Mahlzeiten ausfallen zu lassen, verletzt zu trainieren oder dich zu quälen, um dir etwas zu beweisen. Das macht dich nicht stärker, sondern kaputt. Die Herausforderung soll dich wachsen lassen, nicht beschädigen.
+Was es nicht ist: Selbstbestrafung. Unbequemlichkeit trainieren heißt nicht, dir Schlaf zu entziehen, Mahlzeiten ausfallen zu lassen, oder dich zu quälen, um dir etwas zu beweisen. Das macht dich nicht stärker, sondern kaputt. Die Herausforderung soll dich wachsen lassen, nicht beschädigen.
 
 Und noch etwas: Freiwillig schwer heißt nicht, Erholung zu verachten. Die härtesten Athleten nehmen Schlaf und Ruhetage ernster als alle anderen, weil sie wissen, dass Belastung nur wirkt, wenn Erholung folgt.
 

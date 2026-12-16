@@ -4,8 +4,8 @@
     "en": "IMPORTANT: all ID fields (uebung_id, slot, plan_id, vorlage, day codes such as U1 or PA, rule IDs such as R07, snippet IDs such as DH01, module IDs such as M05) are internal data fields for the implementation. They are NEVER shown to the user. In the UI always use the fields under 'anzeige' or the texts with 'de'/'en'."
   },
   "hinweis": {
-    "de": "Der Ton wird in den Einstellungen gewählt und ändert ausschließlich Texte, niemals Übungen, Sätze, Wiederholungen oder Regeln. Sicherheitshinweise sind in beiden Tönen identisch.",
-    "en": "The tone is chosen in the settings and changes texts only – never exercises, sets, reps or rules. Safety notices are identical in both tones."
+    "de": "Der Ton wird in den Einstellungen gewählt und ändert ausschließlich Texte, niemals Übungen, Sätze, Wiederholungen oder Regeln.",
+    "en": "The tone is chosen in the settings and changes texts only – never exercises, sets, reps or rules."
   },
   "texte": {
     "plan_intro": {
@@ -106,16 +106,6 @@
       "knallhart": {
         "de": "Willkommen bei unbroken. Ein paar Fragen, dann gibt es keine Ausreden mehr.",
         "en": "Welcome to unbroken. A few questions, then there are no excuses left."
-      }
-    },
-    "sicherheitshinweis_schmerz": {
-      "standard": {
-        "de": "Stechender Schmerz, Schwindel oder Druck in der Brust heißt: sofort abbrechen. Das gilt in jedem Ton.",
-        "en": "Stabbing pain, dizziness or pressure in the chest means: stop immediately. That applies in every tone."
-      },
-      "knallhart": {
-        "de": "Stechender Schmerz, Schwindel oder Druck in der Brust heißt: sofort abbrechen. Das gilt in jedem Ton.",
-        "en": "Stabbing pain, dizziness or pressure in the chest means: stop immediately. That applies in every tone."
       }
     }
   }

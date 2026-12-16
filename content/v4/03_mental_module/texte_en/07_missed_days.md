@@ -21,6 +21,6 @@ How to handle it concretely:
 
 **Protect the next session.** Set the time, pack your bag, tell someone. The day after a missed session is the most important training day of the week.
 
-**Sick is sick.** Fever, infection, injury: that is not a discipline test. Training with a fever is dangerous. Then recovery is the plan.
+**Sick is sick.** Fever, infection, injury: that is not a discipline test. Then recovery is the plan.
 
 **Today:** If something was missed yesterday or the day before, today is the day. It does not have to be a perfect session. Just a completed one.
