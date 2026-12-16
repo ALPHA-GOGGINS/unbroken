@@ -5,6 +5,7 @@
 //   sql/07_eigene_plaene_kompakt.sql – dasselbe ohne Kommentare und Leerzeilen (für den Supabase-Editor)
 //   sql/08_ausstattung.sql        – Korrektur Ausstattung: Bibliothek, Tausch, Vorlagen Gym/Körpergewicht (kompakt)
 //   sql/10_muskelgruppen.sql      – Übungsbibliothek mit feineren Muskelgruppen (Lat, Rhomboiden, Bauch, Obliquen …)
+//   sql/11_muskeln_sekundaer.sql  – Übungsbibliothek mit mitarbeitenden Muskeln je Übung (sek)
 //   src/engine/uebungsnamen.js   – Namen aller Übungen der Bibliothek für das Dashboard
 //   src/previewData.js            – kleine Auswahl echter Inhalte für die Handy-Vorschau
 // Aufruf: node scripts/build-content.mjs
@@ -126,7 +127,7 @@ const bib = {
 for (const u of Object.values(bibSrc.uebungen)) {
   bib.uebungen[u.uebung_id] = {
     anzeige: u.anzeige, hinweis: u.hinweis, muskeln: u.muskeln_anzeige,
-    mg: u.muskelgruppe, muster: u.muster, level: u.level, einheit: u.einheit, pro_seite: !!u.pro_seite,
+    mg: u.muskelgruppe, ...(u.muskeln_sekundaer?.length ? { sek: u.muskeln_sekundaer } : {}), muster: u.muster, level: u.level, einheit: u.einheit, pro_seite: !!u.pro_seite,
     equipment: u.equipment, profile: u.profile,
   };
 }
@@ -226,6 +227,14 @@ const sql10 = [
 ].join("\n") + "\n";
 writeFileSync(join(ROOT, "sql/10_muskelgruppen.sql"), sql10);
 
+// ---------- Mitarbeitende Muskeln je Übung (sql/11) ----------
+// Übungsbibliothek mit "sek" (sekundäre Muskelgruppen) für die Figur in den Übungsdetails.
+const sql11 = [
+  doc08("uebungsbibliothek", bib),
+  "select 'bibliothek ' || (daten->>'version') || ', mit sek: ' || (select count(*) from jsonb_each(daten->'uebungen') e where e.value ? 'sek') as ergebnis from content_docs where doc_id = 'uebungsbibliothek';",
+].join("\n") + "\n";
+writeFileSync(join(ROOT, "sql/11_muskeln_sekundaer.sql"), sql11);
+
 // ---------- Vorschau ----------
 // Klickbare Handy-Vorschau von "Mein Bereich" (src/PhonePreview.jsx) auf der Startseite und der Warteliste.
 // Wichtig: Wenn sich "Mein Bereich" ändert, die Vorschau mitziehen (siehe CLAUDE.md).
@@ -258,7 +267,8 @@ const preview = {
   heute: {
     name: tag.anzeige,
     dauer: tag.dauer_min_geschaetzt,
-    uebungen: tag.uebungen.map((u) => ({ name: u.anzeige.uebung, saetze: u.anzeige.saetze_wdh, anzahl: u.saetze, pause: u.pause.anzeige })),
+    uebungen: tag.uebungen.map((u) => ({ name: u.anzeige.uebung, saetze: u.anzeige.saetze_wdh, anzahl: u.saetze, pause: u.pause.anzeige,
+      mg: bib.uebungen[u.uebung_id]?.mg || null, sek: bib.uebungen[u.uebung_id]?.sek || [] })),
   },
   wochenplan: plan.wochenmuster.map((w) => ({ typ: w.typ, name: w.anzeige, dauer: w.typ === "training" ? plan.trainingstage[w.vorlage]?.dauer_min_geschaetzt ?? null : null })),
   aufgabe: challenge.tage[TAG_NR - 1].mental_aufgabe.text,

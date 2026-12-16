@@ -199,6 +199,18 @@
 .pp-mm .mm-extra .mb-link { display: none; }
 .pp-plan-hint { margin: 12px 0 8px; }
 
+/* Übung antippen: Muskeln der Übung */
+.pp-editlist li.is-open, .pp-editlist li:has(.pp-editrow) { display: block; }
+.pp-edittop { display: grid; grid-template-columns: 16px 1fr; gap: 4px; align-items: center; }
+.pp-editrow { display: grid; grid-template-columns: 18px 1fr auto; gap: 6px; align-items: center; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pp-editrow .ub-icon { color: var(--muted); }
+.pp-editlist .mf { margin-top: 8px; padding: 8px 10px; gap: 10px; border-radius: 10px; }
+.pp-editlist .mf-svg { width: 38px; }
+.pp-editlist .mf-fig figcaption { font-size: 6.5px; }
+.pp-editlist .mf-legend { gap: 6px; }
+.pp-editlist .mf-legend dt { font-size: 7px; }
+.pp-editlist .mf-legend dd { font-size: 10px; }
+
 /* Übungen per Griff sortieren (wie im Plan-Reiter) */
 .pp-drag-tip { display: flex; align-items: center; gap: 4px; margin: 6px 0 0; font-size: 9px; color: var(--muted); }
 .pp-grip { display: inline-grid; place-items: center; width: 20px; height: 28px; margin: -4px 0 -4px -4px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--muted);

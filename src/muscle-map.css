@@ -60,3 +60,20 @@
 @media (max-width: 359px) {
   .mm-lab { padding: 3px 6px; font-size: 9.5px; max-width: 36%; }
 }
+
+/* Muskeln einer Übung (Heute, Plan, Vorschau) */
+.mf { display: flex; align-items: center; gap: 16px; margin: 6px 0 2px; padding: 12px 14px; border: 1px solid var(--line, #1F1F1F); border-radius: 14px; background: radial-gradient(90% 80% at 25% 40%, rgba(255, 255, 255, 0.035), transparent 70%), #0C0C0C; }
+.mf-figs { display: flex; gap: 4px; flex: none; }
+.mf-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.mf-fig figcaption { font: 600 8.5px var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted, #8A8A8A); }
+.mf-svg { display: block; width: 72px; height: auto; }
+.mf-part { cursor: default; }
+.mf-part.is-on { filter: drop-shadow(0 0 4px rgba(255, 122, 31, 0.5)); }
+.mf-legend { display: flex; flex-direction: column; gap: 10px; margin: 0; min-width: 0; }
+.mf-legend div { display: flex; flex-direction: column; gap: 2px; }
+.mf-legend dt { display: flex; align-items: center; gap: 6px; font: 600 9.5px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted, #8A8A8A); }
+.mf-legend dd { margin: 0; font: 600 14px/1.35 var(--font-body); color: var(--text, #F4F2EE); }
+.mf-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.mf-dot.is-p { background: linear-gradient(135deg, #FFB04A, #E0401E); box-shadow: 0 0 6px rgba(255, 122, 31, 0.6); }
+.mf-dot.is-s { background: #9A6239; }
+@media (max-width: 380px) { .mf { gap: 12px; padding: 10px 12px; } .mf-svg { width: 62px; } .mf-legend dd { font-size: 13px; } }
