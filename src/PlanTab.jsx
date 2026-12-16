@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useReorder, moveItem, followIndex } from "./useReorder";
 import { tx } from "./tx";
 import Md from "./Md";
 import { Icon } from "./Icons";
@@ -37,6 +38,9 @@ const T = {
     trainHere: "Hier trainieren",
     newDay: "Neuer Trainingstag",
     newDayName: (n) => ({ de: `Trainingstag ${n}`, en: `Training day ${n}` }),
+    drag: (name) => `${name} verschieben. Ziehen oder Pfeiltasten hoch und runter.`,
+    dragTip: "Am Griff ziehen, um die Reihenfolge zu ändern.",
+    moved: (name, p, n) => `${name} jetzt auf Platz ${p} von ${n}.`,
     runningToday: "Diese Einheit hast du heute schon begonnen. Änderungen siehst du dort sofort, bereits abgehakte Sätze bleiben.",
     shiftTitle: "DIESE WOCHE RÜCKT NACH",
     shiftText: "Eine Einheit ist offen geblieben. Dein Plan läuft als Reihenfolge weiter, so kommen die nächsten Tage:",
@@ -69,6 +73,9 @@ const T = {
     trainHere: "Train here",
     newDay: "New training day",
     newDayName: (n) => ({ de: `Trainingstag ${n}`, en: `Training day ${n}` }),
+    drag: (name) => `Move ${name}. Drag, or use the up and down arrow keys.`,
+    dragTip: "Drag the handle to change the order.",
+    moved: (name, p, n) => `${name} is now at position ${p} of ${n}.`,
     runningToday: "You've already started this session today. Changes show up there right away, ticked sets stay.",
     shiftTitle: "THIS WEEK MOVES BACK",
     shiftText: "A session stayed open. Your plan continues in order, so the next days look like this:",
@@ -108,6 +115,13 @@ function DayEditor({ plan, dayId, wd, isToday, running, bib, profil, ausstattung
   const setDay = (fn) => onEdit((p) => syncMuster({ ...p, trainingstage: { ...p.trainingstage, [dayId]: normalizeDay(fn(p.trainingstage[dayId])) } }));
   const setEx = (fn) => setDay((d) => ({ ...d, uebungen: fn(d.uebungen || []) }));
   const swapEx = swap !== null ? list[swap] : null;
+  const [said, setSaid] = useState("");
+  // announce läuft nach dem Umsortieren, list ist dann schon die neue Reihenfolge.
+  // Reihenfolge ändern: Ziehen am Griff (auch per Touch) oder Pfeiltasten. Gespeichert wie jede andere Plan-Änderung.
+  const { listRef, handleProps } = useReorder({
+    onMove: (from, to) => { setEx((xs) => moveItem(xs, from, to)); setOpenEx((o) => followIndex(o, from, to)); },
+    announce: (from, to) => setSaid(t.moved(tx(list[to]?.anzeige?.uebung, l) || "", to + 1, list.length)),
+  });
   return (
     <div className="mb-card pt-day">
       <div className="mb-label pt-day-label">{t.weekdays[wd]}{isToday && <span className="pt-today-dot">{t.today}</span>}</div>
@@ -117,16 +131,23 @@ function DayEditor({ plan, dayId, wd, isToday, running, bib, profil, ausstattung
       {others.length > 0 && <p className="pt-note">{t.alsoOn(others.join(", "))}</p>}
       {running && <p className="pt-note">{t.runningToday}</p>}
       {!list.length && <p className="mb-dim mb-small" style={{ marginTop: 10 }}>{t.noEx}</p>}
-      <ol className="pb-exlist">
+      {list.length > 1 && <p className="pt-drag-tip"><Icon name="griff" size={14} />{t.dragTip}</p>}
+      <ol className="pb-exlist pt-sortable" ref={listRef}>
         {list.map((ex, i) => (
           <BuilderExercise key={`${ex.uebung_id}_${i}`} ex={ex} i={i} n={list.length} l={l} t={pt}
+            grip={list.length > 1 && (
+              <button type="button" className="pt-grip" aria-label={t.drag(tx(ex.anzeige?.uebung, l))} title={t.dragTip} {...handleProps(i, list.length)}>
+                <Icon name="griff" size={18} />
+              </button>
+            )}
             open={openEx === i} onToggle={() => setOpenEx(openEx === i ? null : i)}
             onPatch={(patch) => setEx((xs) => xs.map((x, k) => (k === i ? { ...x, ...patch } : x)))}
-            onMove={(d) => { setEx((xs) => { const ys = [...xs]; const [m] = ys.splice(i, 1); ys.splice(i + d, 0, m); return ys; }); setOpenEx(i + d); }}
+            onMove={(d) => { setEx((xs) => moveItem(xs, i, i + d)); setOpenEx(i + d); }}
             onRemove={() => { setEx((xs) => xs.filter((_, k) => k !== i)); setOpenEx(null); }}
             onSwap={() => setSwap(i)} />
         ))}
       </ol>
+      <span className="ub-sr" aria-live="polite">{said}</span>
       {bib && (
         <button type="button" className="pt-add" onClick={() => setPicker(true)}>
           <Icon name="plus" size={18} />{t.add}

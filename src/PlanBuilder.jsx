@@ -241,11 +241,12 @@ const pauseOptions = (ex) => {
 };
 
 // Eine Übung im Plan-Reiter: zugeklappt Name + Sätze, aufgeklappt Sätze, Wiederholungen, Aufwärmen, Pause.
-export function BuilderExercise({ ex, i, n, l, t, open, onToggle, onPatch, onMove, onSwap, onRemove }) {
+export function BuilderExercise({ ex, i, n, l, t, open, onToggle, onPatch, onMove, onSwap, onRemove, grip }) {
   const unit = ex.einheit === "sek" ? t.sek : ex.einheit === "min" ? t.min : t.reps;
   return (
     <li className={`pb-ex${open ? " is-open" : ""}`}>
-      <div className="pb-ex-top">
+      <div className={`pb-ex-top${grip ? " has-grip" : ""}`}>
+        {grip}
         <span className="pb-ex-nr">{String(i + 1).padStart(2, "0")}</span>
         <button type="button" className="pb-ex-name" aria-expanded={open} onClick={onToggle}>
           <b>{tx(ex.anzeige?.uebung, l)}</b>

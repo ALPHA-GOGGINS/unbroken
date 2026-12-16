@@ -14,6 +14,7 @@ const P = {
   stern: <><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" /></>,
   ziel: <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="1" fill="currentColor" /></>,
   schild: <><path d="M12 3 5 6v5.5c0 4.3 3 7.7 7 9.5 4-1.8 7-5.2 7-9.5V6z" /></>,
+  griff: <>{[6, 12, 18].map((y) => [9, 15].map((x) => <circle key={`${x}_${y}`} cx={x} cy={y} r="1.3" fill="currentColor" stroke="none" />))}</>,
   plus: <><path d="M12 5v14M5 12h14" /></>,
   zahnrad: <><circle cx="12" cy="12" r="3" /><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5" /><circle cx="12" cy="12" r="6.5" /></>,
   hoch: <><path d="m6 14 6-6 6 6" /></>,

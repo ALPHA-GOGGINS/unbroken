@@ -6,6 +6,7 @@ import Md from "./Md";
 import "./phone-preview.css";
 import { MEILENSTEINE, flammenStufe } from "./engine/flamme.js";
 import MuscleMap, { MuscleFocus } from "./MuscleMap";
+import { useReorder, moveItem, followIndex } from "./useReorder";
 
 // Klickbare Handy-Vorschau von "Mein Bereich" (Startseite und Warteliste).
 // Spiegelt den echten Bereich: Flamme, Wochenpunkte, vier Reiter (Heute, Plan, Fortschritt, Kopf), Satzarten,
@@ -61,6 +62,8 @@ const TEXT = {
     planTag: "Gym · Anfänger · 4 Tage",
     tapDay: "Tipp einen Tag an und bearbeite ihn direkt.",
     add: "Übung hinzufügen",
+    dragTip: "Am Griff ziehen, um die Reihenfolge zu ändern.",
+    drag: (n) => `${n} verschieben`,
     pickMuscle: "Tipp einen Muskel an",
     exCount: (n) => `${n} Übungen`,
     block: (w, d) => `${w}-Wochen-Block · Entlastung in Woche ${d}`,
@@ -105,6 +108,8 @@ const TEXT = {
     planTag: "Gym · Beginner · 4 days",
     tapDay: "Tap a day and edit it right away.",
     add: "Add exercise",
+    dragTip: "Drag the handle to change the order.",
+    drag: (n) => `Move ${n}`,
     pickMuscle: "Tap a muscle",
     exCount: (n) => `${n} exercises`,
     block: (w, d) => `${w}-week block · deload in week ${d}`,
@@ -302,6 +307,10 @@ function ScreenPlan({ t, l }) {
   const M = PREVIEW.muskeln;
   const day = PREVIEW.wochenplan[sel];
   const bib = { muskelgruppen: M.gruppen };
+  // Übungen per Griff umsortieren, wie im echten Plan-Reiter (nur in der Vorschau, nichts wird gespeichert)
+  const [order, setOrder] = useState(() => PREVIEW.heute.uebungen.map((_, i) => i));
+  const { listRef, handleProps } = useReorder({ onMove: (from, to) => { setOrder((o) => moveItem(o, from, to)); setOpenEx((o) => followIndex(o, from, to)); } });
+  const exs = order.map((k) => PREVIEW.heute.uebungen[k]);
   return (
     <>
       <div className="pp-card">
@@ -326,12 +335,16 @@ function ScreenPlan({ t, l }) {
         <div className="pp-card pp-gap pp-dayedit">
           <span className="pp-label">{t.daysLong[sel]}</span>
           <div className="pp-title">{tx(PREVIEW.heute.name, l)}</div>
-          <ul className="pp-editlist">
-            {PREVIEW.heute.uebungen.map((e, i) => (
+          <p className="pp-drag-tip"><Icon name="griff" size={10} />{t.dragTip}</p>
+          <ul className="pp-editlist" ref={listRef}>
+            {exs.map((e, i) => (
               <li key={i} className={openEx === i ? "is-open" : ""}>
-                <button type="button" className="pp-editrow" aria-expanded={openEx === i} onClick={() => setOpenEx(openEx === i ? null : i)}>
-                  <span className="pp-mod-nr">{String(i + 1).padStart(2, "0")}</span><span><b>{tx(e.name, l)}</b><small>{tx(e.saetze, l)} · {t.pause(tx(e.pause, l))}</small></span><Icon name={openEx === i ? "hoch" : "runter"} size={11} />
-                </button>
+                <div className="pp-edittop">
+                  <button type="button" className="pp-grip" aria-label={t.drag(tx(e.name, l))} {...handleProps(i, exs.length)}><Icon name="griff" size={12} /></button>
+                  <button type="button" className="pp-editrow" aria-expanded={openEx === i} onClick={() => setOpenEx(openEx === i ? null : i)}>
+                    <span className="pp-mod-nr">{String(i + 1).padStart(2, "0")}</span><span><b>{tx(e.name, l)}</b><small>{tx(e.saetze, l)} · {t.pause(tx(e.pause, l))}</small></span><Icon name={openEx === i ? "hoch" : "runter"} size={11} />
+                  </button>
+                </div>
                 {openEx === i && e.mg && <MuscleFocus u={e} gruppen={M.gruppen} l={l} />}
               </li>
             ))}

@@ -142,3 +142,23 @@
 .pt-shift li.is-moved b { color: var(--text); }
 .pt-shift li:not(.is-moved) b { font-weight: 500; color: var(--text-2); }
 .pt-shift li b small { font-weight: 500; font-size: 12px; color: var(--muted); }
+
+/* Übungen per Ziehen sortieren (src/useReorder.js) */
+.pt-drag-tip { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+.pt-drag-tip .ub-icon { flex: none; opacity: .8; }
+.pt .pb-ex-top.has-grip { grid-template-columns: 30px 24px 1fr auto; gap: 6px 8px; }
+.pt-grip { display: inline-grid; place-items: center; width: 30px; height: 40px; margin: -4px 0 -4px -8px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--muted);
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  transition: color .15s var(--ease), background-color .15s var(--ease); }
+.pt-grip:hover { color: var(--text); background: var(--bg-raised); }
+.pt-grip:focus-visible { outline: 2px solid var(--c-plan); outline-offset: -2px; color: var(--text); }
+.pt-sortable > li { position: relative; background: var(--surface); }
+.pt-sortable > li.is-shifting, .pt-sortable > li.is-dropping { transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+.pt-sortable > li.is-dragging { z-index: 3; border-top-color: transparent; border-radius: 14px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-plan) 60%, transparent), 0 18px 40px rgba(0, 0, 0, .55); background: color-mix(in srgb, var(--surface) 90%, #fff); }
+.pt-sortable > li.is-dragging + li { border-top-color: transparent; }
+.pt-sortable > li.is-dragging .pt-grip { cursor: grabbing; color: var(--c-plan); background: none; }
+.pt-sortable > li.is-dropping { z-index: 2; }
+.pt-sortable.is-sorting .pb-ex-name, .pt-sortable.is-sorting .pb-icon { pointer-events: none; }
+html.ub-sorting, html.ub-sorting * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
+.ub-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) { .pt-sortable > li.is-shifting, .pt-sortable > li.is-dropping { transition: none; } }
