@@ -3,8 +3,8 @@
     "de": "WICHTIG: uebung_id (P6, BW31, CH14 …), muster (HPUSH …), muskelgruppe (quadrizeps …), level (1–3) und equipment-Tags sind reine Datenfelder. Sie werden dem Nutzer NIEMALS angezeigt. Im UI immer die Felder mit 'anzeige' im Namen verwenden, jeweils mit 'de' oder 'en' je nach Spracheinstellung.",
     "en": "IMPORTANT: uebung_id (P6, BW31, CH14 …), muster (HPUSH …), muskelgruppe (quadrizeps …), level (1–3) and equipment tags are internal data fields. They are NEVER shown to the user. In the UI always use the fields with 'anzeige' in the name, with 'de' or 'en' depending on the language setting."
   },
-  "version": "1.1",
-  "stand": "2026-12-15",
+  "version": "1.2",
+  "stand": "2026-12-16",
   "anzahl": 426,
   "hinweis": {
     "de": "Obermenge der Übungsdatenbank aus Content-Paket v4: alle 146 bisherigen IDs sind unverändert enthalten, 245 Übungen sind neu. Jede Übung trägt die Profile, zu denen sie passt – eine Übung kann in mehreren stehen.",
@@ -14,18 +14,6 @@
     "brust": {
       "de": "Brust",
       "en": "Chest"
-    },
-    "ruecken": {
-      "de": "Rücken",
-      "en": "Back"
-    },
-    "nacken_trapez": {
-      "de": "Nacken & Trapez",
-      "en": "Neck & Traps"
-    },
-    "unterer_ruecken": {
-      "de": "Unterer Rücken",
-      "en": "Lower Back"
     },
     "schulter_vorne": {
       "de": "Schulter vorne",
@@ -39,6 +27,26 @@
       "de": "Schulter hinten",
       "en": "Rear Delts"
     },
+    "rotatoren": {
+      "de": "Rotatoren",
+      "en": "Rotator Cuff"
+    },
+    "nacken_trapez": {
+      "de": "Trapez",
+      "en": "Traps"
+    },
+    "lat": {
+      "de": "Lat",
+      "en": "Lats"
+    },
+    "rhomboiden": {
+      "de": "Rhomboiden",
+      "en": "Rhomboids"
+    },
+    "unterer_ruecken": {
+      "de": "Unterer Rücken",
+      "en": "Lower Back"
+    },
     "bizeps": {
       "de": "Bizeps",
       "en": "Biceps"
@@ -51,6 +59,26 @@
       "de": "Unterarme & Griff",
       "en": "Forearms & Grip"
     },
+    "bauch": {
+      "de": "Bauch",
+      "en": "Abs"
+    },
+    "obliquen": {
+      "de": "Obliquen",
+      "en": "Obliques"
+    },
+    "po": {
+      "de": "Gesäß",
+      "en": "Glutes"
+    },
+    "abduktoren": {
+      "de": "Abduktoren",
+      "en": "Abductors"
+    },
+    "adduktoren": {
+      "de": "Adduktoren",
+      "en": "Adductors"
+    },
     "quadrizeps": {
       "de": "Quadrizeps",
       "en": "Quads"
@@ -59,21 +87,13 @@
       "de": "Beinbeuger",
       "en": "Hamstrings"
     },
-    "po": {
-      "de": "Po",
-      "en": "Glutes"
-    },
-    "adduktoren": {
-      "de": "Adduktoren",
-      "en": "Adductors"
-    },
     "waden": {
       "de": "Waden",
       "en": "Calves"
     },
-    "rumpf": {
-      "de": "Rumpf",
-      "en": "Core"
+    "schienbein": {
+      "de": "Schienbein",
+      "en": "Shins"
     },
     "ganzkoerper": {
       "de": "Ganzkörper & Kondition",
@@ -1674,12 +1694,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "rumpf",
+        "bauch",
         "trizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Rumpf, Trizeps)",
-        "en": "Chest (plus Core, Triceps)"
+        "de": "Brust (mit Bauch, Trizeps)",
+        "en": "Chest (plus Abs, Triceps)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -1734,11 +1754,11 @@
       ],
       "muskeln_sekundaer": [
         "trizeps",
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps, Rumpf)",
-        "en": "Chest (plus Triceps, Core)"
+        "de": "Brust (mit Trizeps, Bauch)",
+        "en": "Chest (plus Triceps, Abs)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -1866,11 +1886,11 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Rumpf)",
-        "en": "Chest (plus Core)"
+        "de": "Brust (mit Bauch)",
+        "en": "Chest (plus Abs)"
       },
       "muster": "FLY",
       "muster_anzeige": {
@@ -1933,11 +1953,11 @@
       ],
       "muskeln_sekundaer": [
         "schulter_vorne",
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Schulter vorne, Rumpf)",
-        "en": "Chest (plus Front Delts, Core)"
+        "de": "Brust (mit Schulter vorne, Bauch)",
+        "en": "Chest (plus Front Delts, Abs)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -1983,11 +2003,11 @@
       ],
       "muskeln_sekundaer": [
         "trizeps",
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps, Rumpf)",
-        "en": "Chest (plus Triceps, Core)"
+        "de": "Brust (mit Trizeps, Bauch)",
+        "en": "Chest (plus Triceps, Abs)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -2616,12 +2636,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "rumpf",
+        "bauch",
         "trizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Rumpf, Trizeps)",
-        "en": "Chest (plus Core, Triceps)"
+        "de": "Brust (mit Bauch, Trizeps)",
+        "en": "Chest (plus Abs, Triceps)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -2726,11 +2746,11 @@
       ],
       "muskeln_sekundaer": [
         "trizeps",
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps, Rumpf)",
-        "en": "Chest (plus Triceps, Core)"
+        "de": "Brust (mit Trizeps, Bauch)",
+        "en": "Chest (plus Triceps, Abs)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -2989,11 +3009,11 @@
       ],
       "muskeln_sekundaer": [
         "trizeps",
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps, Rumpf)",
-        "en": "Chest (plus Triceps, Core)"
+        "de": "Brust (mit Trizeps, Bauch)",
+        "en": "Chest (plus Triceps, Abs)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -3254,12 +3274,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "ruecken",
+        "lat",
         "trizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Rücken, Trizeps)",
-        "en": "Chest (plus Back, Triceps)"
+        "de": "Brust (mit Lat, Trizeps)",
+        "en": "Chest (plus Lats, Triceps)"
       },
       "muster": "FLY",
       "muster_anzeige": {
@@ -3321,11 +3341,11 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Rücken)",
-        "en": "Chest (plus Back)"
+        "de": "Brust (mit Lat)",
+        "en": "Chest (plus Lats)"
       },
       "muster": "FLY",
       "muster_anzeige": {
@@ -3674,11 +3694,11 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Rumpf)",
-        "en": "Chest (plus Core)"
+        "de": "Brust (mit Bauch)",
+        "en": "Chest (plus Abs)"
       },
       "muster": "FLY",
       "muster_anzeige": {
@@ -3863,11 +3883,11 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Rumpf)",
-        "en": "Chest (plus Core)"
+        "de": "Brust (mit Bauch)",
+        "en": "Chest (plus Abs)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -3979,12 +3999,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "rumpf",
+        "bauch",
         "trizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Rumpf, Trizeps)",
-        "en": "Chest (plus Core, Triceps)"
+        "de": "Brust (mit Bauch, Trizeps)",
+        "en": "Chest (plus Abs, Triceps)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -4038,11 +4058,11 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Rumpf)",
-        "en": "Chest (plus Core)"
+        "de": "Brust (mit Bauch)",
+        "en": "Chest (plus Abs)"
       },
       "muster": "FLY",
       "muster_anzeige": {
@@ -4161,20 +4181,20 @@
         "de": "Band oben in der Tür, Ellbogen nach unten Richtung Hüfte ziehen.",
         "en": "Band anchored high in the door, drive the elbows down towards the hips."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Lat (mit Bizeps)",
+        "en": "Lats (plus Biceps)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -4226,20 +4246,20 @@
         "de": "Band um die Füße, aufrecht sitzen, zum Bauch ziehen.",
         "en": "Band around the feet, sit tall, pull to the stomach."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -4284,20 +4304,20 @@
         "de": "Band auf Brusthöhe fixiert, Ellbogen eng nach hinten.",
         "en": "Band anchored at chest height, elbows back close to the body."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -4349,18 +4369,18 @@
         "de": "Arme gestreckt, Band von oben zur Hüfte ziehen.",
         "en": "Arms straight, pull the band from above to the hips."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -4412,20 +4432,20 @@
         "de": "Band an der Stange, Fuß oder Knie hinein – mit der Zeit dünneres Band.",
         "en": "Band on the bar, foot or knee inside – use a thinner band over time."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Lat (mit Bizeps)",
+        "en": "Lats (plus Biceps)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -4478,20 +4498,20 @@
         "de": "Unter einem stabilen Bettrahmen liegen, an der Kante hochziehen.",
         "en": "Lie under a sturdy bed frame and pull up on the edge."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -4536,21 +4556,21 @@
         "de": "Brust bleibt am Polster, Ellbogen eng nach hinten.",
         "en": "Keep the chest on the pad, drive the elbows back close to the body."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps",
         "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps, Schulter hinten)",
-        "en": "Back (plus Biceps, Rear Delts)"
+        "de": "Rhomboiden (mit Bizeps, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -4595,20 +4615,20 @@
         "de": "Einfach aushängen, Schultern aktiv lassen, entlastet die Wirbelsäule.",
         "en": "Simply hang, keep the shoulders active, decompresses the spine."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [
         "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Unterarme & Griff)",
-        "en": "Back (plus Forearms & Grip)"
+        "de": "Lat (mit Unterarme & Griff)",
+        "en": "Lats (plus Forearms & Grip)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -4653,20 +4673,20 @@
         "de": "Hand und Knie auf der Bank, Hantel zur Hüfte ziehen, Rücken gerade.",
         "en": "Hand and knee on the bench, pull the dumbbell to the hip, flat back."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -4719,20 +4739,20 @@
         "de": "Handtuch um beide Türgriffe, zurücklehnen und heranziehen. Tür vorher prüfen.",
         "en": "Towel around both door handles, lean back and pull in. Check the door first."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -4785,20 +4805,20 @@
         "de": "Tür fest geschlossen, du stehst auf der Seite, zu der die Tür von dir weg aufgeht. Vorher Stabilität testen.",
         "en": "Door fully closed, stand on the side the door opens away from you. Test stability first."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -4851,20 +4871,20 @@
         "de": "Aushängen, dann Schultern aktiv nach unten ziehen.",
         "en": "Hang, then actively pull the shoulders down."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [
         "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Schulter vorne)",
-        "en": "Back (plus Front Delts)"
+        "de": "Lat (mit Schulter vorne)",
+        "en": "Lats (plus Front Delts)"
       },
       "muster": "MOB",
       "muster_anzeige": {
@@ -4909,20 +4929,20 @@
         "de": "Stange hüfthoch einstellen, Körper gerade, Brust zur Stange.",
         "en": "Set the bar at hip height, body straight, chest to the bar."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -4967,20 +4987,20 @@
         "de": "Hüfte nach hinten, Kugel zur Hüfte ziehen, Rücken gerade.",
         "en": "Hips back, pull the bell to the hip, flat back."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -5025,20 +5045,20 @@
         "de": "Unten ganz strecken, Kinn über die Stange, ohne Schwung.",
         "en": "Fully extend at the bottom, chin over the bar, no swinging."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Lat (mit Bizeps)",
+        "en": "Lats (plus Biceps)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -5083,21 +5103,21 @@
         "de": "Bauchlage auf der Schrägbank, kein Schwung aus dem Rücken möglich.",
         "en": "Lie face down on the incline bench, no swinging from the back possible."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps",
         "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps, Schulter hinten)",
-        "en": "Back (plus Biceps, Rear Delts)"
+        "de": "Rhomboiden (mit Bizeps, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -5150,20 +5170,20 @@
         "de": "Hüfte nach hinten, Rücken gerade, beide Hanteln Richtung Bauch.",
         "en": "Hips back, flat back, both dumbbells towards the stomach."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -5208,20 +5228,20 @@
         "de": "Handflächen zu dir, Ellbogen eng am Körper nach unten.",
         "en": "Palms towards you, drive the elbows down close to the body."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Lat (mit Bizeps)",
+        "en": "Lats (plus Biceps)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -5266,20 +5286,20 @@
         "de": "Oberkörper leicht zurück, Griff zum Brustbein.",
         "en": "Lean back slightly, pull the handle to the sternum."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Lat (mit Bizeps)",
+        "en": "Lats (plus Biceps)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -5324,20 +5344,20 @@
         "de": "Brust raus, Stange zur oberen Brust, Ellbogen nach unten ziehen.",
         "en": "Chest up, bar to the upper chest, drive the elbows down."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Lat (mit Bizeps)",
+        "en": "Lats (plus Biceps)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -5382,20 +5402,20 @@
         "de": "Mit Sprung oder Stuhl nach oben, dann 5 Sek langsam ablassen.",
         "en": "Jump or step up, then lower slowly over 5 sec."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Lat (mit Bizeps)",
+        "en": "Lats (plus Biceps)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -5440,20 +5460,20 @@
         "de": "Bauchlage, Arme über Kopf, Ellbogen zur Hüfte ziehen, Brust bleibt leicht angehoben.",
         "en": "Face down, arms overhead, pull the elbows to the hips, chest slightly lifted."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [
         "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Schulter hinten)",
-        "en": "Back (plus Rear Delts)"
+        "de": "Lat (mit Schulter hinten)",
+        "en": "Lats (plus Rear Delts)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -5489,20 +5509,20 @@
         "de": "Brust am Polster, voller Bewegungsweg, oben kurz halten.",
         "en": "Chest on the pad, full range of motion, brief hold at the end."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -5547,21 +5567,21 @@
         "de": "Aufrecht sitzen, Griff zum Bauch, Schulterblätter zusammenziehen.",
         "en": "Sit tall, pull the handle to your stomach, squeeze the shoulder blades."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps",
         "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps, Schulter hinten)",
-        "en": "Back (plus Biceps, Rear Delts)"
+        "de": "Rhomboiden (mit Bizeps, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -5606,18 +5626,18 @@
         "de": "Arme gestreckt lassen, nur die Schulterblätter nach unten ziehen.",
         "en": "Keep the arms straight, only pull the shoulder blades down."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -5662,20 +5682,18 @@
         "de": "Arme gestreckt lassen, nur die Schulterblätter zusammen und auseinander.",
         "en": "Keep the arms straight, only protract and retract the shoulder blades."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "schulter_vorne",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Schulter vorne",
+        "en": "Front Delts"
       },
       "muskeln_primaer": [
-        "ruecken"
-      ],
-      "muskeln_sekundaer": [
         "schulter_vorne"
       ],
+      "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Schulter vorne)",
-        "en": "Back (plus Front Delts)"
+        "de": "Sägezahnmuskel (mit Schulter vorne)",
+        "en": "Serratus (plus Front Delts)"
       },
       "muster": "MOB",
       "muster_anzeige": {
@@ -5711,21 +5729,21 @@
         "de": "Je waagerechter der Körper, desto schwerer.",
         "en": "The more horizontal the body, the harder it gets."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps",
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps, Rumpf)",
-        "en": "Back (plus Biceps, Core)"
+        "de": "Rhomboiden (mit Bizeps, Bauch)",
+        "en": "Rhomboids (plus Biceps, Abs)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -5770,20 +5788,20 @@
         "de": "Brust leicht anheben, Ellbogen kraftvoll nach hinten, 2 Sek halten. Notlösung.",
         "en": "Lift the chest slightly, drive the elbows back, hold 2 sec. Last-resort option."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Schulter hinten)",
-        "en": "Back (plus Rear Delts)"
+        "de": "Rhomboiden (mit Schulter hinten)",
+        "en": "Rhomboids (plus Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -5819,20 +5837,20 @@
         "de": "Unter einen sehr stabilen Tisch legen, Kante greifen, Brust zur Kante ziehen.",
         "en": "Lie under a very stable table, grip the edge, pull the chest to the edge."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -5877,20 +5895,20 @@
         "de": "Handflächen zu dir, meist etwas leichter als Klimmzüge.",
         "en": "Palms towards you, usually slightly easier than pull-ups."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Lat (mit Bizeps)",
+        "en": "Lats (plus Biceps)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -5935,20 +5953,20 @@
         "de": "Oben voll aushängen lassen, unten die Schulter nach hinten ziehen.",
         "en": "Let the shoulder stretch fully at the top, pull it back at the bottom."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Lat (mit Bizeps)",
+        "en": "Lats (plus Biceps)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -5993,20 +6011,20 @@
         "de": "Wie beidarmig, aber ein Arm – mehr Last pro Seite.",
         "en": "Same as the two-arm version, one arm – more load per side."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6059,20 +6077,20 @@
         "de": "Vorn ausstrecken und die Schulter mitgehen lassen, dann ziehen.",
         "en": "Reach forward and let the shoulder travel, then pull."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6117,20 +6135,20 @@
         "de": "Unten ganz aushängen, Brust zur Stange, ohne Schwung.",
         "en": "Full dead hang at the bottom, chest to the bar, no swinging."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Lat (mit Bizeps)",
+        "en": "Lats (plus Biceps)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -6175,20 +6193,20 @@
         "de": "Stange in der Ecke, V-Griff darunter, zum Bauch ziehen.",
         "en": "Bar in a corner, V-handle underneath, pull to the stomach."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6233,21 +6251,21 @@
         "de": "Rücken gerade, ca. 45° vorgebeugt, Stange Richtung Bauchnabel.",
         "en": "Flat back, torso at about 45°, pull the bar towards the navel."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps",
         "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps, Schulter hinten)",
-        "en": "Back (plus Biceps, Rear Delts)"
+        "de": "Rhomboiden (mit Bizeps, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6292,20 +6310,20 @@
         "de": "Handflächen zueinander, schonend für Ellbogen und Schulter.",
         "en": "Palms facing each other, easy on elbows and shoulders."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Lat (mit Bizeps)",
+        "en": "Lats (plus Biceps)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -6350,21 +6368,21 @@
         "de": "Stange auf Kniehöhe ablegen, kürzerer Weg, schwereres Gewicht möglich.",
         "en": "Bar set at knee height, shorter range, heavier loads possible."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "unterer_ruecken",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Unterer Rücken",
+        "en": "Lower Back"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "unterer_ruecken"
       ],
       "muskeln_sekundaer": [
         "po",
         "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Po, Nacken & Trapez)",
-        "en": "Back (plus Glutes, Neck & Traps)"
+        "de": "Unterer Rücken (mit Gesäß, Trapez)",
+        "en": "Lower Back (plus Glutes, Traps)"
       },
       "muster": "HINGE",
       "muster_anzeige": {
@@ -6417,20 +6435,20 @@
         "de": "Flach auf erhöhter Bank liegend, reine Rückenarbeit ohne Beintrieb.",
         "en": "Lying flat on a raised bench, pure back work with no leg drive."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6483,18 +6501,18 @@
         "de": "Leichte Ellbogenbeugung fixieren, nur aus der Schulter arbeiten.",
         "en": "Fix a slight elbow bend, work only from the shoulder."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -6539,21 +6557,21 @@
         "de": "Körper bleibt eine gerade Linie, Fersen am Boden.",
         "en": "Body stays in one line, heels on the floor."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps",
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps, Rumpf)",
-        "en": "Back (plus Biceps, Core)"
+        "de": "Rhomboiden (mit Bizeps, Bauch)",
+        "en": "Rhomboids (plus Biceps, Abs)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6598,20 +6616,20 @@
         "de": "Hände weit, Ellbogen seitlich – Ersatz, wenn keine Klimmzugstange da ist.",
         "en": "Hands wide, elbows out – the substitute when there is no pull-up bar."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Schulter hinten)",
-        "en": "Back (plus Rear Delts)"
+        "de": "Rhomboiden (mit Schulter hinten)",
+        "en": "Rhomboids (plus Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6656,20 +6674,20 @@
         "de": "Oben 2 Sek halten, Schulterblätter fest zusammenziehen.",
         "en": "Hold 2 sec at the top, squeeze the shoulder blades hard."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6714,20 +6732,20 @@
         "de": "Handflächen zu dir – mehr Bizeps.",
         "en": "Palms towards you – more biceps."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6772,20 +6790,20 @@
         "de": "Aufrechterer Oberkörper, Untergriff, Stange zur Hüfte.",
         "en": "More upright torso, underhand grip, bar to the hips."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6830,20 +6848,20 @@
         "de": "Zu einer Seite hochziehen, der andere Arm bleibt gestreckt.",
         "en": "Pull up to one side, the other arm stays extended."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Lat (mit Bizeps)",
+        "en": "Lats (plus Biceps)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -6888,20 +6906,20 @@
         "de": "Ein Arm zieht, der andere bleibt gestreckt.",
         "en": "One arm pulls, the other stays extended."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6946,20 +6964,20 @@
         "de": "Oben 2 Sek halten, Schulterblätter aktiv unten lassen.",
         "en": "Hold 2 sec at the top, keep the shoulder blades actively depressed."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Lat (mit Bizeps)",
+        "en": "Lats (plus Biceps)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -7004,20 +7022,20 @@
         "de": "Gewicht am Gürtel oder zwischen den Füßen, voller Bewegungsweg.",
         "en": "Weight on a belt or between the feet, full range of motion."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Lat (mit Bizeps)",
+        "en": "Lats (plus Biceps)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -7062,20 +7080,20 @@
         "de": "Rucksack mit Büchern – erst ab 12 sauberen Klimmzügen.",
         "en": "Backpack filled with books – only from 12 clean pull-ups."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "lat",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Lat",
+        "en": "Lats"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Lat (mit Bizeps)",
+        "en": "Lats (plus Biceps)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -7127,13 +7145,13 @@
         "de": "Stange am Schienbein, Rücken gerade, mit den Beinen anschieben. Technik vor Gewicht.",
         "en": "Bar against the shins, flat back, drive with the legs. Technique before weight."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "unterer_ruecken",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Unterer Rücken",
+        "en": "Lower Back"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "unterer_ruecken"
       ],
       "muskeln_sekundaer": [
         "beinbeuger",
@@ -7141,8 +7159,8 @@
         "quadrizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Beinbeuger, Po, Quadrizeps)",
-        "en": "Back (plus Hamstrings, Glutes, Quads)"
+        "de": "Unterer Rücken (mit Beinbeuger, Gesäß, Quadrizeps)",
+        "en": "Lower Back (plus Hamstrings, Glutes, Quads)"
       },
       "muster": "HINGE",
       "muster_anzeige": {
@@ -7187,20 +7205,20 @@
         "de": "Seitlich zur Landmine stehen, Stangenende greifen, zur Hüfte ziehen.",
         "en": "Stand side-on to the landmine, grip the bar end, pull to the hip."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -7245,20 +7263,20 @@
         "de": "Oberkörper parallel zum Boden, Stange jedes Mal absetzen, explosiv ziehen.",
         "en": "Torso parallel to the floor, reset the bar each rep, pull explosively."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -7303,20 +7321,20 @@
         "de": "Füße auf Stuhl – deutlich mehr Last.",
         "en": "Feet on a chair – clearly more load."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps)",
-        "en": "Back (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps)",
+        "en": "Rhomboids (plus Biceps)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -7369,21 +7387,21 @@
         "de": "Ein Bein angehoben – mehr Last und mehr Rumpfarbeit.",
         "en": "One leg lifted – more load and more core work."
       },
-      "muskelgruppe": "ruecken",
+      "muskelgruppe": "rhomboiden",
       "muskelgruppe_anzeige": {
-        "de": "Rücken",
-        "en": "Back"
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
       },
       "muskeln_primaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_sekundaer": [
         "bizeps",
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Rücken (mit Bizeps, Rumpf)",
-        "en": "Back (plus Biceps, Core)"
+        "de": "Rhomboiden (mit Bizeps, Bauch)",
+        "en": "Rhomboids (plus Biceps, Abs)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -7430,19 +7448,19 @@
       },
       "muskelgruppe": "nacken_trapez",
       "muskelgruppe_anzeige": {
-        "de": "Nacken & Trapez",
-        "en": "Neck & Traps"
+        "de": "Trapez",
+        "en": "Traps"
       },
       "muskeln_primaer": [
         "nacken_trapez"
       ],
       "muskeln_sekundaer": [
         "unterarm",
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Nacken & Trapez (mit Unterarme & Griff, Rumpf)",
-        "en": "Neck & Traps (plus Forearms & Grip, Core)"
+        "de": "Trapez (mit Unterarme & Griff, Bauch)",
+        "en": "Traps (plus Forearms & Grip, Abs)"
       },
       "muster": "CARRY",
       "muster_anzeige": {
@@ -7489,16 +7507,16 @@
       },
       "muskelgruppe": "nacken_trapez",
       "muskelgruppe_anzeige": {
-        "de": "Nacken & Trapez",
-        "en": "Neck & Traps"
+        "de": "Trapez",
+        "en": "Traps"
       },
       "muskeln_primaer": [
         "nacken_trapez"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Nacken & Trapez",
-        "en": "Neck & Traps"
+        "de": "Trapez",
+        "en": "Traps"
       },
       "muster": "SHRUG",
       "muster_anzeige": {
@@ -7536,18 +7554,18 @@
       },
       "muskelgruppe": "nacken_trapez",
       "muskelgruppe_anzeige": {
-        "de": "Nacken & Trapez",
-        "en": "Neck & Traps"
+        "de": "Trapez",
+        "en": "Traps"
       },
       "muskeln_primaer": [
         "nacken_trapez"
       ],
       "muskeln_sekundaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Nacken & Trapez (mit Rumpf)",
-        "en": "Neck & Traps (plus Core)"
+        "de": "Trapez (mit Bauch)",
+        "en": "Traps (plus Abs)"
       },
       "muster": "CARRY",
       "muster_anzeige": {
@@ -7593,8 +7611,8 @@
       },
       "muskelgruppe": "nacken_trapez",
       "muskelgruppe_anzeige": {
-        "de": "Nacken & Trapez",
-        "en": "Neck & Traps"
+        "de": "Trapez",
+        "en": "Traps"
       },
       "muskeln_primaer": [
         "nacken_trapez"
@@ -7603,8 +7621,8 @@
         "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Nacken & Trapez (mit Unterarme & Griff)",
-        "en": "Neck & Traps (plus Forearms & Grip)"
+        "de": "Trapez (mit Unterarme & Griff)",
+        "en": "Traps (plus Forearms & Grip)"
       },
       "muster": "SHRUG",
       "muster_anzeige": {
@@ -7650,16 +7668,16 @@
       },
       "muskelgruppe": "nacken_trapez",
       "muskelgruppe_anzeige": {
-        "de": "Nacken & Trapez",
-        "en": "Neck & Traps"
+        "de": "Trapez",
+        "en": "Traps"
       },
       "muskeln_primaer": [
         "nacken_trapez"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Nacken & Trapez",
-        "en": "Neck & Traps"
+        "de": "Trapez",
+        "en": "Traps"
       },
       "muster": "SHRUG",
       "muster_anzeige": {
@@ -7706,16 +7724,16 @@
       },
       "muskelgruppe": "nacken_trapez",
       "muskelgruppe_anzeige": {
-        "de": "Nacken & Trapez",
-        "en": "Neck & Traps"
+        "de": "Trapez",
+        "en": "Traps"
       },
       "muskeln_primaer": [
         "nacken_trapez"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Nacken & Trapez",
-        "en": "Neck & Traps"
+        "de": "Trapez",
+        "en": "Traps"
       },
       "muster": "SHRUG",
       "muster_anzeige": {
@@ -7762,16 +7780,16 @@
       },
       "muskelgruppe": "nacken_trapez",
       "muskelgruppe_anzeige": {
-        "de": "Nacken & Trapez",
-        "en": "Neck & Traps"
+        "de": "Trapez",
+        "en": "Traps"
       },
       "muskeln_primaer": [
         "nacken_trapez"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Nacken & Trapez",
-        "en": "Neck & Traps"
+        "de": "Trapez",
+        "en": "Traps"
       },
       "muster": "SHRUG",
       "muster_anzeige": {
@@ -7817,8 +7835,8 @@
       },
       "muskelgruppe": "nacken_trapez",
       "muskelgruppe_anzeige": {
-        "de": "Nacken & Trapez",
-        "en": "Neck & Traps"
+        "de": "Trapez",
+        "en": "Traps"
       },
       "muskeln_primaer": [
         "nacken_trapez"
@@ -7827,8 +7845,8 @@
         "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Nacken & Trapez (mit Schulter hinten)",
-        "en": "Neck & Traps (plus Rear Delts)"
+        "de": "Trapez (mit Schulter hinten)",
+        "en": "Traps (plus Rear Delts)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -7887,7 +7905,7 @@
         "beinbeuger"
       ],
       "muskeln_anzeige": {
-        "de": "Unterer Rücken (mit Po, Beinbeuger)",
+        "de": "Unterer Rücken (mit Gesäß, Beinbeuger)",
         "en": "Lower Back (plus Glutes, Hamstrings)"
       },
       "muster": "HINGE",
@@ -7946,7 +7964,7 @@
         "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Unterer Rücken (mit Po, Schulter hinten)",
+        "de": "Unterer Rücken (mit Gesäß, Schulter hinten)",
         "en": "Lower Back (plus Glutes, Rear Delts)"
       },
       "muster": "HINGE",
@@ -7995,7 +8013,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Unterer Rücken (mit Po)",
+        "de": "Unterer Rücken (mit Gesäß)",
         "en": "Lower Back (plus Glutes)"
       },
       "muster": "HINGE",
@@ -8041,12 +8059,12 @@
         "unterer_ruecken"
       ],
       "muskeln_sekundaer": [
-        "rumpf",
+        "bauch",
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Unterer Rücken (mit Rumpf, Po)",
-        "en": "Lower Back (plus Core, Glutes)"
+        "de": "Unterer Rücken (mit Bauch, Gesäß)",
+        "en": "Lower Back (plus Abs, Glutes)"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -8491,11 +8509,11 @@
       "muskeln_sekundaer": [
         "schulter_seite",
         "trizeps",
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Schulter seitlich, Trizeps, Rumpf)",
-        "en": "Front Delts (plus Side Delts, Triceps, Core)"
+        "de": "Schulter vorne (mit Schulter seitlich, Trizeps, Bauch)",
+        "en": "Front Delts (plus Side Delts, Triceps, Abs)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -8549,11 +8567,11 @@
         "schulter_vorne"
       ],
       "muskeln_sekundaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Rumpf)",
-        "en": "Front Delts (plus Core)"
+        "de": "Schulter vorne (mit Bauch)",
+        "en": "Front Delts (plus Abs)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -8933,12 +8951,12 @@
         "schulter_vorne"
       ],
       "muskeln_sekundaer": [
-        "rumpf",
+        "bauch",
         "trizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Rumpf, Trizeps)",
-        "en": "Front Delts (plus Core, Triceps)"
+        "de": "Schulter vorne (mit Bauch, Trizeps)",
+        "en": "Front Delts (plus Abs, Triceps)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -8993,11 +9011,11 @@
       ],
       "muskeln_sekundaer": [
         "trizeps",
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Trizeps, Rumpf)",
-        "en": "Front Delts (plus Triceps, Core)"
+        "de": "Schulter vorne (mit Trizeps, Bauch)",
+        "en": "Front Delts (plus Triceps, Abs)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -9051,11 +9069,11 @@
         "schulter_vorne"
       ],
       "muskeln_sekundaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Rumpf)",
-        "en": "Front Delts (plus Core)"
+        "de": "Schulter vorne (mit Bauch)",
+        "en": "Front Delts (plus Abs)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -9242,11 +9260,11 @@
       ],
       "muskeln_sekundaer": [
         "trizeps",
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Trizeps, Rumpf)",
-        "en": "Front Delts (plus Triceps, Core)"
+        "de": "Schulter vorne (mit Trizeps, Bauch)",
+        "en": "Front Delts (plus Triceps, Abs)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -9308,11 +9326,11 @@
         "schulter_vorne"
       ],
       "muskeln_sekundaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Rumpf)",
-        "en": "Front Delts (plus Core)"
+        "de": "Schulter vorne (mit Bauch)",
+        "en": "Front Delts (plus Abs)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -9552,12 +9570,12 @@
         "schulter_vorne"
       ],
       "muskeln_sekundaer": [
-        "rumpf",
+        "bauch",
         "trizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Rumpf, Trizeps)",
-        "en": "Front Delts (plus Core, Triceps)"
+        "de": "Schulter vorne (mit Bauch, Trizeps)",
+        "en": "Front Delts (plus Abs, Triceps)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -10061,8 +10079,8 @@
         "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter seitlich (mit Nacken & Trapez)",
-        "en": "Side Delts (plus Neck & Traps)"
+        "de": "Schulter seitlich (mit Trapez)",
+        "en": "Side Delts (plus Traps)"
       },
       "muster": "LAT",
       "muster_anzeige": {
@@ -10295,8 +10313,8 @@
         "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter seitlich (mit Nacken & Trapez)",
-        "en": "Side Delts (plus Neck & Traps)"
+        "de": "Schulter seitlich (mit Trapez)",
+        "en": "Side Delts (plus Traps)"
       },
       "muster": "LAT",
       "muster_anzeige": {
@@ -10341,18 +10359,18 @@
         "de": "Ellbogen am Körper fixiert, nur der Unterarm bewegt sich.",
         "en": "Elbow fixed at the side, only the forearm moves."
       },
-      "muskelgruppe": "schulter_hinten",
+      "muskelgruppe": "rotatoren",
       "muskelgruppe_anzeige": {
-        "de": "Schulter hinten",
-        "en": "Rear Delts"
+        "de": "Rotatoren",
+        "en": "Rotator Cuff"
       },
       "muskeln_primaer": [
-        "schulter_hinten"
+        "rotatoren"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Schulter hinten",
-        "en": "Rear Delts"
+        "de": "Rotatoren",
+        "en": "Rotator Cuff"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -10397,18 +10415,18 @@
         "de": "Handtuch zwischen Ellbogen und Rippen klemmen, langsam nach außen.",
         "en": "Clamp a towel between elbow and ribs, rotate out slowly."
       },
-      "muskelgruppe": "schulter_hinten",
+      "muskelgruppe": "rotatoren",
       "muskelgruppe_anzeige": {
-        "de": "Schulter hinten",
-        "en": "Rear Delts"
+        "de": "Rotatoren",
+        "en": "Rotator Cuff"
       },
       "muskeln_primaer": [
-        "schulter_hinten"
+        "rotatoren"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Schulter hinten",
-        "en": "Rear Delts"
+        "de": "Rotatoren",
+        "en": "Rotator Cuff"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -10462,11 +10480,11 @@
         "schulter_hinten"
       ],
       "muskeln_sekundaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter hinten (mit Rücken)",
-        "en": "Rear Delts (plus Back)"
+        "de": "Schulter hinten (mit Rhomboiden)",
+        "en": "Rear Delts (plus Rhomboids)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -10527,11 +10545,11 @@
         "schulter_hinten"
       ],
       "muskeln_sekundaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter hinten (mit Rücken)",
-        "en": "Rear Delts (plus Back)"
+        "de": "Schulter hinten (mit Rhomboiden)",
+        "en": "Rear Delts (plus Rhomboids)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -10585,11 +10603,11 @@
         "schulter_hinten"
       ],
       "muskeln_sekundaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter hinten (mit Rücken)",
-        "en": "Rear Delts (plus Back)"
+        "de": "Schulter hinten (mit Rhomboiden)",
+        "en": "Rear Delts (plus Rhomboids)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -10643,11 +10661,11 @@
         "schulter_hinten"
       ],
       "muskeln_sekundaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter hinten (mit Rücken)",
-        "en": "Rear Delts (plus Back)"
+        "de": "Schulter hinten (mit Rhomboiden)",
+        "en": "Rear Delts (plus Rhomboids)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -10701,11 +10719,11 @@
         "schulter_hinten"
       ],
       "muskeln_sekundaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter hinten (mit Rücken)",
-        "en": "Rear Delts (plus Back)"
+        "de": "Schulter hinten (mit Rhomboiden)",
+        "en": "Rear Delts (plus Rhomboids)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -10759,11 +10777,11 @@
         "schulter_hinten"
       ],
       "muskeln_sekundaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter hinten (mit Rücken)",
-        "en": "Rear Delts (plus Back)"
+        "de": "Schulter hinten (mit Rhomboiden)",
+        "en": "Rear Delts (plus Rhomboids)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -10825,11 +10843,11 @@
         "schulter_hinten"
       ],
       "muskeln_sekundaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter hinten (mit Rücken)",
-        "en": "Rear Delts (plus Back)"
+        "de": "Schulter hinten (mit Rhomboiden)",
+        "en": "Rear Delts (plus Rhomboids)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -10882,11 +10900,11 @@
         "schulter_hinten"
       ],
       "muskeln_sekundaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter hinten (mit Rücken)",
-        "en": "Rear Delts (plus Back)"
+        "de": "Schulter hinten (mit Rhomboiden)",
+        "en": "Rear Delts (plus Rhomboids)"
       },
       "muster": "MOB",
       "muster_anzeige": {
@@ -10941,11 +10959,11 @@
         "schulter_hinten"
       ],
       "muskeln_sekundaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter hinten (mit Rücken)",
-        "en": "Rear Delts (plus Back)"
+        "de": "Schulter hinten (mit Rhomboiden)",
+        "en": "Rear Delts (plus Rhomboids)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -10981,18 +10999,18 @@
         "de": "Nach dem Zug die Hände nach oben drehen, kurz halten.",
         "en": "After the pull, rotate the hands upward and hold briefly."
       },
-      "muskelgruppe": "schulter_hinten",
+      "muskelgruppe": "rotatoren",
       "muskelgruppe_anzeige": {
-        "de": "Schulter hinten",
-        "en": "Rear Delts"
+        "de": "Rotatoren",
+        "en": "Rotator Cuff"
       },
       "muskeln_primaer": [
-        "schulter_hinten"
+        "rotatoren"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Schulter hinten",
-        "en": "Rear Delts"
+        "de": "Rotatoren",
+        "en": "Rotator Cuff"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -11053,11 +11071,11 @@
         "schulter_hinten"
       ],
       "muskeln_sekundaer": [
-        "ruecken"
+        "rhomboiden"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter hinten (mit Rücken)",
-        "en": "Rear Delts (plus Back)"
+        "de": "Schulter hinten (mit Rhomboiden)",
+        "en": "Rear Delts (plus Rhomboids)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -11102,20 +11120,20 @@
         "de": "Leichtes Gewicht: Rudern, Außenrotation, Drücken als eine Bewegung.",
         "en": "Light weight: row, external rotation and press as one movement."
       },
-      "muskelgruppe": "schulter_hinten",
+      "muskelgruppe": "rotatoren",
       "muskelgruppe_anzeige": {
-        "de": "Schulter hinten",
-        "en": "Rear Delts"
+        "de": "Rotatoren",
+        "en": "Rotator Cuff"
       },
       "muskeln_primaer": [
-        "schulter_hinten"
+        "rotatoren"
       ],
       "muskeln_sekundaer": [
         "schulter_seite"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter hinten (mit Schulter seitlich)",
-        "en": "Rear Delts (plus Side Delts)"
+        "de": "Rotatoren (mit Schulter seitlich)",
+        "en": "Rotator Cuff (plus Side Delts)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -12496,11 +12514,11 @@
         "bizeps"
       ],
       "muskeln_sekundaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Bizeps (mit Rücken)",
-        "en": "Biceps (plus Back)"
+        "de": "Bizeps (mit Lat)",
+        "en": "Biceps (plus Lats)"
       },
       "muster": "BIC",
       "muster_anzeige": {
@@ -13474,11 +13492,11 @@
         "trizeps"
       ],
       "muskeln_sekundaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Trizeps (mit Rumpf)",
-        "en": "Triceps (plus Core)"
+        "de": "Trizeps (mit Bauch)",
+        "en": "Triceps (plus Abs)"
       },
       "muster": "TRI",
       "muster_anzeige": {
@@ -14395,11 +14413,11 @@
         "unterarm"
       ],
       "muskeln_sekundaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Unterarme & Griff (mit Rücken)",
-        "en": "Forearms & Grip (plus Back)"
+        "de": "Unterarme & Griff (mit Lat)",
+        "en": "Forearms & Grip (plus Lats)"
       },
       "muster": "FORE",
       "muster_anzeige": {
@@ -14464,7 +14482,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "LUNGE",
@@ -14513,7 +14531,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "LUNGE",
@@ -14572,7 +14590,7 @@
         "beinbeuger"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po, Beinbeuger)",
+        "de": "Quadrizeps (mit Gesäß, Beinbeuger)",
         "en": "Quads (plus Glutes, Hamstrings)"
       },
       "muster": "QUAD2",
@@ -14740,11 +14758,11 @@
       ],
       "muskeln_sekundaer": [
         "po",
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po, Rumpf)",
-        "en": "Quads (plus Glutes, Core)"
+        "de": "Quadrizeps (mit Gesäß, Bauch)",
+        "en": "Quads (plus Glutes, Abs)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -14801,7 +14819,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "SQ",
@@ -14857,11 +14875,11 @@
       ],
       "muskeln_sekundaer": [
         "po",
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po, Rumpf)",
-        "en": "Quads (plus Glutes, Core)"
+        "de": "Quadrizeps (mit Gesäß, Bauch)",
+        "en": "Quads (plus Glutes, Abs)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -14918,7 +14936,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "SQ",
@@ -14967,7 +14985,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "SQ",
@@ -15025,7 +15043,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "SQ",
@@ -15083,7 +15101,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "LUNGE",
@@ -15149,7 +15167,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "SQ",
@@ -15206,7 +15224,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "QUAD2",
@@ -15255,7 +15273,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "LUNGE",
@@ -15313,7 +15331,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "SQ",
@@ -15417,11 +15435,11 @@
       ],
       "muskeln_sekundaer": [
         "po",
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po, Rumpf)",
-        "en": "Quads (plus Glutes, Core)"
+        "de": "Quadrizeps (mit Gesäß, Bauch)",
+        "en": "Quads (plus Glutes, Abs)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -15478,7 +15496,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "LUNGE",
@@ -15536,7 +15554,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "SQ",
@@ -15594,7 +15612,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "SQ",
@@ -15652,7 +15670,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "QUAD2",
@@ -15718,7 +15736,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "QUAD2",
@@ -15776,7 +15794,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "QUAD2",
@@ -15842,7 +15860,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Adduktoren, Po)",
+        "de": "Quadrizeps (mit Adduktoren, Gesäß)",
         "en": "Quads (plus Adductors, Glutes)"
       },
       "muster": "SQ",
@@ -15891,7 +15909,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "LUNGE",
@@ -15950,7 +15968,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "QUAD2",
@@ -16007,11 +16025,11 @@
       "muskeln_sekundaer": [
         "po",
         "beinbeuger",
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po, Beinbeuger, Rumpf)",
-        "en": "Quads (plus Glutes, Hamstrings, Core)"
+        "de": "Quadrizeps (mit Gesäß, Beinbeuger, Bauch)",
+        "en": "Quads (plus Glutes, Hamstrings, Abs)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -16076,7 +16094,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "SQ",
@@ -16125,7 +16143,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "SQ",
@@ -16287,7 +16305,7 @@
         "waden"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po, Waden)",
+        "de": "Quadrizeps (mit Gesäß, Waden)",
         "en": "Quads (plus Glutes, Calves)"
       },
       "muster": "SQ",
@@ -16334,12 +16352,12 @@
       ],
       "muskeln_sekundaer": [
         "po",
-        "ruecken",
+        "lat",
         "beinbeuger"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po, Rücken, Beinbeuger)",
-        "en": "Quads (plus Glutes, Back, Hamstrings)"
+        "de": "Quadrizeps (mit Gesäß, Lat, Beinbeuger)",
+        "en": "Quads (plus Glutes, Lats, Hamstrings)"
       },
       "muster": "HINGE",
       "muster_anzeige": {
@@ -16396,7 +16414,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "LUNGE",
@@ -16454,7 +16472,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "QUAD2",
@@ -16516,12 +16534,12 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "rumpf",
+        "bauch",
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Rumpf, Po)",
-        "en": "Quads (plus Core, Glutes)"
+        "de": "Quadrizeps (mit Bauch, Gesäß)",
+        "en": "Quads (plus Abs, Glutes)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -16584,11 +16602,11 @@
       ],
       "muskeln_sekundaer": [
         "po",
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po, Rumpf)",
-        "en": "Quads (plus Glutes, Core)"
+        "de": "Quadrizeps (mit Gesäß, Bauch)",
+        "en": "Quads (plus Glutes, Abs)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -16651,11 +16669,11 @@
       ],
       "muskeln_sekundaer": [
         "po",
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po, Rumpf)",
-        "en": "Quads (plus Glutes, Core)"
+        "de": "Quadrizeps (mit Gesäß, Bauch)",
+        "en": "Quads (plus Glutes, Abs)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -16703,7 +16721,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Po)",
+        "de": "Quadrizeps (mit Gesäß)",
         "en": "Quads (plus Glutes)"
       },
       "muster": "SQ",
@@ -16796,12 +16814,12 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "rumpf",
+        "bauch",
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Rumpf, Po)",
-        "en": "Quads (plus Core, Glutes)"
+        "de": "Quadrizeps (mit Bauch, Gesäß)",
+        "en": "Quads (plus Abs, Glutes)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -16983,11 +17001,11 @@
       ],
       "muskeln_sekundaer": [
         "po",
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Po, Rumpf)",
-        "en": "Hamstrings (plus Glutes, Core)"
+        "de": "Beinbeuger (mit Gesäß, Bauch)",
+        "en": "Hamstrings (plus Glutes, Abs)"
       },
       "muster": "HINGE",
       "muster_anzeige": {
@@ -17035,7 +17053,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Po)",
+        "de": "Beinbeuger (mit Gesäß)",
         "en": "Hamstrings (plus Glutes)"
       },
       "muster": "HCURL",
@@ -17101,7 +17119,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Po)",
+        "de": "Beinbeuger (mit Gesäß)",
         "en": "Hamstrings (plus Glutes)"
       },
       "muster": "HCURL",
@@ -17151,7 +17169,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Unterer Rücken, Po)",
+        "de": "Beinbeuger (mit Unterer Rücken, Gesäß)",
         "en": "Hamstrings (plus Lower Back, Glutes)"
       },
       "muster": "HINGE",
@@ -17200,7 +17218,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Po)",
+        "de": "Beinbeuger (mit Gesäß)",
         "en": "Hamstrings (plus Glutes)"
       },
       "muster": "HINGE",
@@ -17258,7 +17276,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Po)",
+        "de": "Beinbeuger (mit Gesäß)",
         "en": "Hamstrings (plus Glutes)"
       },
       "muster": "HCURL",
@@ -17370,11 +17388,11 @@
       ],
       "muskeln_sekundaer": [
         "po",
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Po, Rumpf)",
-        "en": "Hamstrings (plus Glutes, Core)"
+        "de": "Beinbeuger (mit Gesäß, Bauch)",
+        "en": "Hamstrings (plus Glutes, Abs)"
       },
       "muster": "HINGE",
       "muster_anzeige": {
@@ -17431,7 +17449,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Po)",
+        "de": "Beinbeuger (mit Gesäß)",
         "en": "Hamstrings (plus Glutes)"
       },
       "muster": "HINGE",
@@ -17488,7 +17506,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Po)",
+        "de": "Beinbeuger (mit Gesäß)",
         "en": "Hamstrings (plus Glutes)"
       },
       "muster": "HCURL",
@@ -17554,7 +17572,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Po)",
+        "de": "Beinbeuger (mit Gesäß)",
         "en": "Hamstrings (plus Glutes)"
       },
       "muster": "HCURL",
@@ -17621,7 +17639,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Unterer Rücken, Po)",
+        "de": "Beinbeuger (mit Unterer Rücken, Gesäß)",
         "en": "Hamstrings (plus Lower Back, Glutes)"
       },
       "muster": "HINGE",
@@ -17679,7 +17697,7 @@
         "unterer_ruecken"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Po, Unterer Rücken)",
+        "de": "Beinbeuger (mit Gesäß, Unterer Rücken)",
         "en": "Hamstrings (plus Glutes, Lower Back)"
       },
       "muster": "HINGE",
@@ -17737,7 +17755,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Po)",
+        "de": "Beinbeuger (mit Gesäß)",
         "en": "Hamstrings (plus Glutes)"
       },
       "muster": "HCURL",
@@ -17786,7 +17804,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Po)",
+        "de": "Beinbeuger (mit Gesäß)",
         "en": "Hamstrings (plus Glutes)"
       },
       "muster": "HINGE",
@@ -17844,7 +17862,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Po)",
+        "de": "Beinbeuger (mit Gesäß)",
         "en": "Hamstrings (plus Glutes)"
       },
       "muster": "HINGE",
@@ -17902,7 +17920,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Unterer Rücken, Po)",
+        "de": "Beinbeuger (mit Unterer Rücken, Gesäß)",
         "en": "Hamstrings (plus Lower Back, Glutes)"
       },
       "muster": "HINGE",
@@ -18068,18 +18086,18 @@
         "de": "Oberkörper leicht nach vorn, außen kurz halten.",
         "en": "Lean the torso slightly forward, brief hold at the outside."
       },
-      "muskelgruppe": "po",
+      "muskelgruppe": "abduktoren",
       "muskelgruppe_anzeige": {
-        "de": "Po",
-        "en": "Glutes"
+        "de": "Abduktoren",
+        "en": "Abductors"
       },
       "muskeln_primaer": [
-        "po"
+        "abduktoren"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Po",
-        "en": "Glutes"
+        "de": "Abduktoren",
+        "en": "Abductors"
       },
       "muster": "ABD",
       "muster_anzeige": {
@@ -18126,7 +18144,7 @@
       },
       "muskelgruppe": "po",
       "muskelgruppe_anzeige": {
-        "de": "Po",
+        "de": "Gesäß",
         "en": "Glutes"
       },
       "muskeln_primaer": [
@@ -18134,7 +18152,7 @@
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Po",
+        "de": "Gesäß",
         "en": "Glutes"
       },
       "muster": "GLUTE",
@@ -18182,7 +18200,7 @@
       },
       "muskelgruppe": "po",
       "muskelgruppe_anzeige": {
-        "de": "Po",
+        "de": "Gesäß",
         "en": "Glutes"
       },
       "muskeln_primaer": [
@@ -18192,7 +18210,7 @@
         "unterer_ruecken"
       ],
       "muskeln_anzeige": {
-        "de": "Po (mit Unterer Rücken)",
+        "de": "Gesäß (mit Unterer Rücken)",
         "en": "Glutes (plus Lower Back)"
       },
       "muster": "GLUTE",
@@ -18229,18 +18247,18 @@
         "de": "Seitlage, Füße zusammen, oberes Knie gegen das Band öffnen.",
         "en": "Side-lying, feet together, open the top knee against the band."
       },
-      "muskelgruppe": "po",
+      "muskelgruppe": "abduktoren",
       "muskelgruppe_anzeige": {
-        "de": "Po",
-        "en": "Glutes"
+        "de": "Abduktoren",
+        "en": "Abductors"
       },
       "muskeln_primaer": [
-        "po"
+        "abduktoren"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Po",
-        "en": "Glutes"
+        "de": "Abduktoren",
+        "en": "Abductors"
       },
       "muster": "ABD",
       "muster_anzeige": {
@@ -18287,7 +18305,7 @@
       },
       "muskelgruppe": "po",
       "muskelgruppe_anzeige": {
-        "de": "Po",
+        "de": "Gesäß",
         "en": "Glutes"
       },
       "muskeln_primaer": [
@@ -18295,7 +18313,7 @@
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Po",
+        "de": "Gesäß",
         "en": "Glutes"
       },
       "muster": "GLUTE",
@@ -18334,7 +18352,7 @@
       },
       "muskelgruppe": "po",
       "muskelgruppe_anzeige": {
-        "de": "Po",
+        "de": "Gesäß",
         "en": "Glutes"
       },
       "muskeln_primaer": [
@@ -18344,7 +18362,7 @@
         "beinbeuger"
       ],
       "muskeln_anzeige": {
-        "de": "Po (mit Beinbeuger)",
+        "de": "Gesäß (mit Beinbeuger)",
         "en": "Glutes (plus Hamstrings)"
       },
       "muster": "GLUTE",
@@ -18383,7 +18401,7 @@
       },
       "muskelgruppe": "po",
       "muskelgruppe_anzeige": {
-        "de": "Po",
+        "de": "Gesäß",
         "en": "Glutes"
       },
       "muskeln_primaer": [
@@ -18393,7 +18411,7 @@
         "beinbeuger"
       ],
       "muskeln_anzeige": {
-        "de": "Po (mit Beinbeuger)",
+        "de": "Gesäß (mit Beinbeuger)",
         "en": "Glutes (plus Hamstrings)"
       },
       "muster": "GLUTE",
@@ -18441,7 +18459,7 @@
       },
       "muskelgruppe": "po",
       "muskelgruppe_anzeige": {
-        "de": "Po",
+        "de": "Gesäß",
         "en": "Glutes"
       },
       "muskeln_primaer": [
@@ -18451,7 +18469,7 @@
         "beinbeuger"
       ],
       "muskeln_anzeige": {
-        "de": "Po (mit Beinbeuger)",
+        "de": "Gesäß (mit Beinbeuger)",
         "en": "Glutes (plus Hamstrings)"
       },
       "muster": "GLUTE",
@@ -18499,7 +18517,7 @@
       },
       "muskelgruppe": "po",
       "muskelgruppe_anzeige": {
-        "de": "Po",
+        "de": "Gesäß",
         "en": "Glutes"
       },
       "muskeln_primaer": [
@@ -18509,7 +18527,7 @@
         "unterer_ruecken"
       ],
       "muskeln_anzeige": {
-        "de": "Po (mit Unterer Rücken)",
+        "de": "Gesäß (mit Unterer Rücken)",
         "en": "Glutes (plus Lower Back)"
       },
       "muster": "HINGE",
@@ -18557,7 +18575,7 @@
       },
       "muskelgruppe": "po",
       "muskelgruppe_anzeige": {
-        "de": "Po",
+        "de": "Gesäß",
         "en": "Glutes"
       },
       "muskeln_primaer": [
@@ -18565,11 +18583,11 @@
       ],
       "muskeln_sekundaer": [
         "beinbeuger",
-        "ruecken"
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Po (mit Beinbeuger, Rücken)",
-        "en": "Glutes (plus Hamstrings, Back)"
+        "de": "Gesäß (mit Beinbeuger, Lat)",
+        "en": "Glutes (plus Hamstrings, Lats)"
       },
       "muster": "HINGE",
       "muster_anzeige": {
@@ -18616,7 +18634,7 @@
       },
       "muskelgruppe": "po",
       "muskelgruppe_anzeige": {
-        "de": "Po",
+        "de": "Gesäß",
         "en": "Glutes"
       },
       "muskeln_primaer": [
@@ -18626,7 +18644,7 @@
         "beinbeuger"
       ],
       "muskeln_anzeige": {
-        "de": "Po (mit Beinbeuger)",
+        "de": "Gesäß (mit Beinbeuger)",
         "en": "Glutes (plus Hamstrings)"
       },
       "muster": "GLUTE",
@@ -18674,7 +18692,7 @@
       },
       "muskelgruppe": "po",
       "muskelgruppe_anzeige": {
-        "de": "Po",
+        "de": "Gesäß",
         "en": "Glutes"
       },
       "muskeln_primaer": [
@@ -18684,7 +18702,7 @@
         "beinbeuger"
       ],
       "muskeln_anzeige": {
-        "de": "Po (mit Beinbeuger)",
+        "de": "Gesäß (mit Beinbeuger)",
         "en": "Glutes (plus Hamstrings)"
       },
       "muster": "GLUTE",
@@ -18738,18 +18756,18 @@
         "de": "Band über den Knien, in der Hocke seitwärts gehen.",
         "en": "Band above the knees, walk sideways in a half squat."
       },
-      "muskelgruppe": "po",
+      "muskelgruppe": "abduktoren",
       "muskelgruppe_anzeige": {
-        "de": "Po",
-        "en": "Glutes"
+        "de": "Abduktoren",
+        "en": "Abductors"
       },
       "muskeln_primaer": [
-        "po"
+        "abduktoren"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Po",
-        "en": "Glutes"
+        "de": "Abduktoren",
+        "en": "Abductors"
       },
       "muster": "ABD",
       "muster_anzeige": {
@@ -18796,7 +18814,7 @@
       },
       "muskelgruppe": "po",
       "muskelgruppe_anzeige": {
-        "de": "Po",
+        "de": "Gesäß",
         "en": "Glutes"
       },
       "muskeln_primaer": [
@@ -18807,7 +18825,7 @@
         "beinbeuger"
       ],
       "muskeln_anzeige": {
-        "de": "Po (mit Unterer Rücken, Beinbeuger)",
+        "de": "Gesäß (mit Unterer Rücken, Beinbeuger)",
         "en": "Glutes (plus Lower Back, Hamstrings)"
       },
       "muster": "HINGE",
@@ -18853,18 +18871,18 @@
         "de": "Seitlage, oberes Bein gestreckt heben, Becken nicht kippen.",
         "en": "Side-lying, raise the top leg straight, do not tilt the pelvis."
       },
-      "muskelgruppe": "po",
+      "muskelgruppe": "abduktoren",
       "muskelgruppe_anzeige": {
-        "de": "Po",
-        "en": "Glutes"
+        "de": "Abduktoren",
+        "en": "Abductors"
       },
       "muskeln_primaer": [
-        "po"
+        "abduktoren"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Po",
-        "en": "Glutes"
+        "de": "Abduktoren",
+        "en": "Abductors"
       },
       "muster": "ABD",
       "muster_anzeige": {
@@ -18902,7 +18920,7 @@
       },
       "muskelgruppe": "po",
       "muskelgruppe_anzeige": {
-        "de": "Po",
+        "de": "Gesäß",
         "en": "Glutes"
       },
       "muskeln_primaer": [
@@ -18912,7 +18930,7 @@
         "quadrizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Po (mit Quadrizeps)",
+        "de": "Gesäß (mit Quadrizeps)",
         "en": "Glutes (plus Quads)"
       },
       "muster": "SQ",
@@ -18976,7 +18994,7 @@
       },
       "muskelgruppe": "po",
       "muskelgruppe_anzeige": {
-        "de": "Po",
+        "de": "Gesäß",
         "en": "Glutes"
       },
       "muskeln_primaer": [
@@ -18986,7 +19004,7 @@
         "quadrizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Po (mit Quadrizeps)",
+        "de": "Gesäß (mit Quadrizeps)",
         "en": "Glutes (plus Quads)"
       },
       "muster": "LUNGE",
@@ -19034,7 +19052,7 @@
       },
       "muskelgruppe": "po",
       "muskelgruppe_anzeige": {
-        "de": "Po",
+        "de": "Gesäß",
         "en": "Glutes"
       },
       "muskeln_primaer": [
@@ -19044,7 +19062,7 @@
         "beinbeuger"
       ],
       "muskeln_anzeige": {
-        "de": "Po (mit Beinbeuger)",
+        "de": "Gesäß (mit Beinbeuger)",
         "en": "Glutes (plus Hamstrings)"
       },
       "muster": "GLUTE",
@@ -19083,7 +19101,7 @@
       },
       "muskelgruppe": "po",
       "muskelgruppe_anzeige": {
-        "de": "Po",
+        "de": "Gesäß",
         "en": "Glutes"
       },
       "muskeln_primaer": [
@@ -19093,7 +19111,7 @@
         "beinbeuger"
       ],
       "muskeln_anzeige": {
-        "de": "Po (mit Beinbeuger)",
+        "de": "Gesäß (mit Beinbeuger)",
         "en": "Glutes (plus Hamstrings)"
       },
       "muster": "GLUTE",
@@ -19132,7 +19150,7 @@
       },
       "muskelgruppe": "po",
       "muskelgruppe_anzeige": {
-        "de": "Po",
+        "de": "Gesäß",
         "en": "Glutes"
       },
       "muskeln_primaer": [
@@ -19140,11 +19158,11 @@
       ],
       "muskeln_sekundaer": [
         "beinbeuger",
-        "ruecken"
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Po (mit Beinbeuger, Rücken)",
-        "en": "Glutes (plus Hamstrings, Back)"
+        "de": "Gesäß (mit Beinbeuger, Lat)",
+        "en": "Glutes (plus Hamstrings, Lats)"
       },
       "muster": "HINGE",
       "muster_anzeige": {
@@ -19191,7 +19209,7 @@
       },
       "muskelgruppe": "po",
       "muskelgruppe_anzeige": {
-        "de": "Po",
+        "de": "Gesäß",
         "en": "Glutes"
       },
       "muskeln_primaer": [
@@ -19202,7 +19220,7 @@
         "beinbeuger"
       ],
       "muskeln_anzeige": {
-        "de": "Po (mit Unterer Rücken, Beinbeuger)",
+        "de": "Gesäß (mit Unterer Rücken, Beinbeuger)",
         "en": "Glutes (plus Lower Back, Hamstrings)"
       },
       "muster": "HINGE",
@@ -19250,7 +19268,7 @@
       },
       "muskelgruppe": "po",
       "muskelgruppe_anzeige": {
-        "de": "Po",
+        "de": "Gesäß",
         "en": "Glutes"
       },
       "muskeln_primaer": [
@@ -19259,11 +19277,11 @@
       "muskeln_sekundaer": [
         "beinbeuger",
         "quadrizeps",
-        "ruecken"
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Po (mit Beinbeuger, Quadrizeps, Rücken)",
-        "en": "Glutes (plus Hamstrings, Quads, Back)"
+        "de": "Gesäß (mit Beinbeuger, Quadrizeps, Lat)",
+        "en": "Glutes (plus Hamstrings, Quads, Lats)"
       },
       "muster": "HINGE",
       "muster_anzeige": {
@@ -19433,7 +19451,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Adduktoren (mit Quadrizeps, Po)",
+        "de": "Adduktoren (mit Quadrizeps, Gesäß)",
         "en": "Adductors (plus Quads, Glutes)"
       },
       "muster": "LUNGE",
@@ -19530,7 +19548,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Adduktoren (mit Quadrizeps, Po)",
+        "de": "Adduktoren (mit Quadrizeps, Gesäß)",
         "en": "Adductors (plus Quads, Glutes)"
       },
       "muster": "SQ",
@@ -19589,7 +19607,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Adduktoren (mit Quadrizeps, Po)",
+        "de": "Adduktoren (mit Quadrizeps, Gesäß)",
         "en": "Adductors (plus Quads, Glutes)"
       },
       "muster": "SQ",
@@ -19688,7 +19706,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Adduktoren (mit Quadrizeps, Po)",
+        "de": "Adduktoren (mit Quadrizeps, Gesäß)",
         "en": "Adductors (plus Quads, Glutes)"
       },
       "muster": "LUNGE",
@@ -19743,11 +19761,11 @@
         "adduktoren"
       ],
       "muskeln_sekundaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Adduktoren (mit Rumpf)",
-        "en": "Adductors (plus Core)"
+        "de": "Adduktoren (mit Bauch)",
+        "en": "Adductors (plus Abs)"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -19912,18 +19930,18 @@
         "de": "Mit dem Rücken zur Wand, Fußspitzen heben – beugt Schienbeinproblemen vor.",
         "en": "Back against the wall, lift the toes – helps prevent shin problems."
       },
-      "muskelgruppe": "waden",
+      "muskelgruppe": "schienbein",
       "muskelgruppe_anzeige": {
-        "de": "Waden",
-        "en": "Calves"
+        "de": "Schienbein",
+        "en": "Shins"
       },
       "muskeln_primaer": [
-        "waden"
+        "schienbein"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Waden",
-        "en": "Calves"
+        "de": "Schienbein",
+        "en": "Shins"
       },
       "muster": "CALF",
       "muster_anzeige": {
@@ -20371,18 +20389,18 @@
         "de": "Band hoch fixiert, diagonal zur gegenüberliegenden Hüfte ziehen.",
         "en": "Band anchored high, pull diagonally to the opposite hip."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "obliquen",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "obliquen"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -20434,18 +20452,18 @@
         "de": "Band seitlich auf Brusthöhe, Arme nach vorn strecken, Oberkörper nicht verdrehen.",
         "en": "Band to the side at chest height, press the arms forward, do not rotate."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "obliquen",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "obliquen"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -20497,18 +20515,18 @@
         "de": "Knie kontrolliert zur Brust, Hüfte bleibt tief.",
         "en": "Knees to the chest under control, keep the hips low."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -20544,18 +20562,18 @@
         "de": "Ellbogen zum gegenüberliegenden Knie, langsam statt schnell.",
         "en": "Elbow to the opposite knee, slow rather than fast."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "obliquen",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "obliquen"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -20591,18 +20609,18 @@
         "de": "Wirbelsäule einrollen, Hüfte bleibt an Ort und Stelle.",
         "en": "Round the spine, hips stay in place."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -20647,18 +20665,18 @@
         "de": "Unterer Rücken bleibt am Boden, Oberkörper einrollen, nicht am Nacken ziehen.",
         "en": "Lower back stays on the floor, curl the torso, do not pull on the neck."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -20694,18 +20712,18 @@
         "de": "Rucksack vor der Brust halten.",
         "en": "Hold the backpack at the chest."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -20749,18 +20767,18 @@
         "de": "Gegenüberliegender Arm und Bein strecken, unterer Rücken bleibt am Boden.",
         "en": "Extend the opposite arm and leg, lower back stays on the floor."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -20796,18 +20814,18 @@
         "de": "Beine knapp über dem Boden abwechselnd auf und ab.",
         "en": "Alternate the legs up and down just above the floor."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -20843,18 +20861,18 @@
         "de": "Rücken flach an die Wand drücken, Lücke schließen.",
         "en": "Press the back flat against the wall, close the gap."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -20900,18 +20918,18 @@
         "de": "Ohne Schwung, am Ende das Becken einrollen.",
         "en": "No swinging, curl the pelvis at the end."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_HANG",
       "muster_anzeige": {
@@ -20956,18 +20974,18 @@
         "de": "Rücken am Polster, Knie kontrolliert heben.",
         "en": "Back on the pad, raise the knees under control."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_HANG",
       "muster_anzeige": {
@@ -21012,20 +21030,20 @@
         "de": "Eine schwere Hantel in einer Hand, aufrecht gehen, nicht kippen.",
         "en": "One heavy dumbbell in one hand, walk tall without leaning."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "obliquen",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "obliquen"
       ],
       "muskeln_sekundaer": [
         "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Rumpf (mit Unterarme & Griff)",
-        "en": "Core (plus Forearms & Grip)"
+        "de": "Obliquen (mit Unterarme & Griff)",
+        "en": "Obliques (plus Forearms & Grip)"
       },
       "muster": "CARRY",
       "muster_anzeige": {
@@ -21070,18 +21088,18 @@
         "de": "Beine gestreckt heben, unterer Rücken bleibt am Boden.",
         "en": "Lift straight legs, lower back stays on the floor."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_HANG",
       "muster_anzeige": {
@@ -21117,18 +21135,18 @@
         "de": "Griff vor die Brust, gegen den Zug nicht verdrehen.",
         "en": "Handle in front of the chest, resist the pull without twisting."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "obliquen",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "obliquen"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -21173,18 +21191,18 @@
         "de": "Im hohen Plank die gegenüberliegende Schulter antippen, Hüfte ruhig.",
         "en": "In a high plank, tap the opposite shoulder, keep the hips steady."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -21220,18 +21238,18 @@
         "de": "Knie Richtung Brust, Becken einrollen, langsam ablassen.",
         "en": "Knees towards the chest, curl the pelvis, lower slowly."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -21267,18 +21285,18 @@
         "de": "Rücken gerade, Rotation aus dem Oberkörper, nicht nur die Arme bewegen.",
         "en": "Flat back, rotate through the torso, not just the arms."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "obliquen",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "obliquen"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -21314,18 +21332,18 @@
         "de": "Nur eine Hantel, seitlich absenken, ohne nach vorn zu kippen.",
         "en": "Only one dumbbell, bend to the side without tipping forward."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "obliquen",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "obliquen"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -21370,18 +21388,18 @@
         "de": "Körper bildet eine Linie, Hüfte oben halten.",
         "en": "Body in one line, keep the hips up."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "obliquen",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "obliquen"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -21417,18 +21435,18 @@
         "de": "Langsam aufrollen, nicht mit Schwung hochschnellen.",
         "en": "Roll up slowly, do not use momentum."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -21464,18 +21482,18 @@
         "de": "Handtuch um den Rahmen, seitlich ziehen und der Rotation widerstehen.",
         "en": "Towel around the frame, pull sideways and resist the rotation."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "obliquen",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "obliquen"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -21528,18 +21546,18 @@
         "de": "Körper bildet eine Linie, Po und Bauch fest anspannen.",
         "en": "Body in one line, squeeze glutes and abs."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -21575,20 +21593,20 @@
         "de": "Bauch fest, nur so weit rollen, wie der Rücken gerade bleibt.",
         "en": "Brace the abs, roll out only as far as your back stays flat."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Rumpf (mit Rücken)",
-        "en": "Core (plus Back)"
+        "de": "Bauch (mit Lat)",
+        "en": "Abs (plus Lats)"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -21633,18 +21651,18 @@
         "de": "Im Plank auf Handtüchern vor- und zurückschieben.",
         "en": "In a plank on towels, slide forward and back."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -21697,18 +21715,18 @@
         "de": "Beine fixiert, Oberkörper einrollen statt gerade heben.",
         "en": "Legs anchored, curl the torso rather than lifting it straight."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -21753,20 +21771,20 @@
         "de": "Hände auf Handtuch nach vorn gleiten lassen, Rücken bleibt gerade.",
         "en": "Slide the hands forward on a towel, keep the back flat."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Rumpf (mit Rücken)",
-        "en": "Core (plus Back)"
+        "de": "Bauch (mit Lat)",
+        "en": "Abs (plus Lats)"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -21819,18 +21837,18 @@
         "de": "Rücken flach am Boden, Arme und Beine knapp über dem Boden.",
         "en": "Lower back flat on the floor, arms and legs just above the ground."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -21866,18 +21884,18 @@
         "de": "Diagonal von oben nach unten, Rotation aus dem Rumpf.",
         "en": "Diagonally from high to low, rotation from the trunk."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "obliquen",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "obliquen"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -21922,18 +21940,18 @@
         "de": "Oberkörper und Beine treffen sich in der Mitte.",
         "en": "Torso and legs meet in the middle."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -21969,20 +21987,20 @@
         "de": "Stange mit runden Scheiben, Rücken darf nicht durchhängen.",
         "en": "Bar with round plates, the back must not sag."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Rumpf (mit Rücken)",
-        "en": "Core (plus Back)"
+        "de": "Bauch (mit Lat)",
+        "en": "Abs (plus Lats)"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -22027,18 +22045,18 @@
         "de": "Ellbogen weiter vorn als die Schultern – deutlich härter.",
         "en": "Elbows further forward than the shoulders – much harder."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -22074,18 +22092,18 @@
         "de": "Im Plank einen Arm nach vorn heben, Hüfte bleibt ruhig.",
         "en": "In a plank, lift one arm forward, keep the hips still."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -22121,18 +22139,18 @@
         "de": "Rucksack mittig auf dem unteren Rücken, Spannung halten.",
         "en": "Backpack centred on the lower back, hold tension."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -22176,18 +22194,18 @@
         "de": "Hüfte langsam absenken und wieder hochdrücken.",
         "en": "Lower the hips slowly, then press back up."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "obliquen",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "obliquen"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -22223,18 +22241,18 @@
         "de": "Obere Hand unter dem Körper durchfädeln, wieder öffnen.",
         "en": "Thread the top hand under the body, then open up again."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "obliquen",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "obliquen"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -22270,18 +22288,18 @@
         "de": "Rucksack auf der oberen Hüfte ablegen.",
         "en": "Place the backpack on the top hip."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "obliquen",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "obliquen"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -22325,18 +22343,18 @@
         "de": "Arme und Beine gleichzeitig heben, Hände zu den Füßen.",
         "en": "Raise arms and legs at the same time, hands to the feet."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -22372,20 +22390,20 @@
         "de": "Sehr fortgeschritten, erst nach 15 sauberen kniend.",
         "en": "Very advanced, only after 15 clean kneeling reps."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Rumpf (mit Rücken)",
-        "en": "Core (plus Back)"
+        "de": "Bauch (mit Lat)",
+        "en": "Abs (plus Lats)"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -22430,18 +22448,18 @@
         "de": "Aus der Hollow-Position schaukeln, Spannung nie verlieren.",
         "en": "Rock from the hollow position without losing tension."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -22477,18 +22495,18 @@
         "de": "Beine gestreckt bis auf Hüfthöhe, kein Schwingen.",
         "en": "Straight legs up to hip height, no swinging."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muster": "CORE_HANG",
       "muster_anzeige": {
@@ -22533,18 +22551,18 @@
         "de": "Hängend, gestreckte Beine seitlich pendeln – sehr fortgeschritten.",
         "en": "Hanging, swing the straight legs side to side – very advanced."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "obliquen",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "obliquen"
       ],
       "muskeln_sekundaer": [],
       "muskeln_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Obliquen",
+        "en": "Obliques"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -22589,20 +22607,20 @@
         "de": "Füße zur Stange, kontrolliert ablassen.",
         "en": "Feet to the bar, lower under control."
       },
-      "muskelgruppe": "rumpf",
+      "muskelgruppe": "bauch",
       "muskelgruppe_anzeige": {
-        "de": "Rumpf",
-        "en": "Core"
+        "de": "Bauch",
+        "en": "Abs"
       },
       "muskeln_primaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_sekundaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Rumpf (mit Rücken)",
-        "en": "Core (plus Back)"
+        "de": "Bauch (mit Lat)",
+        "en": "Abs (plus Lats)"
       },
       "muster": "CORE_HANG",
       "muster_anzeige": {
@@ -22656,11 +22674,11 @@
         "ganzkoerper"
       ],
       "muskeln_sekundaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Rumpf)",
-        "en": "Full Body & Conditioning (plus Core)"
+        "de": "Ganzkörper & Kondition (mit Bauch)",
+        "en": "Full Body & Conditioning (plus Abs)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {
@@ -22955,11 +22973,11 @@
         "ganzkoerper"
       ],
       "muskeln_sekundaer": [
-        "ruecken"
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Rücken)",
-        "en": "Full Body & Conditioning (plus Back)"
+        "de": "Ganzkörper & Kondition (mit Lat)",
+        "en": "Full Body & Conditioning (plus Lats)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {
@@ -23395,11 +23413,11 @@
         "ganzkoerper"
       ],
       "muskeln_sekundaer": [
-        "rumpf"
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Rumpf)",
-        "en": "Full Body & Conditioning (plus Core)"
+        "de": "Ganzkörper & Kondition (mit Bauch)",
+        "en": "Full Body & Conditioning (plus Abs)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {
@@ -23448,7 +23466,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Quadrizeps, Po)",
+        "de": "Ganzkörper & Kondition (mit Quadrizeps, Gesäß)",
         "en": "Full Body & Conditioning (plus Quads, Glutes)"
       },
       "muster": "CARDIO",
@@ -23557,8 +23575,8 @@
         "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Unterarme & Griff, Nacken & Trapez)",
-        "en": "Full Body & Conditioning (plus Forearms & Grip, Neck & Traps)"
+        "de": "Ganzkörper & Kondition (mit Unterarme & Griff, Trapez)",
+        "en": "Full Body & Conditioning (plus Forearms & Grip, Traps)"
       },
       "muster": "CARRY",
       "muster_anzeige": {
@@ -23720,7 +23738,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Po)",
+        "de": "Ganzkörper & Kondition (mit Gesäß)",
         "en": "Full Body & Conditioning (plus Glutes)"
       },
       "muster": "CARDIO",
@@ -23837,7 +23855,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Quadrizeps, Po)",
+        "de": "Ganzkörper & Kondition (mit Quadrizeps, Gesäß)",
         "en": "Full Body & Conditioning (plus Quads, Glutes)"
       },
       "muster": "CARDIO",
@@ -23896,7 +23914,7 @@
         "po"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Beinbeuger, Po)",
+        "de": "Ganzkörper & Kondition (mit Beinbeuger, Gesäß)",
         "en": "Full Body & Conditioning (plus Hamstrings, Glutes)"
       },
       "muster": "CARDIO",

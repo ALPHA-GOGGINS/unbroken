@@ -4,6 +4,7 @@
 //   sql/07_eigene_plaene.sql      – Spalte für eigene Pläne + Übungsbibliothek (426 Übungen)
 //   sql/07_eigene_plaene_kompakt.sql – dasselbe ohne Kommentare und Leerzeilen (für den Supabase-Editor)
 //   sql/08_ausstattung.sql        – Korrektur Ausstattung: Bibliothek, Tausch, Vorlagen Gym/Körpergewicht (kompakt)
+//   sql/10_muskelgruppen.sql      – Übungsbibliothek mit feineren Muskelgruppen (Lat, Rhomboiden, Bauch, Obliquen …)
 //   src/engine/uebungsnamen.js   – Namen aller Übungen der Bibliothek für das Dashboard
 //   src/previewData.js            – kleine Auswahl echter Inhalte für die Handy-Vorschau
 // Aufruf: node scripts/build-content.mjs
@@ -216,6 +217,14 @@ const sql08 = [
 ].join("\n") + "\n";
 if (sql08.split("\n").some((z) => (z.match(/\$(cd|pl)\$/g) || []).length > 2)) throw new Error("Trennzeichen kommt im Inhalt vor");
 writeFileSync(join(ROOT, "sql/08_ausstattung.sql"), sql08);
+
+// ---------- Feinere Muskelgruppen (sql/10) ----------
+// Nur die Übungsbibliothek: Rücken -> Lat/Rhomboiden, Rumpf -> Bauch/Obliquen, dazu Rotatoren, Abduktoren, Schienbein.
+const sql10 = [
+  doc08("uebungsbibliothek", bib),
+  "select 'bibliothek ' || (daten->>'version') || ', lat: ' || (select count(*) from jsonb_each(daten->'uebungen') e where e.value->>'mg' = 'lat') as ergebnis from content_docs where doc_id = 'uebungsbibliothek';",
+].join("\n") + "\n";
+writeFileSync(join(ROOT, "sql/10_muskelgruppen.sql"), sql10);
 
 // ---------- Vorschau ----------
 // Klickbare Handy-Vorschau von "Mein Bereich" (src/PhonePreview.jsx) auf der Startseite und der Warteliste.

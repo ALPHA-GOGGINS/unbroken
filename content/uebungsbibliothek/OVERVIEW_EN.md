@@ -4,25 +4,30 @@
 
 | Muscle group | Gym | Home Gym | Bodyweight | total |
 |---|---|---|---|---|
-| Chest | 61 | 40 | 19 | 61 |
-| Back | 55 | 38 | 15 | 55 |
-| Neck & Traps | 8 | 7 | 5 | 8 |
-| Lower Back | 5 | 4 | 4 | 5 |
-| Front Delts | 25 | 18 | 9 | 25 |
-| Side Delts | 13 | 9 | 5 | 13 |
-| Rear Delts | 14 | 10 | 3 | 14 |
-| Biceps | 25 | 18 | 8 | 25 |
-| Triceps | 22 | 16 | 9 | 22 |
-| Forearms & Grip | 10 | 8 | 5 | 10 |
-| Quads | 42 | 29 | 21 | 42 |
-| Hamstrings | 21 | 16 | 13 | 21 |
-| Glutes | 22 | 16 | 9 | 22 |
-| Adductors | 9 | 8 | 6 | 9 |
-| Calves | 10 | 7 | 5 | 10 |
-| Core | 43 | 37 | 27 | 43 |
-| Full Body & Conditioning | 24 | 17 | 13 | 24 |
-| Mobility & Stretching | 17 | 15 | 15 | 17 |
-| **Total** | **426** | **313** | **191** | **426** |
+| Chest | 51 | 61 | 15 | 61 |
+| Front Delts | 23 | 26 | 8 | 26 |
+| Side Delts | 9 | 13 | 3 | 13 |
+| Rear Delts | 8 | 10 | 2 | 10 |
+| Rotator Cuff | 3 | 4 | 0 | 4 |
+| Traps | 5 | 8 | 2 | 8 |
+| Lats | 18 | 21 | 1 | 21 |
+| Rhomboids | 18 | 31 | 13 | 31 |
+| Lower Back | 7 | 7 | 4 | 7 |
+| Biceps | 17 | 25 | 5 | 25 |
+| Triceps | 15 | 22 | 8 | 22 |
+| Forearms & Grip | 8 | 10 | 4 | 10 |
+| Abs | 25 | 29 | 18 | 29 |
+| Obliques | 10 | 14 | 6 | 14 |
+| Glutes | 15 | 18 | 8 | 18 |
+| Abductors | 4 | 4 | 1 | 4 |
+| Adductors | 7 | 9 | 6 | 9 |
+| Quads | 34 | 42 | 18 | 42 |
+| Hamstrings | 11 | 21 | 10 | 21 |
+| Calves | 8 | 9 | 3 | 9 |
+| Shins | 1 | 1 | 1 | 1 |
+| Full Body & Conditioning | 23 | 24 | 12 | 24 |
+| Mobility & Stretching | 15 | 17 | 15 | 17 |
+| **Total** | **335** | **426** | **163** | **426** |
 
 ## Exercises by movement pattern
 

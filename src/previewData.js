@@ -324,18 +324,6 @@ export default {
         "de": "Brust",
         "en": "Chest"
       },
-      "ruecken": {
-        "de": "Rücken",
-        "en": "Back"
-      },
-      "nacken_trapez": {
-        "de": "Nacken & Trapez",
-        "en": "Neck & Traps"
-      },
-      "unterer_ruecken": {
-        "de": "Unterer Rücken",
-        "en": "Lower Back"
-      },
       "schulter_vorne": {
         "de": "Schulter vorne",
         "en": "Front Delts"
@@ -347,6 +335,26 @@ export default {
       "schulter_hinten": {
         "de": "Schulter hinten",
         "en": "Rear Delts"
+      },
+      "rotatoren": {
+        "de": "Rotatoren",
+        "en": "Rotator Cuff"
+      },
+      "nacken_trapez": {
+        "de": "Trapez",
+        "en": "Traps"
+      },
+      "lat": {
+        "de": "Lat",
+        "en": "Lats"
+      },
+      "rhomboiden": {
+        "de": "Rhomboiden",
+        "en": "Rhomboids"
+      },
+      "unterer_ruecken": {
+        "de": "Unterer Rücken",
+        "en": "Lower Back"
       },
       "bizeps": {
         "de": "Bizeps",
@@ -360,6 +368,26 @@ export default {
         "de": "Unterarme & Griff",
         "en": "Forearms & Grip"
       },
+      "bauch": {
+        "de": "Bauch",
+        "en": "Abs"
+      },
+      "obliquen": {
+        "de": "Obliquen",
+        "en": "Obliques"
+      },
+      "po": {
+        "de": "Gesäß",
+        "en": "Glutes"
+      },
+      "abduktoren": {
+        "de": "Abduktoren",
+        "en": "Abductors"
+      },
+      "adduktoren": {
+        "de": "Adduktoren",
+        "en": "Adductors"
+      },
       "quadrizeps": {
         "de": "Quadrizeps",
         "en": "Quads"
@@ -368,21 +396,13 @@ export default {
         "de": "Beinbeuger",
         "en": "Hamstrings"
       },
-      "po": {
-        "de": "Po",
-        "en": "Glutes"
-      },
-      "adduktoren": {
-        "de": "Adduktoren",
-        "en": "Adductors"
-      },
       "waden": {
         "de": "Waden",
         "en": "Calves"
       },
-      "rumpf": {
-        "de": "Rumpf",
-        "en": "Core"
+      "schienbein": {
+        "de": "Schienbein",
+        "en": "Shins"
       },
       "ganzkoerper": {
         "de": "Ganzkörper & Kondition",
@@ -395,23 +415,28 @@ export default {
     },
     "anzahl": {
       "mobility": 15,
-      "po": 19,
+      "abduktoren": 4,
       "adduktoren": 7,
       "quadrizeps": 34,
-      "schulter_hinten": 11,
-      "ruecken": 39,
+      "rotatoren": 3,
+      "lat": 18,
       "bizeps": 17,
-      "schulter_vorne": 22,
+      "schulter_vorne": 23,
+      "po": 15,
+      "schulter_hinten": 8,
+      "rhomboiden": 18,
       "schulter_seite": 9,
       "trizeps": 15,
       "brust": 51,
       "beinbeuger": 11,
-      "rumpf": 35,
+      "bauch": 25,
       "ganzkoerper": 23,
-      "waden": 9,
+      "obliquen": 10,
+      "waden": 8,
       "nacken_trapez": 5,
       "unterarm": 8,
-      "unterer_ruecken": 5
+      "unterer_ruecken": 7,
+      "schienbein": 1
     },
     "beispiele": {
       "mobility": [
@@ -432,22 +457,22 @@ export default {
           "en": "Leg Swings"
         }
       ],
-      "po": [
+      "abduktoren": [
         {
           "de": "Abduktorenmaschine",
           "en": "Hip Abduction Machine"
         },
         {
-          "de": "Band-Kickbacks",
-          "en": "Band Kickbacks"
-        },
-        {
-          "de": "Beinheben in Bauchlage",
-          "en": "Prone Leg Raise"
-        },
-        {
           "de": "Clamshells",
           "en": "Clamshells"
+        },
+        {
+          "de": "Monster Walks",
+          "en": "Monster Walks"
+        },
+        {
+          "de": "Seitliches Beinheben",
+          "en": "Side-Lying Leg Raise"
         }
       ],
       "adduktoren": [
@@ -486,7 +511,7 @@ export default {
           "en": "Leg Extension"
         }
       ],
-      "schulter_hinten": [
+      "rotatoren": [
         {
           "de": "Außenrotation am Kabel",
           "en": "Cable External Rotation"
@@ -496,30 +521,26 @@ export default {
           "en": "Band External Rotation"
         },
         {
-          "de": "Band-Pull-Apart",
-          "en": "Band Pull-Apart"
-        },
-        {
-          "de": "Face Pulls (Kabel)",
-          "en": "Cable Face Pulls"
+          "de": "Cuban Press",
+          "en": "Cuban Press"
         }
       ],
-      "ruecken": [
+      "lat": [
         {
           "de": "Band-assistierte Klimmzüge",
           "en": "Band-Assisted Pull-Ups"
         },
         {
-          "de": "Band-Rudern (sitzend)",
-          "en": "Seated Band Row"
-        },
-        {
-          "de": "Brustgestütztes Rudern (Maschine/T-Bar)",
-          "en": "Chest-Supported Row (machine / T-bar)"
-        },
-        {
           "de": "Dead Hang",
           "en": "Dead Hang"
+        },
+        {
+          "de": "Hang mit aktiven Schultern",
+          "en": "Active Hang"
+        },
+        {
+          "de": "Klimmzüge (assistiert)",
+          "en": "Assisted Pull-Ups"
         }
       ],
       "bizeps": [
@@ -556,6 +577,60 @@ export default {
         {
           "de": "Frontheben mit Scheibe",
           "en": "Plate Front Raise"
+        }
+      ],
+      "po": [
+        {
+          "de": "Band-Kickbacks",
+          "en": "Band Kickbacks"
+        },
+        {
+          "de": "Beinheben in Bauchlage",
+          "en": "Prone Leg Raise"
+        },
+        {
+          "de": "Frog Pumps",
+          "en": "Frog Pumps"
+        },
+        {
+          "de": "Glute Bridge",
+          "en": "Glute Bridge"
+        }
+      ],
+      "schulter_hinten": [
+        {
+          "de": "Band-Pull-Apart",
+          "en": "Band Pull-Apart"
+        },
+        {
+          "de": "Face Pulls (Kabel)",
+          "en": "Cable Face Pulls"
+        },
+        {
+          "de": "Kurzhantel-Reverse-Flys",
+          "en": "Dumbbell Reverse Flyes"
+        },
+        {
+          "de": "Reverse Flys (Maschine)",
+          "en": "Reverse Pec Deck"
+        }
+      ],
+      "rhomboiden": [
+        {
+          "de": "Band-Rudern (sitzend)",
+          "en": "Seated Band Row"
+        },
+        {
+          "de": "Brustgestütztes Rudern (Maschine/T-Bar)",
+          "en": "Chest-Supported Row (machine / T-bar)"
+        },
+        {
+          "de": "Einarmiges Kurzhantelrudern",
+          "en": "One-Arm Dumbbell Row"
+        },
+        {
+          "de": "Inverted Row an der Stange",
+          "en": "Inverted Row (bar)"
         }
       ],
       "schulter_seite": [
@@ -630,14 +705,10 @@ export default {
           "en": "Bodyweight Good Morning"
         }
       ],
-      "rumpf": [
+      "bauch": [
         {
           "de": "Bergsteiger (langsam)",
           "en": "Slow Mountain Climbers"
-        },
-        {
-          "de": "Bicycle Crunch",
-          "en": "Bicycle Crunch"
         },
         {
           "de": "Cable Crunch",
@@ -646,6 +717,10 @@ export default {
         {
           "de": "Crunch",
           "en": "Crunch"
+        },
+        {
+          "de": "Dead Bug",
+          "en": "Dead Bug"
         }
       ],
       "ganzkoerper": [
@@ -666,6 +741,24 @@ export default {
           "en": "High Knees"
         }
       ],
+      "obliquen": [
+        {
+          "de": "Bicycle Crunch",
+          "en": "Bicycle Crunch"
+        },
+        {
+          "de": "Koffer-Carry",
+          "en": "Suitcase Carry"
+        },
+        {
+          "de": "Pallof Press (Kabel)",
+          "en": "Cable Pallof Press"
+        },
+        {
+          "de": "Russian Twist",
+          "en": "Russian Twist"
+        }
+      ],
       "waden": [
         {
           "de": "Einbeiniges Kurzhantel-Wadenheben",
@@ -676,12 +769,12 @@ export default {
           "en": "Jump Rope for Calves"
         },
         {
-          "de": "Tibialis-Raises (Schienbein)",
-          "en": "Tibialis Raises"
-        },
-        {
           "de": "Wadenheben (sitzend)",
           "en": "Seated Calf Raise"
+        },
+        {
+          "de": "Wadenheben (stehend)",
+          "en": "Standing Calf Raise"
         }
       ],
       "nacken_trapez": [
@@ -736,6 +829,12 @@ export default {
         {
           "de": "Vogel-Hund (Bird Dog)",
           "en": "Bird Dog"
+        }
+      ],
+      "schienbein": [
+        {
+          "de": "Tibialis-Raises (Schienbein)",
+          "en": "Tibialis Raises"
         }
       ]
     }
