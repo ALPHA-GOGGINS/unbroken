@@ -173,7 +173,7 @@
 .pp-plan-edit button.is-today .pp-plan-day { color: var(--c-flame); }
 .pp-plan-edit button.is-sel { border-color: color-mix(in srgb, var(--c-plan) 70%, transparent); background: color-mix(in srgb, var(--c-plan) 9%, var(--surface, #151515)); }
 .pp-editlist { list-style: none; margin: 8px 0 0; padding: 0; }
-.pp-editlist li { display: grid; grid-template-columns: 18px 1fr auto; gap: 6px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); }
+.pp-editlist li { position: relative; background: var(--surface); display: grid; grid-template-columns: 16px 16px 1fr auto; gap: 6px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); }
 .pp-editlist b { display: block; font-size: 10.5px; font-weight: 600; }
 .pp-editlist small { font-size: 9px; color: var(--muted); }
 .pp-editlist .ub-icon { color: var(--muted); }
@@ -198,3 +198,13 @@
 .pp-editlist small { line-height: 1.3; }
 .pp-mm .mm-extra .mb-link { display: none; }
 .pp-plan-hint { margin: 12px 0 8px; }
+
+/* Übungen per Griff sortieren (wie im Plan-Reiter) */
+.pp-drag-tip { display: flex; align-items: center; gap: 4px; margin: 6px 0 0; font-size: 9px; color: var(--muted); }
+.pp-grip { display: inline-grid; place-items: center; width: 20px; height: 28px; margin: -4px 0 -4px -4px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--muted);
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.pp-grip:focus-visible { outline: 1.5px solid var(--c-plan); color: var(--text); }
+.pp-editlist li.is-shifting, .pp-editlist li.is-dropping { transition: transform .2s var(--ease); }
+.pp-editlist li.is-dragging { z-index: 3; border-top-color: transparent; border-radius: 9px; background: color-mix(in srgb, var(--surface) 88%, #fff); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-plan) 60%, transparent), 0 10px 24px rgba(0, 0, 0, .55); }
+.pp-editlist li.is-dragging .pp-grip { color: var(--c-plan); cursor: grabbing; }
+.pp-editlist li.is-dropping { z-index: 2; }
