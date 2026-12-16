@@ -11,8 +11,6 @@ Your brain is a safety officer with far too much caution. It wants to save energ
 
 How to apply the rule without wrecking yourself:
 
-**Separate uncomfortable from dangerous.** Burning muscles, heavy breathing, the wish to stop: uncomfortable. Sharp pain in a joint, dizziness, pressure in the chest, numbness: dangerous. With the first, you continue. With the second, you stop immediately. No discussion. Toughness that injures you is not discipline, it is stupidity with good marketing.
-
 **Technique is the limit.** If a repetition only works with momentum, an arched back or half the range of motion, the set is over. The rule does not mean repeating mistakes until something tears.
 
 **Don't negotiate mid-set.** Decide beforehand how many reps you are doing. When the voice shows up, it has nothing left to decide, because the decision was made long ago.

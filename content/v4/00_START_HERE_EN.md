@@ -21,7 +21,7 @@ All content for tiers 1–3, bilingual, with ready-made display texts. Every fil
 | `02_trainingsplaene/fertige_plaene/` | **30 finished plans as JSON**: 3 profiles × 2 levels × 5 day variants |
 | `02_trainingsplaene/uebersicht_lesbar/` | The same plans as Markdown, once in German and once in English – template for the PDF export |
 | `02_trainingsplaene/challenge_40_tage/` | 40-day challenge with 40 mental tasks and milestones |
-| `03_mental_module/` | 15 texts of 300–500 words, in German and English, individually as .md and collected as JSON |
+| `03_mental_module/` | 14 texts of 300–500 words, in German and English, individually as .md and collected as JSON |
 | `04_regeln/` | 28 if-then rules, machine-readable and as a table, plus the data model for logging |
 | `05_textbausteine/` | 28 snippets in 4 categories, 2 tones × 2 languages = 112 texts |
 | `06_ui_texte/` | Tone variants and all recurring interface terms including disclaimer texts |

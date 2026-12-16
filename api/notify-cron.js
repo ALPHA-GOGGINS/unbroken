@@ -15,7 +15,7 @@ const berlinToday = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Eu
 
 function weeklyMail({ l, userId, mods, status, metrics, sugg }) {
   const de = l === "de";
-  const neu = status.filter((s) => s.neu && s.grund !== "sicherheit");
+  const neu = status.filter((s) => s.neu);
   const blocks = [];
   blocks.push(para(de
     ? `Letzte Woche: ${metrics["woche.erledigt"]} von ${metrics["woche.geplant"]} Einheiten. Streak: ${metrics.streak_tage} Tage.`

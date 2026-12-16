@@ -21,7 +21,7 @@ Alle Inhalte für Tier 1–3, zweisprachig, mit fertigen Anzeige-Texten. Jede Da
 | `02_trainingsplaene/fertige_plaene/` | **30 fertige Pläne als JSON**: 3 Profile × 2 Level × 5 Tagesvarianten |
 | `02_trainingsplaene/uebersicht_lesbar/` | Dieselben Pläne als Markdown, je einmal DE und EN – Vorlage für den PDF-Export |
 | `02_trainingsplaene/challenge_40_tage/` | 40-Tage-Challenge mit 40 Mental-Aufgaben und Meilensteinen |
-| `03_mental_module/` | 15 Texte à 300–500 Wörter, je DE und EN, einzeln als .md und gesammelt als JSON |
+| `03_mental_module/` | 14 Texte à 300–500 Wörter, je DE und EN, einzeln als .md und gesammelt als JSON |
 | `04_regeln/` | 28 Wenn-Dann-Regeln, maschinenlesbar und als Tabelle, plus Datenmodell fürs Logging |
 | `05_textbausteine/` | 28 Bausteine in 4 Kategorien, je 2 Tonlagen × 2 Sprachen = 112 Texte |
 | `06_ui_texte/` | Ton-Varianten und alle wiederkehrenden Oberflächen-Begriffe inklusive Disclaimer-Texte |

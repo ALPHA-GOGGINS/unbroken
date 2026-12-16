@@ -1,6 +1,6 @@
 # Ton-Varianten / Tone variants
 
-Der Ton wird in den Einstellungen gewählt und ändert ausschließlich Texte, niemals Übungen, Sätze, Wiederholungen oder Regeln. Sicherheitshinweise sind in beiden Tönen identisch.
+Der Ton wird in den Einstellungen gewählt und ändert ausschließlich Texte, niemals Übungen, Sätze, Wiederholungen oder Regeln.
 
 | Schlüssel | Standard DE | Knallhart DE | Standard EN | Hardcore EN |
 |---|---|---|---|---|
@@ -14,4 +14,3 @@ Der Ton wird in den Einstellungen gewählt und ändert ausschließlich Texte, ni
 | `level_up_angebot` | Deine Zahlen steigen konstant. Willst du auf Fortgeschritten wechseln? Mehr Volumen, näher ans Limit. | Du bist dem Anfängerplan entwachsen. Fortgeschritten heißt mehr Volumen und weniger Puffer. Bereit? | Your numbers are climbing consistently. Want to switch to Intermediate? More volume, closer to the limit. | You've outgrown the beginner plan. Intermediate means more volume and less margin. Ready? |
 | `streak_verloren` | Streak zurück auf null. Die Arbeit der letzten Wochen bleibt trotzdem deine. | Streak weg. Die Zahl ist neu bei null, du nicht. Bau sie wieder auf. | Streak back to zero. The work of the last weeks is still yours. | Streak gone. The number is back at zero, you're not. Build it again. |
 | `onboarding_willkommen` | Willkommen bei unbroken. Ein paar Fragen, dann steht dein Plan. | Willkommen bei unbroken. Ein paar Fragen, dann gibt es keine Ausreden mehr. | Welcome to unbroken. A few questions, then your plan is ready. | Welcome to unbroken. A few questions, then there are no excuses left. |
-| `sicherheitshinweis_schmerz` | Stechender Schmerz, Schwindel oder Druck in der Brust heißt: sofort abbrechen. Das gilt in jedem Ton. | Stechender Schmerz, Schwindel oder Druck in der Brust heißt: sofort abbrechen. Das gilt in jedem Ton. | Stabbing pain, dizziness or pressure in the chest means: stop immediately. That applies in every tone. | Stabbing pain, dizziness or pressure in the chest means: stop immediately. That applies in every tone. |

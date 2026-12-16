@@ -1,6 +1,6 @@
 # Tier 2 – Mental-Module
 
-15 Texte, je 300–500 Wörter, in DE und EN. Freischaltung standardmäßig alle 3 Tage, zusätzlich über Regeln aus Tier 3.
+14 Texte, je 300–500 Wörter, in DE und EN. Freischaltung standardmäßig alle 3 Tage, zusätzlich über Regeln aus Tier 3.
 
 Modul-IDs (M01 …) sind interne Datenfelder und werden Nutzern nicht angezeigt.
 
@@ -17,7 +17,6 @@ Modul-IDs (M01 …) sind interne Datenfelder und werden Nutzern nicht angezeigt.
 | 9 | Keine Zeit? Die ehrliche Rechnung | No Time? The Honest Maths | 335 | 358 | Zu wenig Zeit |
 | 10 | Wenn dein Umfeld dich bremst | When Your Environment Holds You Back | 365 | 395 | Umfeld / Freunde bremsen mich |
 | 11 | Freiwillig schwer | Voluntarily Hard | 368 | 369 | Impulskontrolle / schädliche Gewohnheiten |
-| 12 | Schmerz ist nicht gleich Schmerz | Pain Is Not Just Pain | 380 | 423 | Sicherheit |
 | 13 | Die Falle nach der guten Phase | The Trap After a Good Phase | 374 | 401 | Rückschläge nach guten Phasen |
 | 14 | Werde jemand, der nicht verhandelt | Become Someone Who Doesn't Negotiate | 375 | 397 | Motivation fehlt |
 | 15 | Erholung ist Training | Recovery Is Training | 362 | 392 | Sicherheit |

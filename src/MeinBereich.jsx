@@ -8,7 +8,7 @@ import { useProgress } from "./useProgress";
 import { isoDay, addDays, diffDays, weekdayIdx, weekStart, dayNrOf } from "./engine/dates.js";
 import { moduleStatus, weeklySuggestion } from "./engine/mental.js";
 import { pendingTriggers } from "./engine/run.js";
-import { GRUND, SCHMERZ_TEXT } from "./engine/effects.js";
+import { GRUND } from "./engine/effects.js";
 import { normAnp, effectiveDay, effectiveMuster, effectiveIndex, answerProposal } from "./engine/plan.js";
 import { PlanCard, ExerciseChanges } from "./PlanAnpassungen";
 import { SwapSheet, EquipmentPicker, Sheet } from "./PlanBuilder";
@@ -108,10 +108,10 @@ const T = {
     suggestion: "DIESE WOCHE FÜR DICH",
     allRead: "Du hast alles gelesen, was bisher offen ist.",
     unlockedNew: (a, b) => `${a} von ${b} offen · alle 3 Tage ein neues, manche früher, wenn sie gerade passen`,
-    reason: { sicherheit: "Immer offen", start: "Ab Tag 1", zeitplan: (n) => `Seit Tag ${n}`, ereignis: "Früher freigeschaltet" },
+    reason: { start: "Ab Tag 1", zeitplan: (n) => `Seit Tag ${n}`, ereignis: "Früher freigeschaltet" },
     isNew: "Neu",
     readMark: "Gelesen",
-    tierLock: "Die Mental-Module gibt es ab Operator. Der Text zu Schmerz ist für alle offen, weil er um Sicherheit geht.",
+    tierLock: "Die Mental-Module gibt es ab Operator.",
     inbox: "Mitteilungen",
     inboxEmpty: "Noch keine Mitteilungen.",
     toModule: "Modul lesen",
@@ -202,10 +202,10 @@ const T = {
     suggestion: "THIS WEEK FOR YOU",
     allRead: "You've read everything that's open so far.",
     unlockedNew: (a, b) => `${a} of ${b} open · a new one every 3 days, some earlier when they fit`,
-    reason: { sicherheit: "Always open", start: "From day 1", zeitplan: (n) => `Since day ${n}`, ereignis: "Unlocked early" },
+    reason: { start: "From day 1", zeitplan: (n) => `Since day ${n}`, ereignis: "Unlocked early" },
     isNew: "New",
     readMark: "Read",
-    tierLock: "Mental modules are part of Operator. The text about pain is open to everyone because it's about safety.",
+    tierLock: "Mental modules are part of Operator.",
     inbox: "Messages",
     inboxEmpty: "No messages yet.",
     toModule: "Read module",
@@ -251,7 +251,7 @@ function chipText(st, i, sets, l) {
   return sets.slice(0, i + 1).filter((x) => !isWarmup(x)).length;
 }
 
-function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onAddSet, onRemoveSet, onFeedback, onOpenModule, onSwap }) {
+function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onAddSet, onRemoveSet, onFeedback, onSwap }) {
   const [open, setOpen] = useState(false);
   const [askArea, setAskArea] = useState(false);
   const a = ex.anzeige || {};
@@ -259,7 +259,6 @@ function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onAddSet, onRemoveSe
   const counted = sets.filter((x) => !isWarmup(x));
   const count = counted.filter((x) => x?.done).length;
   const complete = count === counted.length && sets.every((x) => x?.done || isWarmup(x));
-  const pain = log?.feedback === "schmerz";
   const unit = ex.einheit === "sek" ? t.sec : ex.einheit === "min" ? t.mins : t.reps;
   const hasTypes = sets.some((x) => x?.art && x.art !== "normal") || sets.some((x) => x?.failure);
   return (
@@ -289,12 +288,6 @@ function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onAddSet, onRemoveSe
           {sets.some((x) => x?.art === "drop") && <span>D = {tx(SATZART_TEXT.drop, l)}</span>}
           {sets.some((x) => x?.art === "backoff") && <span>B = {tx(SATZART_TEXT.backoff, l)}</span>}
           {sets.some((x) => x?.failure) && <span><i className="mb-faildot" /> {tx(FAILURE_TEXT, l)}</span>}
-        </div>
-      )}
-      {pain && (
-        <div className="mb-safety" role="status">
-          <b>{tx(SCHMERZ_TEXT.titel, l)}.</b> {tx(SCHMERZ_TEXT.text, l)}{" "}
-          <button type="button" className="mb-link" onClick={() => onOpenModule("M13")}>{t.toModule}</button>
         </div>
       )}
       {open && (
@@ -372,7 +365,7 @@ function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onAddSet, onRemoveSe
 const sameEx = (u, ex) => (u.basis || u.uebung_id) === (ex.basis || ex.uebung_id) || u.uebung_id === ex.uebung_id;
 const logFor = (sess, ex) => sess.uebungen.find((u) => u.nr === ex.nr && sameEx(u, ex)) || sess.uebungen.find((u) => sameEx(u, ex));
 
-function Session({ tag, sess, l, t, label, note, noteAction, readOnly, showKg, onChange, onFinish, onReopen, onFeedback, onOpenModule, onSwap }) {
+function Session({ tag, sess, l, t, label, note, noteAction, readOnly, showKg, onChange, onFinish, onReopen, onFeedback, onSwap }) {
   // Gezählt wird gegen die Übungen, die heute im Plan stehen (der Plan kann nach dem Loggen bearbeitet werden)
   const logs = tag.uebungen.map((ex) => logFor(sess, ex));
   const total = tag.uebungen.reduce((a, ex, i) => a + (logs[i]?.saetze || plannedSets(ex)).filter((x) => !isWarmup(x)).length, 0);
@@ -424,7 +417,7 @@ function Session({ tag, sess, l, t, label, note, noteAction, readOnly, showKg, o
           return (
             <Exercise key={`${ex.nr}_${ex.uebung_id}`} ex={ex} log={log} l={l} t={t} readOnly={readOnly || sess.abgeschlossen} showKg={showKg}
               onSet={(i, patch) => setPatch(ex.nr, i, patch)} onAddSet={(art) => addSet(ex.nr, art)} onRemoveSet={(i) => removeSet(ex.nr, i)}
-              onFeedback={(fb, stelle) => onFeedback(ex, fb, stelle)} onOpenModule={onOpenModule}
+              onFeedback={(fb, stelle) => onFeedback(ex, fb, stelle)}
               onSwap={onSwap && !sess.abgeschlossen ? () => onSwap(ex, log) : null} />
           );
         })}
@@ -478,7 +471,7 @@ function reasonLabel(s, t, l) {
 
 function Modules({ status, tierOk, l, t, onOpen }) {
   if (!status.length) return null;
-  const visible = tierOk ? status : status.filter((s) => s.grund === "sicherheit");
+  const visible = tierOk ? status : [];
   const openCount = status.filter((s) => s.open).length;
   const sugg = tierOk ? weeklySuggestion(status) : null;
   return (
@@ -666,7 +659,6 @@ export default function MeinBereich({ lang, profile }) {
   const afterWeek = folge ? upcoming({ cycle, startIdx: (weekStartIdx + weekAhead.length) % cycle.length, from: addDays(weekStart(today), 7), to: addDays(weekStart(today), 13) })[0] : null;
   const nextEntry = ahead[0] ? { ...ahead[0], anzeige: plan.trainingstage[ahead[0].vorlage]?.anzeige } : null;
   const weekMod = plan?.block?.wochen_modifikatoren?.find((w) => w.woche === blockWeek);
-  const disclaimer = docs.ui_labels?.disclaimer;
   const showKg = choice.equipment !== "bodyweight";
   const doneSet = useMemo(() => new Set(sessions.filter((s) => s.abgeschlossen).map((s) => s.datum)), [sessions]);
   const wkStart = weekStart(today);
@@ -758,7 +750,7 @@ export default function MeinBereich({ lang, profile }) {
   const pickTemplate = (k, v) => patchProgress({ plan_wahl: { ...choice, [k]: v, modus: "vorlage", ...(k === "equipment" ? { ausstattung: null } : {}) } });
   // Tauschen ändert den Plan ab heute, deshalb nicht beim Nachtragen
   const sessionProps = (sess, past = false) => ({ l, t, showKg, onChange: (s) => saveSession(s), onFinish: () => finish(sess),
-    onReopen: () => saveSession({ ...sess, abgeschlossen: false }, { now: true }), onFeedback: (ex, fb, stelle) => feedback(sess, ex, fb, stelle), onOpenModule: openModule,
+    onReopen: () => saveSession({ ...sess, abgeschlossen: false }, { now: true }), onFeedback: (ex, fb, stelle) => feedback(sess, ex, fb, stelle),
     onSwap: bib && !past ? (ex) => setSwapFor({ ex, datum: today }) : null });
 
   // Tägliche Flamme: erster Besuch des Tages zündet sie an (src/engine/flamme.js).
@@ -902,7 +894,7 @@ export default function MeinBereich({ lang, profile }) {
       {state === "ok" && tab === "plan" && (
         <PlanTab plan={plan} isOwn={useOwn} choiceText={choiceText} bib={bib} profil={profil} ausstattung={ausstattung} l={l}
           todayIdx={todayIdx} sel={planSel} onSel={(i) => { setPlanSel(i); if (window.innerWidth < 900) requestAnimationFrame(() => document.getElementById("pt-detail")?.scrollIntoView({ behavior: "smooth", block: "start" })); }}
-          doneDays={doneDays} runningId={todayStarted ? todaySess.vorlage : null} shiftedWeek={shiftedWeek} anp={anp} disclaimer={disclaimer ? tx(disclaimer.lang, l) : null}
+          doneDays={doneDays} runningId={todayStarted ? todaySess.vorlage : null} shiftedWeek={shiftedWeek} anp={anp}
           onEdit={editPlan} onRestore={restoreTemplate} onSetup={() => setSetupOpen(true)} onResetAnp={() => saveAnp(normAnp(null))} />
       )}
 
@@ -912,7 +904,7 @@ export default function MeinBereich({ lang, profile }) {
 
       {tab === "kopf" && (
         <div className="mb-kopf">
-          {currentMod && (tier >= 2 || currentMod.modul_id === "M13")
+          {currentMod && tier >= 2
             ? <ModuleReader mod={currentMod} l={l} t={t} tier={tier} onBack={() => setOpenId(null)} />
             : <Modules status={status} tierOk={tier >= 2} l={l} t={t} onOpen={openModule} />}
         </div>
