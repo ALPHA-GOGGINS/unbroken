@@ -181,9 +181,9 @@
 .pp-add .ub-icon { color: var(--c-plan); }
 .pp-mm { margin-top: 10px; }
 .pp-mm .mm { gap: 6px; }
-.pp-mm .mm-figs { max-width: 210px; }
-.pp-mm .mm-svg { max-height: 170px; }
-.pp-mm .mm-fig figcaption { font-size: 7px; }
+.pp-mm .mm-turn button { min-width: 58px; padding: 4px 10px; font-size: 8px; }
+.pp-mm .mm-lab { padding: 2px 6px; font-size: 7.5px; gap: 3px; max-width: 36%; white-space: normal; transform: translateY(calc(-100% - 2px)); }
+.pp-mm .mm-lab svg { width: 8px; height: 8px; }
 .pp-mm .mm-status b { font-size: 12px; }
 .pp-mm .mm-status span { font-size: 9px; }
 .pp-mm .mm-extra .mb-pill { padding: 3px 8px; font-size: 9px; }
