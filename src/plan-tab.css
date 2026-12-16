@@ -100,8 +100,9 @@
 @media (max-width: 420px) { .mb .mb-bell-txt { display: none; } }
 
 /* Setup-Fenster */
-.mb-setup { display: flex; flex-direction: column; gap: 0; }
-.mb-setup section { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; padding: 18px 0; border-top: 1px solid var(--line); }
+.mb-setup { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.mb-setup section { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; padding: 18px 0; border-top: 1px solid var(--line); min-width: 0; }
+.mb-setup section > * { max-width: 100%; }
 .mb-setup section:first-child { border-top: 0; padding-top: 4px; }
 .mb-setup .mb-seg { margin-bottom: 6px; }
 .mb-setup .pb-equip { margin-top: 0; }

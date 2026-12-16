@@ -1,78 +1,140 @@
-import { useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { tx } from "./tx";
 import "./muscle-map.css";
 
-// Gezeichnete Figur, vorne und hinten. Muskel antippen = Muskelgruppe wählen.
+// Muskel-Figur für "Übung hinzufügen" und die Handy-Vorschau.
+// Eine große Figur, Vorder- und Rückseite zum Umschalten. Links und rechts stehen die Muskelnamen,
+// eine feine Linie führt zum Punkt auf dem Muskel. Muskel oder Namen antippen = Muskelgruppe wählen.
 // Schlüssel sind die Muskelgruppen der Übungsbibliothek (bib.muskelgruppen), sie werden nie angezeigt.
-// Gezeichnet wird nur die rechte Körperhälfte, die linke ist gespiegelt (viewBox 0–200, Mitte x = 100).
+// Gezeichnet wird nur die rechte Körperhälfte (Figur-Koordinaten 0–200, Mitte x = 100), die linke ist gespiegelt.
 
 const FRONT = [
-  ["nacken_trapez", "M105 57 C110 63 119 67 129 70 L119 75 C113 73 108 71 104 67 Z"],
-  ["schulter_vorne", "M121 76 C125 71 131 70 136 72 C139 82 138 94 135 104 C129 98 124 88 121 76 Z"],
-  ["schulter_seite", "M131 69 C141 67 150 73 152 85 C153 95 151 103 147 109 C143 99 141 87 138 75 Z"],
-  ["brust", "M102 76 C110 72 120 73 129 79 C135 88 135 100 130 108 C121 114 109 114 102 110 Z"],
-  ["bizeps", "M137 109 C144 105 152 109 153 119 C155 132 153 145 148 155 C142 153 138 145 136 134 C135 124 135 115 137 109 Z"],
-  ["unterarm", "M146 160 C153 158 159 164 160 176 C162 192 160 207 156 220 L146 220 C142 205 140 190 141 177 C142 168 143 162 146 160 Z"],
-  ["rumpf", "M101 115 L112 115 C115 131 115 160 113 186 C109 192 104 194 101 194 Z"],
-  ["rumpf", "M116 116 C123 116 128 119 130 125 C131 142 129 161 125 179 C121 186 117 188 115 188 C117 161 118 135 116 116 Z"],
-  ["adduktoren", "M101 207 C104 207 107 209 108 213 C106 236 106 255 108 271 C104 265 101 250 101 230 Z"],
-  ["quadrizeps", "M110 205 C119 199 130 201 136 211 C140 233 138 262 132 290 C126 299 117 301 111 296 C107 270 105 237 110 205 Z"],
-  ["waden", "M113 319 C119 315 128 317 131 325 C134 344 132 366 128 391 L118 391 C114 367 110 343 113 319 Z"],
+  ["nacken_trapez", "M108 55 C112 64 123 70 137 74 L129 79 C120 77 112 74 106.5 69 Z"],
+  ["schulter_vorne", "M125 80 C132 75 140 75.5 144.5 79 C146 91 146 105 146 118 C139 112 131 100 125 87 Z"],
+  ["schulter_seite", "M146.5 79 C153 80 157.5 88 158.5 98 C159 109 155 119 149 126 C148.5 110 148.5 94 146.5 79 Z"],
+  ["brust", "M102 80 C110 77 119 78 126 83 C132 92 137 99 140.5 106 C133 115 122 121 110 121 C105.5 121 102.5 119 102 116.5 Z"],
+  ["bizeps", "M140.5 117 C146.5 113 154.5 117 156.5 127 C158.5 139 156.5 153 151.5 163 C145.5 161 141.5 151 139.5 139 C138.5 129 138.5 122 140.5 117 Z"],
+  ["unterarm", "M150.5 168 C157 166 162 170 164.5 178 C166.5 190 165.5 204 162.5 220 C161 228 159 233 157 238 L153.5 238 C154.5 222 154.5 204 153 188 C152 180 151.5 174 150.5 168 Z"],
+  ["unterarm", "M141 172 C144 168 147 167 149 167.5 C150.5 180 151.5 196 151.5 212 C152 222 152 230 152 238 L148.5 238 C146 226 143 212 141 198 C139.5 186 139.5 177 141 172 Z"],
+  // Rumpf: gerader Bauchmuskel in vier Reihen, schräge Bauchmuskeln, Sägezahnmuskel
+  ["rumpf", "M101.5 123 C106 121.5 111 121.5 114.5 123.5 L114.5 141 C110 142.5 105.5 142.5 101.5 141.5 Z"],
+  ["rumpf", "M101.5 144 C105.5 143.5 110 143.5 114.5 143 L114.5 161.5 C110 162.5 105.5 162.5 101.5 162 Z"],
+  ["rumpf", "M101.5 164.5 C105.5 164.5 110 164.5 114.5 164 L114.5 182 C110 183 105.5 183 101.5 182.5 Z"],
+  ["rumpf", "M101.5 185 L114.5 184.5 C114.5 197 111 209 101.5 221 Z"],
+  ["rumpf", "M117.5 125 C124 126 131 130 134.5 136.5 C136.5 156 134.5 178 128.5 196 C124.5 202 120 206 117 208 C118 182 118.5 150 117.5 125 Z"],
+  ["rumpf", "M135 110 C138.5 113 140 118 139.5 124 C138 128 136 131 134 133 C132 126 131 120 131 115 Z"],
+  ["quadrizeps", "M127 213 C135 214 141 225 141.5 241 C142.5 263 138.5 285 132.5 301 C128.5 305 124.5 303 123.5 297 C124.5 273 124.5 246 127 213 Z"],
+  ["quadrizeps", "M113.5 223 C120 218 125.5 220 125.5 230 C126.5 254 125 278 121.5 297 C117.5 301 113.5 297 112.5 289 C110.5 267 110.5 243 113.5 223 Z"],
+  ["quadrizeps", "M106.5 263 C110.5 267 113.5 277 115 293 C114.5 303 110.5 307 106.5 303 C103.5 293 103.5 277 106.5 263 Z"],
+  ["adduktoren", "M102.5 231 C106 227 110.5 225.5 113 227.5 C110.5 245 108.5 259 106 269 C103 261 101.5 247 102.5 231 Z"],
+  ["waden", "M106 331 C110 327 114 331 114 341 C115 357 113 372 110 385 C106 381 104 365 104 349 C104 341 104 335 106 331 Z"],
+  ["waden", "M128.5 328 C133.5 334 135.5 348 134.5 362 C133.5 374 130.5 384 127.5 392 C124.5 380 123.5 360 124.5 342 C124.5 336 126.5 330 128.5 328 Z"],
 ];
 const BACK = [
-  ["nacken_trapez", "M100 52 L105 54 C111 62 121 66 131 70 C123 79 113 92 100 113 Z"],
-  ["schulter_hinten", "M131 70 C141 68 150 74 152 86 C151 96 147 104 142 108 C138 96 135 84 131 74 Z"],
-  ["schulter_seite", "M129 69 C133 67 137 67 140 69 C136 73 133 74 131 74 Z"],
-  ["ruecken", "M104 98 C114 86 124 78 134 79 C138 93 136 111 132 128 C126 146 116 159 106 167 L101 167 L101 115 Z"],
-  ["unterer_ruecken", "M101 170 L108 169 C114 176 118 184 120 194 L101 196 Z"],
-  ["trizeps", "M136 110 C144 106 152 110 154 120 C156 133 154 146 149 156 C143 154 139 146 137 135 C136 125 135 116 136 110 Z"],
-  ["unterarm", "M146 160 C153 158 159 164 160 176 C162 192 160 207 156 220 L146 220 C142 205 140 190 141 177 C142 168 143 162 146 160 Z"],
-  ["po", "M101 198 C112 194 126 196 134 206 C138 218 136 231 128 237 C118 241 106 239 101 233 Z"],
-  ["beinbeuger", "M106 242 C116 244 128 242 135 238 C138 257 136 278 130 296 C124 302 116 302 110 296 C106 278 104 259 106 242 Z"],
-  ["adduktoren", "M101 237 C103 239 104 241 104 244 C103 258 103 270 105 282 C102 276 101 262 101 248 Z"],
-  ["waden", "M110 317 C118 311 130 313 133 325 C136 341 132 358 126 370 C120 376 114 372 111 362 C108 348 108 331 110 317 Z"],
+  ["nacken_trapez", "M100.5 47 L108 50 C112 62 124 70 141 76 C131 84 120 96 113 111 C108 124 104 139 100.5 153 Z"],
+  ["schulter_hinten", "M129 84 C137 78 146 79 149.5 83 C152.5 97 151.5 111 148.5 123 C140.5 113 134 100 129 84 Z"],
+  ["schulter_seite", "M151.5 82 C156.5 86 159 96 158.5 107 C158 116 154.5 122 150.5 126 C153 113 153.5 98 151.5 82 Z"],
+  // Rücken: Untergrätenmuskel, großer Rundmuskel, breiter Rückenmuskel
+  ["ruecken", "M115 109 C120 97 128 89 134 89 C138.5 99 140.5 109 138.5 118 C130.5 120 121 118 115 112 Z"],
+  ["ruecken", "M122.5 121 L140 120 C142 125 140.5 129 137 131 L124.5 127 Z"],
+  ["ruecken", "M112.5 131 C122 128 133 126 141.5 125 C143.5 140 140.5 157 134.5 173 C128.5 187 120.5 197 112.5 202 C110.5 186 109 160 112.5 131 Z"],
+  ["unterer_ruecken", "M101.5 157 C104.5 154 107.5 155 109.5 161 C111 176 111.5 191 111.5 205 C108 209 104.5 213 101.5 215 Z"],
+  ["trizeps", "M140.5 118 C148.5 114 156.5 118 158.5 128 C160.5 142 157.5 156 151.5 166 C145.5 164 141.5 154 139.5 142 C138.5 132 138.5 124 140.5 118 Z"],
+  ["unterarm", "M150.5 168 C157 166 162 170 164.5 178 C166.5 190 165.5 204 162.5 220 C161 228 159 233 157 238 L153.5 238 C154.5 222 154.5 204 153 188 C152 180 151.5 174 150.5 168 Z"],
+  ["unterarm", "M141 172 C144 168 147 167 149 167.5 C150.5 180 151.5 196 151.5 212 C152 222 152 230 152 238 L148.5 238 C146 226 143 212 141 198 C139.5 186 139.5 177 141 172 Z"],
+  ["po", "M112.5 205 C122 199 132 199 138.5 207 C134 210 126 209 118 210.5 Z"],
+  ["po", "M101.5 216 C112 208 126 207 136 214 C142 224 142 239 136 249 C126 257 112 257 101.5 251 Z"],
+  ["beinbeuger", "M122.5 259 C130 257 138 257 140 263 C141 281 138 299 132 313 C128 315 124 313 123 307 C122 291 121.5 275 122.5 259 Z"],
+  ["beinbeuger", "M106.5 257 C112 259 117.5 259 120.5 259 C120.5 277 120.5 295 119.5 311 C115.5 315 110 313 108 307 C105 291 104.5 273 106.5 257 Z"],
+  ["adduktoren", "M101.5 255 C103 257 104 259 104.5 263 C103.5 277 103.5 291 105.5 305 C103 297 101.5 281 101.5 265 Z"],
+  ["waden", "M106.5 325 C110 319 116 319 118 325 C119 341 118 357 114 369 C110 371 106.5 367 105.5 357 C104.5 345 104.5 333 106.5 325 Z"],
+  ["waden", "M120.5 323 C126 319 132 321 134 329 C136 343 134 357 128 367 C124 371 120.5 369 119.5 361 C118.5 349 118.5 335 120.5 323 Z"],
+  ["waden", "M109 371 C114 376 124 376 130 370 C129.5 383 126 395 124 405 L114.5 405 C112.5 395 109.5 383 109 371 Z"],
 ];
-// Nicht anklickbar: Kopf, Hals, Hände, Becken, Knie, Füße
-// Feine Linien für Muskelstruktur, nicht anklickbar
-const LINES = {
-  front: ["M102 134 L112 133", "M102 153 L113 152", "M102 171 L112 171", "M121 222 C123 246 123 268 121 290"],
-  back: ["M118 98 C122 112 124 124 124 138", "M120 262 C121 274 121 284 120 294"],
-};
-const BASE = {
+// Umriss der rechten Körperhälfte (Rumpf mit Bein, Arm getrennt), nicht anklickbar
+const OUTLINE = [
+  "M100 49 L109 50.5 C110 57.5 111.5 62 114.5 66 C122 70 132 73 140 76 C147 80 146 96 141 112 C138 128 136 146 135 160 C133 176 131 188 133 200 C138 208 142.5 222 143.5 240 C144.5 260 140.5 282 135.5 303 C134.5 313 135.5 322 135 330 C137 344 136.5 362 131.5 380 C128.5 392 126.5 400 127.5 408 C132.5 416 139.5 423 139.5 429.5 C136.5 435 120 435.5 111 432.5 C110 421 112 411 112 402 C108 388 103 370 103 352 C103 340 105 332 106 326 C104 316 104 306 105 298 C102 280 101 256 101 238 L100 234 Z",
+  "M138 78 C150 76.5 158.5 84 160 96 C161 108 159 118 159 128 C159.5 142 158 156 156.5 166 C161.5 170 165.5 178 167 190 C168 204 166 220 164 236 C168 246 169.5 258 166.5 270 C163.5 278.5 153 278.5 150 270 C148 260 147.5 250 148.5 240 C146 226 142.5 211 141 197 C139.5 187 139.5 177 140.5 169 C139 157 138 143 138 129 C138 117 137 100 133 88 Z",
+];
+// Schlüsselbein, Kniescheibe, Schienbein: nur angedeutet
+const STATIC = {
   front: [
-    "M100 46 L107 46 C107 54 108 60 110 64 L104 68 L100 70 Z",
-    "M146 222 L157 222 C160 230 159 240 154 247 C149 247 145 239 145 231 Z",
-    "M101 196 C108 194 114 190 118 188 C124 186 130 184 133 192 C136 200 134 206 128 202 C120 200 112 202 108 206 L101 206 Z",
-    "M112 299 C118 303 126 302 131 296 C134 304 133 313 129 318 C123 314 117 314 112 318 C110 312 110 305 112 299 Z",
-    "M118 393 L129 393 C134 401 137 409 132 414 L115 414 C113 406 114 399 118 393 Z",
+    "M149 241 L162 241 C166 249 167.5 258 165 268 C162 276 153.5 276 151 268 C149 259 148.5 250 149 241 Z",
+    "M113 404 L126 404 C128 412 135 420 137 427 C134 432 120 432 112.5 429.5 C112 420 112.5 411 113 404 Z",
+    "M115.5 333 C119 330.5 122.5 330.5 124 334 C123.5 356 123 378 122.5 399 L116.5 399 C116 378 115.5 356 115.5 333 Z",
   ],
   back: [
-    "M100 46 L107 46 C107 52 108 56 110 58 L104 62 L100 62 Z",
-    "M146 222 L157 222 C160 230 159 240 154 247 C149 247 145 239 145 231 Z",
-    "M121 196 C126 190 132 188 134 196 Z",
-    "M110 299 C116 304 125 304 131 298 C133 306 133 312 131 316 C124 311 116 311 110 315 C109 309 109 304 110 299 Z",
-    "M114 372 C118 376 123 375 126 372 L128 393 L117 393 Z",
-    "M117 395 L129 395 C133 402 135 409 131 414 L116 414 C114 407 114 401 117 395 Z",
+    "M149 241 L162 241 C166 249 167.5 258 165 268 C162 276 153.5 276 151 268 C149 259 148.5 250 149 241 Z",
+    "M113 408 L125.5 408 C127 415 129 422 129 429 C125 433 116 433 112.5 430 C112 422 112.5 415 113 408 Z",
+  ],
+};
+const DETAIL = {
+  front: ["M103 75 C112 73 122 74 133 77", "M108.5 52 C106.5 60 104.5 66 102.5 72", "M117 209 C112 217 106.5 224 102 230", "M111 309 C116 306 124 306 128 309 C129 316 126 321 119.5 322 C113.5 321 110.5 316 111 309 Z", "M116 333 C116.5 356 117 380 116.5 400"],
+  back: ["M108 318 C114 322 124 322 132 318"],
+};
+// Feine Linien für die Muskelstruktur, nicht anklickbar
+const LINES = {
+  front: ["M104 92 C113 90 123 93 132 99", "M160 177 C156 193 152 211 150 234", "M137 221 C127 241 117 263 109 297", "M136 139 L131 143 M137 146 L132 150"],
+  back: ["M150 124 C148 138 148 151 150 163", "M130 263 C131 279 130 295 128 309", "M100 53 L100 214"],
+};
+// Punkt je Muskelgruppe (Figur-Koordinaten der rechten Hälfte) und Seite der Beschriftung.
+// "L" = linke Spalte (Punkt auf der gespiegelten Hälfte), "R" = rechte Spalte.
+const ANCHORS = {
+  front: [
+    ["nacken_trapez", 121, 71, "L"], ["schulter_vorne", 135, 92, "L"], ["bizeps", 148, 140, "L"], ["rumpf", 108, 152, "L"], ["quadrizeps", 119, 258, "L"],
+    ["schulter_seite", 153, 102, "R"], ["brust", 119, 102, "R"], ["unterarm", 152, 198, "R"], ["adduktoren", 106.5, 246, "R"], ["waden", 129.5, 360, "R"],
+  ],
+  back: [
+    ["nacken_trapez", 112, 88, "L"], ["schulter_seite", 155, 104, "L"], ["trizeps", 149, 142, "L"], ["unterer_ruecken", 106, 186, "L"], ["beinbeuger", 128, 284, "L"],
+    ["schulter_hinten", 141, 100, "R"], ["ruecken", 127, 156, "R"], ["unterarm", 152, 198, "R"], ["po", 121, 232, "R"], ["waden", 126, 345, "R"],
   ],
 };
 
-function Figure({ side, value, counts, labels, onPick, hover, setHover }) {
+// Bühne: Figur mittig, Spalten für die Namen links und rechts
+const W = 340, H = 412, S = 0.91, TX = W / 2 - 100 * S, TY = 4;
+const toStage = (x, y, side) => [TX + (side === "L" ? 200 - x : x) * S, TY + y * S];
+const TOP = 34, BOTTOM = H - 4, GAP = 43;
+
+// Namen so verteilen, dass sie nahe an ihrem Punkt stehen, sich aber nicht überlappen (Linien kreuzen nicht)
+function layout(list) {
+  const ys = list.map((a) => Math.max(TOP, a.y));
+  for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + GAP);
+  if (ys.length && ys[ys.length - 1] > BOTTOM) {
+    ys[ys.length - 1] = BOTTOM;
+    for (let i = ys.length - 2; i >= 0; i--) ys[i] = Math.min(ys[i], ys[i + 1] - GAP);
+  }
+  return list.map((a, i) => ({ ...a, ly: ys[i] }));
+}
+
+function leader({ x, y, ly, side }) {
+  const ex = side === "L" ? 0 : W;
+  const s = side === "L" ? 1 : -1;
+  const dy = y - ly;
+  if (Math.abs(dy) < 6) return `M${ex} ${ly} L${x} ${y}`;
+  const r = Math.min(10, Math.abs(dy));
+  const kx = x - s * r;
+  return `M${ex} ${ly} H${kx} Q${x} ${ly} ${x} ${ly + Math.sign(dy) * r} V${y}`;
+}
+
+function Body({ side, value, hover, counts, labels, onPick, setHover, gid }) {
   const parts = side === "front" ? FRONT : BACK;
-  // Unterlage: alle Formen mit dickem Rand in Grundfarbe. Daraus wird eine geschlossene Silhouette,
-  // die Lücken zwischen den Muskeln lesen sich dann als Muskelgrenzen.
-  const under = (mirror) => (
-    <g transform={mirror ? "matrix(-1 0 0 1 200 0)" : undefined} className="mm-under" aria-hidden="true">
-      {[...BASE[side], ...parts.map(([, d]) => d)].map((d, i) => <path key={i} d={d} />)}
+  const mirror = "matrix(-1 0 0 1 200 0)";
+  const shape = (m) => (
+    <g transform={m ? mirror : undefined} aria-hidden="true">
+      {OUTLINE.map((d, i) => <path key={i} d={d} className="mm-body" fill={`url(#${gid}-base)`} />)}
+      {STATIC[side].map((d, i) => <path key={`s${i}`} d={d} className="mm-static" />)}
+      {DETAIL[side].map((d, i) => <path key={`d${i}`} d={d} className="mm-detail" />)}
     </g>
   );
-  const half = (mirror) => (
-    <g transform={mirror ? "matrix(-1 0 0 1 200 0)" : undefined}>
-      {BASE[side].map((d, i) => <path key={`b${i}`} d={d} className="mm-base" />)}
+  const half = (m) => (
+    <g transform={m ? mirror : undefined}>
       {parts.map(([mg, d], i) => {
         const n = counts[mg] || 0;
-        const cls = `mm-part${value === mg ? " is-on" : ""}${hover === mg ? " is-hover" : ""}${n ? "" : " is-empty"}`;
+        const on = value === mg;
+        const cls = `mm-part${on ? " is-on" : ""}${hover === mg ? " is-hover" : ""}${n ? "" : " is-empty"}`;
         return (
-          <path key={i} d={d} className={cls} onClick={n ? () => onPick(mg) : undefined}
+          <path key={i} d={d} className={cls} style={{ fill: on ? `url(#${gid}-on)` : hover === mg ? "#53514B" : n ? `url(#${gid}-part)` : "#22211F" }}
+            onClick={n ? () => onPick(mg) : undefined}
             onMouseEnter={() => setHover(mg)} onMouseLeave={() => setHover(null)}>
             <title>{labels[mg]}</title>
           </path>
@@ -82,51 +144,116 @@ function Figure({ side, value, counts, labels, onPick, hover, setHover }) {
     </g>
   );
   return (
-    <svg className="mm-svg" viewBox="40 0 120 420" role="group" aria-label={side}>
-      <ellipse cx="100" cy="31" rx="15" ry="19" className="mm-base" />
-      {under(false)}
-      {under(true)}
+    <g transform={`translate(${TX} ${TY}) scale(${S})`}>
+      <ellipse cx="100" cy="438" rx="58" ry="5" className="mm-floor" />
+      <path d="M100 6 C110.5 6 117 14 117 26 C117 32 116 38 113.5 43 C111 48.5 106 52.5 100 53 C94 52.5 89 48.5 86.5 43 C84 38 83 32 83 26 C83 14 89.5 6 100 6 Z" className="mm-body" fill={`url(#${gid}-base)`} />
+      {shape(false)}
+      {shape(true)}
       {half(false)}
       {half(true)}
-    </svg>
+    </g>
   );
 }
 
 const MM_T = {
-  de: { front: "Vorne", back: "Hinten", tap: "Tipp einen Muskel an", all: "Alle Muskeln", count: (n) => `${n} Übungen` },
-  en: { front: "Front", back: "Back", tap: "Tap a muscle", all: "All muscles", count: (n) => `${n} exercises` },
+  de: { front: "Vorne", back: "Hinten", turn: "Figur drehen", tap: "Tipp einen Muskel an", all: "Alle Muskeln", count: (n) => `${n} ${n === 1 ? "Übung" : "Übungen"}` },
+  en: { front: "Front", back: "Back", turn: "Turn figure", tap: "Tap a muscle", all: "All muscles", count: (n) => `${n} ${n === 1 ? "exercise" : "exercises"}` },
 };
+const ON_FRONT = new Set(FRONT.map(([k]) => k));
+const ON_BACK = new Set(BACK.map(([k]) => k));
 
 // value = gewählte Muskelgruppe oder null. counts = Anzahl passender Übungen je Muskelgruppe.
 // Gruppen ohne Körperstelle (Ganzkörper, Mobility) erscheinen als Knöpfe unter der Figur.
 export default function MuscleMap({ bib, value, counts, l, onChange }) {
   const t = MM_T[l] || MM_T.de;
+  const gid = `mm${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const [hover, setHover] = useState(null);
+  const [side, setSide] = useState(() => (value && !ON_FRONT.has(value) && ON_BACK.has(value) ? "back" : "front"));
+  // Gewählter Muskel nur hinten sichtbar (z. B. Beinbeuger): Figur dreht sich mit (beim Rendern abgeglichen, ohne Effekt)
+  const [seen, setSeen] = useState(value);
+  if (seen !== value) {
+    setSeen(value);
+    if (value && side === "front" && !ON_FRONT.has(value) && ON_BACK.has(value)) setSide("back");
+    if (value && side === "back" && !ON_BACK.has(value) && ON_FRONT.has(value)) setSide("front");
+  }
   const labels = Object.fromEntries(Object.entries(bib?.muskelgruppen || {}).map(([k, v]) => [k, tx(v, l)]));
-  const onMap = new Set([...FRONT, ...BACK].map(([k]) => k));
-  const extra = Object.keys(bib?.muskelgruppen || {}).filter((k) => !onMap.has(k) && counts[k]);
+  const extra = Object.keys(bib?.muskelgruppen || {}).filter((k) => !ON_FRONT.has(k) && !ON_BACK.has(k) && counts[k]);
   const pick = (mg) => onChange(value === mg ? null : mg);
   const shown = hover || value;
+
+  const anchors = useMemo(() => {
+    const all = ANCHORS[side].map(([mg, ax, ay, s]) => { const [x, y] = toStage(ax, ay, s); return { mg, x, y, side: s }; });
+    const bySide = (s) => layout(all.filter((a) => a.side === s).sort((a, b) => a.y - b.y));
+    return [...bySide("L"), ...bySide("R")];
+  }, [side]);
+
   return (
     <div className="mm">
-      <div className="mm-figs">
-        {["front", "back"].map((side) => (
-          <figure key={side} className="mm-fig">
-            <Figure side={side} value={value} counts={counts} labels={labels} onPick={pick} hover={hover} setHover={setHover} />
-            <figcaption>{t[side]}</figcaption>
-          </figure>
+      <div className="mm-turn" role="group" aria-label={t.turn}>
+        {["front", "back"].map((s) => (
+          <button key={s} type="button" aria-pressed={side === s} className={side === s ? "is-on" : ""} onClick={() => setSide(s)}>{t[s]}</button>
         ))}
+        <i className={`mm-turn-knob${side === "back" ? " is-back" : ""}`} aria-hidden="true" />
       </div>
+
+      <div className="mm-stage" style={{ aspectRatio: `${W} / ${H}` }}>
+        <svg key={side} className="mm-svg mm-flip" viewBox={`0 0 ${W} ${H}`} role="group" aria-label={t[side]}>
+          <defs>
+            <linearGradient id={`${gid}-base`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#222120" /><stop offset="1" stopColor="#181817" />
+            </linearGradient>
+            <linearGradient id={`${gid}-on`} x1="0" y1="0" x2="0.4" y2="1">
+              <stop offset="0" stopColor="#FFB04A" /><stop offset="0.55" stopColor="#FF7A1F" /><stop offset="1" stopColor="#E0401E" />
+            </linearGradient>
+            <linearGradient id={`${gid}-part`} x1="0" y1="0" x2="0.3" y2="1">
+              <stop offset="0" stopColor="#45433E" /><stop offset="1" stopColor="#2C2B28" />
+            </linearGradient>
+            <radialGradient id={`${gid}-glow`} cx="0.5" cy="0.42" r="0.55">
+              <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.06" /><stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <rect x="0" y="0" width={W} height={H} fill={`url(#${gid}-glow)`} />
+          <Body side={side} value={value} hover={hover} counts={counts} labels={labels} onPick={pick} setHover={setHover} gid={gid} />
+          <g className="mm-leaders" aria-hidden="true">
+            {anchors.map((a) => {
+              const on = value === a.mg, hv = hover === a.mg, empty = !counts[a.mg];
+              return (
+                <g key={a.mg + a.side} className={`mm-leader${on ? " is-on" : ""}${hv ? " is-hover" : ""}${empty ? " is-empty" : ""}`}>
+                  <path d={leader(a)} />
+                  <circle cx={a.x} cy={a.y} r="6" className="mm-dot-halo" />
+                  <circle cx={a.x} cy={a.y} r="3.2" className="mm-dot" />
+                </g>
+              );
+            })}
+          </g>
+        </svg>
+        {anchors.map((a) => {
+          const n = counts[a.mg] || 0;
+          const on = value === a.mg;
+          return (
+            <button key={a.mg + a.side} type="button" disabled={!n} aria-pressed={on}
+              className={`mm-lab is-${a.side}${on ? " is-on" : ""}${hover === a.mg ? " is-hover" : ""}`}
+              style={{ top: `${(a.ly / H) * 100}%` }}
+              onClick={() => pick(a.mg)} onMouseEnter={() => setHover(a.mg)} onMouseLeave={() => setHover(null)}>
+              {on && <svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>}
+              {labels[a.mg]}
+            </button>
+          );
+        })}
+      </div>
+
       <div className="mm-status" aria-live="polite">
-        <b>{shown ? labels[shown] : value ? labels[value] : t.tap}</b>
+        <b>{shown ? labels[shown] : t.tap}</b>
         {shown && <span>{t.count(counts[shown] || 0)}</span>}
       </div>
-      <div className="mm-extra">
-        {extra.map((k) => (
-          <button key={k} type="button" className={`mb-pill${value === k ? " is-on" : ""}`} onClick={() => pick(k)}>{labels[k]}</button>
-        ))}
-        {value && <button type="button" className="mb-link" onClick={() => onChange(null)}>{t.all}</button>}
-      </div>
+      {(extra.length > 0 || value) && (
+        <div className="mm-extra">
+          {extra.map((k) => (
+            <button key={k} type="button" className={`mb-pill${value === k ? " is-on" : ""}`} onClick={() => pick(k)}>{labels[k]}</button>
+          ))}
+          {value && <button type="button" className="mb-link" onClick={() => onChange(null)}>{t.all}</button>}
+        </div>
+      )}
     </div>
   );
 }
