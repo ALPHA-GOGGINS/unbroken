@@ -1,5 +1,6 @@
 import { useId, useMemo, useState } from "react";
 import { tx } from "./tx";
+import { useMuskelBib } from "./muskelBib";
 import "./muscle-map.css";
 
 // Muskel-Figur für "Übung hinzufügen" und die Handy-Vorschau.
@@ -118,7 +119,8 @@ function leader({ x, y, ly, side }) {
   return `M${ex} ${ly} H${kx} Q${x} ${ly} ${x} ${ly + Math.sign(dy) * r} V${y}`;
 }
 
-function Body({ side, value, hover, counts, labels, onPick, setHover, gid }) {
+// Figur in Figur-Koordinaten. paint(mg) liefert Klasse und Füllung je Muskel; onPick/setHover nur in der Auswahl.
+function Figure({ side, gid, paint, labels, onPick, setHover }) {
   const parts = side === "front" ? FRONT : BACK;
   const mirror = "matrix(-1 0 0 1 200 0)";
   const shape = (m) => (
@@ -131,14 +133,12 @@ function Body({ side, value, hover, counts, labels, onPick, setHover, gid }) {
   const half = (m) => (
     <g transform={m ? mirror : undefined}>
       {parts.map(([mg, d], i) => {
-        const n = counts[mg] || 0;
-        const on = value === mg;
-        const cls = `mm-part${on ? " is-on" : ""}${hover === mg ? " is-hover" : ""}${n ? "" : " is-empty"}`;
+        const { cls, fill, pick } = paint(mg);
         return (
-          <path key={i} d={d} className={cls} style={{ fill: on ? `url(#${gid}-on)` : hover === mg ? "#53514B" : n ? `url(#${gid}-part)` : "#22211F" }}
-            onClick={n ? () => onPick(mg) : undefined}
-            onMouseEnter={() => setHover(mg)} onMouseLeave={() => setHover(null)}>
-            <title>{labels[mg]}</title>
+          <path key={i} d={d} className={cls} style={{ fill }}
+            onClick={pick && onPick ? () => onPick(mg) : undefined}
+            onMouseEnter={setHover ? () => setHover(mg) : undefined} onMouseLeave={setHover ? () => setHover(null) : undefined}>
+            {labels?.[mg] && <title>{labels[mg]}</title>}
           </path>
         );
       })}
@@ -146,14 +146,54 @@ function Body({ side, value, hover, counts, labels, onPick, setHover, gid }) {
     </g>
   );
   return (
-    <g transform={`translate(${TX} ${TY}) scale(${S})`}>
+    <>
       <ellipse cx="100" cy="438" rx="58" ry="5" className="mm-floor" />
       <path d="M100 6 C110.5 6 117 14 117 26 C117 32 116 38 113.5 43 C111 48.5 106 52.5 100 53 C94 52.5 89 48.5 86.5 43 C84 38 83 32 83 26 C83 14 89.5 6 100 6 Z" className="mm-body" fill={`url(#${gid}-base)`} />
       {shape(false)}
       {shape(true)}
       {half(false)}
       {half(true)}
+    </>
+  );
+}
+
+function Body({ side, value, hover, counts, labels, onPick, setHover, gid }) {
+  const paint = (mg) => {
+    const n = counts[mg] || 0;
+    const on = value === mg;
+    return {
+      cls: `mm-part${on ? " is-on" : ""}${hover === mg ? " is-hover" : ""}${n ? "" : " is-empty"}`,
+      fill: on ? `url(#${gid}-on)` : hover === mg ? "#53514B" : n ? `url(#${gid}-part)` : "#22211F",
+      pick: n > 0,
+    };
+  };
+  return (
+    <g transform={`translate(${TX} ${TY}) scale(${S})`}>
+      <Figure side={side} gid={gid} paint={paint} labels={labels} onPick={onPick} setHover={setHover} />
     </g>
+  );
+}
+
+// Farbverläufe für Figur und Auswahl (je Figur eigene IDs)
+function Defs({ gid }) {
+  return (
+    <defs>
+      <linearGradient id={`${gid}-base`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#222120" /><stop offset="1" stopColor="#181817" />
+      </linearGradient>
+      <linearGradient id={`${gid}-on`} x1="0" y1="0" x2="0.4" y2="1">
+        <stop offset="0" stopColor="#FFB04A" /><stop offset="0.55" stopColor="#FF7A1F" /><stop offset="1" stopColor="#E0401E" />
+      </linearGradient>
+      <linearGradient id={`${gid}-sek`} x1="0" y1="0" x2="0.4" y2="1">
+        <stop offset="0" stopColor="#B27243" /><stop offset="1" stopColor="#74462A" />
+      </linearGradient>
+      <linearGradient id={`${gid}-part`} x1="0" y1="0" x2="0.3" y2="1">
+        <stop offset="0" stopColor="#45433E" /><stop offset="1" stopColor="#2C2B28" />
+      </linearGradient>
+      <radialGradient id={`${gid}-glow`} cx="0.5" cy="0.42" r="0.55">
+        <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.06" /><stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
+      </radialGradient>
+    </defs>
   );
 }
 
@@ -194,20 +234,7 @@ export default function MuscleMap({ bib, value, counts, l, onChange }) {
     <div className="mm">
       <div className="mm-stage" style={{ aspectRatio: `${W} / ${H}` }}>
         <svg key={side} className="mm-svg mm-flip" viewBox={`0 0 ${W} ${H}`} role="group" aria-label={t[side]}>
-          <defs>
-            <linearGradient id={`${gid}-base`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#222120" /><stop offset="1" stopColor="#181817" />
-            </linearGradient>
-            <linearGradient id={`${gid}-on`} x1="0" y1="0" x2="0.4" y2="1">
-              <stop offset="0" stopColor="#FFB04A" /><stop offset="0.55" stopColor="#FF7A1F" /><stop offset="1" stopColor="#E0401E" />
-            </linearGradient>
-            <linearGradient id={`${gid}-part`} x1="0" y1="0" x2="0.3" y2="1">
-              <stop offset="0" stopColor="#45433E" /><stop offset="1" stopColor="#2C2B28" />
-            </linearGradient>
-            <radialGradient id={`${gid}-glow`} cx="0.5" cy="0.42" r="0.55">
-              <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.06" /><stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
-            </radialGradient>
-          </defs>
+          <Defs gid={gid} />
           <rect x="0" y="0" width={W} height={H} fill={`url(#${gid}-glow)`} />
           <Body side={side} value={value} hover={hover} counts={counts} labels={labels} onPick={pick} setHover={setHover} gid={gid} />
           <g className="mm-leaders" aria-hidden="true">
@@ -261,4 +288,54 @@ export default function MuscleMap({ bib, value, counts, l, onChange }) {
       )}
     </div>
   );
+}
+
+// ---------- Muskeln einer Übung ----------
+const MF_T = {
+  de: { front: "Vorne", back: "Hinten", primary: "Hauptmuskel", secondary: "Arbeitet mit", title: "Beanspruchte Muskeln" },
+  en: { front: "Front", back: "Back", primary: "Primary", secondary: "Assists", title: "Muscles worked" },
+};
+
+// Kleine Figur, vorne und hinten: Hauptmuskel in Flammen-Orange, mitarbeitende Muskeln gedämpft.
+// u = Eintrag der Übungsbibliothek (mg, sek), gruppen = bib.muskelgruppen
+export function MuscleFocus({ u, gruppen, l }) {
+  const t = MF_T[l] || MF_T.de;
+  const gid = `mf${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  if (!u?.mg || !gruppen) return null;
+  const sek = (u.sek || []).filter((k) => k !== u.mg && gruppen[k]);
+  const paint = (mg) => mg === u.mg
+    ? { cls: "mm-part is-on mf-part", fill: `url(#${gid}-on)` }
+    : sek.includes(mg)
+      ? { cls: "mm-part mf-part is-sek", fill: `url(#${gid}-sek)` }
+      : { cls: "mm-part mf-part", fill: `url(#${gid}-part)` };
+  const used = [u.mg, ...sek];
+  const sides = ["front", "back"].filter((s) => used.some((k) => (s === "front" ? ON_FRONT : ON_BACK).has(k)));
+  return (
+    <div className="mf" role="group" aria-label={t.title}>
+      {sides.length > 0 && (
+        <div className="mf-figs">
+          {sides.map((side) => (
+            <figure key={side} className="mf-fig">
+              <svg viewBox="30 0 140 446" className="mf-svg" aria-hidden="true">
+                <Defs gid={gid} />
+                <Figure side={side} gid={gid} paint={paint} />
+              </svg>
+              <figcaption>{t[side]}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+      <dl className="mf-legend">
+        <div><dt><i className="mf-dot is-p" />{t.primary}</dt><dd>{tx(gruppen[u.mg], l)}</dd></div>
+        {sek.length > 0 && <div><dt><i className="mf-dot is-s" />{t.secondary}</dt><dd>{sek.map((k) => tx(gruppen[k], l)).join(", ")}</dd></div>}
+      </dl>
+    </div>
+  );
+}
+
+// Übungsdetails (Heute, Plan): Figur aus der geladenen Bibliothek, sonst der bisherige Text (fallback)
+export function ExerciseMuscles({ id, l, fallback = null }) {
+  const bib = useMuskelBib();
+  const u = bib?.uebungen?.[id];
+  return u ? <MuscleFocus u={u} gruppen={bib.muskelgruppen} l={l} /> : fallback;
 }

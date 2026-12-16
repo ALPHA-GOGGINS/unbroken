@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { tx } from "./tx";
 import { search, swapPool, profilEquipmentGruppen, standardAusstattung, PAUSE_OPTIONEN, pauseTxt } from "./engine/bibliothek.js";
-import MuscleMap from "./MuscleMap";
+import MuscleMap, { ExerciseMuscles } from "./MuscleMap";
 import { Icon } from "./Icons";
 import "./plan-builder.css";
 import "./plan-tab.css";
@@ -268,7 +268,7 @@ export function BuilderExercise({ ex, i, n, l, t, open, onToggle, onPatch, onMov
               </select>
             </label>
           </div>
-          {ex.anzeige?.muskeln && <p className="pb-ex-muscles">{tx(ex.anzeige.muskeln, l)}</p>}
+          <ExerciseMuscles id={ex.uebung_id} l={l} fallback={ex.anzeige?.muskeln ? <p className="pb-ex-muscles">{tx(ex.anzeige.muskeln, l)}</p> : null} />
           <div className="pb-ex-tools">
             <button type="button" className="pb-tool" disabled={i === 0} onClick={() => onMove(-1)}><Icon name="hoch" size={15} />{t.up}</button>
             <button type="button" className="pb-tool" disabled={i === n - 1} onClick={() => onMove(1)}><Icon name="runter" size={15} />{t.down}</button>

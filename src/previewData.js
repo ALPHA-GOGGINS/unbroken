@@ -43,7 +43,11 @@ export default {
         "pause": {
           "de": "2–3 Min",
           "en": "2–3 min"
-        }
+        },
+        "mg": "lat",
+        "sek": [
+          "bizeps"
+        ]
       },
       {
         "name": {
@@ -58,7 +62,12 @@ export default {
         "pause": {
           "de": "90–120 Sek",
           "en": "90–120 sec"
-        }
+        },
+        "mg": "brust",
+        "sek": [
+          "schulter_vorne",
+          "trizeps"
+        ]
       },
       {
         "name": {
@@ -73,7 +82,12 @@ export default {
         "pause": {
           "de": "90–120 Sek",
           "en": "90–120 sec"
-        }
+        },
+        "mg": "rhomboiden",
+        "sek": [
+          "bizeps",
+          "schulter_hinten"
+        ]
       },
       {
         "name": {
@@ -88,7 +102,9 @@ export default {
         "pause": {
           "de": "60–90 Sek",
           "en": "60–90 sec"
-        }
+        },
+        "mg": "brust",
+        "sek": []
       },
       {
         "name": {
@@ -103,7 +119,11 @@ export default {
         "pause": {
           "de": "60–90 Sek",
           "en": "60–90 sec"
-        }
+        },
+        "mg": "schulter_hinten",
+        "sek": [
+          "rhomboiden"
+        ]
       },
       {
         "name": {
@@ -118,7 +138,11 @@ export default {
         "pause": {
           "de": "60–90 Sek",
           "en": "60–90 sec"
-        }
+        },
+        "mg": "bizeps",
+        "sek": [
+          "unterarm"
+        ]
       },
       {
         "name": {
@@ -133,7 +157,9 @@ export default {
         "pause": {
           "de": "45–60 Sek",
           "en": "45–60 sec"
-        }
+        },
+        "mg": "bauch",
+        "sek": []
       }
     ]
   },
