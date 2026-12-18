@@ -1,5 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react";
-import { Routes, Route, NavLink, useNavigate, useLocation } from "react-router-dom";
+import { Routes, Route, NavLink, Navigate, useNavigate, useLocation } from "react-router-dom";
 import { supabase } from "./supabase";
 import CinematicIntro from "./CinematicIntro";
 import LanguagePrompt, { storedLang, storeLang } from "./LanguagePrompt";
@@ -11,7 +11,6 @@ import PageManifesto from "./pages/PageManifesto";
 import PagePlan      from "./pages/PagePlan";
 import PageLogin     from "./pages/PageLogin";
 import PageWaitlist  from "./pages/PageWaitlist";
-import PagePricing   from "./pages/PagePricing";
 import PageSettings  from "./pages/PageSettings";
 import PageContact   from "./pages/PageContact";
 
@@ -41,7 +40,7 @@ function SocialLinks() {
 // Deutsche und englische Adresse derselben Seite
 const ALIASES = [
   ["/konzept", "/concept"], ["/umfrage", "/survey"], ["/ergebnisse", "/results"],
-  ["/manifest", "/manifesto"], ["/preise", "/pricing"], ["/warteliste", "/waitlist"],
+  ["/manifest", "/manifesto"], ["/warteliste", "/waitlist"],
   ["/einstellungen", "/settings"], ["/kontakt", "/contact"],
 ];
 const pathForLang = (path, lang) => {
@@ -99,7 +98,6 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
         { path:"/umfrage",    label:"Umfrage" },
         { path:"/ergebnisse", label:"Ergebnisse" },
         { path:"/manifest",   label:"Manifest" },
-        { path:"/preise",     label:"Preise" },
         { path:"/plan",       label:"Mein Bereich", highlight:true },
       ]
     : [
@@ -108,7 +106,6 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
         { path:"/survey",     label:"Survey" },
         { path:"/results",    label:"Results" },
         { path:"/manifesto",  label:"Manifesto" },
-        { path:"/pricing",    label:"Pricing" },
         { path:"/plan",       label:"My Area",     highlight:true },
       ];
 
@@ -280,8 +277,9 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
                 <Route path="/results"    element={<PageResults  lang={lang} />} />
                 <Route path="/manifest"   element={<PageManifesto lang={lang} />} />
                 <Route path="/manifesto"  element={<PageManifesto lang={lang} />} />
-                <Route path="/preise"     element={<PagePricing  lang={lang} />} />
-                <Route path="/pricing"    element={<PagePricing  lang={lang} />} />
+                {/* Preise stecken jetzt in der Coming-Soon-Seite */}
+                <Route path="/preise"     element={<Navigate to="/plan#preise" replace />} />
+                <Route path="/pricing"    element={<Navigate to="/plan#preise" replace />} />
                 <Route path="/plan"       element={<PagePlan     lang={lang} session={session} profile={profile} />} />
                 <Route path="/login"      element={<PageLogin    lang={lang} />} />
                 <Route path="/warteliste" element={<PageWaitlist lang={lang} session={session} />} />
