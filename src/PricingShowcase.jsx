@@ -29,8 +29,8 @@ const COPY = {
     count: (a, b) => `${a} von ${b} Funktionen`,
     locked: (name) => `ab ${name}`,
     included: "ENTHALTEN",
-    cta: (name) => `PLATZ ALS ${name.toUpperCase()} SICHERN`,
-    ctaSub: "Warteliste · Du erfährst als Erster vom Start",
+    cta: "AUF DIE WARTELISTE",
+    ctaSub: "Du erfährst als Erster, wann es losgeht",
     note: "Noch nicht buchbar. Preise und Funktionsumfang können sich bis zum Launch noch ändern.",
     swipe: "Wischen",
   },
@@ -50,8 +50,8 @@ const COPY = {
     count: (a, b) => `${a} of ${b} features`,
     locked: (name) => `from ${name}`,
     included: "INCLUDED",
-    cta: (name) => `SECURE YOUR SPOT AS ${name.toUpperCase()}`,
-    ctaSub: "Waitlist · Be the first to know when it launches",
+    cta: "JOIN THE WAITLIST",
+    ctaSub: "Be the first to know when it launches",
     note: "Not bookable yet. Prices and features may still change before launch.",
     swipe: "Swipe",
   },
@@ -252,6 +252,10 @@ export default function PricingShowcase({ lang, onJoin, id = "preise" }) {
     <section id={id} ref={rootRef} className={`px${seen ? " is-seen" : ""}`} style={{ "--pc": look.color }}>
       <div className="px-bg" aria-hidden="true">
         <div className="px-aura" />
+        <div className="px-lava">
+          {[0, 1, 2, 3, 4, 5].map((i) => <span key={i} className={`px-blob px-blob-${i}`} />)}
+        </div>
+        <div className="px-heat" />
         <div className="px-floor" />
         <Embers color={look.color} active={inView} />
         <div className="px-grain" />
@@ -311,12 +315,8 @@ export default function PricingShowcase({ lang, onJoin, id = "preise" }) {
           <button type="button" className="px-cta" onClick={onJoin}>
             <span className="px-cta-shine" aria-hidden="true" />
             <span className="px-cta-text">
-              <span className="px-cta-title">{c.cta(tier.name)}</span>
+              <span className="px-cta-title">{c.cta}</span>
               <span className="px-cta-sub">{c.ctaSub}</span>
-            </span>
-            <span className="px-cta-price">
-              <b>{lang === "de" ? tier.price : tier.priceEn}</b>
-              <small>{tier.period[lang]}</small>
             </span>
             <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
               <path d="M3 11h15M12 5l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />

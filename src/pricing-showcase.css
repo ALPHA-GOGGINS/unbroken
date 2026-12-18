@@ -214,3 +214,27 @@
 .soon-prices-from { padding: 5px 10px; border-radius: 999px; background: #FF7A1F; color: #0A0A0A; font: 700 11px var(--font-mono); letter-spacing: .04em; }
 .soon-prices svg { color: #FF8A1F; animation: soon-bob 1.8s ease-in-out infinite; }
 @keyframes soon-bob { 50% { transform: translateY(3px); } }
+
+/* Brodelnde Glut: Lava-Flecken, die wandern, anschwellen und flackern */
+.px-lava { position: absolute; inset: 0; overflow: hidden; mix-blend-mode: screen; filter: saturate(1.2); }
+.px-blob { position: absolute; border-radius: 50%; will-change: transform, opacity;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--hot, var(--pc)) 62%, transparent), color-mix(in srgb, var(--pc) 24%, transparent) 50%, transparent); }
+.px-blob-0 { --hot: #FF4B3A; width: max(70vw, 770px); height: max(46vw, 506px); left: -18vw; top: 18%;  animation: px-drift-a 11s ease-in-out infinite, px-flick 3.1s steps(1) infinite; }
+.px-blob-1 { --hot: var(--pc); width: max(60vw, 660px); height: max(40vw, 440px); right: -16vw; top: 6%; animation: px-drift-b 13s ease-in-out infinite, px-flick 2.3s steps(1) infinite .7s; }
+.px-blob-2 { --hot: #FFC247; width: max(44vw, 484px); height: max(30vw, 330px); left: 28vw; top: 38%;  animation: px-drift-c 9s ease-in-out infinite, px-glow 4.2s ease-in-out infinite; opacity: .7; }
+.px-blob-3 { --hot: #FF4B3A; width: max(80vw, 880px); height: max(36vw, 396px); left: 10vw; bottom: -14vw; animation: px-drift-b 16s ease-in-out infinite reverse, px-flick 2.7s steps(1) infinite 1.3s; }
+.px-blob-4 { --hot: var(--pc); width: max(34vw, 374px); height: max(34vw, 374px); left: 4vw; bottom: 10%; animation: px-drift-c 10s ease-in-out infinite reverse, px-glow 3.3s ease-in-out infinite 1s; }
+.px-blob-5 { --hot: #FFC247; width: max(30vw, 330px); height: max(30vw, 330px); right: 6vw; bottom: 18%; animation: px-drift-a 12s ease-in-out infinite reverse, px-glow 2.6s ease-in-out infinite .4s; }
+@keyframes px-drift-a { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(8vw, -6%) scale(1.18); } 66% { transform: translate(-4vw, 8%) scale(.9); } }
+@keyframes px-drift-b { 0%, 100% { transform: translate(0, 0) scale(1) rotate(0); } 50% { transform: translate(-10vw, 10%) scale(1.25) rotate(12deg); } }
+@keyframes px-drift-c { 0%, 100% { transform: translate(0, 0) scale(.9); } 25% { transform: translate(-6vw, -8%) scale(1.1); } 50% { transform: translate(4vw, -14%) scale(1.3); } 75% { transform: translate(7vw, 4%) scale(1); } }
+/* unregelmäßiges Flackern wie Feuer */
+@keyframes px-flick { 0% { opacity: .85; } 9% { opacity: .62; } 17% { opacity: .95; } 31% { opacity: .7; } 44% { opacity: 1; } 52% { opacity: .66; } 67% { opacity: .9; } 79% { opacity: .58; } 88% { opacity: .97; } }
+@keyframes px-glow { 0%, 100% { opacity: .45; } 50% { opacity: .95; } }
+/* Hitzeflimmern: feines Wellenmuster, das nach oben zieht */
+.px-heat { position: absolute; inset: 0; opacity: .35; mix-blend-mode: screen;
+  background: repeating-radial-gradient(120% 40% at 50% 120%, transparent 0 22px, color-mix(in srgb, var(--pc) 9%, transparent) 30px, transparent 40px);
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 70%); mask-image: linear-gradient(to top, #000, transparent 70%);
+  animation: px-rise 6s linear infinite; }
+@keyframes px-rise { from { background-position: 0 0; } to { background-position: 0 -80px; } }
+.px-cta { justify-content: space-between; min-width: min(100%, 420px); }
