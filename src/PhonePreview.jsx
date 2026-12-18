@@ -7,9 +7,11 @@ import "./phone-preview.css";
 import { MEILENSTEINE, flammenStufe } from "./engine/flamme.js";
 import MuscleMap, { MuscleFocus } from "./MuscleMap";
 import { useReorder, moveItem, followIndex } from "./useReorder";
+import { Avatar, RankEmblem, Medal } from "./Rang";
+import { RAENGE } from "./engine/rang.js";
 
 // Klickbare Handy-Vorschau von "Mein Bereich" (Startseite und Warteliste).
-// Spiegelt den echten Bereich: Flamme, Wochenpunkte, vier Reiter (Heute, Plan, Fortschritt, Kopf), Satzarten,
+// Spiegelt den echten Bereich: Flamme, Wochenpunkte, vier Reiter (Heute, Plan, Fortschritt, Kopf), Konto mit Rang und Abzeichen, Satzarten,
 // Plan direkt bearbeiten mit Muskel-Figur.
 // Plan, Übungen, Wochenmuster, Tagesaufgabe und Mental-Module kommen echt aus content/v4
 // (über src/previewData.js, erzeugt mit node scripts/build-content.mjs). Zahlen zu Flamme und Fortschritt sind Beispielwerte.
@@ -72,6 +74,16 @@ const TEXT = {
     exCount: (n) => `${n} Übungen`,
     block: (w, d) => `${w}-Wochen-Block · Entlastung in Woche ${d}`,
     sample: "Beispieldaten",
+    back: "Mein Bereich",
+    acct: "KONTO · DABEI SEIT NOV. 2026",
+    motto: "„Kein Puder. Keine Ausreden.“",
+    pts: "PUNKTE",
+    toNext: (n, r) => `Noch ${n} bis ${r}`,
+    accStats: [["14", "Einheiten"], ["11", "Flamme"], ["6", "Rekorde"]],
+    yourRank: "DEIN RANG",
+    badges: "ABZEICHEN",
+    badgeNames: ["Erste Einheit", "10 Einheiten", "Flamme 7", "Perfekte Woche", "Erster Rekord", "Erstes Modul", "25 Einheiten", "Flamme 30"],
+    meOpen: "Konto öffnen",
   },
   en: {
     head: (d, w) => `DAY ${d} · WEEK ${w}`,
@@ -122,8 +134,59 @@ const TEXT = {
     exCount: (n) => `${n} exercises`,
     block: (w, d) => `${w}-week block · deload in week ${d}`,
     sample: "Sample data",
+    back: "My Area",
+    acct: "ACCOUNT · MEMBER SINCE NOV 2026",
+    motto: "“No sugarcoat. No excuses.”",
+    pts: "POINTS",
+    toNext: (n, r) => `${n} to ${r}`,
+    accStats: [["14", "Sessions"], ["11", "Flame"], ["6", "Records"]],
+    yourRank: "YOUR RANK",
+    badges: "BADGES",
+    badgeNames: ["First session", "10 sessions", "Flame 7", "Perfect week", "First record", "First module", "25 sessions", "Flame 30"],
+    meOpen: "Open account",
   },
 };
+
+// Konto (Beispieldaten): Rang Glut, 2.340 Punkte, 6 von 8 gezeigten Abzeichen verdient. Spiegelt src/Konto.jsx.
+const ACC = { idx: 2, punkte: 2340, anteil: (2340 - 1500) / 2000 };
+const BADGES = [["einheiten", 1], ["einheiten", 1], ["flamme", 1], ["woche", 1], ["rekord", 1], ["modul", 1], ["einheiten", 0.56], ["flamme", 0.37]];
+
+function ScreenAccount({ t, l, onBack }) {
+  const r = RAENGE[ACC.idx], next = RAENGE[ACC.idx + 1];
+  return (
+    <div className="pp-acc" style={{ "--ra": r.farbe[0], "--rb": r.farbe[1] }}>
+      <button type="button" className="pp-acc-back" onClick={onBack}><Icon name="zurueck" size={10} />{t.back}</button>
+      <div className="pp-acc-hero">
+        <i className="pp-acc-aura" aria-hidden="true" />
+        <Avatar name="Jonas" idx={ACC.idx} anteil={ACC.anteil} size={62} />
+        <div className="pp-acc-kick">{t.acct}</div>
+        <div className="pp-acc-name">Jonas</div>
+        <div className="pp-acc-motto">{t.motto}</div>
+        <div className="pp-acc-xp">
+          <span><b><CountUp to={ACC.punkte} l={l} /></b> {t.pts}</span>
+          <span>{t.toNext(ACC.punkte < 3500 ? (3500 - ACC.punkte).toLocaleString(l === "de" ? "de-DE" : "en-GB") : 0, next.name[l])}</span>
+        </div>
+        <div className="pp-acc-bar"><i style={{ "--w": ACC.anteil }} /></div>
+      </div>
+      <div className="pp-acc-stats">
+        {t.accStats.map(([v, k], i) => <div key={k} style={{ "--i": i }}><b><CountUp to={Number(v)} l={l} ms={900 + i * 150} /></b><span>{k}</span></div>)}
+      </div>
+      <div className="pp-card pp-gap pp-acc-rank">
+        <RankEmblem idx={ACC.idx} size={46} />
+        <div><span className="pp-label">{t.yourRank}</span><b>{r.name[l]}</b><small>{r.satz[l]}</small></div>
+      </div>
+      <div className="pp-acc-ladder" aria-hidden="true">
+        {RAENGE.map((x, i) => <RankEmblem key={x.id} idx={i} size={i === ACC.idx ? 30 : 22} locked={i > ACC.idx} />)}
+      </div>
+      <div className="pp-section pp-gap"><Icon name="medaille" size={11} />{t.badges}<span className="pp-acc-count">6/23</span></div>
+      <div className="pp-acc-badges">
+        {BADGES.map(([g, a], i) => (
+          <div key={i} style={{ "--i": i }}><Medal gruppe={g} erreicht={a === 1} anteil={a} size={40} /><span>{t.badgeNames[i]}</span></div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 // Zahl hochzählen, sobald der Reiter erscheint (Fortschritt). Ohne Animation, wenn der Nutzer reduzierte Bewegung will.
 function CountUp({ to, l, ms = 1100 }) {
@@ -452,7 +515,7 @@ function ScreenPlan({ t, l }) {
   );
 }
 
-const SCREENS = { heute: ScreenToday, plan: ScreenPlan, fortschritt: ScreenProgress, kopf: ScreenMind };
+const SCREENS = { heute: ScreenToday, plan: ScreenPlan, fortschritt: ScreenProgress, kopf: ScreenMind, konto: ScreenAccount };
 
 // Ohne Props ist die Vorschau frei klickbar. Die Inszenierung (src/PreviewShowcase.jsx) steuert Reiter und Flamme von außen
 // (tab/onTabChange, flameOpen/onFlameChange) und lässt mit `demo` Sätze von selbst abhaken.
@@ -480,6 +543,7 @@ export default function PhonePreview({ lang, tab: tabProp, onTabChange, flameOpe
           <span className="pp-icons"><i /><i /><i /></span>
         </div>
         <div className="pp-body" key={`${tab}-${demo ? 1 : 0}`} ref={bodyRef}>
+          {tab === "konto" ? <ScreenAccount t={t} l={l} onBack={() => setTab("heute")} /> : <>
           <div className="pp-top">
             <div className="pp-kicker">{t.head(PREVIEW.tagNr, PREVIEW.woche)}</div>
             <div className="pp-greet">{t.greeting}</div>
@@ -490,14 +554,18 @@ export default function PhonePreview({ lang, tab: tabProp, onTabChange, flameOpe
               </button>
               <span className="pp-bell"><Icon name="glocke" size={11} />{t.inbox}</span>
               <span className="pp-gear" aria-hidden="true"><Icon name="zahnrad" size={11} /></span>
+              <button type="button" className="pp-me" aria-label={t.meOpen} onClick={() => { setFlame(false); setTab("konto"); }} style={{ "--ra": RAENGE[ACC.idx].farbe[0] }}>
+                <Avatar name="Jonas" idx={ACC.idx} anteil={ACC.anteil} size={18} ring={false} /><RankEmblem idx={ACC.idx} size={12} />
+              </button>
             </div>
             <WeekStrip t={t} />
           </div>
           {flame && <FlameSheet t={t} onClose={() => setFlame(false)} />}
           <Screen t={t} l={l} demo={demo && tab === "heute"} />
+          </>}
           <p className="pp-sample">{t.sample}</p>
         </div>
-        <nav className="pp-tabs" style={{ "--ti": tabIndex }}>
+        <nav className={`pp-tabs${tabIndex < 0 ? " is-none" : ""}`} style={{ "--ti": Math.max(0, tabIndex) }}>
           <span className="pp-tab-glow" aria-hidden="true" />
           {TABS.map(([id, icon], i) => (
             <button key={id} type="button" data-tab={id} className={tab === id ? "is-on" : ""} aria-pressed={tab === id} onClick={() => setTab(id)}>

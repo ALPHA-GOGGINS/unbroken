@@ -85,6 +85,20 @@ const CHAPTERS = [
       { icon: "stern", value: tx(PREVIEW.module[0].lesezeit, l) + (l === "de" ? " Min" : " min"), label: tx(PREVIEW.module[0].titel, l) },
     ],
   },
+  {
+    id: "konto", tab: "konto", flame: false, color: "#FF9A3D", icon: "rang", yaw: 12,
+    word: { de: "RANG", en: "RANK" },
+    label: { de: "Konto", en: "Account" },
+    title: { de: "Jeder Rang ist verdient.", en: "Every rank is earned." },
+    body: {
+      de: "Profilbild, Name, Motto. Acht Ränge vom Rohling bis Unzerbrechlich und Abzeichen für Einheiten, Serien, Rekorde, Flamme und Kopf. Punkte gibt es nur für das, was du tust.",
+      en: "Photo, name, motto. Eight ranks from Raw to Unbreakable and badges for sessions, streaks, records, flame and mind. Points only come from what you do.",
+    },
+    chips: (l) => [
+      { icon: "rang", value: l === "de" ? "Glut" : "Ember", label: l === "de" ? "Rang 3 von 8" : "rank 3 of 8" },
+      { icon: "medaille", value: "6/23", label: l === "de" ? "Abzeichen verdient" : "badges earned" },
+    ],
+  },
 ];
 
 const N = CHAPTERS.length;
