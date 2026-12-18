@@ -81,12 +81,14 @@
 .px-card.is-sel .px-card-glow { opacity: 1; }
 .px-card.is-sel .px-card-roman { -webkit-text-stroke-color: color-mix(in srgb, var(--rc) 30%, transparent); }
 /* Umlaufendes Licht am Rand der gewählten Karte */
-.px-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .6s;
-  background: conic-gradient(from var(--px-a, 0deg), transparent 0 70%, var(--rc) 85%, #fff 90%, transparent 95%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: px-spin 5s linear infinite; }
-.px-card.is-sel::before { opacity: 1; }
-@property --px-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-@keyframes px-spin { to { --px-a: 360deg; } }
+/* Rand als Maske, darin dreht sich ein Licht-Quadrat per transform (statt Winkel-Variable, die jedes Bild neu gemalt werden müsste) */
+.px-card-ring { position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .6s; overflow: hidden;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.px-card-ring i { position: absolute; left: 50%; top: 50%; width: 200%; aspect-ratio: 1; margin: -100% 0 0 -100%; will-change: transform;
+  background: conic-gradient(transparent 0 70%, var(--rc) 85%, #fff 90%, transparent 95%); animation: px-spin 5s linear infinite; }
+.px-card.is-sel .px-card-ring { opacity: 1; }
+.px-card:not(.is-sel) .px-card-ring i { animation-play-state: paused; }
+@keyframes px-spin { to { transform: rotate(360deg); } }
 
 .px-card-top { position: relative; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; transform: translateZ(30px); }
 .px-card-rank { font: 500 11px var(--font-mono); letter-spacing: .18em; color: var(--muted); }
@@ -201,6 +203,16 @@
   .px-card-roman { font-size: 140px; top: 70px; }
 }
 
+/* Touch-Geräte: Glut bleibt, aber ohne Filter/Blend-Modus über den sechs großen, animierten Flecken
+   (sonst muss das iPhone die ganze Fläche bei jedem Bild neu verrechnen). */
+@media (hover: none) and (pointer: coarse) {
+  .px-lava { mix-blend-mode: normal; filter: none; }
+  .px-blob { background: radial-gradient(closest-side, color-mix(in srgb, var(--hot, var(--pc)) 68%, transparent), color-mix(in srgb, var(--pc) 26%, transparent) 50%, transparent); }
+  .px-heat { mix-blend-mode: normal; }
+  .px-grain { mix-blend-mode: normal; opacity: .035; }
+  .px-h2 em { animation: none; background-position: 30% 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .px *, .px::before, .px::after, .px *::before, .px *::after { animation: none !important; }
   .px .px-card { opacity: 1; filter: none; }
@@ -232,9 +244,12 @@
 @keyframes px-flick { 0% { opacity: .85; } 9% { opacity: .62; } 17% { opacity: .95; } 31% { opacity: .7; } 44% { opacity: 1; } 52% { opacity: .66; } 67% { opacity: .9; } 79% { opacity: .58; } 88% { opacity: .97; } }
 @keyframes px-glow { 0%, 100% { opacity: .45; } 50% { opacity: .95; } }
 /* Hitzeflimmern: feines Wellenmuster, das nach oben zieht */
-.px-heat { position: absolute; inset: 0; opacity: .35; mix-blend-mode: screen;
+.px-heat { position: absolute; inset: 0; opacity: .35; mix-blend-mode: screen; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 70%); mask-image: linear-gradient(to top, #000, transparent 70%); }
+/* Muster wandert per transform statt background-position: läuft auf der Grafikkarte, ohne die Fläche jedes Bild neu zu malen */
+.px-heat::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 80px); will-change: transform;
   background: repeating-radial-gradient(120% 40% at 50% 120%, transparent 0 22px, color-mix(in srgb, var(--pc) 9%, transparent) 30px, transparent 40px);
-  -webkit-mask-image: linear-gradient(to top, #000, transparent 70%); mask-image: linear-gradient(to top, #000, transparent 70%);
+  background-size: 100% calc(100% - 80px);
   animation: px-rise 6s linear infinite; }
-@keyframes px-rise { from { background-position: 0 0; } to { background-position: 0 -80px; } }
+@keyframes px-rise { from { transform: translateY(0); } to { transform: translateY(-80px); } }
 .px-cta { justify-content: space-between; min-width: min(100%, 420px); }

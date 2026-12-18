@@ -153,6 +153,7 @@ function RankCard({ tier, lang, selected, onPick, run, index }) {
       onPointerMove={move}
       onPointerLeave={leave}
     >
+      <span className="px-card-ring" aria-hidden="true"><i /></span>
       <span className="px-card-glow" aria-hidden="true" />
       <span className="px-card-glare" aria-hidden="true" />
       <span className="px-card-roman" aria-hidden="true">{tier.level}</span>

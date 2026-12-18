@@ -75,7 +75,7 @@
 /* Kapitelleiste */
 .ps-rail { position: relative; display: flex; gap: 4px; }
 .ps-rail-line { position: absolute; left: 6px; right: 6px; top: 11px; height: 1px; background: rgba(255, 255, 255, .1); }
-.ps-rail-line i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--ps-p, 0));
+.ps-rail-line i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0); /* Fortschritt setzt die Scroll-Schleife direkt */
   background: linear-gradient(90deg, #FF4B3A, #FF8A1F, #FFC247); box-shadow: 0 0 10px rgba(255, 122, 31, .7); }
 .ps-rail button { position: relative; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 6px 0; border: 0; background: none; color: var(--muted); cursor: pointer; font: 500 10px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
 .ps-rail-dot { position: relative; width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25); background: var(--bg); transition: all .5s cubic-bezier(.16, 1, .3, 1); }
@@ -155,6 +155,23 @@
   .ps-chip-0 { left: -16%; top: 2%; }
   .ps-chip-1 { right: -16%; bottom: 11%; }
   .ps-word { font-size: min(26vw, calc(150vw / var(--len))); }
+}
+
+/* Touch-Geräte (iPhone/iPad): gleicher Look, aber ohne die Effekte, die WebKit bei jedem Scroll-Bild
+   neu rastern muss. Glaskarten werden fast deckend statt live geblurrt, Blend-Modi und Weichzeichner
+   auf großen Flächen entfallen (die Verläufe sind ohnehin weich), Farbwechsel springt statt über eine
+   geerbte Variable den ganzen Abschnitt eine Sekunde lang neu zu berechnen. */
+@media (hover: none) and (pointer: coarse) {
+  .ps { transition: none; }
+  .ps-beam, .ps-halo, .ps-floor { filter: none; }
+  .ps-halo { background: radial-gradient(closest-side, color-mix(in srgb, var(--ps-c) 34%, transparent), color-mix(in srgb, var(--ps-c) 12%, transparent) 60%, transparent); }
+  .ps-floor { background: radial-gradient(closest-side, color-mix(in srgb, var(--ps-c) 38%, transparent), color-mix(in srgb, var(--ps-c) 10%, transparent) 65%, transparent); }
+  .ps-grain { mix-blend-mode: normal; opacity: .035; }
+  .ps-glare { mix-blend-mode: normal; }
+  .ps-chip { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(140deg, rgba(38, 38, 38, .95), rgba(18, 18, 18, .93)); }
+  @keyframes ps-chip-in { from { opacity: 0; transform: translateZ(var(--z)) translateY(24px) scale(.85); } to { opacity: 1; transform: translateZ(var(--z)); } }
+  .ps-word { filter: none; transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform 1.1s cubic-bezier(.16, 1, .3, 1); }
+  .ps-h2 em { animation: none; background-position: 30% 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
