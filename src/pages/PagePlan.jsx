@@ -1,6 +1,6 @@
 import WaitlistForm from "../WaitlistForm";
 import MeinBereich from "../MeinBereich";
-import PhonePreview from "../PhonePreview";
+import PreviewShowcase from "../PreviewShowcase";
 
 function CountdownBox({ value, label }) {
   return (
@@ -49,20 +49,16 @@ function ComingSoonPage({ lang }) {
       </div>
     </div>
 
-    <section className="pp-section-wrap" aria-labelledby="soon-pp-heading">
-      <div className="pp-copy">
-        <div className="t-label">{de ? "VORSCHAU" : "PREVIEW"}</div>
-        <h2 id="soon-pp-heading" className="pp-h2">
-          {de ? "So sieht Mein Bereich aus." : "This is what My Area looks like."}
-        </h2>
-        <p className="hero-body">
-          {de
-            ? "Dein Training für heute, deine Woche, dein Fortschritt, die Mental-Module und deine tägliche Flamme. Übungen, Tagesaufgabe und Module stammen aus einem echten Plan (Gym, Anfänger, 4 Tage). Tipp dich durch."
-            : "Today's session, your week, your progress, the mental modules and your daily flame. Exercises, daily task and modules come from a real plan (gym, beginner, 4 days). Tap through it."}
-        </p>
-      </div>
-      <PhonePreview lang={lang} />
-    </section>
+    <PreviewShowcase
+      lang={lang}
+      kicker={de ? "VORSCHAU" : "PREVIEW"}
+      heading={de ? <>So sieht <em>Mein Bereich</em> aus.</> : <>This is <em>My Area</em>.</>}
+      lead={de
+        ? "Übungen, Tagesaufgabe und Mental-Module stammen aus einem echten Plan (Gym, Anfänger, 4 Tage). Scroll durch oder tipp dich direkt im Handy durch."
+        : "Exercises, daily task and mental modules come from a real plan (gym, beginner, 4 days). Scroll through it or tap your way around the phone."}
+    >
+      <p className="pp-disclaimer">{de ? "Beispieldaten bei Flamme und Fortschritt." : "Sample data for flame and progress."}</p>
+    </PreviewShowcase>
     </>
   );
 }

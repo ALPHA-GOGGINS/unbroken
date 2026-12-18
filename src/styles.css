@@ -1422,29 +1422,7 @@ body, #root, .ub-shell { background: transparent; }
 
 /* ---------- Handy-Vorschau "Mein Bereich" (Startseite) ---------- */
 
-.pp-section-wrap {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 48px;
-  align-items: center;
-  margin-top: clamp(72px, 10vw, 140px);
-  padding-top: clamp(40px, 6vw, 72px);
-  border-top: 1px solid var(--line-strong);
-}
-.pp-copy { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
-.pp-h2 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(30px, 4vw, 52px);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--text);
-  max-width: 14em;
-}
 .pp-disclaimer { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--muted); }
-@media (min-width: 900px) {
-  .pp-section-wrap { grid-template-columns: 6fr 5fr; gap: 64px; }
-}
 
 .pp-phone {
   justify-self: center;

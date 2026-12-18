@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
 import PREVIEW from "./previewData";
 import { Icon, FlameIcon } from "./Icons";
@@ -117,6 +117,24 @@ const TEXT = {
   },
 };
 
+// Zahl hochzählen, sobald der Reiter erscheint (Fortschritt). Ohne Animation, wenn der Nutzer reduzierte Bewegung will.
+function CountUp({ to, l, ms = 1100 }) {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    if (typeof window === "undefined" || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { setV(to); return; }
+    let raf, t0;
+    const step = (t) => {
+      t0 ??= t;
+      const k = Math.min(1, (t - t0) / ms);
+      setV(Math.round(to * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [to, ms]);
+  return <>{v.toLocaleString(l === "de" ? "de-DE" : "en-US")}</>;
+}
+
 const TABS = [["heute", "heute"], ["plan", "plan"], ["fortschritt", "fortschritt"], ["kopf", "kopf"]];
 const BENCH = [62.5, 62.5, 65, 65, 67.5, 70, 70, 72.5];
 const WEEKS = [3, 4, 4, 2, 4, 3, 4, 2];
@@ -183,9 +201,26 @@ function FlameSheet({ t, onClose }) {
   );
 }
 
-function ScreenToday({ t, l }) {
+function ScreenToday({ t, l, demo }) {
   const ex = PREVIEW.heute.uebungen;
   const [sets, setSets] = useState(initialSets);
+  const [fresh, setFresh] = useState(null);
+  // Vorführung: ein unsichtbarer Finger hakt nacheinander ein paar offene Sätze ab
+  useEffect(() => {
+    if (!demo || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    let n = 0;
+    const id = setInterval(() => {
+      if (++n > 4) { clearInterval(id); return; }
+      setSets((st) => {
+        for (let i = 0; i < st.length; i++) {
+          const j = st[i].findIndex((s) => !s.done && s.art !== "warm");
+          if (j >= 0) { setFresh(`${i}-${j}`); return st.map((row, a) => (a !== i ? row : row.map((s, b) => (b === j ? { ...s, done: true } : s)))); }
+        }
+        return st;
+      });
+    }, 1500);
+    return () => clearInterval(id);
+  }, [demo]);
   const all = sets.flat().filter((s) => s.art !== "warm");
   const done = all.filter((s) => s.done).length;
   const toggle = (i, j) => setSets((st) => st.map((row, a) => (a !== i ? row : row.map((s, b) => (b === j ? { ...s, done: !s.done } : s)))));
@@ -207,7 +242,7 @@ function ScreenToday({ t, l }) {
           nr = 0;
           const finished = sets[i].every((s) => s.done);
           return (
-            <li key={i} className={`pp-exr${finished ? " is-done" : ""}`}>
+            <li key={i} className={`pp-exr${finished ? " is-done" : ""}`} style={{ "--i": i }}>
               <div className="pp-ex-name">{tx(e.name, l)}</div>
               <div className="pp-ex-sets">{tx(e.saetze, l)}</div>
               <div className="pp-setrow">
@@ -215,9 +250,9 @@ function ScreenToday({ t, l }) {
                   const label = s.art === "warm" ? null : ++nr;
                   return (
                     <button key={j} type="button" aria-pressed={s.done}
-                      className={`pp-set${s.done ? " is-on" : ""}${s.art === "drop" ? " is-drop" : ""}`}
+                      className={`pp-set${s.done ? " is-on" : ""}${s.art === "drop" ? " is-drop" : ""}${fresh === `${i}-${j}` ? " is-fresh" : ""}`}
                       data-art={s.art === "warm" ? t.warm : s.art === "drop" ? t.drop : undefined}
-                      onClick={() => toggle(i, j)}>
+                      onClick={() => { setFresh(`${i}-${j}`); toggle(i, j); }}>
                       {s.failure && <em className="pp-fail" />}
                       {label ?? "·"}
                     </button>
@@ -240,25 +275,25 @@ function ScreenToday({ t, l }) {
   );
 }
 
-function ScreenProgress({ t }) {
+function ScreenProgress({ t, l }) {
   const min = 60, max = 75;
   return (
     <>
       <div className="pp-section pp-c-progress"><Icon name="fortschritt" size={11} />{t.progress}</div>
       <div className="pp-tiles">
-        {t.tiles.map(([k, v, u]) => <div key={k}><span>{k}</span><b>{v}<small>{u}</small></b></div>)}
+        {t.tiles.map(([k, v, u], i) => <div key={k} style={{ "--i": i }}><span>{k}</span><b><CountUp to={Number(v.replace(/[.,]/g, ""))} l={l} ms={900 + i * 150} /><small>{u}</small></b></div>)}
       </div>
       <div className="pp-card pp-gap">
         <div className="pp-card-top"><span className="pp-label">{t.history}</span><span className="pp-count">{t.last8}</span></div>
         <div className="pp-chart pp-chart-green" aria-hidden="true">
-          {WEEKS.map((v, i) => <span key={i} style={{ height: `${(v / 4) * 100}%` }} className={i === WEEKS.length - 1 ? "is-last" : ""} />)}
+          {WEEKS.map((v, i) => <span key={i} style={{ height: `${(v / 4) * 100}%`, "--i": i }} className={i === WEEKS.length - 1 ? "is-last" : ""} />)}
         </div>
       </div>
       <div className="pp-card pp-gap">
         <div className="pp-card-top"><span className="pp-label"><Icon name="pokal" size={11} />{t.records}</span><span className="pp-delta">+10 kg</span></div>
         <div className="pp-meta">{t.lift}</div>
         <div className="pp-chart pp-chart-small" aria-hidden="true">
-          {BENCH.map((v, i) => <span key={i} style={{ height: `${((v - min) / (max - min)) * 100}%` }} className={i === BENCH.length - 1 ? "is-last" : ""} />)}
+          {BENCH.map((v, i) => <span key={i} style={{ height: `${((v - min) / (max - min)) * 100}%`, "--i": i }} className={i === BENCH.length - 1 ? "is-last" : ""} />)}
         </div>
       </div>
     </>
@@ -280,7 +315,7 @@ function ScreenMind({ t, l }) {
       <p className="pp-note pp-note-top">{t.modCount(mods.filter((m) => m.offen).length, PREVIEW.modulAnzahl)}</p>
       <ul className="pp-mods">
         {mods.map((m, i) => (
-          <li key={i} className={m.offen ? "" : "is-locked"}>
+          <li key={i} className={m.offen ? "" : "is-locked"} style={{ "--i": i }}>
             <button type="button" disabled={!m.offen} aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)}>
               <span className="pp-mod-nr">{String(i + 1).padStart(2, "0")}</span>
               <span className="pp-mod-main">
@@ -321,7 +356,7 @@ function ScreenPlan({ t, l }) {
       <p className="pp-note pp-plan-hint">{t.tapDay}</p>
       <ul className="pp-plan pp-plan-edit">
         {PREVIEW.wochenplan.map((w, i) => (
-          <li key={i}>
+          <li key={i} style={{ "--i": i }}>
             <button type="button" aria-pressed={sel === i} onClick={() => { setSel(i); setAdd(false); }}
               className={`${w.typ === "ruhe" ? "is-rest" : ""}${i === H ? " is-today" : ""}${sel === i ? " is-sel" : ""}`}>
               <span className="pp-plan-day">{t.days[i]}</span>
@@ -366,12 +401,22 @@ function ScreenPlan({ t, l }) {
 
 const SCREENS = { heute: ScreenToday, plan: ScreenPlan, fortschritt: ScreenProgress, kopf: ScreenMind };
 
-export default function PhonePreview({ lang }) {
+// Ohne Props ist die Vorschau frei klickbar. Die Inszenierung (src/PreviewShowcase.jsx) steuert Reiter und Flamme von außen
+// (tab/onTabChange, flameOpen/onFlameChange) und lässt mit `demo` Sätze von selbst abhaken.
+export default function PhonePreview({ lang, tab: tabProp, onTabChange, flameOpen, onFlameChange, demo = false }) {
   const l = lang === "de" ? "de" : "en";
   const t = TEXT[l];
-  const [tab, setTab] = useState("heute");
-  const [flame, setFlame] = useState(false);
+  const [tabOwn, setTabOwn] = useState("heute");
+  const [flameOwn, setFlameOwn] = useState(false);
+  const tab = tabProp ?? tabOwn;
+  const flame = flameOpen ?? flameOwn;
+  const setTab = (v) => { setTabOwn(v); onTabChange?.(v); };
+  const setFlame = (f) => { const v = typeof f === "function" ? f(flame) : f; setFlameOwn(v); onFlameChange?.(v); };
   const Screen = SCREENS[tab];
+  const tabIndex = TABS.findIndex(([id]) => id === tab);
+  const bodyRef = useRef(null);
+  // Flamme öffnet sich oben im Bildschirm: dorthin zurückscrollen
+  useEffect(() => { if (flame) bodyRef.current?.scrollTo({ top: 0, behavior: "smooth" }); }, [flame]);
 
   return (
     <div className="pp-phone" role="group" aria-label={l === "de" ? "Vorschau von Mein Bereich mit Beispieldaten" : "Preview of My Area with sample data"}>
@@ -381,7 +426,7 @@ export default function PhonePreview({ lang }) {
           <span className="pp-island" />
           <span className="pp-icons"><i /><i /><i /></span>
         </div>
-        <div className="pp-body" key={tab}>
+        <div className="pp-body" key={tab} ref={bodyRef}>
           <div className="pp-top">
             <div className="pp-kicker">{t.head(PREVIEW.tagNr, PREVIEW.woche)}</div>
             <div className="pp-greet">{t.greeting}</div>
@@ -396,10 +441,11 @@ export default function PhonePreview({ lang }) {
             <WeekStrip t={t} />
           </div>
           {flame && <FlameSheet t={t} onClose={() => setFlame(false)} />}
-          <Screen t={t} l={l} />
+          <Screen t={t} l={l} demo={demo && tab === "heute"} />
           <p className="pp-sample">{t.sample}</p>
         </div>
-        <nav className="pp-tabs">
+        <nav className="pp-tabs" style={{ "--ti": tabIndex }}>
+          <span className="pp-tab-glow" aria-hidden="true" />
           {TABS.map(([id, icon], i) => (
             <button key={id} type="button" data-tab={id} className={tab === id ? "is-on" : ""} aria-pressed={tab === id} onClick={() => setTab(id)}>
               <Icon name={icon} size={15} />
