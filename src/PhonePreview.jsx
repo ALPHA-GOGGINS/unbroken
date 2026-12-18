@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
 import PREVIEW from "./previewData";
 import { Icon, FlameIcon } from "./Icons";
@@ -125,6 +125,24 @@ const TEXT = {
   },
 };
 
+// Zahl hochzählen, sobald der Reiter erscheint (Fortschritt). Ohne Animation, wenn der Nutzer reduzierte Bewegung will.
+function CountUp({ to, l, ms = 1100 }) {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    if (typeof window === "undefined" || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { setV(to); return; }
+    let raf, t0;
+    const step = (t) => {
+      t0 ??= t;
+      const k = Math.min(1, (t - t0) / ms);
+      setV(Math.round(to * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [to, ms]);
+  return <>{v.toLocaleString(l === "de" ? "de-DE" : "en-US")}</>;
+}
+
 const TABS = [["heute", "heute"], ["plan", "plan"], ["fortschritt", "fortschritt"], ["kopf", "kopf"]];
 const BENCH = [62.5, 62.5, 65, 65, 67.5, 70, 70, 72.5];
 const WEEKS = [3, 4, 4, 2, 4, 3, 4, 2];
@@ -186,10 +204,16 @@ const fmt = (v, l) => Number(v).toLocaleString(l === "de" ? "de-DE" : "en-GB", {
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, "0")}`;
 
 // Heute: Einheit ansehen, "Training starten" öffnet die Trainingsansicht mit Pausentimer (wie src/Workout.jsx)
-function ScreenToday({ t, l }) {
+function ScreenToday({ t, l, demo }) {
   const ex = PREVIEW.heute.uebungen;
   const [live, setLive] = useState(false);
-  if (live) return <LiveWorkout t={t} l={l} onClose={() => setLive(false)} />;
+  // Vorführung (Inszenierung): Training startet von selbst, danach haken sich zwei Sätze ab
+  useEffect(() => {
+    if (!demo || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setTimeout(() => setLive(true), 1600);
+    return () => clearTimeout(id);
+  }, [demo]);
+  if (live) return <LiveWorkout t={t} l={l} demo={demo} onClose={() => setLive(false)} />;
   return (
     <>
       {PREVIEW.plan.hinweis && <p className="pp-weeknote">{tx(PREVIEW.plan.hinweis, l)}</p>}
@@ -219,7 +243,7 @@ function ScreenToday({ t, l }) {
 }
 
 // Trainingsansicht in der Vorschau: Sätze abhaken startet den Pausentimer (Beispielwerte, nichts wird gespeichert)
-function LiveWorkout({ t, l, onClose }) {
+function LiveWorkout({ t, l, demo, onClose }) {
   const ex = PREVIEW.heute.uebungen;
   const [sets, setSets] = useState(() => ex.map((e, i) => Array.from({ length: e.anzahl || 3 }, (_, j) => (i === 0 ? { done: true, kg: PREV[0][0] + 2.5, wdh: PREV[0][1] } : i === 1 && j === 0 ? { done: true, kg: PREV[1][0], wdh: PREV[1][1] + 1 } : { done: false }))));
   const [rest, setRest] = useState(() => ({ end: Date.now() + 74000, total: 105 }));
@@ -234,6 +258,20 @@ function LiveWorkout({ t, l, onClose }) {
     setSets((st) => st.map((r, a) => (a !== i ? r : r.map((x, b) => (b !== j ? x : x.done ? { done: false } : { done: true, kg: PREV[i]?.[0] ?? null, wdh: PREV[i]?.[1] ?? 10 })))));
     if (!sets[i][j].done) setRest({ end: Date.now() + 90000, total: 90 });
   };
+  const [fresh, setFresh] = useState(null);
+  const tick = useRef(null);
+  useEffect(() => { tick.current = () => {
+    const i = sets.findIndex((r) => r.some((x) => !x.done));
+    if (i < 0) return;
+    const j = sets[i].findIndex((x) => !x.done);
+    setFresh(`${i}-${j}`);
+    toggle(i, j);
+  }; });
+  useEffect(() => {
+    if (!demo || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const ids = [1400, 3200].map((ms) => setTimeout(() => tick.current?.(), ms));
+    return () => ids.forEach(clearTimeout);
+  }, [demo]);
   const show = [cur < 0 ? 0 : Math.max(0, cur - 1), cur < 0 ? 1 : cur];
   return (
     <div className="pp-wo">
@@ -252,7 +290,7 @@ function LiveWorkout({ t, l, onClose }) {
             <div className="pp-wo-name"><b>{tx(e.name, l)}</b><span>{finished ? <Icon name="haken" size={11} /> : `${sets[i].filter((x) => x.done).length}/${sets[i].length}`}</span></div>
             <div className="pp-wo-row pp-wo-th"><span>{t.set}</span><span>{t.prev}</span><span>kg</span><span>{t.reps}</span><span /></div>
             {sets[i].map((x, j) => (
-              <div key={j} className={`pp-wo-row${x.done ? " is-done" : ""}`}>
+              <div key={j} className={`pp-wo-row${x.done ? " is-done" : ""}${fresh === `${i}-${j}` && x.done ? " is-fresh" : ""}`}>
                 <span className="pp-wo-no">{j + 1}</span>
                 <span className="pp-wo-prev">{PREV[i] ? `${fmt(PREV[i][0], l)} × ${PREV[i][1]}` : "–"}</span>
                 <span className={`pp-wo-in${x.done ? "" : " is-ph"}`}>{fmt(x.kg ?? PREV[i]?.[0] ?? 0, l)}</span>
@@ -280,25 +318,25 @@ function LiveWorkout({ t, l, onClose }) {
   );
 }
 
-function ScreenProgress({ t }) {
+function ScreenProgress({ t, l }) {
   const min = 60, max = 75;
   return (
     <>
       <div className="pp-section pp-c-progress"><Icon name="fortschritt" size={11} />{t.progress}</div>
       <div className="pp-tiles">
-        {t.tiles.map(([k, v, u]) => <div key={k}><span>{k}</span><b>{v}<small>{u}</small></b></div>)}
+        {t.tiles.map(([k, v, u], i) => <div key={k} style={{ "--i": i }}><span>{k}</span><b><CountUp to={Number(v.replace(/[.,]/g, ""))} l={l} ms={900 + i * 150} /><small>{u}</small></b></div>)}
       </div>
       <div className="pp-card pp-gap">
         <div className="pp-card-top"><span className="pp-label">{t.history}</span><span className="pp-count">{t.last8}</span></div>
         <div className="pp-chart pp-chart-green" aria-hidden="true">
-          {WEEKS.map((v, i) => <span key={i} style={{ height: `${(v / 4) * 100}%` }} className={i === WEEKS.length - 1 ? "is-last" : ""} />)}
+          {WEEKS.map((v, i) => <span key={i} style={{ height: `${(v / 4) * 100}%`, "--i": i }} className={i === WEEKS.length - 1 ? "is-last" : ""} />)}
         </div>
       </div>
       <div className="pp-card pp-gap">
         <div className="pp-card-top"><span className="pp-label"><Icon name="pokal" size={11} />{t.records}</span><span className="pp-delta">+10 kg</span></div>
         <div className="pp-meta">{t.lift}</div>
         <div className="pp-chart pp-chart-small" aria-hidden="true">
-          {BENCH.map((v, i) => <span key={i} style={{ height: `${((v - min) / (max - min)) * 100}%` }} className={i === BENCH.length - 1 ? "is-last" : ""} />)}
+          {BENCH.map((v, i) => <span key={i} style={{ height: `${((v - min) / (max - min)) * 100}%`, "--i": i }} className={i === BENCH.length - 1 ? "is-last" : ""} />)}
         </div>
       </div>
     </>
@@ -320,7 +358,7 @@ function ScreenMind({ t, l }) {
       <p className="pp-note pp-note-top">{t.modCount(mods.filter((m) => m.offen).length, PREVIEW.modulAnzahl)}</p>
       <ul className="pp-mods">
         {mods.map((m, i) => (
-          <li key={i} className={m.offen ? "" : "is-locked"}>
+          <li key={i} className={m.offen ? "" : "is-locked"} style={{ "--i": i }}>
             <button type="button" disabled={!m.offen} aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)}>
               <span className="pp-mod-nr">{String(i + 1).padStart(2, "0")}</span>
               <span className="pp-mod-main">
@@ -416,12 +454,22 @@ function ScreenPlan({ t, l }) {
 
 const SCREENS = { heute: ScreenToday, plan: ScreenPlan, fortschritt: ScreenProgress, kopf: ScreenMind };
 
-export default function PhonePreview({ lang }) {
+// Ohne Props ist die Vorschau frei klickbar. Die Inszenierung (src/PreviewShowcase.jsx) steuert Reiter und Flamme von außen
+// (tab/onTabChange, flameOpen/onFlameChange) und lässt mit `demo` Sätze von selbst abhaken.
+export default function PhonePreview({ lang, tab: tabProp, onTabChange, flameOpen, onFlameChange, demo = false }) {
   const l = lang === "de" ? "de" : "en";
   const t = TEXT[l];
-  const [tab, setTab] = useState("heute");
-  const [flame, setFlame] = useState(false);
+  const [tabOwn, setTabOwn] = useState("heute");
+  const [flameOwn, setFlameOwn] = useState(false);
+  const tab = tabProp ?? tabOwn;
+  const flame = flameOpen ?? flameOwn;
+  const setTab = (v) => { setTabOwn(v); onTabChange?.(v); };
+  const setFlame = (f) => { const v = typeof f === "function" ? f(flame) : f; setFlameOwn(v); onFlameChange?.(v); };
   const Screen = SCREENS[tab];
+  const tabIndex = TABS.findIndex(([id]) => id === tab);
+  const bodyRef = useRef(null);
+  // Flamme öffnet sich oben im Bildschirm: dorthin zurückscrollen
+  useEffect(() => { if (flame) bodyRef.current?.scrollTo({ top: 0, behavior: "smooth" }); }, [flame]);
 
   return (
     <div className="pp-phone" role="group" aria-label={l === "de" ? "Vorschau von Mein Bereich mit Beispieldaten" : "Preview of My Area with sample data"}>
@@ -431,7 +479,7 @@ export default function PhonePreview({ lang }) {
           <span className="pp-island" />
           <span className="pp-icons"><i /><i /><i /></span>
         </div>
-        <div className="pp-body" key={tab}>
+        <div className="pp-body" key={`${tab}-${demo ? 1 : 0}`} ref={bodyRef}>
           <div className="pp-top">
             <div className="pp-kicker">{t.head(PREVIEW.tagNr, PREVIEW.woche)}</div>
             <div className="pp-greet">{t.greeting}</div>
@@ -446,10 +494,11 @@ export default function PhonePreview({ lang }) {
             <WeekStrip t={t} />
           </div>
           {flame && <FlameSheet t={t} onClose={() => setFlame(false)} />}
-          <Screen t={t} l={l} />
+          <Screen t={t} l={l} demo={demo && tab === "heute"} />
           <p className="pp-sample">{t.sample}</p>
         </div>
-        <nav className="pp-tabs">
+        <nav className="pp-tabs" style={{ "--ti": tabIndex }}>
+          <span className="pp-tab-glow" aria-hidden="true" />
           {TABS.map(([id, icon], i) => (
             <button key={id} type="button" data-tab={id} className={tab === id ? "is-on" : ""} aria-pressed={tab === id} onClick={() => setTab(id)}>
               <Icon name={icon} size={15} />

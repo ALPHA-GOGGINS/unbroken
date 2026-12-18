@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import PhonePreview from "../PhonePreview";
+import PreviewShowcase from "../PreviewShowcase";
 import InstallPrompt from "../InstallPrompt";
 
 export default function PageStart({ lang }) {
@@ -49,30 +49,25 @@ export default function PageStart({ lang }) {
       </div>
     </section>
 
-    <section className="pp-section-wrap" aria-labelledby="pp-heading">
-      <div className="pp-copy">
-        <div className="t-label">{de ? "VORSCHAU · MEIN BEREICH" : "PREVIEW · MY AREA"}</div>
-        <h2 id="pp-heading" className="pp-h2">
-          {de ? "Du öffnest UNBROKEN und weißt, was heute dran ist." : "Open UNBROKEN and know exactly what today holds."}
-        </h2>
-        <p className="hero-body">
-          {de
-            ? "Dein Training für heute, deine Woche, dein Fortschritt und dein Kopf auf einen Blick. Tipp dich durch die Vorschau: Sätze abhaken, Flamme ansehen, Mental-Modul aufklappen."
-            : "Today's session, your week, your progress and your mind at a glance. Tap through the preview: tick off sets, check your flame, open a mental module."}
-        </p>
-        <button className="hero-cta" onClick={() => navigate("/warteliste")}>
-          <span>
-            <span className="hero-cta-title" style={{ display:"block" }}>{de ? "AUF DIE WARTELISTE" : "JOIN THE WAITLIST"}</span>
-            <span className="hero-cta-sub" style={{ display:"block" }}>{de ? "Kostenlos · Platz sichern zum Start" : "Free · Secure your spot for launch"}</span>
-          </span>
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-            <path d="M3 11h15M12 5l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-        </button>
-        <p className="pp-disclaimer">{de ? "Beispieldaten. Mein Bereich ist noch in Entwicklung." : "Sample data. My Area is still in development."}</p>
-      </div>
-      <PhonePreview lang={lang} />
-    </section>
+    <PreviewShowcase
+      lang={lang}
+      kicker={de ? "VORSCHAU · MEIN BEREICH" : "PREVIEW · MY AREA"}
+      heading={de ? <>Du öffnest UNBROKEN.<br />Du weißt, was <em>heute</em> dran ist.</> : <>You open UNBROKEN.<br />You know what <em>today</em> holds.</>}
+      lead={de
+        ? "Training, Plan, Flamme, Fortschritt und Kopf. Scroll durch oder tipp dich direkt im Handy durch."
+        : "Training, plan, flame, progress and mind. Scroll through it or tap your way around the phone."}
+    >
+      <button className="hero-cta" onClick={() => navigate("/warteliste")}>
+        <span>
+          <span className="hero-cta-title" style={{ display:"block" }}>{de ? "AUF DIE WARTELISTE" : "JOIN THE WAITLIST"}</span>
+          <span className="hero-cta-sub" style={{ display:"block" }}>{de ? "Kostenlos · Platz sichern zum Start" : "Free · Secure your spot for launch"}</span>
+        </span>
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <path d="M3 11h15M12 5l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      </button>
+      <p className="pp-disclaimer">{de ? "Beispieldaten. Mein Bereich ist noch in Entwicklung." : "Sample data. My Area is still in development."}</p>
+    </PreviewShowcase>
 
     <section className="hs-strip">
       <div className="hs-icon" aria-hidden="true">

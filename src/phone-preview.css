@@ -221,6 +221,50 @@
 .pp-editlist li.is-dragging .pp-grip { color: var(--c-plan); cursor: grabbing; }
 .pp-editlist li.is-dropping { z-index: 2; }
 
+/* ---------- Bewegung: Reiter-Wechsel, gestaffelter Aufbau, Zählwerke ---------- */
+.pp-body { animation: pp-screen-in .55s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes pp-screen-in { from { opacity: 0; transform: translateY(14px) scale(.985); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.pp-body > *, .pp-list > li, .pp-prevlist > li, .pp-mods > li, .pp-plan-edit > li, .pp-tiles > div {
+  animation: pp-rise .6s cubic-bezier(.16, 1, .3, 1) backwards;
+}
+.pp-body > *:nth-child(2) { animation-delay: .05s; } .pp-body > *:nth-child(3) { animation-delay: .1s; }
+.pp-body > *:nth-child(4) { animation-delay: .15s; } .pp-body > *:nth-child(5) { animation-delay: .2s; }
+.pp-body > *:nth-child(6) { animation-delay: .25s; } .pp-body > *:nth-child(n+7) { animation-delay: .3s; }
+.pp-list > li, .pp-prevlist > li, .pp-mods > li, .pp-plan-edit > li, .pp-tiles > div { animation-delay: calc(.18s + var(--i, 0) * .06s); }
+@keyframes pp-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.pp-chart span { transform-origin: 50% 100%; animation: pp-grow .9s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.3s + var(--i, 0) * .06s); }
+@keyframes pp-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.pp-chart span.is-last { box-shadow: 0 0 14px color-mix(in srgb, var(--c-progress) 60%, transparent); }
+.pp-bar span { box-shadow: 0 0 10px color-mix(in srgb, var(--c-done) 70%, transparent); transition: width .6s cubic-bezier(.16, 1, .3, 1); }
+.pp-flame-bar span { animation: pp-fill 1.2s cubic-bezier(.16, 1, .3, 1) .2s both; transform-origin: 0 50%; box-shadow: 0 0 12px rgba(255, 122, 31, .7); }
+@keyframes pp-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.pp-flame-sheet { animation: pp-sheet .55s cubic-bezier(.16, 1, .3, 1) both; box-shadow: 0 18px 40px -18px rgba(255, 90, 20, .55); }
+@keyframes pp-sheet { from { opacity: 0; transform: translateY(-10px) scale(.96); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.pp-flame-days > div { animation: pp-rise .5s cubic-bezier(.16, 1, .3, 1) both; }
+.pp-flame-days > div:nth-child(2) { animation-delay: .06s; } .pp-flame-days > div:nth-child(3) { animation-delay: .12s; }
+.pp-flame-days > div:nth-child(4) { animation-delay: .18s; } .pp-flame-days > div:nth-child(5) { animation-delay: .24s; }
+.pp-flame-days > div:nth-child(6) { animation-delay: .3s; } .pp-flame-days > div:nth-child(7) { animation-delay: .36s; }
+
+/* Satz abhaken: kurzer Puls und Lichtring */
+.pp-set.is-on.is-fresh { animation: pp-pop .45s cubic-bezier(.34, 1.56, .64, 1); }
+.pp-set.is-on.is-fresh::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; border: 2px solid var(--c-done); animation: pp-ring .7s ease-out forwards; pointer-events: none; }
+@keyframes pp-pop { 0% { transform: scale(.8); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes pp-ring { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.9); } }
+.pp-set.is-on { box-shadow: 0 0 10px color-mix(in srgb, var(--c-done) 45%, transparent); }
+
+/* Reiterleiste: wandernder Lichtpunkt unter dem aktiven Reiter */
+.pp-tabs { position: relative; }
+.pp-tab-glow { position: absolute; left: 4px; bottom: 2px; width: calc((100% - 8px) / 4); height: 2px; pointer-events: none;
+  transform: translateX(calc(var(--ti, 0) * 100%)); transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+.pp-tab-glow::before { content: ""; position: absolute; left: 30%; right: 30%; top: 0; height: 2px; border-radius: 2px; background: #FFB46B; box-shadow: 0 0 10px 2px rgba(255, 122, 31, .8); }
+.pp-tabs button { position: relative; z-index: 1; transition: background .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-body, .pp-body > *, .pp-list > li, .pp-mods > li, .pp-plan-edit > li, .pp-tiles > div, .pp-chart span,
+  .pp-flame-bar span, .pp-flame-sheet, .pp-flame-days > div, .pp-set.is-fresh, .pp-set.is-fresh::after { animation: none; }
+  .pp-tab-glow { transition: none; }
+}
 /* Woche: Tage tauschen per Griff */
 .pp-weekgrid { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 0 6px; }
 .pp-daycol { list-style: none; margin: 0; padding: 0; }
@@ -278,3 +322,10 @@
 .pp-wo-timer.is-over small, .pp-wo-timer.is-over b { color: var(--c-done); }
 .pp-wo-tbtns { display: flex; gap: 4px; }
 .pp-wo-tbtns button { height: 24px; padding: 0 7px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface); color: var(--text); font: 600 9.5px var(--font-mono); cursor: pointer; }
+
+/* Vorführung in der Trainingsansicht: frisch abgehakter Satz pulsiert */
+.pp-wo-row.is-fresh .pp-wo-check { position: relative; animation: pp-pop .45s cubic-bezier(.34, 1.56, .64, 1); }
+.pp-wo-row.is-fresh .pp-wo-check::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; border: 2px solid var(--c-done); animation: pp-ring .7s ease-out forwards; pointer-events: none; }
+.pp-wo-check.is-on { box-shadow: 0 0 10px color-mix(in srgb, var(--c-done) 45%, transparent); }
+.pp-wo { animation: pp-screen-in .5s cubic-bezier(.16, 1, .3, 1) both; }
+@media (prefers-reduced-motion: reduce) { .pp-wo, .pp-wo-row.is-fresh .pp-wo-check, .pp-wo-row.is-fresh .pp-wo-check::after { animation: none; } }
