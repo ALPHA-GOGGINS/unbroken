@@ -9,6 +9,25 @@ import { setMuskelBib } from "./muskelBib";
 // Daten für "Mein Bereich" in Supabase: Fortschritt, Einheiten, Mitteilungen.
 // Ältere Werte aus localStorage (Startdatum, Planwahl) werden beim ersten Laden übernommen.
 
+const TIMES_KEY = "ub_einheit_zeiten";
+function writeTimes(k, gestartet, beendet) {
+  try {
+    const all = JSON.parse(localStorage.getItem(TIMES_KEY) || "{}");
+    all[k] = { gestartet, beendet };
+    const keys = Object.keys(all).sort().slice(-60);
+    localStorage.setItem(TIMES_KEY, JSON.stringify(Object.fromEntries(keys.map((x) => [x, all[x]]))));
+  } catch { /* egal */ }
+}
+// Lokal gemerkte Start-/Endzeiten in Einheiten ohne diese Felder einsetzen
+function withTimes(list) {
+  let all = {};
+  try { all = JSON.parse(localStorage.getItem(TIMES_KEY) || "{}"); } catch { /* egal */ }
+  return list.map((s) => {
+    const z = all[`${s.datum}_${s.vorlage}`];
+    return z && !s.gestartet ? { ...s, gestartet: z.gestartet, beendet: s.beendet || z.beendet } : s;
+  });
+}
+
 const readLocal = (k) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch { return null; } };
 
 export function useProgress(userId) {
@@ -51,9 +70,9 @@ export function useProgress(userId) {
         tausch: mergeDb(docs.plan_tausch, docs.uebungsbibliothek), bib: docs.uebungsbibliothek || null });
       setMuskelBib(docs.uebungsbibliothek || null);
       progressRef.current = prog;
-      sessionsRef.current = s.data || [];
+      sessionsRef.current = withTimes(s.data || []);
       setProgress(prog);
-      setSessions(s.data || []);
+      setSessions(sessionsRef.current);
       setNotes(n.data || []);
       setReady(true);
       supabase.from("user_progress").update({ letzte_oeffnung: new Date().toISOString() }).eq("user_id", userId).then(() => {});
@@ -86,10 +105,19 @@ export function useProgress(userId) {
     setSessions(next);
     const k = `${row.datum}_${row.vorlage}`;
     clearTimeout(timers.current[k]);
+    // Start- und Endzeit (Training live) auch lokal merken: Fehlen die Spalten noch (sql/12 nicht ausgeführt),
+    // wird ohne sie gespeichert und die lokale Kopie beim Laden wieder eingesetzt.
+    if (row.gestartet || row.beendet) writeTimes(k, row.gestartet || null, row.beendet || null);
     const send = () => {
       const { id: _id, created_at: _c, ...body } = row;
-      return supabase.from("training_sessions").upsert(body, { onConflict: "user_id,datum,vorlage" })
-        .then(({ error }) => { if (error) console.error("training_sessions:", error.message); });
+      const up = (b) => supabase.from("training_sessions").upsert(b, { onConflict: "user_id,datum,vorlage" });
+      return up(body).then(({ error }) => {
+        if (error && /gestartet|beendet|PGRST204|schema cache/i.test(`${error.code} ${error.message}`)) {
+          const { gestartet: _g, beendet: _b, ...rest } = body;
+          return up(rest).then(({ error: e2 }) => { if (e2) console.error("training_sessions:", e2.message); });
+        }
+        if (error) console.error("training_sessions:", error.message);
+      });
     };
     if (now) return send();
     timers.current[k] = setTimeout(send, 600);

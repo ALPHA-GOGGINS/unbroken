@@ -162,3 +162,26 @@
 html.ub-sorting, html.ub-sorting * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
 .ub-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 @media (prefers-reduced-motion: reduce) { .pt-sortable > li.is-shifting, .pt-sortable > li.is-dropping { transition: none; } }
+
+/* Woche: Tage fest links, Einheiten per Griff auf einen anderen Tag ziehen (tauschen) */
+.pt-weekgrid { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 8px; }
+.pt-daycol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pt-daycol li { height: 62px; display: flex; flex-direction: column; justify-content: center; font: 700 15px var(--font-display); color: var(--text-2); }
+.pt-daycol li.is-today { color: var(--text); }
+.pt-daycol i { font: 600 9px var(--font-mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--c-flame); }
+.pt-daycol i:empty { display: none; }
+.pt-daysort > li { position: relative; height: 62px; display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: stretch; border-radius: 14px; }
+.pt-daysort .pt-row { height: 62px; grid-template-columns: 1fr auto; padding: 10px 14px 10px 6px; border: 0; border-radius: 0 14px 14px 0; background: none; box-shadow: none; }
+.pt-daysort .pt-row.is-sel { background: none; box-shadow: none; }
+.pt-rowwrap { border: 1px solid var(--line); background: var(--surface); transition: border-color .15s var(--ease); }
+.pt-rowwrap:hover { border-color: var(--line-hover); }
+.pt-rowwrap.is-rest { background: var(--bg); border-style: dashed; }
+.pt-rowwrap.is-sel { border-color: color-mix(in srgb, var(--c-plan) 70%, transparent); background: color-mix(in srgb, var(--c-plan) 8%, var(--surface)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-plan) 12%, transparent); }
+.pt-daygrip { align-self: center; margin: 0 0 0 2px; height: 46px; width: 28px; }
+.pt-daysort > li.is-shifting, .pt-daysort > li.is-dropping { transition: transform .22s var(--ease), border-color .15s var(--ease); }
+.pt-daysort > li.is-dragging { z-index: 3; border-style: solid; border-color: color-mix(in srgb, var(--c-plan) 70%, transparent); background: color-mix(in srgb, var(--surface) 88%, #fff); box-shadow: 0 18px 40px rgba(0, 0, 0, .55); }
+.pt-daysort > li.is-dragging .pt-grip { color: var(--c-plan); cursor: grabbing; background: none; }
+.pt-daysort > li.is-target { border-style: dashed; border-color: var(--c-plan); }
+.pt-daysort > li.is-dropping { z-index: 2; }
+.pt-daysort.is-sorting .pt-row { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .pt-daysort > li.is-shifting, .pt-daysort > li.is-dropping { transition: none; } }

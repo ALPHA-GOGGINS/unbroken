@@ -20,6 +20,8 @@ import { FlameChip, FlamePanel, IgniteToast } from "./Flamme";
 import { besuch, vereinen, spurenTage, normFlamme, flammenStatus } from "./engine/flamme.js";
 import { cycleOf, isPlanned, openUnit, upcoming, gapDays } from "./engine/folge.js";
 import { dateTxt } from "./engine/plan.js";
+import { plannedSets, logEntry, countDone, countPlanned, logFor, editSets, addSet, volumeOf, durationOf, lastPerformance, clock } from "./engine/session.js";
+import Workout, { fmtKg, setText } from "./Workout";
 
 // "Mein Bereich" im Mattschwarz-Design. Liest Plan und Inhalte aus Supabase (Content-Paket v4).
 // Fortschritt, Einheiten und Mitteilungen liegen in Supabase (sql/04_mental_engine.sql).
@@ -30,6 +32,7 @@ const LEVEL_FROM_PROFILE = { beginner: "anfaenger", intermediate: "fortgeschritt
 
 const PLAN_KEY = "ub_plan_wahl";
 const FLAMME_KEY = "ub_flamme";
+const WORKOUT_KEY = "ub_workout_open";
 const TAB_ICON = { heute: "heute", fortschritt: "fortschritt", kopf: "kopf", plan: "plan" };
 
 const T = {
@@ -94,6 +97,12 @@ const T = {
     finishPartial: (a, b) => `Mit ${a} von ${b} Sätzen abschließen`,
     finishedDone: "Abgeschlossen. Stark.",
     reopen: "Wieder öffnen",
+    running: "TRAINING LÄUFT",
+    start: "Training starten",
+    resume: (a, b) => `Weiter trainieren · ${a}/${b} Sätze`,
+    view: "Ansehen",
+    lastShort: (s) => `zuletzt ${s}`,
+    sumDur: "Dauer", sumSets: "Sätze", sumVol: "Volumen",
     openSince: (d) => `Diese Einheit ist seit ${d} offen. Dein Plan hat gewartet, die Woche rückt nach.`,
     restOpen: (u, d, nx) => `${u} ist seit ${d} offen. Du kannst sie heute machen, sonst ist sie ${nx ? `am ${nx}` : "beim nächsten Training"} dran.`,
     doToday: "Heute machen",
@@ -188,6 +197,12 @@ const T = {
     finishPartial: (a, b) => `Finish with ${a} of ${b} sets`,
     finishedDone: "Finished. Strong.",
     reopen: "Reopen",
+    running: "WORKOUT RUNNING",
+    start: "Start workout",
+    resume: (a, b) => `Continue workout · ${a}/${b} sets`,
+    view: "View",
+    lastShort: (s) => `last ${s}`,
+    sumDur: "Duration", sumSets: "Sets", sumVol: "Volume",
     openSince: (d) => `This session has been open since ${d}. Your plan waited, the rest of the week moves back.`,
     restOpen: (u, d, nx) => `${u} has been open since ${d}. You can do it today, otherwise it's up ${nx ? `on ${nx}` : "at your next session"}.`,
     doToday: "Do it today",
@@ -227,16 +242,6 @@ const read = (k, fallback) => { try { const v = localStorage.getItem(k); return 
 
 const sessionTier = (profile) => profile?.tier || (profile?.is_admin ? 3 : 0);
 
-// Geplante Sätze einer Übung: Aufwärmsätze (eigene Pläne) vor den Arbeitssätzen.
-// Satz: { done, wdh, kg, art?: "aufwaermen" | "drop" | "backoff", failure?: true, extra?: true }
-const plannedSets = (e) => [
-  ...Array.from({ length: e.aufwaermen || 0 }, () => ({ done: false, art: "aufwaermen" })),
-  ...Array.from({ length: e.saetze || 1 }, () => ({ done: false })),
-];
-const logEntry = (e) => ({ nr: e.nr, slot: e.slot, uebung_id: e.uebung_id, basis: e.basis || e.uebung_id, rolle: e.rolle, wdh: e.wdh, saetze: plannedSets(e), feedback: null, stelle: null });
-// Aufwärmsätze zählen nicht für Fortschritt und Abschluss
-const countDone = (sess) => sess.uebungen.reduce((a, u) => a + u.saetze.filter((x) => x?.done && !isWarmup(x)).length, 0);
-const countPlanned = (sess) => sess.uebungen.reduce((a, u) => a + u.saetze.filter((x) => !isWarmup(x)).length, 0);
 // Höchstens eine Einheit pro Tag: gibt es (aus älteren Daten) mehrere, zählt die abgeschlossene bzw. die mit den meisten Sätzen.
 const pickSession = (list) => [...list].sort((a, b) => (b.abgeschlossen - a.abgeschlossen) || (countDone(b) - countDone(a)))[0] || null;
 function emptySession(datum, vorlage, tag, planId) {
@@ -361,35 +366,15 @@ function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onAddSet, onRemoveSe
   );
 }
 
-// Log zu einer Übung des Tages. Der Plan kann sich nach dem Loggen ändern (Reihenfolge, neue Übung),
-// deshalb zählt die Übung selbst, nicht nur ihre Nummer.
-const sameEx = (u, ex) => (u.basis || u.uebung_id) === (ex.basis || ex.uebung_id) || u.uebung_id === ex.uebung_id;
-const logFor = (sess, ex) => sess.uebungen.find((u) => u.nr === ex.nr && sameEx(u, ex)) || sess.uebungen.find((u) => sameEx(u, ex));
-
 function Session({ tag, sess, l, t, label, note, noteAction, readOnly, showKg, onChange, onFinish, onReopen, onFeedback, onSwap }) {
   // Gezählt wird gegen die Übungen, die heute im Plan stehen (der Plan kann nach dem Loggen bearbeitet werden)
   const logs = tag.uebungen.map((ex) => logFor(sess, ex));
   const total = tag.uebungen.reduce((a, ex, i) => a + (logs[i]?.saetze || plannedSets(ex)).filter((x) => !isWarmup(x)).length, 0);
   const count = logs.reduce((a, lg) => a + (lg ? lg.saetze.filter((x) => x?.done && !isWarmup(x)).length : 0), 0);
-  const editSets = (nr, fn) => {
-    const ex = tag.uebungen.find((e) => e.nr === nr);
-    const log = logFor(sess, ex);
-    const neu = log ? null : { ...logEntry(ex) };
-    const base = log ? sess.uebungen : [...sess.uebungen, neu];
-    const target = log || neu;
-    const uebungen = base.map((u) => (u !== target ? u : { ...u, nr: ex.nr, saetze: fn(u.saetze) }));
-    const next = { ...sess, uebungen };
-    onChange({ ...next, saetze_erledigt: countDone(next), saetze_geplant: countPlanned(next) });
-  };
-  const setPatch = (nr, i, patch) => editSets(nr, (s) => s.map((x, j) => (j === i ? { ...x, ...patch } : x)));
-  // Aufwärmsätze vor den ersten Arbeitssatz, alles andere ans Ende
-  const addSet = (nr, art) => editSets(nr, (s) => {
-    const neu = { done: false, extra: true, ...(art !== "normal" ? { art } : {}) };
-    if (art !== "aufwaermen") return [...s, neu];
-    const k = s.findIndex((x) => !isWarmup(x));
-    return k < 0 ? [...s, neu] : [...s.slice(0, k), neu, ...s.slice(k)];
-  });
-  const removeSet = (nr, i) => editSets(nr, (s) => s.filter((_, j) => j !== i));
+  const edit = (nr, fn) => onChange(editSets(sess, tag, nr, fn));
+  const setPatch = (nr, i, patch) => edit(nr, (s) => s.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  const addSetTo = (nr, art) => edit(nr, (s) => addSet(s, art));
+  const removeSet = (nr, i) => edit(nr, (s) => s.filter((_, j) => j !== i));
   return (
     <>
       <div className="mb-card">
@@ -417,13 +402,90 @@ function Session({ tag, sess, l, t, label, note, noteAction, readOnly, showKg, o
           const log = logFor(sess, ex);
           return (
             <Exercise key={`${ex.nr}_${ex.uebung_id}`} ex={ex} log={log} l={l} t={t} readOnly={readOnly || sess.abgeschlossen} showKg={showKg}
-              onSet={(i, patch) => setPatch(ex.nr, i, patch)} onAddSet={(art) => addSet(ex.nr, art)} onRemoveSet={(i) => removeSet(ex.nr, i)}
+              onSet={(i, patch) => setPatch(ex.nr, i, patch)} onAddSet={(art) => addSetTo(ex.nr, art)} onRemoveSet={(i) => removeSet(ex.nr, i)}
               onFeedback={(fb, stelle) => onFeedback(ex, fb, stelle)}
               onSwap={onSwap && !sess.abgeschlossen ? () => onSwap(ex, log) : null} />
           );
         })}
       </ul>
     </>
+  );
+}
+
+// ---------- Heute: Einheit ansehen und live starten ----------
+// Kein Abhaken mehr direkt in der Liste: Das Training startet in der Trainingsansicht (src/Workout.jsx)
+// mit Pausentimer, Gewicht und Wiederholungen je Satz.
+function TodayWorkout({ tag, sess, sessions, l, t, showKg, note, noteAction, onStart, onResume, onReopen }) {
+  const [, tick] = useState(0);
+  const logs = tag.uebungen.map((ex) => logFor(sess, ex));
+  const total = tag.uebungen.reduce((a, ex, i) => a + (logs[i]?.saetze || plannedSets(ex)).filter((x) => !isWarmup(x)).length, 0);
+  const count = logs.reduce((a, lg) => a + (lg ? lg.saetze.filter((x) => x?.done && !isWarmup(x)).length : 0), 0);
+  // Ältere Einheiten ohne Startzeit, aber mit abgehakten Sätzen, gelten auch als begonnen
+  const running = !sess.abgeschlossen && (!!sess.gestartet || count > 0);
+  const dur = durationOf(sess);
+  const vol = volumeOf(sess);
+  useEffect(() => {
+    if (!running || !sess.gestartet) return;
+    const id = setInterval(() => tick((n) => n + 1), 1000);
+    return () => clearInterval(id);
+  }, [running, sess.gestartet]);
+  const unitOf = (ex) => (ex.einheit === "sek" ? t.sec : ex.einheit === "min" ? t.mins : t.reps);
+  return (
+    <div className={`mb-card mb-today${running ? " is-running" : ""}${sess.abgeschlossen ? " is-finished" : ""}`}>
+      <div className="mb-card-top">
+        <span className="mb-label">{running ? <><span className="mb-live is-green" />{t.running}</> : <><span className="mb-live" />{t.today}</>}</span>
+        <span className="mb-dim mb-small">{running && dur != null ? <b className="mb-clock">{clock(dur)}</b> : t.setsDone(count, total)}</span>
+      </div>
+      <h2 className="mb-session-title">{tx(tag.anzeige, l)}</h2>
+      <div className="mb-dim mb-small">{t.meta(tag.uebungen.length, tag.dauer_min_geschaetzt)}</div>
+      {note && <div className="mb-shift"><Icon name="verlauf" size={14} /><span>{note}{noteAction}</span></div>}
+      {(running || sess.abgeschlossen) && <div className="mb-bar is-green"><span style={{ width: `${total ? Math.min(100, (count / total) * 100) : 0}%` }} /></div>}
+
+      {sess.abgeschlossen ? (
+        <>
+          <div className="mb-sumrow">
+            {dur != null && <span><b>{clock(dur)}</b>{t.sumDur}</span>}
+            <span><b>{count}</b>{t.sumSets}</span>
+            {showKg && vol > 0 && <span><b>{fmtKg(vol, l)} kg</b>{t.sumVol}</span>}
+          </div>
+          <div className="mb-finished">
+            <span><Icon name="haken" size={16} /> {t.finishedDone}</span>
+            <span className="mb-finished-links">
+              <button type="button" className="mb-link" onClick={onResume}>{t.view}</button>
+              <button type="button" className="mb-link" onClick={onReopen}>{t.reopen}</button>
+            </span>
+          </div>
+        </>
+      ) : running ? (
+        <button type="button" className="btn btn-primary mb-startbtn" onClick={onResume}><Icon name="play" size={16} />{t.resume(count, total)}</button>
+      ) : (
+        <button type="button" className="btn btn-primary mb-startbtn" onClick={onStart}><Icon name="play" size={16} />{t.start}</button>
+      )}
+
+      <ol className="mb-preview">
+        {tag.uebungen.map((ex, i) => {
+          const lg = logs[i];
+          const sets = lg?.saetze || plannedSets(ex);
+          const doneSets = sets.filter((x) => x?.done && !isWarmup(x));
+          const last = !sess.abgeschlossen && !doneSets.length ? lastPerformance(sessions, sess.datum, ex) : null;
+          const all = sets.filter((x) => !isWarmup(x)).length;
+          return (
+            <li key={`${ex.nr}_${ex.uebung_id}`} className={doneSets.length && doneSets.length >= all ? "is-done" : ""}>
+              <span className="mb-preview-nr">{String(i + 1).padStart(2, "0")}</span>
+              <span className="mb-preview-main">
+                <b>{tx(ex.anzeige?.uebung, l)}</b>
+                <span>
+                  {doneSets.length
+                    ? doneSets.map((x) => setText(x, showKg ? "" : unitOf(ex), l)).join(" · ")
+                    : <>{tx(ex.anzeige?.saetze_wdh, l)}{ex.pause?.anzeige ? ` · ${t.rest_} ${tx(ex.pause.anzeige, l)}` : ""}{last && <em> · {t.lastShort(last.sets.map((x) => setText(x, "", l)).slice(0, 3).join(", "))}</em>}</>}
+                </span>
+              </span>
+              {doneSets.length > 0 && doneSets.length >= all && <Icon name="haken" size={15} className="mb-preview-ok" />}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
 
@@ -580,6 +642,9 @@ export default function MeinBereich({ lang, profile }) {
   const [restTrain, setRestTrain] = useState(false);
   const [pastOpen, setPastOpen] = useState(false);
   const [pastDay, setPastDay] = useState(null);
+  // Trainingsansicht offen? Bleibt über ein Neuladen erhalten, solange das Training läuft.
+  const [workoutOpen, setWorkoutOpenState] = useState(() => { try { return localStorage.getItem(WORKOUT_KEY) === today; } catch { return false; } });
+  const setWorkoutOpen = useCallback((v) => { setWorkoutOpenState(v); try { if (v) localStorage.setItem(WORKOUT_KEY, today); else localStorage.removeItem(WORKOUT_KEY); } catch { /* egal */ } }, [today]);
   const choiceKey = `${choice.equipment}_${choice.level}_${choice.tage}`;
 
   // Vorlage immer laden: als Plan oder als Startpunkt für den Baukasten
@@ -701,6 +766,18 @@ export default function MeinBereich({ lang, profile }) {
     if (list.has(today)) list.delete(today); else list.add(today);
     patchProgress({ mental_erledigt: [...list].sort().slice(-120) });
   };
+  // Training live starten: Startzeit merken, Trainingsansicht öffnen
+  const startWorkout = () => {
+    if (!todaySess) return;
+    saveSession({ ...todaySess, gestartet: todaySess.gestartet || new Date().toISOString() }, { now: true });
+    setWorkoutOpen(true);
+  };
+  // Verwerfen (nur ohne abgehakten Satz): Einheit zurück auf geplant
+  const discardWorkout = () => {
+    if (!todayTag || !todaySess) return;
+    saveSession({ ...emptySession(today, todaySess.vorlage, todayTag, plan?.plan_id), gestartet: null, beendet: null }, { now: true });
+    setWorkoutOpen(false);
+  };
   // Übung tauschen (Vorlage und eigener Plan). Gilt sofort, wenn die Übung heute noch nicht begonnen ist,
   // sonst ab morgen. Wird wie eine Anpassung des flexiblen Plans gespeichert (regel "NUTZER").
   const swapInfo = swapFor && (() => {
@@ -731,17 +808,16 @@ export default function MeinBereich({ lang, profile }) {
   };
   // Plan direkt bearbeiten (Plan-Reiter). Die erste Änderung an einer Vorlage macht daraus eine eigene Kopie,
   // gespeichert wie ein selbst gebauter Plan (user_progress.eigener_plan, plan_id "eigen").
-  const editPlan = (fn) => {
+  // opts.muster: das Wochenmuster wurde von Hand geändert (Tage getauscht), verschobene Tage des flexiblen Plans gelten nicht mehr
+  const editPlan = (fn, opts = {}) => {
     const base = useOwn ? ownPlan : tpl ? editableCopy(tpl) : null;
     if (!base) return;
     const next = fn(JSON.parse(JSON.stringify(base)));
     next.version = (base.version || 1) + 1;
     saveOwnPlan(next);
-    if (!useOwn) {
-      patchProgress({ plan_wahl: { ...choice, modus: "eigen" } });
-      // Verschobene Tage des flexiblen Plans gehören zum alten Wochenmuster
-      if (anp.muster) saveAnp({ ...anp, muster: null });
-    }
+    if (!useOwn) patchProgress({ plan_wahl: { ...choice, modus: "eigen" } });
+    // Verschobene Tage des flexiblen Plans gehören zum alten Wochenmuster
+    if ((!useOwn || opts.muster) && anp.muster) saveAnp({ ...anp, muster: null });
   };
   const restoreTemplate = () => {
     if (anp.muster) saveAnp({ ...anp, muster: null });
@@ -869,8 +945,10 @@ export default function MeinBereich({ lang, profile }) {
             {weekMod?.hinweis && tx(weekMod.hinweis, l) && <p className="mb-weeknote"><Md inline text={tx(weekMod.hinweis, l)} /></p>}
             <PlanCard anp={anp} volumen={todayTag?.volumen || []} pausiert={todayTag?.pausiert || []} sessions={sessions} today={today} l={l} onAnswer={answer} />
             {todayTag ? (
-              <Session tag={todayTag} sess={todaySess} {...sessionProps(todaySess)}
-                note={overdue && todaySess.vorlage === folge.vorlage && !todaySess.abgeschlossen ? t.openSince(dayName(folge.seit)) : null} noteAction={logPastLink} />
+              <TodayWorkout tag={todayTag} sess={todaySess} sessions={sessions} l={l} t={t} showKg={showKg}
+                note={overdue && todaySess.vorlage === folge.vorlage && !todaySess.abgeschlossen ? t.openSince(dayName(folge.seit)) : null} noteAction={logPastLink}
+                onStart={startWorkout} onResume={() => setWorkoutOpen(true)}
+                onReopen={() => { saveSession({ ...todaySess, abgeschlossen: false, beendet: null }, { now: true }); setWorkoutOpen(true); }} />
             ) : (
               <div className="mb-card">
                 <span className="mb-label"><Icon name="mond" size={14} className="mb-rest-ic" />{t.today}</span>
@@ -894,7 +972,7 @@ export default function MeinBereich({ lang, profile }) {
 
       {state === "ok" && tab === "plan" && (
         <PlanTab plan={plan} isOwn={useOwn} choiceText={choiceText} bib={bib} profil={profil} ausstattung={ausstattung} l={l}
-          todayIdx={todayIdx} sel={planSel} onSel={(i) => { setPlanSel(i); if (window.innerWidth < 900) requestAnimationFrame(() => document.getElementById("pt-detail")?.scrollIntoView({ behavior: "smooth", block: "start" })); }}
+          todayIdx={todayIdx} sel={planSel} onSel={(i, o) => { setPlanSel(i); if (!o?.quiet && window.innerWidth < 900) requestAnimationFrame(() => document.getElementById("pt-detail")?.scrollIntoView({ behavior: "smooth", block: "start" })); }}
           doneDays={doneDays} runningId={todayStarted ? todaySess.vorlage : null} shiftedWeek={shiftedWeek} anp={anp}
           onEdit={editPlan} onRestore={restoreTemplate} onSetup={() => setSetupOpen(true)} onResetAnp={() => saveAnp(normAnp(null))} />
       )}
@@ -987,6 +1065,13 @@ export default function MeinBereich({ lang, profile }) {
             {pastSess && <Session key={pastSel} tag={pastTag} sess={pastSess} label={t.pastLabel(`${t.weekdays[weekdayIdx(pastSel)]} ${dateTxt(pastSel, l)}`)} {...sessionProps(pastSess, true)} />}
           </div>
         </Sheet>
+      )}
+
+      {workoutOpen && todayTag && todaySess && (
+        <Workout tag={todayTag} sess={todaySess} sessions={sessions} l={l} showKg={showKg}
+          onChange={(x) => saveSession(x)} onFinish={(x) => finish(x)} onDiscard={discardWorkout}
+          onClose={() => setWorkoutOpen(false)} onFeedback={(ex, fb, stelle) => feedback(todaySess, ex, fb, stelle)}
+          onSwap={bib ? (ex) => setSwapFor({ ex, datum: today }) : null} />
       )}
 
       {swapFor && bib && (
