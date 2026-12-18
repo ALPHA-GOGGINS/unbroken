@@ -36,8 +36,12 @@ const TEXT = {
     sets: (a, b) => `${a}/${b} Sätze`,
     meta: (n, min) => `${n} Übungen · ca. ${min} Min`,
     pause: (p) => `Pause ${p}`,
-    warm: "A", drop: "D",
-    legend: ["A = Aufwärmsatz", "D = Dropsatz", "Bis zum Muskelversagen"],
+    start: "Training starten",
+    lastShort: (s) => `zuletzt ${s}`,
+    running: "TRAINING LÄUFT",
+    minimize: "Minimieren",
+    set: "Satz", prev: "Vorher", reps: "Wdh.",
+    restLbl: "PAUSE", restDone: "Pause vorbei", skip: "Weiter",
     task: "AUFGABE FÜR DEN KOPF",
     flameTitle: "DEINE FLAMME",
     flameLit: "Heute angezündet. Komm morgen wieder, dann wächst sie.",
@@ -60,7 +64,7 @@ const TEXT = {
     fromDay: (n) => `ab Tag ${n}`,
     yourPlan: "DEIN PLAN",
     planTag: "Gym · Anfänger · 4 Tage",
-    tapDay: "Tipp einen Tag an und bearbeite ihn direkt.",
+    tapDay: "Tipp einen Tag an. Am Griff ziehen tauscht zwei Tage.",
     add: "Übung hinzufügen",
     dragTip: "Am Griff ziehen, um die Reihenfolge zu ändern.",
     drag: (n) => `${n} verschieben`,
@@ -82,8 +86,12 @@ const TEXT = {
     sets: (a, b) => `${a}/${b} sets`,
     meta: (n, min) => `${n} exercises · approx. ${min} min`,
     pause: (p) => `Rest ${p}`,
-    warm: "W", drop: "D",
-    legend: ["W = Warm-up set", "D = Drop set", "To failure"],
+    start: "Start workout",
+    lastShort: (s) => `last ${s}`,
+    running: "WORKOUT RUNNING",
+    minimize: "Minimise",
+    set: "Set", prev: "Prev.", reps: "Reps",
+    restLbl: "REST", restDone: "Rest's over", skip: "Skip",
     task: "TASK FOR YOUR MIND",
     flameTitle: "YOUR FLAME",
     flameLit: "Lit today. Come back tomorrow and it grows.",
@@ -106,7 +114,7 @@ const TEXT = {
     fromDay: (n) => `from day ${n}`,
     yourPlan: "YOUR PLAN",
     planTag: "Gym · Beginner · 4 days",
-    tapDay: "Tap a day and edit it right away.",
+    tapDay: "Tap a day. Drag the handle to swap two days.",
     add: "Add exercise",
     dragTip: "Drag the handle to change the order.",
     drag: (n) => `Move ${n}`,
@@ -138,17 +146,6 @@ function CountUp({ to, l, ms = 1100 }) {
 const TABS = [["heute", "heute"], ["plan", "plan"], ["fortschritt", "fortschritt"], ["kopf", "kopf"]];
 const BENCH = [62.5, 62.5, 65, 65, 67.5, 70, 70, 72.5];
 const WEEKS = [3, 4, 4, 2, 4, 3, 4, 2];
-
-// Beispielsätze für "Heute": Satzarten wie im echten Bereich (Aufwärmen, normal, Drop, Versagen).
-function initialSets() {
-  return PREVIEW.heute.uebungen.map((u, i) => {
-    const normal = Array.from({ length: u.anzahl || 3 }, () => ({ art: "normal", done: false }));
-    if (i === 0) return [{ art: "warm", done: true }, { art: "warm", done: true }, ...normal.map((s) => ({ ...s, done: true }))];
-    if (i === 1) return normal.map((s, j) => ({ ...s, done: j < 2, failure: j === 1 }));
-    if (i === 3) return [...normal, { art: "drop", done: false }];
-    return normal;
-  });
-}
 
 function WeekStrip({ t }) {
   return (
@@ -201,77 +198,123 @@ function FlameSheet({ t, onClose }) {
   );
 }
 
+// Beispielwerte für "Letztes Mal" (kg, Wiederholungen) je Übung des Tages
+const PREV = [[15, 8], [22.5, 10], [40, 10], [30, 12], [10, 12], [12.5, 12], [20, 12]];
+const fmt = (v, l) => Number(v).toLocaleString(l === "de" ? "de-DE" : "en-GB", { maximumFractionDigits: 1 });
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, "0")}`;
+
+// Heute: Einheit ansehen, "Training starten" öffnet die Trainingsansicht mit Pausentimer (wie src/Workout.jsx)
 function ScreenToday({ t, l, demo }) {
   const ex = PREVIEW.heute.uebungen;
-  const [sets, setSets] = useState(initialSets);
-  const [fresh, setFresh] = useState(null);
-  // Vorführung: ein unsichtbarer Finger hakt nacheinander ein paar offene Sätze ab
+  const [live, setLive] = useState(false);
+  // Vorführung (Inszenierung): Training startet von selbst, danach haken sich zwei Sätze ab
   useEffect(() => {
     if (!demo || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    let n = 0;
-    const id = setInterval(() => {
-      if (++n > 4) { clearInterval(id); return; }
-      setSets((st) => {
-        for (let i = 0; i < st.length; i++) {
-          const j = st[i].findIndex((s) => !s.done && s.art !== "warm");
-          if (j >= 0) { setFresh(`${i}-${j}`); return st.map((row, a) => (a !== i ? row : row.map((s, b) => (b === j ? { ...s, done: true } : s)))); }
-        }
-        return st;
-      });
-    }, 1500);
-    return () => clearInterval(id);
+    const id = setTimeout(() => setLive(true), 1600);
+    return () => clearTimeout(id);
   }, [demo]);
-  const all = sets.flat().filter((s) => s.art !== "warm");
-  const done = all.filter((s) => s.done).length;
-  const toggle = (i, j) => setSets((st) => st.map((row, a) => (a !== i ? row : row.map((s, b) => (b === j ? { ...s, done: !s.done } : s)))));
-  let nr = 0;
+  if (live) return <LiveWorkout t={t} l={l} demo={demo} onClose={() => setLive(false)} />;
   return (
     <>
       {PREVIEW.plan.hinweis && <p className="pp-weeknote">{tx(PREVIEW.plan.hinweis, l)}</p>}
       <div className="pp-card">
         <div className="pp-card-top">
           <span className="pp-label"><span className="pp-live" />{t.todayLabel}</span>
-          <span className="pp-count">{t.sets(done, all.length)}</span>
+          <span className="pp-count">{t.sets(0, ex.reduce((a, e) => a + (e.anzahl || 3), 0))}</span>
         </div>
         <div className="pp-title">{tx(PREVIEW.heute.name, l)}</div>
         <div className="pp-meta">{t.meta(ex.length, PREVIEW.heute.dauer)}</div>
-        <div className="pp-bar"><span style={{ width: `${(done / all.length) * 100}%` }} /></div>
-      </div>
-      <ul className="pp-list">
-        {ex.map((e, i) => {
-          nr = 0;
-          const finished = sets[i].every((s) => s.done);
-          return (
-            <li key={i} className={`pp-exr${finished ? " is-done" : ""}`} style={{ "--i": i }}>
-              <div className="pp-ex-name">{tx(e.name, l)}</div>
-              <div className="pp-ex-sets">{tx(e.saetze, l)}</div>
-              <div className="pp-setrow">
-                {sets[i].map((s, j) => {
-                  const label = s.art === "warm" ? null : ++nr;
-                  return (
-                    <button key={j} type="button" aria-pressed={s.done}
-                      className={`pp-set${s.done ? " is-on" : ""}${s.art === "drop" ? " is-drop" : ""}${fresh === `${i}-${j}` ? " is-fresh" : ""}`}
-                      data-art={s.art === "warm" ? t.warm : s.art === "drop" ? t.drop : undefined}
-                      onClick={() => { setFresh(`${i}-${j}`); toggle(i, j); }}>
-                      {s.failure && <em className="pp-fail" />}
-                      {label ?? "·"}
-                    </button>
-                  );
-                })}
-                <span className="pp-ex-load">{t.pause(tx(e.pause, l))}</span>
-              </div>
-              {i === 0 && (
-                <div className="pp-setlegend"><span>{t.legend[0]}</span><span>{t.legend[1]}</span><span><em className="pp-fail" />{t.legend[2]}</span></div>
-              )}
+        <button type="button" className="pp-start" onClick={() => setLive(true)}><Icon name="play" size={11} />{t.start}</button>
+        <ul className="pp-prevlist">
+          {ex.map((e, i) => (
+            <li key={i}>
+              <span className="pp-mod-nr">{String(i + 1).padStart(2, "0")}</span>
+              <span><b>{tx(e.name, l)}</b><small>{tx(e.saetze, l)} · {t.pause(tx(e.pause, l))}{PREV[i] && <em> · {t.lastShort(`${fmt(PREV[i][0], l)} × ${PREV[i][1]}`)}</em>}</small></span>
             </li>
-          );
-        })}
-      </ul>
+          ))}
+        </ul>
+      </div>
       <div className="pp-task pp-task-mind">
         <div className="pp-label"><Icon name="kopf" size={11} />{t.task}</div>
         <p>{tx(PREVIEW.aufgabe, l)}</p>
       </div>
     </>
+  );
+}
+
+// Trainingsansicht in der Vorschau: Sätze abhaken startet den Pausentimer (Beispielwerte, nichts wird gespeichert)
+function LiveWorkout({ t, l, demo, onClose }) {
+  const ex = PREVIEW.heute.uebungen;
+  const [sets, setSets] = useState(() => ex.map((e, i) => Array.from({ length: e.anzahl || 3 }, (_, j) => (i === 0 ? { done: true, kg: PREV[0][0] + 2.5, wdh: PREV[0][1] } : i === 1 && j === 0 ? { done: true, kg: PREV[1][0], wdh: PREV[1][1] + 1 } : { done: false }))));
+  const [rest, setRest] = useState(() => ({ end: Date.now() + 74000, total: 105 }));
+  const [now, setNow] = useState(() => Date.now());
+  const [t0] = useState(() => Date.now() - 14 * 60000 - 32000);
+  useEffect(() => { const id = setInterval(() => setNow(Date.now()), 500); return () => clearInterval(id); }, []);
+  const total = sets.flat().length;
+  const done = sets.flat().filter((x) => x.done).length;
+  const cur = sets.findIndex((r) => r.some((x) => !x.done));
+  const left = rest ? Math.max(0, Math.ceil((rest.end - now) / 1000)) : 0;
+  const toggle = (i, j) => {
+    setSets((st) => st.map((r, a) => (a !== i ? r : r.map((x, b) => (b !== j ? x : x.done ? { done: false } : { done: true, kg: PREV[i]?.[0] ?? null, wdh: PREV[i]?.[1] ?? 10 })))));
+    if (!sets[i][j].done) setRest({ end: Date.now() + 90000, total: 90 });
+  };
+  const [fresh, setFresh] = useState(null);
+  const tick = useRef(null);
+  useEffect(() => { tick.current = () => {
+    const i = sets.findIndex((r) => r.some((x) => !x.done));
+    if (i < 0) return;
+    const j = sets[i].findIndex((x) => !x.done);
+    setFresh(`${i}-${j}`);
+    toggle(i, j);
+  }; });
+  useEffect(() => {
+    if (!demo || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const ids = [1400, 3200].map((ms) => setTimeout(() => tick.current?.(), ms));
+    return () => ids.forEach(clearTimeout);
+  }, [demo]);
+  const show = [cur < 0 ? 0 : Math.max(0, cur - 1), cur < 0 ? 1 : cur];
+  return (
+    <div className="pp-wo">
+      <div className="pp-wo-head">
+        <button type="button" className="pp-wo-min" onClick={onClose} aria-label={t.minimize}><Icon name="minimieren" size={12} /></button>
+        <span className="pp-wo-title"><small><span className="pp-live" />{t.running}</small><b>{tx(PREVIEW.heute.name, l)}</b></span>
+        <span className="pp-wo-clock">{mmss(Math.floor((now - t0) / 1000))}</span>
+      </div>
+      <div className="pp-bar pp-bar-green"><span style={{ width: `${(done / total) * 100}%` }} /></div>
+      <div className="pp-meta">{t.sets(done, total)}</div>
+      {[...new Set(show)].map((i) => {
+        const e = ex[i];
+        const finished = sets[i].every((x) => x.done);
+        return (
+          <div key={i} className={`pp-wo-ex${i === cur ? " is-current" : ""}${finished ? " is-done" : ""}`}>
+            <div className="pp-wo-name"><b>{tx(e.name, l)}</b><span>{finished ? <Icon name="haken" size={11} /> : `${sets[i].filter((x) => x.done).length}/${sets[i].length}`}</span></div>
+            <div className="pp-wo-row pp-wo-th"><span>{t.set}</span><span>{t.prev}</span><span>kg</span><span>{t.reps}</span><span /></div>
+            {sets[i].map((x, j) => (
+              <div key={j} className={`pp-wo-row${x.done ? " is-done" : ""}${fresh === `${i}-${j}` && x.done ? " is-fresh" : ""}`}>
+                <span className="pp-wo-no">{j + 1}</span>
+                <span className="pp-wo-prev">{PREV[i] ? `${fmt(PREV[i][0], l)} × ${PREV[i][1]}` : "–"}</span>
+                <span className={`pp-wo-in${x.done ? "" : " is-ph"}`}>{fmt(x.kg ?? PREV[i]?.[0] ?? 0, l)}</span>
+                <span className={`pp-wo-in${x.done ? "" : " is-ph"}`}>{x.wdh ?? PREV[i]?.[1] ?? 10}</span>
+                <button type="button" className={`pp-wo-check${x.done ? " is-on" : ""}`} aria-pressed={x.done} onClick={() => toggle(i, j)}><Icon name="haken" size={11} /></button>
+              </div>
+            ))}
+          </div>
+        );
+      })}
+      {rest && (
+        <div className={`pp-wo-timer${left === 0 ? " is-over" : ""}`}>
+          <div className="pp-wo-tbar"><span style={{ width: `${Math.min(100, (left / rest.total) * 100)}%` }} /></div>
+          <div className="pp-wo-tmain">
+            <span><small><Icon name="stoppuhr" size={9} />{left === 0 ? t.restDone : t.restLbl}</small><b>{mmss(left)}</b></span>
+            <span className="pp-wo-tbtns">
+              <button type="button" onClick={() => setRest((r) => ({ ...r, end: r.end - 15000 }))}>−15</button>
+              <button type="button" onClick={() => setRest((r) => ({ ...r, end: r.end + 15000, total: r.total + 15 }))}>+15</button>
+              <button type="button" onClick={() => setRest(null)}>{t.skip}</button>
+            </span>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -340,7 +383,11 @@ function ScreenPlan({ t, l }) {
   const [openEx, setOpenEx] = useState(0);
   const p = PREVIEW.plan;
   const M = PREVIEW.muskeln;
-  const day = PREVIEW.wochenplan[sel];
+  // Wochentage tauschen per Griff (wie im echten Plan-Reiter), nur in der Vorschau
+  const [week, setWeek] = useState(() => PREVIEW.wochenplan.map((_, i) => i));
+  const { listRef: weekRef, handleProps: dayHandle } = useReorder({ mode: "swap", onMove: (from, to) => { setWeek((w) => { const x = [...w]; [x[from], x[to]] = [x[to], x[from]]; return x; }); setSel(to); } });
+  const day = PREVIEW.wochenplan[week[sel]];
+  const isHeute = week[sel] === H;
   const bib = { muskelgruppen: M.gruppen };
   // Übungen per Griff umsortieren, wie im echten Plan-Reiter (nur in der Vorschau, nichts wird gespeichert)
   const [order, setOrder] = useState(() => PREVIEW.heute.uebungen.map((_, i) => i));
@@ -354,19 +401,25 @@ function ScreenPlan({ t, l }) {
         <div className="pp-tags"><span>{t.planTag}</span><span>{t.block(p.wochen, p.deload)}</span></div>
       </div>
       <p className="pp-note pp-plan-hint">{t.tapDay}</p>
-      <ul className="pp-plan pp-plan-edit">
-        {PREVIEW.wochenplan.map((w, i) => (
-          <li key={i} style={{ "--i": i }}>
-            <button type="button" aria-pressed={sel === i} onClick={() => { setSel(i); setAdd(false); }}
-              className={`${w.typ === "ruhe" ? "is-rest" : ""}${i === H ? " is-today" : ""}${sel === i ? " is-sel" : ""}`}>
-              <span className="pp-plan-day">{t.days[i]}</span>
-              <span className="pp-plan-name">{tx(w.name, l)}{DONE[i] && <Icon name="haken" size={12} className="pp-ok" />}</span>
-              {w.dauer && <span className="pp-ex-load">{t.min(w.dauer)}</span>}
-            </button>
-          </li>
-        ))}
+      <div className="pp-weekgrid">
+      <ol className="pp-daycol" aria-hidden="true">{t.days.map((d, i) => <li key={d} className={i === H ? "is-today" : ""}>{d}</li>)}</ol>
+      <ul className="pp-plan pp-plan-edit pp-daysort" ref={weekRef}>
+        {week.map((k, i) => {
+          const w = PREVIEW.wochenplan[k];
+          return (
+            <li key={i} className={`${w.typ === "ruhe" ? "is-rest" : ""}${sel === i ? " is-sel" : ""}`}>
+              <button type="button" className="pp-grip pp-daygrip" aria-label={t.drag(tx(w.name, l))} {...dayHandle(i, 7)}><Icon name="griff" size={11} /></button>
+              <button type="button" aria-pressed={sel === i} onClick={() => { setSel(i); setAdd(false); }}
+                className={`${w.typ === "ruhe" ? "is-rest" : ""}${i === H ? " is-today" : ""}${sel === i ? " is-sel" : ""}`}>
+                <span className="pp-plan-name">{tx(w.name, l)}{DONE[i] && w.typ !== "ruhe" && <Icon name="haken" size={12} className="pp-ok" />}</span>
+                {w.dauer && <span className="pp-ex-load">{t.min(w.dauer)}</span>}
+              </button>
+            </li>
+          );
+        })}
       </ul>
-      {sel === H && day.typ !== "ruhe" && (
+      </div>
+      {isHeute && day.typ !== "ruhe" && (
         <div className="pp-card pp-gap pp-dayedit">
           <span className="pp-label">{t.daysLong[sel]}</span>
           <div className="pp-title">{tx(PREVIEW.heute.name, l)}</div>
@@ -426,7 +479,7 @@ export default function PhonePreview({ lang, tab: tabProp, onTabChange, flameOpe
           <span className="pp-island" />
           <span className="pp-icons"><i /><i /><i /></span>
         </div>
-        <div className="pp-body" key={tab} ref={bodyRef}>
+        <div className="pp-body" key={`${tab}-${demo ? 1 : 0}`} ref={bodyRef}>
           <div className="pp-top">
             <div className="pp-kicker">{t.head(PREVIEW.tagNr, PREVIEW.woche)}</div>
             <div className="pp-greet">{t.greeting}</div>

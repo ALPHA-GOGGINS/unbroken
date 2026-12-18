@@ -218,6 +218,14 @@ export function setWeekday(plan, i, id) {
   return syncMuster({ ...plan, wochenmuster });
 }
 
+// Zwei Wochentage tauschen (Drag-and-drop in der Woche): Einheit bzw. Ruhetag wandern mit.
+export function swapWeekdays(plan, a, b) {
+  if (a === b) return plan;
+  const wochenmuster = Array.from({ length: 7 }, (_, i) => plan.wochenmuster?.[i] || { position: i + 1, ...REST });
+  [wochenmuster[a], wochenmuster[b]] = [wochenmuster[b], wochenmuster[a]];
+  return syncMuster({ ...plan, wochenmuster });
+}
+
 // Neuer, leerer Trainingstag
 export function addTrainingDay(plan, name) {
   const id = nextDayId(plan);

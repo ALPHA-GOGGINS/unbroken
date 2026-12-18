@@ -21,8 +21,8 @@ const CHAPTERS = [
     label: { de: "Heute", en: "Today" },
     title: { de: "Aufmachen. Wissen, was dran ist.", en: "Open it. Know what's due." },
     body: {
-      de: "Übungen, Sätze, Pausen. Du hakst ab, was erledigt ist. Aufwärm- und Dropsätze sind markiert. Verpasst du eine Einheit, rückt sie auf den nächsten Trainingstag.",
-      en: "Exercises, sets, rest times. You tick off what's done. Warm-up and drop sets are marked. Miss a session and it moves to your next training day.",
+      de: "Training starten, Gewicht und Wiederholungen abhaken, der Pausentimer läuft von selbst. Daneben steht, was du letztes Mal geschafft hast. Verpasst du eine Einheit, rückt sie auf den nächsten Trainingstag.",
+      en: "Start the session, tick off weight and reps, the rest timer runs on its own. Next to it: what you did last time. Miss a session and it moves to your next training day.",
     },
     chips: (l) => [
       { icon: "hantel", value: String(PREVIEW.heute.uebungen.length), label: l === "de" ? "Übungen heute" : "exercises today" },
@@ -35,8 +35,8 @@ const CHAPTERS = [
     label: { de: "Plan", en: "Plan" },
     title: { de: "Dein Plan. Von dir umgebaut.", en: "Your plan. Rebuilt by you." },
     body: {
-      de: "Tag antippen, Übungen per Griff verschieben, tauschen, neue hinzufügen. Die Muskelfigur zeigt, was jede Übung trifft.",
-      en: "Tap a day, drag exercises by the handle, swap them, add new ones. The muscle map shows what every exercise hits.",
+      de: "Trainingstage und Übungen am Griff verschieben, Übungen tauschen, neue hinzufügen. Die Muskelfigur zeigt, was jede Übung trifft.",
+      en: "Drag training days and exercises by the handle, swap exercises, add new ones. The muscle map shows what every exercise hits.",
     },
     chips: (l) => [
       { icon: "plan", value: String(PREVIEW.wochenplan.filter((w) => w.typ !== "ruhe").length), label: l === "de" ? "Trainingstage pro Woche" : "training days a week" },
