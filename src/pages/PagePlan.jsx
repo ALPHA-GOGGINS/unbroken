@@ -1,6 +1,10 @@
 import WaitlistForm from "../WaitlistForm";
 import MeinBereich from "../MeinBereich";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import PreviewShowcase from "../PreviewShowcase";
+import PricingShowcase from "../PricingShowcase";
+import { TIERS } from "../tiers";
 
 function CountdownBox({ value, label }) {
   return (
@@ -14,6 +18,21 @@ function CountdownBox({ value, label }) {
 // COMING SOON – für alle außer Admin
 function ComingSoonPage({ lang }) {
   const de = lang === "de";
+  const location = useLocation();
+
+  // Alte Preisseite (/preise, /pricing) springt hierher: #preise
+  useEffect(() => {
+    if (location.hash !== "#preise") return;
+    const t = setTimeout(() => document.getElementById("preise")?.scrollIntoView({ behavior: "smooth", block: "start" }), 350);
+    return () => clearTimeout(t);
+  }, [location.hash]);
+
+  const toPrices = () => document.getElementById("preise")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const toForm = () => {
+    const form = document.querySelector(".soon-form");
+    form?.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => form?.querySelector("input")?.focus({ preventScroll: true }), 700);
+  };
   const units = de
     ? [["--","TAGE"],["--","STUNDEN"],["--","MINUTEN"]]
     : [["--","DAYS"],["--","HOURS"],["--","MINUTES"]];
@@ -42,6 +61,12 @@ function ComingSoonPage({ lang }) {
         <div className="status-line">
           {de ? "COUNTDOWN GEHT BALD LIVE" : "COUNTDOWN GOES LIVE SOON"}
         </div>
+
+        <button type="button" className="soon-prices" onClick={toPrices}>
+          <span className="soon-prices-from">{de ? `ab ${TIERS[0].price} im Monat` : `from ${TIERS[0].priceEn} a month`}</span>
+          <span>{de ? "Preise ansehen" : "See pricing"}</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2v10M3 8l4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
+        </button>
       </div>
 
       <div className="soon-form">
@@ -59,6 +84,8 @@ function ComingSoonPage({ lang }) {
     >
       <p className="pp-disclaimer">{de ? "Beispieldaten bei Flamme und Fortschritt." : "Sample data for flame and progress."}</p>
     </PreviewShowcase>
+
+    <PricingShowcase lang={lang} onJoin={toForm} />
     </>
   );
 }

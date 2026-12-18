@@ -98,7 +98,7 @@ function ChipIcon({ name }) {
 }
 
 // Aufsteigende Glut im Hintergrund. Läuft nur, solange die Bühne sichtbar ist.
-function Embers({ color, active }) {
+export function Embers({ color, active }) {
   const ref = useRef(null);
   const colorRef = useRef(color);
   useEffect(() => { colorRef.current = color; }, [color]);
