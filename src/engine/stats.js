@@ -174,7 +174,7 @@ export function milestones({ sessions, muster, start, today, withKg }) {
   const seen = new Set();
   const next = defs.filter((d) => !d.datum && !seen.has(d.gruppe) && seen.add(d.gruppe))
     .sort((a, b) => b.wert / b.ziel - a.wert / a.ziel);
-  return { done, next, streak: st };
+  return { done, next, streak: st, all: defs };
 }
 
 // Raster der letzten Wochen (Montag bis Sonntag) für die Übersicht der Beständigkeit.

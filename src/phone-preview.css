@@ -329,3 +329,33 @@
 .pp-wo-check.is-on { box-shadow: 0 0 10px color-mix(in srgb, var(--c-done) 45%, transparent); }
 .pp-wo { animation: pp-screen-in .5s cubic-bezier(.16, 1, .3, 1) both; }
 @media (prefers-reduced-motion: reduce) { .pp-wo, .pp-wo-row.is-fresh .pp-wo-check, .pp-wo-row.is-fresh .pp-wo-check::after { animation: none; } }
+
+/* Konto (Profilbild oben antippen). Spiegelt src/Konto.jsx und src/rang.css. */
+.pp-me { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px 2px 2px; margin-left: auto; border: 1px solid var(--line-strong); border-radius: 14px; background: none; cursor: pointer; }
+.pp-me:hover, .pp-me:focus-visible { border-color: color-mix(in srgb, var(--ra) 60%, transparent); outline: none; }
+.pp-tabs.is-none .pp-tab-glow { opacity: 0; }
+.pp-acc { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; animation: pp-acc-in .6s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes pp-acc-in { from { opacity: 0; transform: translateY(10px); } }
+.pp-acc-back { align-self: flex-start; display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; background: none; color: var(--text-2, #B9B6AF); font: 600 10px var(--font-body); cursor: pointer; }
+.pp-acc-hero { position: relative; overflow: hidden; isolation: isolate; padding: 14px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--ra) 35%, rgba(255, 255, 255, .08)); background: linear-gradient(160deg, #161616, #0b0b0b); }
+.pp-acc-aura { position: absolute; z-index: -1; width: 70%; aspect-ratio: 1; left: -15%; top: -45%; border-radius: 50%; filter: blur(30px); opacity: .6; background: color-mix(in srgb, var(--ra) 60%, transparent); animation: kt-float 10s ease-in-out infinite; }
+.pp-acc-hero::after { content: ""; position: absolute; inset: -50% -20%; pointer-events: none; transform: translateX(-60%) rotate(12deg); background: linear-gradient(90deg, transparent 40%, rgba(255, 255, 255, .08) 50%, transparent 60%); animation: kt-sheen 6s ease-in-out .8s infinite; }
+.pp-acc-kick { margin-top: 10px; font: 500 7.5px var(--font-mono); letter-spacing: .14em; color: color-mix(in srgb, var(--ra) 70%, #fff); }
+.pp-acc-name { margin-top: 3px; font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1; letter-spacing: -0.045em; background: linear-gradient(180deg, #fff 35%, #9a968e); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.pp-acc-motto { margin-top: 5px; font-size: 10px; color: var(--text-2, #B9B6AF); }
+.pp-acc-xp { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .07); font: 500 8px var(--font-mono); letter-spacing: .08em; color: var(--muted); }
+.pp-acc-xp b { font: 800 17px var(--font-display); letter-spacing: -0.03em; color: var(--text); margin-right: 2px; }
+.pp-acc-bar { height: 5px; margin-top: 6px; border-radius: 3px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.pp-acc-bar i { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(var(--w)); background: linear-gradient(90deg, var(--rb), var(--ra)); box-shadow: 0 0 10px color-mix(in srgb, var(--ra) 70%, transparent); animation: kt-grow 1.4s cubic-bezier(.16, 1, .3, 1) .3s both; }
+.pp-acc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.pp-acc-stats div { display: flex; flex-direction: column; gap: 2px; padding: 9px 10px; border-radius: 11px; border: 1px solid var(--line-strong); background: var(--surface); }
+.pp-acc-stats b { font: 800 17px/1 var(--font-display); color: var(--text); }
+.pp-acc-stats span { font-size: 8.5px; color: var(--muted); }
+.pp-acc-rank { display: flex; align-items: center; gap: 12px; }
+.pp-acc-rank b { display: block; margin-top: 2px; font: 800 19px/1 var(--font-display); letter-spacing: -0.03em; background: linear-gradient(100deg, var(--ra), var(--rb)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.pp-acc-rank small { display: block; margin-top: 3px; font-size: 9px; color: var(--text-2, #B9B6AF); }
+.pp-acc-ladder { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px; }
+.pp-acc-count { margin-left: auto; font: 600 8.5px var(--font-mono); color: var(--text-2, #B9B6AF); }
+.pp-acc-badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 4px; }
+.pp-acc-badges div { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font: 600 8px/1.2 var(--font-body); color: var(--text-2, #B9B6AF); animation: kt-pop .5s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.25s + var(--i) * 40ms); }
+@media (prefers-reduced-motion: reduce) { .pp-acc, .pp-acc-aura, .pp-acc-hero::after, .pp-acc-bar i, .pp-acc-badges div { animation: none; } }

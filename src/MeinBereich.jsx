@@ -22,6 +22,10 @@ import { cycleOf, isPlanned, openUnit, upcoming, gapDays } from "./engine/folge.
 import { dateTxt } from "./engine/plan.js";
 import { plannedSets, logEntry, countDone, countPlanned, logFor, editSets, addSet, volumeOf, durationOf, lastPerformance, clock } from "./engine/session.js";
 import Workout, { fmtKg, setText } from "./Workout";
+import { useSearchParams } from "react-router-dom";
+import Konto from "./Konto";
+import { Avatar, RankEmblem } from "./Rang";
+import { konto as kontoStand } from "./engine/rang.js";
 
 // "Mein Bereich" im Mattschwarz-Design. Liest Plan und Inhalte aus Supabase (Content-Paket v4).
 // Fortschritt, Einheiten und Mitteilungen liegen in Supabase (sql/04_mental_engine.sql).
@@ -33,6 +37,7 @@ const LEVEL_FROM_PROFILE = { beginner: "anfaenger", intermediate: "fortgeschritt
 const PLAN_KEY = "ub_plan_wahl";
 const FLAMME_KEY = "ub_flamme";
 const WORKOUT_KEY = "ub_workout_open";
+const KONTO_KEY = "ub_konto";
 const TAB_ICON = { heute: "heute", fortschritt: "fortschritt", kopf: "kopf", plan: "plan" };
 
 const T = {
@@ -853,6 +858,34 @@ export default function MeinBereich({ lang, profile }) {
   const flameDays = useMemo(() => new Set(flame?.tage || []), [flame]);
   const closeIgnite = useCallback(() => setIgnite(null), []);
 
+  // Konto (src/Konto.jsx): erreichbar über das Profilbild oben oder /plan?ansicht=konto.
+  // Name, Motto und Bild in user_progress.konto (sql/13_konto.sql), lokale Kopie als Rückfall. Der neuere Stand gilt.
+  const [params, setParams] = useSearchParams();
+  const kontoOpen = params.get("ansicht") === "konto";
+  const setKontoOpen = useCallback((v) => {
+    setParams((p) => { const n = new URLSearchParams(p); if (v) n.set("ansicht", "konto"); else n.delete("ansicht"); return n; });
+    window.scrollTo(0, 0);
+  }, [setParams]);
+  const [kontoLokal, setKontoLokal] = useState(() => read(KONTO_KEY, null));
+  const kontoDaten = useMemo(() => {
+    const a = progress?.konto, b = kontoLokal;
+    if (!a) return b || {};
+    if (!b) return a;
+    return (a.geaendert || "") >= (b.geaendert || "") ? a : b;
+  }, [progress?.konto, kontoLokal]);
+  const saveKonto = (k) => {
+    const next = { ...kontoDaten, ...k, geaendert: new Date().toISOString() };
+    setKontoLokal(next);
+    try { localStorage.setItem(KONTO_KEY, JSON.stringify(next)); } catch { /* zu groß oder privat: bleibt in Supabase */ }
+    patchProgress({ konto: next });
+  };
+  const [email, setEmail] = useState("");
+  useEffect(() => { supabase.auth.getUser().then(({ data }) => setEmail(data?.user?.email || "")).catch(() => {}); }, []);
+  const acc = useMemo(() => kontoStand({ sessions, muster, start, today, withKg: choice.equipment !== "bodyweight",
+    flamme: flame || progress?.flamme, progress: progress || {}, modulAnzahl: mods.length }),
+  [sessions, muster, start, today, choice.equipment, flame, progress, mods.length]);
+  const meName = kontoDaten.name || (email ? email.split("@")[0] : "");
+
   if (!ready) return <div className="mb"><p className="mb-dim">{t.loading}</p></div>;
 
   const goPlanDay = (i) => { setTab("plan"); setOpenId(null); setPlanSel(i); };
@@ -880,6 +913,74 @@ export default function MeinBereich({ lang, profile }) {
       ...(afterWeek?.verschoben ? [{ wd: weekdayIdx(afterWeek.datum), anzeige: plan.trainingstage[afterWeek.vorlage]?.anzeige, verschoben: true, naechste: true }] : [])]
     : null;
 
+  const setupSheet = (
+        <Sheet label={t.setupTitle} closeLabel={t.close} onClose={() => setSetupOpen(false)}>
+          <div className="mb-setup">
+            <section>
+              <div className="mb-label">{t.where_}</div>
+              <Segmented options={t.equipment} value={choice.equipment} onChange={(v) => pickTemplate("equipment", v)} />
+              <div className="mb-label">{t.levelLabel}</div>
+              <Segmented options={t.levels} value={choice.level} onChange={(v) => pickTemplate("level", v)} />
+              <div className="mb-label">{t.daysLabel}</div>
+              <Segmented options={[3, 4, 5, 6, 7].map((n) => [n, String(n)])} value={choice.tage} onChange={(v) => pickTemplate("tage", v)} />
+              <p className="mb-dim mb-small">{useOwn ? t.ownNote : profile?.is_admin ? t.chooseHint : ""}</p>
+              {!useOwn && ownPlan && (
+                <button type="button" className="btn btn-outline btn-sm" onClick={() => patchProgress({ plan_wahl: { ...choice, modus: "eigen" } })}>
+                  <Icon name="zurueck" size={15} /> {t.backToOwn}
+                </button>
+              )}
+            </section>
+            <section><EquipmentPicker bib={bib} profil={profil} value={ausstattung} l={l} onChange={(v) => setChoiceKey("ausstattung", v)} /></section>
+            <section>
+              <div className="mb-label">{t.startDate}</div>
+              <p className="mb-dim mb-small">{new Date(start + "T00:00:00").toLocaleDateString(l === "de" ? "de-DE" : "en-GB")} · {t.startHint}</p>
+              <button type="button" className="btn btn-outline btn-sm" onClick={() => patchProgress({ start_datum: today })}>{t.restart}</button>
+            </section>
+            <section>
+              <div className="mb-label">{t.notify}</div>
+              <label className="mb-toggle">
+                <input type="checkbox" disabled={tier < 2} checked={!!progress?.mail_woechentlich} onChange={(e) => patchProgress({ mail_woechentlich: e.target.checked })} />
+                <span>{t.mailWeekly}</span>
+              </label>
+              <p className="mb-dim mb-small">{tier >= 2 ? t.mailHint : t.mailTier}</p>
+            </section>
+            {profile?.is_admin && (
+              <section>
+                <details className="mb-admin">
+                  <summary>{t.engine}</summary>
+                  <div className="mb-engine">
+                    <p className="mb-dim mb-small">{t.lastRun(progress?.letzter_lauf || "–")}</p>
+                    {Object.keys(progress?.regel_log || {}).length === 0 ? <p className="mb-dim mb-small">{t.engineNone}</p> : (
+                      <ul>
+                        {Object.entries(progress.regel_log).sort((a, b) => (a[1].datum < b[1].datum ? 1 : -1)).map(([id, v]) => {
+                          const r = rules.regeln.find((x) => x.regel_id === id);
+                          return <li key={id}>{tx(r?.name, l) || t.engineUnnamed} · <span className="mb-dim">{new Date(v.datum + "T00:00:00").toLocaleDateString(l === "de" ? "de-DE" : "en-GB")}</span></li>;
+                        })}
+                      </ul>
+                    )}
+                    <button type="button" className="btn btn-ghost btn-sm" onClick={() => runEngine(pendingTriggers({ today, start, letzterLauf: progress?.letzter_lauf }), engineCtx)}>{t.engineRun}</button>
+                  </div>
+                </details>
+                <details className="mb-admin">
+                  <summary>{t.admin}</summary>
+                  <div style={{ marginTop: 16 }}><AdminContent lang={lang} /></div>
+                </details>
+              </section>
+            )}
+          </div>
+        </Sheet>
+  );
+
+  if (kontoOpen) {
+    return (
+      <div className="mb">
+        <Konto lang={l} acc={acc} daten={kontoDaten} email={email} tier={tier} start={start} today={today}
+          onSave={saveKonto} onBack={() => setKontoOpen(false)} onSetup={() => setSetupOpen(true)} />
+        {setupOpen && setupSheet}
+      </div>
+    );
+  }
+
   return (
     <div className="mb">
       <header className="mb-top">
@@ -897,6 +998,11 @@ export default function MeinBereich({ lang, profile }) {
             </button>
             <button type="button" className="mb-gear" aria-label={t.setupTitle} title={t.setupTitle} onClick={() => setSetupOpen(true)}>
               <Icon name="zahnrad" size={17} />
+            </button>
+            <button type="button" className="mb-me" style={{ "--ra": acc.rang.farbe[0] }} aria-label={l === "de" ? "Konto öffnen" : "Open account"}
+              onClick={() => { setKontoOpen(true); setInbox(false); setFlameOpen(false); }}>
+              <Avatar name={meName} bild={kontoDaten.bild} idx={acc.idx} anteil={acc.anteil} size={30} />
+              <RankEmblem idx={acc.idx} size={18} /><span className="mb-me-txt">{acc.rang.name[l]}</span>
             </button>
           </div>
           {/* Kreis = Training (grün erledigt, gepunktet verpasst, gestrichelt Ruhetag), kleine Flamme = an dem Tag da gewesen.
@@ -989,63 +1095,7 @@ export default function MeinBereich({ lang, profile }) {
         </div>
       )}
 
-      {setupOpen && (
-        <Sheet label={t.setupTitle} closeLabel={t.close} onClose={() => setSetupOpen(false)}>
-          <div className="mb-setup">
-            <section>
-              <div className="mb-label">{t.where_}</div>
-              <Segmented options={t.equipment} value={choice.equipment} onChange={(v) => pickTemplate("equipment", v)} />
-              <div className="mb-label">{t.levelLabel}</div>
-              <Segmented options={t.levels} value={choice.level} onChange={(v) => pickTemplate("level", v)} />
-              <div className="mb-label">{t.daysLabel}</div>
-              <Segmented options={[3, 4, 5, 6, 7].map((n) => [n, String(n)])} value={choice.tage} onChange={(v) => pickTemplate("tage", v)} />
-              <p className="mb-dim mb-small">{useOwn ? t.ownNote : profile?.is_admin ? t.chooseHint : ""}</p>
-              {!useOwn && ownPlan && (
-                <button type="button" className="btn btn-outline btn-sm" onClick={() => patchProgress({ plan_wahl: { ...choice, modus: "eigen" } })}>
-                  <Icon name="zurueck" size={15} /> {t.backToOwn}
-                </button>
-              )}
-            </section>
-            <section><EquipmentPicker bib={bib} profil={profil} value={ausstattung} l={l} onChange={(v) => setChoiceKey("ausstattung", v)} /></section>
-            <section>
-              <div className="mb-label">{t.startDate}</div>
-              <p className="mb-dim mb-small">{new Date(start + "T00:00:00").toLocaleDateString(l === "de" ? "de-DE" : "en-GB")} · {t.startHint}</p>
-              <button type="button" className="btn btn-outline btn-sm" onClick={() => patchProgress({ start_datum: today })}>{t.restart}</button>
-            </section>
-            <section>
-              <div className="mb-label">{t.notify}</div>
-              <label className="mb-toggle">
-                <input type="checkbox" disabled={tier < 2} checked={!!progress?.mail_woechentlich} onChange={(e) => patchProgress({ mail_woechentlich: e.target.checked })} />
-                <span>{t.mailWeekly}</span>
-              </label>
-              <p className="mb-dim mb-small">{tier >= 2 ? t.mailHint : t.mailTier}</p>
-            </section>
-            {profile?.is_admin && (
-              <section>
-                <details className="mb-admin">
-                  <summary>{t.engine}</summary>
-                  <div className="mb-engine">
-                    <p className="mb-dim mb-small">{t.lastRun(progress?.letzter_lauf || "–")}</p>
-                    {Object.keys(progress?.regel_log || {}).length === 0 ? <p className="mb-dim mb-small">{t.engineNone}</p> : (
-                      <ul>
-                        {Object.entries(progress.regel_log).sort((a, b) => (a[1].datum < b[1].datum ? 1 : -1)).map(([id, v]) => {
-                          const r = rules.regeln.find((x) => x.regel_id === id);
-                          return <li key={id}>{tx(r?.name, l) || t.engineUnnamed} · <span className="mb-dim">{new Date(v.datum + "T00:00:00").toLocaleDateString(l === "de" ? "de-DE" : "en-GB")}</span></li>;
-                        })}
-                      </ul>
-                    )}
-                    <button type="button" className="btn btn-ghost btn-sm" onClick={() => runEngine(pendingTriggers({ today, start, letzterLauf: progress?.letzter_lauf }), engineCtx)}>{t.engineRun}</button>
-                  </div>
-                </details>
-                <details className="mb-admin">
-                  <summary>{t.admin}</summary>
-                  <div style={{ marginTop: 16 }}><AdminContent lang={lang} /></div>
-                </details>
-              </section>
-            )}
-          </div>
-        </Sheet>
-      )}
+      {setupOpen && setupSheet}
 
       {pastOpen && folge && (
         <Sheet label={t.logPastTitle} closeLabel={t.close} onClose={() => { setPastOpen(false); setPastDay(null); }} wide>

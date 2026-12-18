@@ -116,6 +116,11 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
   const settingsLabel = lang==="de" ? "Einstellungen" : "Settings";
   const contactPath  = lang==="de" ? "/kontakt" : "/contact";
   const contactLabel = lang==="de" ? "Kontakt" : "Contact";
+  // Konto liegt in Mein Bereich (src/Konto.jsx) und ist wie dieser vorerst nur für Admins sichtbar.
+  // Am Desktop öffnet es das Profilbild oben in Mein Bereich, im Handy-Menü steht es zusätzlich als Eintrag.
+  const kontoPath = "/plan?ansicht=konto";
+  const kontoLabel = lang==="de" ? "Konto" : "Account";
+  const kontoOn = current === "/plan" && new URLSearchParams(location.search).get("ansicht") === "konto";
   const tagline = lang==="de" ? "Disziplin. Kein Puder." : "Discipline. No Sugarcoat.";
 
   // ---- Gleitender Unterstrich in der Desktop-Navigation ----
@@ -181,7 +186,7 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
   }, [location.pathname]);
 
   const linkClass = (item) => () =>
-    [isOn(item.path) ? "active" : "", item.highlight ? "is-highlight" : ""].filter(Boolean).join(" ");
+    [isOn(item.path) && !(item.path === "/plan" && kontoOn) ? "active" : "", item.highlight ? "is-highlight" : ""].filter(Boolean).join(" ");
 
   const authButton = (block) => session ? (
     <button className={`btn btn-ghost btn-sm${block ? " btn-block" : ""}`} onClick={() => supabase.auth.signOut()}>
@@ -253,6 +258,9 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
                 {item.label}
               </NavLink>
             ))}
+            {profile?.is_admin && (
+              <NavLink to={kontoPath} className={() => `is-secondary${kontoOn ? " active" : ""}`}>{kontoLabel}</NavLink>
+            )}
             <NavLink to={settingsPath} className={() => `is-secondary${isOn(settingsPath) ? " active" : ""}`}>
               {settingsLabel}
             </NavLink>
