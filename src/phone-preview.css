@@ -289,7 +289,7 @@
 .pp-prevlist em { font-style: normal; color: var(--text-2, #B9B6AF); }
 
 /* Trainingsansicht in der Vorschau */
-.pp-wo { position: relative; display: flex; flex-direction: column; gap: 8px; padding-bottom: 76px; }
+.pp-wo { position: relative; display: flex; flex-direction: column; gap: 8px; }
 .pp-wo-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; }
 .pp-wo-min { display: inline-grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface); color: var(--text); cursor: pointer; }
 .pp-wo-title { display: flex; flex-direction: column; min-width: 0; }
@@ -313,7 +313,12 @@
 .pp-wo-row.is-done .pp-wo-in { background: none; }
 .pp-wo-check { display: inline-grid; place-items: center; width: 26px; height: 20px; border: 1px solid var(--line-hover); border-radius: 6px; background: none; color: var(--muted); cursor: pointer; }
 .pp-wo-check.is-on { background: var(--c-done); border-color: var(--c-done); color: #04140B; }
-.pp-wo-timer { position: sticky; bottom: 0; margin: 4px -2px 0; padding: 0 8px 8px; border: 1px solid var(--line-strong); border-radius: 12px; background: #121212; box-shadow: 0 -10px 24px rgba(0, 0, 0, .5); overflow: hidden; }
+/* Pausentimer: eigene Zeile zwischen Bildschirm und Reiterleiste (.pp-dock), überdeckt keine Sätze */
+.pp-dock { flex-shrink: 0; }
+.pp-dock:empty { display: none; }
+.pp-dock .pp-wo-timer { margin: 0 12px 8px; animation: pp-dock-up .3s cubic-bezier(.16, 1, .3, 1); }
+@keyframes pp-dock-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.pp-wo-timer { margin: 4px -2px 0; padding: 0 8px 8px; border: 1px solid var(--line-strong); border-radius: 12px; background: #121212; overflow: hidden; }
 .pp-wo-tbar { height: 3px; margin: 0 -8px 6px; background: var(--line); }
 .pp-wo-tbar span { display: block; height: 100%; background: var(--c-week); transition: width .5s linear; }
 .pp-wo-tmain { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
@@ -328,7 +333,7 @@
 .pp-wo-row.is-fresh .pp-wo-check::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; border: 2px solid var(--c-done); animation: pp-ring .7s ease-out forwards; pointer-events: none; }
 .pp-wo-check.is-on { box-shadow: 0 0 10px color-mix(in srgb, var(--c-done) 45%, transparent); }
 .pp-wo { animation: pp-screen-in .5s cubic-bezier(.16, 1, .3, 1) both; }
-@media (prefers-reduced-motion: reduce) { .pp-wo, .pp-wo-row.is-fresh .pp-wo-check, .pp-wo-row.is-fresh .pp-wo-check::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pp-dock .pp-wo-timer, .pp-wo, .pp-wo-row.is-fresh .pp-wo-check, .pp-wo-row.is-fresh .pp-wo-check::after { animation: none; } }
 
 /* Konto (Profilbild oben antippen). Spiegelt src/Konto.jsx und src/rang.css. */
 .pp-me { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px 2px 2px; margin-left: auto; border: 1px solid var(--line-strong); border-radius: 14px; background: none; cursor: pointer; }
