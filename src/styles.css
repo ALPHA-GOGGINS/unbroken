@@ -1219,8 +1219,9 @@ body, #root, .ub-shell { background: transparent; }
 .ub-header {
   /* Deckend: Ohne Blur (z. B. Chrome ohne Hardwarebeschleunigung) schien der Seitentext sonst durch */
   background: #0A0A0A;
-  backdrop-filter: saturate(160%) blur(16px);
-  -webkit-backdrop-filter: saturate(160%) blur(16px);
+  /* Deckender Hintergrund: ein Live-Blur dahinter wäre unsichtbar, kostet beim Scrollen aber jedes Bild Rechenzeit */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 .ub-logo { font-family: var(--font-display); font-weight: 800; letter-spacing: 0.14em; font-size: 18px; }
 .ub-brand:hover .ub-logo { color: var(--text); opacity: 0.75; }

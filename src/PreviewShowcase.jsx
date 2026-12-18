@@ -124,10 +124,32 @@ export function Embers({ color, active }) {
     let w = 0, h = 0, dpr = 1, raf = 0, last = 0;
     const parts = [];
     const resize = () => {
-      dpr = Math.min(2, window.devicePixelRatio || 1);
       w = cv.clientWidth; h = cv.clientHeight;
+      // Weiche Glut braucht keine volle Retina-Auflösung: höchstens ~1,5 Mio. Pixel Leinwand,
+      // sonst muss das iPhone bei jedem Bild eine riesige Fläche leeren und neu zusammensetzen.
+      const budget = Math.sqrt(1.5e6 / Math.max(1, w * h));
+      dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1, budget));
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    // Jede Funke ist ein vorgezeichnetes Leuchtbild (einmal je Farbe) statt eines neuen Verlaufs pro Bild
+    const sprites = new Map();
+    const sprite = (core, c) => {
+      const key = core + c;
+      let sp = sprites.get(key);
+      if (!sp) {
+        const R = 64;
+        sp = document.createElement("canvas");
+        sp.width = sp.height = R * 2;
+        const sc = sp.getContext("2d");
+        const g = sc.createRadialGradient(R, R, 0, R, R, R);
+        g.addColorStop(0, hexA(core, 1));
+        g.addColorStop(1, hexA(c, 0));
+        sc.fillStyle = g;
+        sc.fillRect(0, 0, R * 2, R * 2);
+        sprites.set(key, sp);
+      }
+      return sp;
     };
     const spawn = (anywhere) => ({
       x: Math.random() * w,
@@ -144,7 +166,10 @@ export function Embers({ color, active }) {
     const count = w < 700 ? 38 : 80;
     for (let i = 0; i < count; i++) parts.push(spawn(true));
     const draw = (t) => {
-      const dt = Math.min(0.05, last ? (t - last) / 1000 : 0.016);
+      // Funken steigen langsam: ~30 Bilder pro Sekunde reichen für eine ruhige Bewegung
+      // und lassen dem Scrollen (60/120 Hz) die Rechenzeit.
+      if (!still && last && t - last < 30) { raf = requestAnimationFrame(draw); return; }
+      const dt = Math.min(0.08, last ? (t - last) / 1000 : 0.016);
       last = t;
       ctx.clearRect(0, 0, w, h);
       ctx.globalCompositeOperation = "lighter";
@@ -160,15 +185,12 @@ export function Embers({ color, active }) {
         const fade = Math.min(1, p.life / 1.2) * clamp(1 - p.life / p.max, 0, 1) * clamp(p.y / (h * 0.25), 0, 1);
         if (p.y < -20 || p.life > p.max) { parts[i] = spawn(false); continue; }
         const a = (p.r > 2.3 ? 0.10 : 0.55) * (still ? 0.6 : fade);
-        const g = ctx.createRadialGradient(x, p.y, 0, x, p.y, p.r * (p.r > 2.3 ? 6 : 3));
-        const core = p.warm > 0.7 ? "#FFD28A" : c;
-        g.addColorStop(0, hexA(core, a));
-        g.addColorStop(1, hexA(c, 0));
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(x, p.y, p.r * (p.r > 2.3 ? 6 : 3), 0, Math.PI * 2);
-        ctx.fill();
+        if (a < 0.004) continue;
+        const rad = p.r * (p.r > 2.3 ? 6 : 3);
+        ctx.globalAlpha = a;
+        ctx.drawImage(sprite(p.warm > 0.7 ? "#FFD28A" : c, c), x - rad, p.y - rad, rad * 2, rad * 2);
       }
+      ctx.globalAlpha = 1;
       if (!still) raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
@@ -190,6 +212,8 @@ export default function PreviewShowcase({ lang, kicker, heading, lead, children 
   const stageRef = useRef(null);
   const deviceRef = useRef(null);
   const tiltRef = useRef(null);
+  const glareRef = useRef(null);
+  const railFillRef = useRef(null);
   const [chapter, setChapter] = useState(0);
   const [tab, setTab] = useState("heute");
   const [flame, setFlame] = useState(false);
@@ -223,7 +247,12 @@ export default function PreviewShowcase({ lang, kicker, heading, lead, children 
   useEffect(() => {
     if (!inView) return;
     const sec = trackRef.current, tilt = tiltRef.current, stage = stageRef.current;
+    const glare = glareRef.current, railFill = railFillRef.current;
     const still = reduced();
+    // Nur schreiben, was sich geändert hat. Wichtig: keine geerbten CSS-Variablen pro Bild
+    // am Abschnitt oder am Handy setzen, sonst rechnet der Browser bei jedem Scroll-Bild
+    // die Stile der kompletten Handy-Vorschau neu (das war das Ruckeln auf dem iPhone).
+    let lastP = "", lastT = "", lastG = "";
     const pointer = { x: 0, y: 0, tx: 0, ty: 0, hover: false };
     let yaw = CHAPTERS[0].yaw, raf = 0;
     const onMove = (e) => {
@@ -241,7 +270,8 @@ export default function PreviewShowcase({ lang, kicker, heading, lead, children 
       const vh = window.innerHeight;
       const total = Math.max(1, r.height - vh);
       const p = clamp(-r.top / total, 0, 1);
-      sec.style.setProperty("--ps-p", p.toFixed(4));
+      const ps = p.toFixed(3);
+      if (ps !== lastP) { lastP = ps; if (railFill) railFill.style.transform = `scaleX(${ps})`; }
       const enter = clamp(1 - r.top / vh, 0, 1); // 0 = Bühne kommt gerade ins Bild, 1 = festgesetzt
       const c = Math.min(N - 1, Math.floor(p * N * 0.9999));
       if (c !== chapterRef.current) {
@@ -250,7 +280,7 @@ export default function PreviewShowcase({ lang, kicker, heading, lead, children 
         setChapter(c); setTab(CHAPTERS[c].tab); setFlame(CHAPTERS[c].flame);
       }
       if (still) {
-        tilt.style.transform = "none";
+        if (lastT !== "none") { lastT = "none"; tilt.style.transform = "none"; }
       } else {
         // Gierwinkel weich zwischen den Kapiteln überblenden
         const f = clamp(p * N - 0.5, 0, N - 1);
@@ -266,9 +296,11 @@ export default function PreviewShowcase({ lang, kicker, heading, lead, children 
         const rx = 8 * intro * 3 + pointer.y * -7 + Math.cos(t / 2900) * 1.2;
         const ry = yaw * (0.55 + 0.45 * enter) + pointer.x * 12 + sway - 18 * intro;
         const s = 0.88 + 0.12 * enter;
-        tilt.style.transform = `translateY(${float + 60 * intro}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${s.toFixed(3)})`;
-        tilt.style.setProperty("--gx", `${(50 + pointer.x * 40 - ry * 1.4).toFixed(1)}%`);
-        tilt.style.setProperty("--gy", `${(30 + pointer.y * 30 + rx).toFixed(1)}%`);
+        const tf = `translateY(${(float + 60 * intro).toFixed(2)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${s.toFixed(3)})`;
+        if (tf !== lastT) { lastT = tf; tilt.style.transform = tf; }
+        // Lichtpunkt nur am Glanz-Element selbst, nicht am ganzen Handy
+        const gl = `${(50 + pointer.x * 40 - ry * 1.4).toFixed(1)}% ${(30 + pointer.y * 30 + rx).toFixed(1)}%`;
+        if (glare && gl !== lastG) { lastG = gl; const [gx, gy] = gl.split(" "); glare.style.setProperty("--gx", gx); glare.style.setProperty("--gy", gy); }
       }
       raf = requestAnimationFrame(loop);
     };
@@ -330,7 +362,7 @@ export default function PreviewShowcase({ lang, kicker, heading, lead, children 
                 ))}
               </div>
               <nav className="ps-rail" aria-label={l === "de" ? "Bereiche der Vorschau" : "Preview sections"}>
-                <span className="ps-rail-line" aria-hidden="true"><i /></span>
+                <span className="ps-rail-line" aria-hidden="true"><i ref={railFillRef} /></span>
                 {CHAPTERS.map((c, i) => (
                   <button key={c.id} type="button" className={i === chapter ? "is-on" : i < chapter ? "is-past" : ""} style={{ "--cc": c.color }}
                     aria-current={i === chapter ? "step" : undefined} onClick={() => goTo(i)}>
@@ -347,7 +379,7 @@ export default function PreviewShowcase({ lang, kicker, heading, lead, children 
                   <div className="ps-tilt" ref={tiltRef}>
                     <div className="ps-halo" aria-hidden="true" />
                     <PhonePreview lang={lang} tab={tab} onTabChange={setTab} flameOpen={flame} onFlameChange={setFlame} demo={chapter === 0} />
-                    <div className="ps-glare" aria-hidden="true" />
+                    <div className="ps-glare" ref={glareRef} aria-hidden="true" />
                     <div className="ps-chips" key={ch.id} aria-hidden="true">
                       {chips.map((c, i) => (
                         <div key={i} className={`ps-chip ps-chip-${i}`}>
