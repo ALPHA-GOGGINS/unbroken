@@ -22,11 +22,13 @@ function scrollParent(el) {
   return null;
 }
 
-export function useReorder({ onMove, announce }) {
+// mode "swap": nur Ziel und gezogene Zeile tauschen die Plätze (Wochentage), die anderen bleiben stehen.
+export function useReorder({ onMove, announce, mode = "insert" }) {
   const listRef = useRef(null);
   const drag = useRef(null);
   const cb = useRef({ onMove, announce });
   useLayoutEffect(() => { cb.current = { onMove, announce }; });
+  const swap = mode === "swap";
 
   const rows = () => (listRef.current ? [...listRef.current.children].filter((n) => n.tagName === "LI") : []);
 
@@ -34,7 +36,7 @@ export function useReorder({ onMove, announce }) {
     for (const r of rows()) {
       r.style.transition = animate ? "" : "none";
       r.style.transform = "";
-      r.classList.remove("is-dragging", "is-shifting");
+      r.classList.remove("is-dragging", "is-shifting", "is-target");
     }
     listRef.current?.classList.remove("is-sorting");
     document.documentElement.classList.remove("ub-sorting");
@@ -59,6 +61,11 @@ export function useReorder({ onMove, announce }) {
     const shift = (rects[from].height + d.gap) / d.k;
     d.rows.forEach((r, j) => {
       if (j === from) { r.style.transform = `translate3d(0, ${dy / d.k}px, 0)`; return; }
+      if (swap) {
+        r.style.transform = j === to && to !== from ? `translate3d(0, ${(rects[from].top - rects[to].top) / d.k}px, 0)` : "";
+        r.classList.toggle("is-target", j === to && to !== from);
+        return;
+      }
       const s = to > from && j > from && j <= to ? -shift : to < from && j >= to && j < from ? shift : 0;
       r.style.transform = s ? `translate3d(0, ${s}px, 0)` : "";
     });
@@ -101,7 +108,7 @@ export function useReorder({ onMove, announce }) {
       return;
     }
     // Abstand zwischen der losgelassenen Position und dem neuen Platz -> sanft einrasten
-    const offset = to > from ? rects[to].bottom - rects[from].bottom : rects[to].top - rects[from].top;
+    const offset = swap ? rects[to].top - rects[from].top : to > from ? rects[to].bottom - rects[from].bottom : rects[to].top - rects[from].top;
     const rest = (d.dy - offset) / d.k;
     clear(false);
     flushSync(() => cb.current.onMove(from, to));

@@ -5,7 +5,7 @@ import Md from "./Md";
 import { Icon } from "./Icons";
 import { PlanHistory } from "./PlanAnpassungen";
 import { ExercisePicker, SwapSheet, BuilderExercise, pbT } from "./PlanBuilder";
-import { libExercise, normalizeDay, syncMuster, setWeekday, addTrainingDay } from "./engine/bibliothek.js";
+import { libExercise, normalizeDay, syncMuster, setWeekday, addTrainingDay, swapWeekdays } from "./engine/bibliothek.js";
 
 // Plan-Reiter in "Mein Bereich": deine Woche. Tag antippen und direkt bearbeiten.
 // Egal ob Vorlage oder eigener Plan: die erste Änderung an einer Vorlage macht daraus still eine eigene Kopie
@@ -23,7 +23,9 @@ const T = {
     restoreYes: "Ja, zurücksetzen",
     no: "Abbrechen",
     week: "DEINE WOCHE",
-    weekHint: "Tipp einen Tag an und bearbeite ihn direkt.",
+    weekHint: "Tipp einen Tag an und bearbeite ihn direkt. Am Griff ziehen tauscht zwei Tage.",
+    dragDay: (d, name) => `${d}: ${name} verschieben. Ziehen oder Pfeiltasten hoch und runter.`,
+    dayMoved: (name, d) => `${name} jetzt am ${d}.`,
     weekdays: ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"],
     today: "Heute",
     meta: (n, min) => `${n} ${n === 1 ? "Übung" : "Übungen"} · ca. ${min} Min`,
@@ -40,6 +42,7 @@ const T = {
     newDayName: (n) => ({ de: `Trainingstag ${n}`, en: `Training day ${n}` }),
     drag: (name) => `${name} verschieben. Ziehen oder Pfeiltasten hoch und runter.`,
     dragTip: "Am Griff ziehen, um die Reihenfolge zu ändern.",
+    dayDragTip: "Am Griff ziehen und auf einen anderen Tag legen.",
     moved: (name, p, n) => `${name} jetzt auf Platz ${p} von ${n}.`,
     runningToday: "Diese Einheit hast du heute schon begonnen. Änderungen siehst du dort sofort, bereits abgehakte Sätze bleiben.",
     shiftTitle: "DIESE WOCHE RÜCKT NACH",
@@ -58,7 +61,9 @@ const T = {
     restoreYes: "Yes, reset",
     no: "Cancel",
     week: "YOUR WEEK",
-    weekHint: "Tap a day and edit it right away.",
+    weekHint: "Tap a day and edit it right away. Drag the handle to swap two days.",
+    dragDay: (d, name) => `${d}: move ${name}. Drag, or use the up and down arrow keys.`,
+    dayMoved: (name, d) => `${name} is now on ${d}.`,
     weekdays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     today: "Today",
     meta: (n, min) => `${n} ${n === 1 ? "exercise" : "exercises"} · approx. ${min} min`,
@@ -75,6 +80,7 @@ const T = {
     newDayName: (n) => ({ de: `Trainingstag ${n}`, en: `Training day ${n}` }),
     drag: (name) => `Move ${name}. Drag, or use the up and down arrow keys.`,
     dragTip: "Drag the handle to change the order.",
+    dayDragTip: "Drag the handle onto another day.",
     moved: (name, p, n) => `${name} is now at position ${p} of ${n}.`,
     runningToday: "You've already started this session today. Changes show up there right away, ticked sets stay.",
     shiftTitle: "THIS WEEK MOVES BACK",
@@ -84,14 +90,14 @@ const T = {
   },
 };
 
-function WeekRow({ i, w, day, sel, isToday, done, l, t, onSel }) {
+function WeekRow({ i, w, day, sel, isToday, done, l, t, onSel, grip }) {
   const n = day?.uebungen?.length || 0;
   const training = !!day;
   return (
-    <li>
+    <li className={`pt-rowwrap${training ? "" : " is-rest"}${sel ? " is-sel" : ""}`}>
+      {grip}
       <button type="button" onClick={() => onSel(i)} aria-pressed={sel}
         className={`pt-row${training ? "" : " is-rest"}${sel ? " is-sel" : ""}${isToday ? " is-today" : ""}`}>
-        <span className="pt-row-day">{t.weekdays[i].slice(0, 2)}<i>{isToday ? t.today : ""}</i></span>
         <span className="pt-row-main">
           <b>{tx(training ? day.anzeige : w?.anzeige, l) || t.rest}</b>
           <span>{training ? (n ? t.meta(n, day.dauer_min_geschaetzt) : t.empty) : ""}</span>
@@ -101,6 +107,38 @@ function WeekRow({ i, w, day, sel, isToday, done, l, t, onSel }) {
         </span>
       </button>
     </li>
+  );
+}
+
+// Woche: Wochentage stehen fest links, die Einheiten lassen sich am Griff auf einen anderen Tag ziehen (tauschen).
+function WeekList({ plan, dayOf, sel, todayIdx, doneDays, l, t, onSel, onEdit }) {
+  const [said, setSaid] = useState("");
+  const nameOf = (i) => tx(dayOf(i)?.anzeige || plan.wochenmuster?.[i]?.anzeige, l) || t.rest;
+  const { listRef, handleProps } = useReorder({
+    mode: "swap",
+    onMove: (from, to) => { onEdit((p) => swapWeekdays(p, from, to), { muster: true }); onSel(to, { quiet: true }); },
+    announce: (from, to) => setSaid(t.dayMoved(nameOf(to), t.weekdays[to])),
+  });
+  return (
+    <div className="pt-weekgrid">
+      <ol className="pt-daycol" aria-hidden="true">
+        {t.weekdays.map((d, i) => (
+          <li key={d} className={i === todayIdx ? "is-today" : ""}><b>{d.slice(0, 2)}</b><i>{i === todayIdx ? t.today : ""}</i></li>
+        ))}
+      </ol>
+      <ul className="pt-rows pt-daysort" ref={listRef}>
+        {Array.from({ length: 7 }, (_, i) => (
+          <WeekRow key={i} i={i} w={plan.wochenmuster?.[i]} day={dayOf(i)} sel={i === sel} isToday={i === todayIdx}
+            done={doneDays?.has(i)} l={l} t={t} onSel={onSel}
+            grip={(
+              <button type="button" className="pt-grip pt-daygrip" aria-label={t.dragDay(t.weekdays[i], nameOf(i))} title={t.dayDragTip} {...handleProps(i, 7)}>
+                <Icon name="griff" size={16} />
+              </button>
+            )} />
+        ))}
+      </ul>
+      <span className="ub-sr" aria-live="polite">{said}</span>
+    </div>
   );
 }
 
@@ -261,12 +299,7 @@ export default function PlanTab({ plan, isOwn, choiceText, bib, profil, ausstatt
             </div>
           )}
           <p className="mb-dim mb-small pt-week-hint">{t.weekHint}</p>
-          <ul className="pt-rows">
-            {Array.from({ length: 7 }, (_, i) => (
-              <WeekRow key={i} i={i} w={plan.wochenmuster?.[i]} day={dayOf(i)} sel={i === sel} isToday={i === todayIdx}
-                done={doneDays?.has(i)} l={l} t={t} onSel={onSel} />
-            ))}
-          </ul>
+          <WeekList plan={plan} dayOf={dayOf} sel={sel} todayIdx={todayIdx} doneDays={doneDays} l={l} t={t} onSel={onSel} onEdit={onEdit} />
         </section>
         <section className="pt-detail" id="pt-detail">
           {selDay
