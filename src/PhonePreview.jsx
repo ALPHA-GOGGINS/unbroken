@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, createContext, useContext } from "react";
+import { createPortal } from "react-dom";
 
 import PREVIEW from "./previewData";
 import { Icon, FlameIcon } from "./Icons";
@@ -305,6 +306,10 @@ function ScreenToday({ t, l, demo }) {
   );
 }
 
+// Platz unter dem scrollenden Bildschirm (über der Reiterleiste): dort sitzt der Pausentimer wie im echten Training
+// als eigene Zeile, statt über den Sätzen zu liegen.
+const DockCtx = createContext(null);
+
 // Trainingsansicht in der Vorschau: Sätze abhaken startet den Pausentimer (Beispielwerte, nichts wird gespeichert)
 function LiveWorkout({ t, l, demo, onClose }) {
   const ex = PREVIEW.heute.uebungen;
@@ -336,7 +341,23 @@ function LiveWorkout({ t, l, demo, onClose }) {
     return () => ids.forEach(clearTimeout);
   }, [demo]);
   const show = [cur < 0 ? 0 : Math.max(0, cur - 1), cur < 0 ? 1 : cur];
+  const dock = useContext(DockCtx);
+  const timerEl = rest && (
+        <div className={`pp-wo-timer${left === 0 ? " is-over" : ""}`}>
+          <div className="pp-wo-tbar"><span style={{ width: `${Math.min(100, (left / rest.total) * 100)}%` }} /></div>
+          <div className="pp-wo-tmain">
+            <span><small><Icon name="stoppuhr" size={9} />{left === 0 ? t.restDone : t.restLbl}</small><b>{mmss(left)}</b></span>
+            <span className="pp-wo-tbtns">
+              <button type="button" onClick={() => setRest((r) => ({ ...r, end: r.end - 15000 }))}>−15</button>
+              <button type="button" onClick={() => setRest((r) => ({ ...r, end: r.end + 15000, total: r.total + 15 }))}>+15</button>
+              <button type="button" onClick={() => setRest(null)}>{t.skip}</button>
+            </span>
+          </div>
+        </div>
+  );
   return (
+    <>
+    {dock && timerEl && createPortal(timerEl, dock)}
     <div className="pp-wo">
       <div className="pp-wo-head">
         <button type="button" className="pp-wo-min" onClick={onClose} aria-label={t.minimize}><Icon name="minimieren" size={12} /></button>
@@ -364,20 +385,9 @@ function LiveWorkout({ t, l, demo, onClose }) {
           </div>
         );
       })}
-      {rest && (
-        <div className={`pp-wo-timer${left === 0 ? " is-over" : ""}`}>
-          <div className="pp-wo-tbar"><span style={{ width: `${Math.min(100, (left / rest.total) * 100)}%` }} /></div>
-          <div className="pp-wo-tmain">
-            <span><small><Icon name="stoppuhr" size={9} />{left === 0 ? t.restDone : t.restLbl}</small><b>{mmss(left)}</b></span>
-            <span className="pp-wo-tbtns">
-              <button type="button" onClick={() => setRest((r) => ({ ...r, end: r.end - 15000 }))}>−15</button>
-              <button type="button" onClick={() => setRest((r) => ({ ...r, end: r.end + 15000, total: r.total + 15 }))}>+15</button>
-              <button type="button" onClick={() => setRest(null)}>{t.skip}</button>
-            </span>
-          </div>
-        </div>
-      )}
+      {dock ? null : timerEl}
     </div>
+    </>
   );
 }
 
@@ -531,11 +541,13 @@ export default function PhonePreview({ lang, tab: tabProp, onTabChange, flameOpe
   const Screen = SCREENS[tab];
   const tabIndex = TABS.findIndex(([id]) => id === tab);
   const bodyRef = useRef(null);
+  const [dock, setDock] = useState(null);
   // Flamme öffnet sich oben im Bildschirm: dorthin zurückscrollen
   useEffect(() => { if (flame) bodyRef.current?.scrollTo({ top: 0, behavior: "smooth" }); }, [flame]);
 
   return (
     <div className="pp-phone" role="group" aria-label={l === "de" ? "Vorschau von Mein Bereich mit Beispieldaten" : "Preview of My Area with sample data"}>
+      <DockCtx.Provider value={dock}>
       <div className="pp-screen">
         <div className="pp-status" aria-hidden="true">
           <span>9:41</span>
@@ -565,6 +577,7 @@ export default function PhonePreview({ lang, tab: tabProp, onTabChange, flameOpe
           </>}
           <p className="pp-sample">{t.sample}</p>
         </div>
+        <div className="pp-dock" ref={setDock} />
         <nav className={`pp-tabs${tabIndex < 0 ? " is-none" : ""}`} style={{ "--ti": Math.max(0, tabIndex) }}>
           <span className="pp-tab-glow" aria-hidden="true" />
           {TABS.map(([id, icon], i) => (
@@ -575,6 +588,7 @@ export default function PhonePreview({ lang, tab: tabProp, onTabChange, flameOpe
           ))}
         </nav>
       </div>
+      </DockCtx.Provider>
     </div>
   );
 }

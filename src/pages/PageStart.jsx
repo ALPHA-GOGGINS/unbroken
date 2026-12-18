@@ -80,8 +80,8 @@ export default function PageStart({ lang }) {
         <div className="hs-title">{de ? "Kein Download. Kein App Store." : "No download. No app store."}</div>
         <p className="hs-body">
           {de
-            ? "Leg UNBROKEN mit drei Tipps als Icon auf deinen Homebildschirm. Dann bist du mit einem Tipp drin."
-            : "Put UNBROKEN on your home screen as an icon in three taps. Then you're in with a single tap."}
+            ? "Leg UNBROKEN mit ein paar Tipps als Icon auf deinen Homebildschirm. Dann bist du mit einem Tipp drin."
+            : "Put UNBROKEN on your home screen as an icon in a few taps. Then you're in with a single tap."}
         </p>
       </div>
       <button type="button" className="btn btn-outline btn-sm hs-btn" onClick={() => setInstallOpen(true)}>
