@@ -214,6 +214,20 @@ button:disabled { cursor: not-allowed; }
 .input:focus, .textarea:focus { outline: none; border-color: var(--accent); background: #050505; }
 .textarea:disabled { opacity: 0.45; }
 
+/* Passwortfeld mit Auge (Login) */
+.pw-wrap { position: relative; }
+.pw-wrap .input { padding-right: 52px; }
+.pw-wrap .input::-ms-reveal, .pw-wrap .input::-ms-clear { display: none; }
+.pw-eye {
+  position: absolute; top: 50%; right: 6px; transform: translateY(-50%);
+  width: 40px; height: 40px; display: grid; place-items: center;
+  background: none; border: 0; border-radius: var(--radius); cursor: pointer;
+  color: var(--text-2); transition: color .15s ease, background .15s ease;
+}
+.pw-eye:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+.pw-eye[aria-pressed="true"] { color: var(--accent); }
+.pw-eye:focus-visible { outline: 1px solid var(--accent); outline-offset: 0; }
+
 .chip {
   min-height: 38px;
   padding: 0 14px;

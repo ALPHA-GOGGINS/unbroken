@@ -20,6 +20,7 @@ export default function PageLogin({ lang }) {
   const [mode, setMode]       = useState("login");
   const [email, setEmail]     = useState("");
   const [password, setPassword] = useState("");
+  const [showPw, setShowPw]   = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState(null);
   const [error, setError]     = useState(null);
@@ -55,10 +56,24 @@ export default function PageLogin({ lang }) {
           <span className="field-label">{de ? "E-Mail" : "Email"}</span>
           <input className="input" type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder={de ? "deine@email.com" : "your@email.com"}/>
         </label>
-        <label className="field">
-          <span className="field-label">{de ? "Passwort" : "Password"}</span>
-          <input className="input" type="password" autoComplete={mode==="login"?"current-password":"new-password"} value={password} onChange={e=>setPassword(e.target.value)} placeholder="••••••••"/>
-        </label>
+        <div className="field">
+          <label className="field-label" htmlFor="login-pw">{de ? "Passwort" : "Password"}</label>
+          {/* Auge: Passwort sichtbar machen, um Tippfehler zu sehen */}
+          <div className="pw-wrap">
+            <input id="login-pw" className="input" type={showPw ? "text" : "password"} autoComplete={mode==="login"?"current-password":"new-password"}
+              autoCapitalize="none" autoCorrect="off" spellCheck={false}
+              value={password} onChange={e=>setPassword(e.target.value)} placeholder="••••••••"/>
+            <button type="button" className="pw-eye" onClick={() => setShowPw(v => !v)} aria-pressed={showPw}
+              aria-label={showPw ? (de ? "Passwort verbergen" : "Hide password") : (de ? "Passwort anzeigen" : "Show password")}
+              title={showPw ? (de ? "Passwort verbergen" : "Hide password") : (de ? "Passwort anzeigen" : "Show password")}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+                <circle cx="12" cy="12" r="3" />
+                {showPw && <path d="M3 3l18 18" />}
+              </svg>
+            </button>
+          </div>
+        </div>
         {error && <div className="notice notice-error">{error}</div>}
         {message && <div className="notice notice-success">{message}</div>}
         <button type="submit" className="btn btn-primary btn-block" disabled={loading}>
