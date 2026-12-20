@@ -73,7 +73,7 @@ const T = {
     back: "Zurück",
     weekHint: (w) => `Woche ${w}`,
     setup: "Setup",
-    setupTitle: "TRAININGS-SETUP",
+    setupTitle: "PLAN EINSTELLEN",
     where_: "WO TRAINIERST DU?",
     levelLabel: "ERFAHRUNG",
     daysLabel: "TRAININGSTAGE PRO WOCHE",
@@ -173,7 +173,7 @@ const T = {
     back: "Back",
     weekHint: (w) => `Week ${w}`,
     setup: "Setup",
-    setupTitle: "TRAINING SETUP",
+    setupTitle: "PLAN SETTINGS",
     where_: "WHERE DO YOU TRAIN?",
     levelLabel: "EXPERIENCE",
     daysLabel: "TRAINING DAYS PER WEEK",
@@ -612,7 +612,7 @@ function Segmented({ options, value, onChange }) {
 
 
 // ---------- Hauptkomponente ----------
-export default function MeinBereich({ lang, profile }) {
+export default function MeinBereich({ lang, setLang, profile }) {
   const l = lang === "de" ? "de" : "en";
   const t = T[l];
   const today = isoDay();
@@ -879,6 +879,11 @@ export default function MeinBereich({ lang, profile }) {
     try { localStorage.setItem(KONTO_KEY, JSON.stringify(next)); } catch { /* zu groß oder privat: bleibt in Supabase */ }
     patchProgress({ konto: next });
   };
+  // Sprache direkt im Konto umschalten (wie auf der Einstellungsseite: lokal + im Profil)
+  const changeLang = (v) => {
+    setLang?.(v);
+    if (profile?.id) supabase.from("profiles").update({ language: v }).eq("id", profile.id).then(() => {}, () => {});
+  };
   const [email, setEmail] = useState("");
   useEffect(() => { supabase.auth.getUser().then(({ data }) => setEmail(data?.user?.email || "")).catch(() => {}); }, []);
   const acc = useMemo(() => kontoStand({ sessions, muster, start, today, withKg: choice.equipment !== "bodyweight",
@@ -913,39 +918,9 @@ export default function MeinBereich({ lang, profile }) {
       ...(afterWeek?.verschoben ? [{ wd: weekdayIdx(afterWeek.datum), anzeige: plan.trainingstage[afterWeek.vorlage]?.anzeige, verschoben: true, naechste: true }] : [])]
     : null;
 
-  const setupSheet = (
-        <Sheet label={t.setupTitle} closeLabel={t.close} onClose={() => setSetupOpen(false)}>
-          <div className="mb-setup">
-            <section>
-              <div className="mb-label">{t.where_}</div>
-              <Segmented options={t.equipment} value={choice.equipment} onChange={(v) => pickTemplate("equipment", v)} />
-              <div className="mb-label">{t.levelLabel}</div>
-              <Segmented options={t.levels} value={choice.level} onChange={(v) => pickTemplate("level", v)} />
-              <div className="mb-label">{t.daysLabel}</div>
-              <Segmented options={[3, 4, 5, 6, 7].map((n) => [n, String(n)])} value={choice.tage} onChange={(v) => pickTemplate("tage", v)} />
-              <p className="mb-dim mb-small">{useOwn ? t.ownNote : profile?.is_admin ? t.chooseHint : ""}</p>
-              {!useOwn && ownPlan && (
-                <button type="button" className="btn btn-outline btn-sm" onClick={() => patchProgress({ plan_wahl: { ...choice, modus: "eigen" } })}>
-                  <Icon name="zurueck" size={15} /> {t.backToOwn}
-                </button>
-              )}
-            </section>
-            <section><EquipmentPicker bib={bib} profil={profil} value={ausstattung} l={l} onChange={(v) => setChoiceKey("ausstattung", v)} /></section>
-            <section>
-              <div className="mb-label">{t.startDate}</div>
-              <p className="mb-dim mb-small">{new Date(start + "T00:00:00").toLocaleDateString(l === "de" ? "de-DE" : "en-GB")} · {t.startHint}</p>
-              <button type="button" className="btn btn-outline btn-sm" onClick={() => patchProgress({ start_datum: today })}>{t.restart}</button>
-            </section>
-            <section>
-              <div className="mb-label">{t.notify}</div>
-              <label className="mb-toggle">
-                <input type="checkbox" disabled={tier < 2} checked={!!progress?.mail_woechentlich} onChange={(e) => patchProgress({ mail_woechentlich: e.target.checked })} />
-                <span>{t.mailWeekly}</span>
-              </label>
-              <p className="mb-dim mb-small">{tier >= 2 ? t.mailHint : t.mailTier}</p>
-            </section>
-            {profile?.is_admin && (
-              <section>
+  // Admin-Werkzeuge stehen im Konto, nicht mehr im Plan-Fenster
+  const adminTools = profile?.is_admin ? (
+    <>
                 <details className="mb-admin">
                   <summary>{t.engine}</summary>
                   <div className="mb-engine">
@@ -965,8 +940,27 @@ export default function MeinBereich({ lang, profile }) {
                   <summary>{t.admin}</summary>
                   <div style={{ marginTop: 16 }}><AdminContent lang={lang} /></div>
                 </details>
-              </section>
-            )}
+    </>
+  ) : null;
+
+  const setupSheet = (
+        <Sheet label={t.setupTitle} closeLabel={t.close} onClose={() => setSetupOpen(false)}>
+          <div className="mb-setup">
+            <section>
+              <div className="mb-label">{t.where_}</div>
+              <Segmented options={t.equipment} value={choice.equipment} onChange={(v) => pickTemplate("equipment", v)} />
+              <div className="mb-label">{t.levelLabel}</div>
+              <Segmented options={t.levels} value={choice.level} onChange={(v) => pickTemplate("level", v)} />
+              <div className="mb-label">{t.daysLabel}</div>
+              <Segmented options={[3, 4, 5, 6, 7].map((n) => [n, String(n)])} value={choice.tage} onChange={(v) => pickTemplate("tage", v)} />
+              <p className="mb-dim mb-small">{useOwn ? t.ownNote : profile?.is_admin ? t.chooseHint : ""}</p>
+              {!useOwn && ownPlan && (
+                <button type="button" className="btn btn-outline btn-sm" onClick={() => patchProgress({ plan_wahl: { ...choice, modus: "eigen" } })}>
+                  <Icon name="zurueck" size={15} /> {t.backToOwn}
+                </button>
+              )}
+            </section>
+            <section><EquipmentPicker bib={bib} profil={profil} value={ausstattung} l={l} onChange={(v) => setChoiceKey("ausstattung", v)} /></section>
           </div>
         </Sheet>
   );
@@ -975,8 +969,9 @@ export default function MeinBereich({ lang, profile }) {
     return (
       <div className="mb">
         <Konto lang={l} acc={acc} daten={kontoDaten} email={email} tier={tier} start={start} today={today}
-          onSave={saveKonto} onBack={() => setKontoOpen(false)} onSetup={() => setSetupOpen(true)} />
-        {setupOpen && setupSheet}
+          onSave={saveKonto} onBack={() => setKontoOpen(false)} onLang={changeLang}
+          mail={!!progress?.mail_woechentlich} onMail={(v) => patchProgress({ mail_woechentlich: v })}
+          onRestart={() => patchProgress({ start_datum: today })} admin={adminTools} />
       </div>
     );
   }
@@ -995,9 +990,6 @@ export default function MeinBereich({ lang, profile }) {
             <button type="button" className={`mb-bell${unread ? " has-unread" : ""}`} aria-expanded={inbox}
               onClick={() => { setInbox((v) => !v); setFlameOpen(false); if (!inbox) markNotesRead(); }}>
               <Icon name="glocke" size={16} /><span className="mb-bell-txt">{t.inbox}</span>{unread > 0 && <span className="mb-count">{unread}</span>}
-            </button>
-            <button type="button" className="mb-gear" aria-label={t.setupTitle} title={t.setupTitle} onClick={() => setSetupOpen(true)}>
-              <Icon name="zahnrad" size={17} />
             </button>
             <button type="button" className="mb-me" style={{ "--ra": acc.rang.farbe[0] }} aria-label={l === "de" ? "Konto öffnen" : "Open account"}
               onClick={() => { setKontoOpen(true); setInbox(false); setFlameOpen(false); }}>
@@ -1084,7 +1076,8 @@ export default function MeinBereich({ lang, profile }) {
       )}
 
       {state === "ok" && tab === "fortschritt" && (
-        <Progress lang={l} sessions={sessions} muster={muster} start={start} today={today} showKg={showKg} />
+        <Progress lang={l} sessions={sessions} muster={muster} start={start} today={today} showKg={showKg}
+          abzeichen={acc.abzeichen} onKonto={() => { setKontoOpen(true); setInbox(false); setFlameOpen(false); }} />
       )}
 
       {tab === "kopf" && (
