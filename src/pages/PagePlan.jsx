@@ -90,12 +90,12 @@ function ComingSoonPage({ lang }) {
   );
 }
 
-export default function PagePlan({ lang, session, profile }) {
+export default function PagePlan({ lang, setLang, session, profile }) {
   const isAdmin = profile?.is_admin;
 
   // Admin sieht den echten Bereich, alle anderen weiterhin Coming Soon
   if (isAdmin) {
-    return <MeinBereich lang={lang} profile={profile} />;
+    return <MeinBereich lang={lang} setLang={setLang} profile={profile} />;
   }
 
   return <ComingSoonPage lang={lang} />;

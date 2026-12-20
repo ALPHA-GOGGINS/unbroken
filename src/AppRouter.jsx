@@ -222,9 +222,7 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
             </nav>
 
             <div className="ub-header-actions">
-              <NavLink to={settingsPath} className={() => `ub-footer-link${isOn(settingsPath) ? " active" : ""}`}>
-                {settingsLabel}
-              </NavLink>
+              {/* Einstellungen nur noch unten im Footer (und im Handy-Menü), Sprache für Angemeldete im Konto */}
               {authButton(false)}
             </div>
 
@@ -288,7 +286,7 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
                 {/* Preise stecken jetzt in der Coming-Soon-Seite */}
                 <Route path="/preise"     element={<Navigate to="/plan#preise" replace />} />
                 <Route path="/pricing"    element={<Navigate to="/plan#preise" replace />} />
-                <Route path="/plan"       element={<PagePlan     lang={lang} session={session} profile={profile} />} />
+                <Route path="/plan"       element={<PagePlan     lang={lang} setLang={setLang} session={session} profile={profile} />} />
                 <Route path="/login"      element={<PageLogin    lang={lang} />} />
                 <Route path="/warteliste" element={<PageWaitlist lang={lang} session={session} />} />
                 <Route path="/waitlist"   element={<PageWaitlist lang={lang} session={session} />} />

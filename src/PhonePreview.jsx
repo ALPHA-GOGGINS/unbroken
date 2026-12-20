@@ -565,7 +565,6 @@ export default function PhonePreview({ lang, tab: tabProp, onTabChange, flameOpe
                 <FlameIcon an stufe={flammenStufe(FLAMME)} size={13} /><b>{FLAMME}</b><span>{t.unit(FLAMME)}</span>
               </button>
               <span className="pp-bell"><Icon name="glocke" size={11} />{t.inbox}</span>
-              <span className="pp-gear" aria-hidden="true"><Icon name="zahnrad" size={11} /></span>
               <button type="button" className="pp-me" aria-label={t.meOpen} onClick={() => { setFlame(false); setTab("konto"); }} style={{ "--ra": RAENGE[ACC.idx].farbe[0] }}>
                 <Avatar name="Jonas" idx={ACC.idx} anteil={ACC.anteil} size={18} ring={false} /><RankEmblem idx={ACC.idx} size={12} />
               </button>

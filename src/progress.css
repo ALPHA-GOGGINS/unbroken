@@ -91,3 +91,6 @@
   .mb .mb-tabs { display: flex; width: 100%; }
   .mb .mb-tabs button { flex: 1 1 auto; padding: 10px 8px; font-size: 13px; }
 }
+
+/* Abzeichen-Stand mit Sprung ins Konto (ersetzt die doppelten Meilensteine) */
+.pg-badgelink-row { display: flex; gap: 6px; margin: 14px 0 16px; flex-wrap: wrap; }

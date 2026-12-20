@@ -175,6 +175,20 @@
 .kt-row-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .kt-row-txt b { font: 600 14px var(--font-body); color: var(--text); }
 .kt-row-txt span { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kt-row-txt span { white-space: normal; }
+.kt-seg { flex: none; }
+.kt-confirm { display: inline-flex; gap: 6px; flex: none; }
+/* Schalter für die Wochenmail */
+.kt-switch { position: relative; flex: none; width: 46px; height: 26px; cursor: pointer; }
+.kt-switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: inherit; }
+.kt-switch span { position: absolute; inset: 0; border-radius: 99px; border: 1px solid var(--line-strong); background: var(--bg-sunken); transition: background .2s, border-color .2s; pointer-events: none; }
+.kt-switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--text-2); transition: transform .2s, background .2s; }
+.kt-switch input:checked + span { background: var(--ra, var(--accent)); border-color: transparent; }
+.kt-switch input:checked + span::after { transform: translateX(20px); background: #0a0a0a; }
+.kt-switch input:focus-visible + span { outline: 1px solid var(--text); outline-offset: 2px; }
+.kt-switch.is-off { opacity: .45; cursor: not-allowed; }
+.kt-admin { margin-top: 4px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+.kt-admin .mb-admin { margin: 0; padding: 0; border: 0; }
 .kt-signout { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 10px 0; border: 0; background: none; color: var(--danger); cursor: pointer; font: 600 13px var(--font-body); }
 .kt-signout:hover { text-decoration: underline; }
 
@@ -198,6 +212,10 @@
   .kt-points li { grid-template-columns: 26px 1fr auto 56px; gap: 10px; padding: 10px 12px; }
   .kt-badge-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
   .kt-badge { padding: 10px 2px; font-size: 11px; }
+  .kt-rows li { flex-wrap: wrap; row-gap: 12px; }
+  .kt-rows li > .kt-row-txt { flex: 1 1 calc(100% - 50px); }
+  .kt-rows li:has(> .kt-switch) > .kt-row-txt { flex-basis: calc(100% - 110px); }
+  .kt-rows li > .segmented, .kt-rows li > .kt-confirm, .kt-rows li > .btn { margin-left: 50px; }
   .kt-badge .rk-medal { width: 52px !important; height: 52px !important; }
 }
 

@@ -2,9 +2,10 @@ import { useMemo, useState } from "react";
 import { UEBUNGEN } from "./engine/uebungsnamen.js";
 import { periodStats, personalRecords, milestones, consistencyGrid } from "./engine/stats.js";
 import { diffDays } from "./engine/dates.js";
+import { Medal } from "./Rang";
 import "./progress.css";
 
-// Fortschritts-Dashboard: Woche/Monat, Verlauf, Beständigkeit, persönliche Rekorde, Meilensteine.
+// Fortschritts-Dashboard: Woche/Monat, Verlauf, Beständigkeit, persönliche Rekorde, Abzeichen-Stand (Details im Konto).
 // Rechnet alles aus den geloggten Einheiten (training_sessions), braucht keine eigene Tabelle.
 
 const T = {
@@ -36,26 +37,10 @@ const T = {
     since: (kg, d) => `Start: ${kg} · ${d}`,
     showAll: (n) => `Alle ${n} anzeigen`, showLess: "Weniger anzeigen",
     recentPR: (n) => `${n} ${n === 1 ? "neuer Rekord" : "neue Rekorde"} in den letzten 7 Tagen`,
-    milestones: "MEILENSTEINE",
-    reached: "ERREICHT", next: "ALS NÄCHSTES",
-    noneYet: "Noch keiner. Schließ deine erste Einheit ab.",
-    ms: {
-      erste_einheit: "Erste Einheit",
-      einheiten: (n) => `${n} Einheiten`,
-      serie: (n) => (n === 40 ? "40 Days Unbroken" : `${n} Tage am Stück`),
-      perfekte_woche: "Erste perfekte Woche",
-      perfekte_wochen_4: "4 perfekte Wochen",
-      erster_rekord: "Erster Rekord",
-      rekorde_10: "10 Rekorde",
-      saetze: (n) => `${n} Sätze`,
-      volumen: (n) => `${n / 1000} Tonnen bewegt`,
-    },
-    msHint: {
-      serie: "Ruhetage zählen mit, ein verpasster Trainingstag setzt zurück.",
-      perfekte_woche: "Alle geplanten Einheiten einer Woche erledigt.",
-      perfekte_wochen_4: "Alle geplanten Einheiten einer Woche erledigt.",
-    },
-    empty: "Noch keine abgeschlossene Einheit. Sobald du eine abschließt, siehst du hier Woche, Monat, Rekorde und Meilensteine.",
+    badgesTitle: "ABZEICHEN",
+    badgesCount: (a, b) => `${a} von ${b} verdient`,
+    badgesOpen: "Im Konto ansehen",
+    empty: "Noch keine abgeschlossene Einheit. Sobald du eine abschließt, siehst du hier Woche, Monat und Rekorde.",
     planNote: "Geplante Einheiten richten sich nach deinem aktuellen Wochenplan.",
   },
   en: {
@@ -86,26 +71,10 @@ const T = {
     since: (kg, d) => `Start: ${kg} · ${d}`,
     showAll: (n) => `Show all ${n}`, showLess: "Show less",
     recentPR: (n) => `${n} new ${n === 1 ? "record" : "records"} in the last 7 days`,
-    milestones: "MILESTONES",
-    reached: "REACHED", next: "UP NEXT",
-    noneYet: "None yet. Finish your first session.",
-    ms: {
-      erste_einheit: "First session",
-      einheiten: (n) => `${n} sessions`,
-      serie: (n) => (n === 40 ? "40 Days Unbroken" : `${n} days in a row`),
-      perfekte_woche: "First perfect week",
-      perfekte_wochen_4: "4 perfect weeks",
-      erster_rekord: "First record",
-      rekorde_10: "10 records",
-      saetze: (n) => `${n} sets`,
-      volumen: (n) => `${n / 1000} tonnes moved`,
-    },
-    msHint: {
-      serie: "Rest days count, a missed training day resets it.",
-      perfekte_woche: "Every planned session of a week done.",
-      perfekte_wochen_4: "Every planned session of a week done.",
-    },
-    empty: "No finished session yet. Once you finish one, you'll see your week, month, records and milestones here.",
+    badgesTitle: "BADGES",
+    badgesCount: (a, b) => `${a} of ${b} earned`,
+    badgesOpen: "View in account",
+    empty: "No finished session yet. Once you finish one, you'll see your week, month and records here.",
     planNote: "Planned sessions follow your current weekly plan.",
   },
 };
@@ -118,16 +87,6 @@ const isoWeek = (iso) => {
   const y0 = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
   return Math.ceil(((dt - y0) / 86400000 + 1) / 7);
 };
-
-function msLabel(m, t) {
-  const g = m.id.split("_")[0];
-  if (t.ms[m.id] && typeof t.ms[m.id] === "string") return t.ms[m.id];
-  if (g === "einheiten") return t.ms.einheiten(m.ziel);
-  if (g === "serie") return t.ms.serie(m.ziel);
-  if (g === "saetze") return t.ms.saetze(m.ziel);
-  if (g === "volumen") return t.ms.volumen(m.ziel);
-  return m.id;
-}
 
 function Delta({ cur, prev, fmt, t, label }) {
   const d = cur - prev;
@@ -253,43 +212,26 @@ function Records({ records, today, t, l, showKg, fmtDate }) {
   );
 }
 
-function Milestones({ ms, t, fmtDate, fmtNum }) {
-  const [all, setAll] = useState(false);
-  const reached = all ? ms.done : ms.done.slice(0, 6);
+// Abzeichen stehen im Konto (src/Konto.jsx). Hier nur ein kurzer Stand mit Sprung dorthin,
+// damit dieselben Erfolge nicht an zwei Stellen erklärt werden.
+function BadgeTeaser({ abzeichen, t, onKonto }) {
+  const earned = abzeichen.filter((a) => a.erreicht);
+  const show = [...abzeichen].sort((a, b) => (a.erreicht !== b.erreicht ? (a.erreicht ? -1 : 1) : a.erreicht ? (a.datum < b.datum ? 1 : -1) : b.anteil - a.anteil)).slice(0, 5);
   return (
-    <div className="mb-card pg-card">
-      <div className="mb-label">{t.milestones}</div>
-      <div className="pg-ms-head mb-small mb-dim">{t.next}</div>
-      <ul className="pg-mslist">
-        {ms.next.slice(0, 3).map((m) => (
-          <li key={m.id} className="pg-ms is-open">
-            <div className="pg-ms-row">
-              <span className="pg-ms-name">{msLabel(m, t)}</span>
-              <span className="mb-dim mb-small">{fmtNum(Math.min(m.wert, m.ziel))} / {fmtNum(m.ziel)}</span>
-            </div>
-            <div className="mb-bar"><span style={{ width: `${Math.min(100, (m.wert / m.ziel) * 100)}%` }} /></div>
-            {t.msHint[m.gruppe === "serie" ? "serie" : m.id] && <p className="mb-dim mb-small">{t.msHint[m.gruppe === "serie" ? "serie" : m.id]}</p>}
-          </li>
-        ))}
-      </ul>
-      <div className="pg-ms-head mb-small mb-dim">{t.reached}</div>
-      {!ms.done.length ? <p className="mb-dim mb-small">{t.noneYet}</p> : (
-        <ul className="pg-badges">
-          {reached.map((m) => (
-            <li key={m.id} className="pg-badge">
-              <span className="pg-badge-mark" aria-hidden="true">✓</span>
-              <span className="pg-badge-name">{msLabel(m, t)}</span>
-              <span className="mb-dim mb-small">{fmtDate(m.datum)}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-      {ms.done.length > 6 && <button type="button" className="mb-link" style={{ marginTop: 12 }} onClick={() => setAll((v) => !v)}>{all ? t.showLess : t.showAll(ms.done.length)}</button>}
+    <div className="mb-card pg-card pg-badgelink">
+      <div className="mb-card-top">
+        <span className="mb-label">{t.badgesTitle}</span>
+        <span className="mb-dim mb-small">{t.badgesCount(earned.length, abzeichen.length)}</span>
+      </div>
+      <div className="pg-badgelink-row" aria-hidden="true">
+        {show.map((a) => <Medal key={a.id} gruppe={a.gruppe} erreicht={a.erreicht} anteil={a.anteil} size={44} />)}
+      </div>
+      <button type="button" className="btn btn-outline btn-sm" onClick={onKonto}>{t.badgesOpen}</button>
     </div>
   );
 }
 
-export default function Progress({ lang, sessions, muster, start, today, showKg }) {
+export default function Progress({ lang, sessions, muster, start, today, showKg, abzeichen = [], onKonto }) {
   const l = lang === "de" ? "de" : "en";
   const t = T[l];
   const loc = l === "de" ? "de-DE" : "en-GB";
@@ -366,7 +308,7 @@ export default function Progress({ lang, sessions, muster, start, today, showKg 
         </section>
         <aside className="pg-col-side">
           <Records records={records} today={today} t={t} l={l} showKg={showKg} fmtDate={fmtDate} />
-          <Milestones ms={ms} t={t} fmtDate={fmtDate} fmtNum={fmtNum} />
+          <BadgeTeaser abzeichen={abzeichen} t={t} onKonto={onKonto} />
         </aside>
       </div>
     </div>

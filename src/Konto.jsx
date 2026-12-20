@@ -2,14 +2,12 @@
 // Rang und Abzeichen werden aus Training, Flamme und Kopf berechnet (src/engine/rang.js).
 // Name, Motto und Bild liegen in user_progress.konto (sql/13_konto.sql), lokal gespiegelt in ub_konto.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { supabase } from "./supabase";
 import { Icon, FlameIcon } from "./Icons";
 import { Sheet } from "./PlanBuilder";
 import { RankEmblem, Medal, Avatar } from "./Rang";
 import { RAENGE, PUNKTE } from "./engine/rang.js";
 import { tierName } from "./tiers";
-import { diffDays } from "./engine/dates.js";
 
 const T = {
   de: {
@@ -90,11 +88,14 @@ const T = {
     mottoPh: "Ein Satz, der dich antreibt",
     mail: "E-Mail",
     lang: "Sprache",
-    langVal: "Deutsch",
-    change: "Ändern",
-    setup: "Trainingseinstellungen",
-    setupVal: "Ort, Erfahrung, Tage, Ausstattung",
-    open: "Öffnen",
+    langHint: "Gilt für App und Mails.",
+    mailWeekly: "Wöchentliche Mail am Montag",
+    mailHint: "Neue Module, dein Vorschlag und ein kurzer Wochenrückblick.",
+    mailTier: "Ab Operator verfügbar.",
+    startDate: (d) => `Startdatum: ${d}`,
+    startHint: "Ab hier zählen Tag, Woche und Mental-Module.",
+    restart: "Heute neu starten",
+    restartYes: "Ja, ab heute",
     signOut: "Abmelden",
     save: "Speichern",
     cancel: "Abbrechen",
@@ -180,11 +181,14 @@ const T = {
     mottoPh: "One line that drives you",
     mail: "Email",
     lang: "Language",
-    langVal: "English",
-    change: "Change",
-    setup: "Training settings",
-    setupVal: "Location, experience, days, equipment",
-    open: "Open",
+    langHint: "Applies to the app and emails.",
+    mailWeekly: "Weekly email on Monday",
+    mailHint: "New modules, your suggestion and a short weekly review.",
+    mailTier: "Available from Operator.",
+    startDate: (d) => `Start date: ${d}`,
+    startHint: "Day, week and mental modules count from here.",
+    restart: "Restart today",
+    restartYes: "Yes, from today",
     signOut: "Sign out",
     save: "Save",
     cancel: "Cancel",
@@ -299,12 +303,12 @@ function EditSheet({ t, daten, acc, onSave, onClose }) {
   );
 }
 
-export default function Konto({ lang, acc, daten, email, tier, start, today, onSave, onBack, onSetup }) {
+export default function Konto({ lang, acc, daten, email, tier, start, today, onSave, onBack, onLang, mail, onMail, onRestart, admin }) {
   const l = lang === "de" ? "de" : "en";
   const t = T[l];
-  const navigate = useNavigate();
   const [editing, setEditing] = useState(false);
   const [sel, setSel] = useState(null);
+  const [askRestart, setAskRestart] = useState(false);
   const fromMail = email ? email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) : "";
   const name = daten.name || fromMail || t.noName;
   const earned = acc.abzeichen.filter((a) => a.erreicht).length;
@@ -313,7 +317,6 @@ export default function Konto({ lang, acc, daten, email, tier, start, today, onS
   // Abzeichen: verdiente zuerst (neueste vorn), dann nach Nähe zum Ziel
   const badges = useMemo(() => [...acc.abzeichen].sort((a, b) =>
     a.erreicht !== b.erreicht ? (a.erreicht ? -1 : 1) : a.erreicht ? (a.datum < b.datum ? 1 : -1) : b.anteil - a.anteil), [acc.abzeichen]);
-  const tage = Math.max(1, diffDays(today, start) + 1);
   const ladderRef = useRef(null);
   // Rangleiter auf dem Handy zum aktuellen Rang scrollen
   useEffect(() => {
@@ -439,16 +442,6 @@ export default function Konto({ lang, acc, daten, email, tier, start, today, onS
       <section className="kt-card kt-settings" style={{ "--i": 7 }}>
         <div className="mb-label">{t.account}</div>
         <ul className="kt-rows">
-          <li>
-            <span className="kt-row-ic"><Icon name="person" size={16} /></span>
-            <span className="kt-row-txt"><b>{t.name} · {t.motto}</b><span>{daten.name || t.noName}</span></span>
-            <button type="button" className="btn btn-outline btn-sm" onClick={() => setEditing(true)}>{t.change}</button>
-          </li>
-          <li>
-            <span className="kt-row-ic"><Icon name="kamera" size={16} /></span>
-            <span className="kt-row-txt"><b>{t.photo}</b><span>{t.photoHint}</span></span>
-            <button type="button" className="btn btn-outline btn-sm" onClick={() => setEditing(true)}>{daten.bild ? t.photoNew : t.photoUp}</button>
-          </li>
           {email && (
             <li>
               <span className="kt-row-ic"><Icon name="mail" size={16} /></span>
@@ -457,19 +450,30 @@ export default function Konto({ lang, acc, daten, email, tier, start, today, onS
           )}
           <li>
             <span className="kt-row-ic"><Icon name="sprache" size={16} /></span>
-            <span className="kt-row-txt"><b>{t.lang}</b><span>{t.langVal}</span></span>
-            <button type="button" className="btn btn-outline btn-sm" onClick={() => navigate(l === "de" ? "/einstellungen" : "/settings")}>{t.change}</button>
+            <span className="kt-row-txt"><b>{t.lang}</b><span>{t.langHint}</span></span>
+            <div className="segmented kt-seg" role="group" aria-label={t.lang}>
+              {[["de", "Deutsch"], ["en", "English"]].map(([v, lab]) => (
+                <button key={v} type="button" className={l === v ? "is-on" : ""} aria-pressed={l === v} onClick={() => onLang?.(v)}>{lab}</button>
+              ))}
+            </div>
           </li>
           <li>
-            <span className="kt-row-ic"><Icon name="zahnrad" size={16} /></span>
-            <span className="kt-row-txt"><b>{t.setup}</b><span>{t.setupVal}</span></span>
-            <button type="button" className="btn btn-outline btn-sm" onClick={onSetup}>{t.open}</button>
+            <span className="kt-row-ic"><Icon name="glocke" size={16} /></span>
+            <span className="kt-row-txt"><b>{t.mailWeekly}</b><span>{tier >= 2 ? t.mailHint : t.mailTier}</span></span>
+            <label className={`kt-switch${tier < 2 ? " is-off" : ""}`}>
+              <input type="checkbox" aria-label={t.mailWeekly} disabled={tier < 2} checked={!!mail} onChange={(e) => onMail?.(e.target.checked)} />
+              <span aria-hidden="true" />
+            </label>
           </li>
           <li>
             <span className="kt-row-ic"><Icon name="verlauf" size={16} /></span>
-            <span className="kt-row-txt"><b>{t.since(dateLong(start, l))}</b><span>{l === "de" ? `Tag ${tage}` : `Day ${tage}`}</span></span>
+            <span className="kt-row-txt"><b>{t.startDate(dateLong(start, l))}</b><span>{t.startHint}</span></span>
+            {start !== today && (askRestart
+              ? <span className="kt-confirm"><button type="button" className="btn btn-ghost btn-sm" onClick={() => setAskRestart(false)}>{t.cancel}</button><button type="button" className="btn btn-outline btn-sm" onClick={() => { onRestart?.(); setAskRestart(false); }}>{t.restartYes}</button></span>
+              : <button type="button" className="btn btn-outline btn-sm" onClick={() => setAskRestart(true)}>{t.restart}</button>)}
           </li>
         </ul>
+        {admin && <div className="kt-admin">{admin}</div>}
         <button type="button" className="kt-signout" onClick={() => supabase.auth.signOut()}><Icon name="abmelden" size={15} /> {t.signOut}</button>
       </section>
 
