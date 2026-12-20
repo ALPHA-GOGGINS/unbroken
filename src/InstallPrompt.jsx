@@ -23,7 +23,7 @@ function isInstalled() {
 }
 
 // ── iPhone-Rahmen im echten Seitenverhältnis (ca. 1 : 2,05) ─────────────────
-const SVG_STYLE = { width:"100%", maxWidth:110, display:"block" };
+const SVG_STYLE = { width:"100%", maxWidth:100, display:"block", flex:"1 1 0", minWidth:0 };
 function Frame({ children }) {
   return (
     <svg viewBox="0 0 120 248" style={SVG_STYLE}>
@@ -35,43 +35,65 @@ function Frame({ children }) {
   );
 }
 
-// ── Mockup: iPhone mit Teilen-Leiste ─────────────────────────────────────────
-function PhoneShare() {
+// Ablauf in Safari ab iOS 26: Menü-Knopf in der Adressleiste → Teilen → Zum Home-Bildschirm.
+// Hervorhebung: heller Rahmen, Rest angedeutet.
+const HL = { fill:"rgba(255,255,255,0.15)", stroke:P.accent, strokeWidth:1.6 };
+
+// ── Mockup 1: Adressleiste unten, Menü-Knopf links hervorgehoben ─────────────
+function PhoneMenu() {
   return (
     <Frame>
-      {/* Inhalt angedeutet */}
       <rect x="18" y="38" width="48" height="7" rx="3" fill={P.dim} opacity="0.35"/>
       <rect x="18" y="52" width="80" height="5" rx="2" fill={P.dim} opacity="0.2"/>
       <rect x="18" y="63" width="64" height="5" rx="2" fill={P.dim} opacity="0.2"/>
-      {/* Browser-Leiste unten */}
-      <path d="M7 196 H113 V222 A19 19 0 0 1 94 241 H26 A19 19 0 0 1 7 222 Z" fill="#1A1A1A"/>
-      <rect x="18" y="210" width="34" height="8" rx="4" fill={P.dim} opacity="0.3"/>
-      {/* Teilen-Symbol hervorgehoben */}
-      <circle cx="88" cy="214" r="13" fill="rgba(255,255,255,0.18)" stroke={P.accent} strokeWidth="2"/>
-      <path d="M88 207.5 L88 218 M84.5 211 L88 207.5 L91.5 211" stroke={P.accent} strokeWidth="1.8"
-            strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-      <rect x="83.5" y="214" width="9" height="7" rx="1.5" stroke={P.accent} strokeWidth="1.5" fill="none"/>
+      {/* Zurück, Adressfeld, Tabs */}
+      <circle cx="22" cy="214" r="9" fill="#1F1F1F"/>
+      <path d="M24 210 L20 214 L24 218" stroke={P.dim} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+      <rect x="35" y="204" width="56" height="20" rx="10" fill="#1F1F1F"/>
+      <rect x="62" y="212" width="22" height="4" rx="2" fill={P.dim} opacity="0.45"/>
+      <circle cx="102" cy="214" r="9" fill="#1F1F1F"/>
+      <rect x="98" y="210" width="8" height="8" rx="2" stroke={P.dim} strokeWidth="1.3" fill="none"/>
+      {/* Menü-Symbol im Adressfeld */}
+      <circle cx="47" cy="214" r="9.5" {...HL}/>
+      <path d="M42.5 210.5 H51.5 M42.5 214 H51.5 M42.5 217.5 H49" stroke={P.accent} strokeWidth="1.5" strokeLinecap="round"/>
     </Frame>
   );
 }
 
-// ── Mockup: Menü mit "Zum Home-Bildschirm" ───────────────────────────────────
+// ── Mockup 2: aufgeklapptes Menü, „Teilen“ hervorgehoben ─────────────────────
+function PhoneShare() {
+  return (
+    <Frame>
+      <rect x="13" y="96" width="94" height="104" rx="14" fill="#1F1F1F"/>
+      <rect x="24" y="110" width="52" height="6" rx="3" fill={P.dim} opacity="0.3"/>
+      <rect x="18" y="126" width="84" height="24" rx="7" {...HL}/>
+      {/* Teilen-Symbol */}
+      <path d="M29 131.5 L29 140 M26 134.5 L29 131.5 L32 134.5" stroke={P.accent} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+      <path d="M26.5 137 H25 V145 H33 V137 H31.5" stroke={P.accent} strokeWidth="1.3" fill="none" strokeLinejoin="round"/>
+      <rect x="40" y="135" width="36" height="6" rx="3" fill={P.accent}/>
+      <rect x="24" y="162" width="60" height="6" rx="3" fill={P.dim} opacity="0.25"/>
+      <rect x="24" y="180" width="44" height="6" rx="3" fill={P.dim} opacity="0.25"/>
+      {/* Adressleiste angedeutet */}
+      <rect x="35" y="204" width="56" height="20" rx="10" fill="#1F1F1F"/>
+    </Frame>
+  );
+}
+
+// ── Mockup 3: Teilen-Blatt, „Zum Home-Bildschirm“ hervorgehoben ──────────────
 function PhoneAdd() {
   return (
     <Frame>
-      {/* Aufgeklapptes Menü */}
-      <rect x="13" y="92" width="94" height="142" rx="12" fill="#1A1A1A"/>
-      <rect x="23" y="106" width="48" height="6" rx="3" fill={P.dim} opacity="0.3"/>
-      <rect x="23" y="125" width="60" height="6" rx="3" fill={P.dim} opacity="0.25"/>
-      {/* Hervorgehobene Zeile */}
-      <rect x="18" y="143" width="84" height="30" rx="7"
-            fill="rgba(255,255,255,0.15)" stroke={P.accent} strokeWidth="1.6"/>
-      <rect x="25" y="153" width="44" height="6" rx="3" fill={P.accent}/>
-      <rect x="25" y="163" width="28" height="4" rx="2" fill={P.accent} opacity="0.5"/>
-      <rect x="80" y="151" width="14" height="14" rx="3" stroke={P.accent} strokeWidth="1.6" fill="none"/>
-      <path d="M87 154.5 L87 161.5 M83.5 158 L90.5 158" stroke={P.accent} strokeWidth="1.6" strokeLinecap="round"/>
-      <rect x="23" y="188" width="52" height="6" rx="3" fill={P.dim} opacity="0.25"/>
-      <rect x="23" y="207" width="40" height="6" rx="3" fill={P.dim} opacity="0.25"/>
+      <rect x="7" y="86" width="106" height="155" rx="16" fill="#1A1A1A"/>
+      <rect x="50" y="92" width="20" height="3" rx="1.5" fill={P.dim} opacity="0.4"/>
+      {/* App-Reihe angedeutet */}
+      {[22, 46, 70, 94].map((x) => <circle key={x} cx={x} cy="114" r="8" fill={P.dim} opacity="0.2"/>)}
+      <rect x="15" y="134" width="90" height="16" rx="5" fill={P.dim} opacity="0.12"/>
+      <rect x="15" y="156" width="90" height="26" rx="7" {...HL}/>
+      <rect x="22" y="166" width="48" height="6" rx="3" fill={P.accent}/>
+      <rect x="84" y="162" width="14" height="14" rx="3" stroke={P.accent} strokeWidth="1.6" fill="none"/>
+      <path d="M91 165.5 L91 172.5 M87.5 169 L94.5 169" stroke={P.accent} strokeWidth="1.6" strokeLinecap="round"/>
+      <rect x="15" y="188" width="90" height="16" rx="5" fill={P.dim} opacity="0.12"/>
+      <rect x="15" y="210" width="90" height="16" rx="5" fill={P.dim} opacity="0.12"/>
     </Frame>
   );
 }
@@ -160,12 +182,16 @@ export default function InstallPrompt({ lang, onClose }) {
         {/* iOS-Anleitung */}
         {iOS && !iOSChrome && (
           <div style={{ background:P.panel, border:`1px solid ${P.border}`, borderRadius:6, padding:20, marginBottom:20 }}>
-            <div style={{ display:"flex", gap:20, justifyContent:"center", marginBottom:24 }}>
-              <PhoneShare /><PhoneAdd />
+            <div style={{ display:"flex", gap:12, justifyContent:"center", marginBottom:24 }}>
+              <PhoneMenu /><PhoneShare /><PhoneAdd />
             </div>
-            <Step n="1">{de ? "Unten auf das Teilen-Symbol tippen" : "Tap the share icon at the bottom"}</Step>
-            <Step n="2">{de ? "Nach unten scrollen zu „Zum Home-Bildschirm“" : 'Scroll down to "Add to Home Screen"'}</Step>
-            <Step n="3">{de ? "Oben rechts auf „Hinzufügen“ tippen" : 'Tap "Add" in the top right'}</Step>
+            <Step n="1">{de ? "Unten in der Adressleiste auf das Menü-Symbol tippen (drei Striche oder drei Punkte)" : "Tap the menu icon in the address bar at the bottom (three lines or three dots)"}</Step>
+            <Step n="2">{de ? "Im Menü auf „Teilen“ tippen" : 'Tap "Share" in the menu'}</Step>
+            <Step n="3">{de ? "Nach unten scrollen und „Zum Home-Bildschirm“ wählen" : 'Scroll down and choose "Add to Home Screen"'}</Step>
+            <Step n="4">{de ? "Oben rechts auf „Hinzufügen“ tippen" : 'Tap "Add" in the top right'}</Step>
+            <div style={{ fontSize:12.5, color:P.dim, lineHeight:1.6, marginTop:4 }}>
+              {de ? "Älteres iOS: Das Teilen-Symbol sitzt direkt in der Leiste unten, dann weiter mit Schritt 3." : "Older iOS: the share icon sits right in the bottom bar, then continue with step 3."}
+            </div>
           </div>
         )}
 
