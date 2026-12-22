@@ -41,6 +41,8 @@ self.addEventListener("fetch", (e) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // Vercel Analytics / Speed Insights nie ueber den Service Worker laufen lassen.
+  if (url.pathname.startsWith("/_vercel/")) return;
 
   // Navigation: immer erst Netz, Cache nur als Offline-Notnagel
   if (request.mode === "navigate") {

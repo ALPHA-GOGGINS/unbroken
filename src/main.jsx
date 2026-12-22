@@ -1,6 +1,8 @@
 import { StrictMode, useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import { supabase } from "./supabase";
 import AppRouter from "./AppRouter";
 import Onboarding from "./Onboarding";
@@ -96,4 +98,12 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-createRoot(document.getElementById("root")).render(<StrictMode><Root /></StrictMode>);
+// Vercel Web Analytics + Speed Insights: laden ihr Skript von /_vercel/...
+// und senden nur auf der Vercel-Domain, lokal passiert nichts.
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <Root />
+    <Analytics />
+    <SpeedInsights />
+  </StrictMode>
+);
