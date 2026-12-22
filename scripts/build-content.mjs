@@ -6,6 +6,7 @@
 //   sql/08_ausstattung.sql        – Korrektur Ausstattung: Bibliothek, Tausch, Vorlagen Gym/Körpergewicht (kompakt)
 //   sql/10_muskelgruppen.sql      – Übungsbibliothek mit feineren Muskelgruppen (Lat, Rhomboiden, Bauch, Obliquen …)
 //   sql/11_muskeln_sekundaer.sql  – Übungsbibliothek mit mitarbeitenden Muskeln je Übung (sek)
+//   sql/14_muskelzuordnung.sql    – Übungsbibliothek v1.3: Haupt- und Nebenmuskeln für alle Übungen überarbeitet
 //   src/engine/uebungsnamen.js   – Namen aller Übungen der Bibliothek für das Dashboard
 //   src/previewData.js            – kleine Auswahl echter Inhalte für die Handy-Vorschau
 // Aufruf: node scripts/build-content.mjs
@@ -234,6 +235,14 @@ const sql11 = [
   "select 'bibliothek ' || (daten->>'version') || ', mit sek: ' || (select count(*) from jsonb_each(daten->'uebungen') e where e.value ? 'sek') as ergebnis from content_docs where doc_id = 'uebungsbibliothek';",
 ].join("\n") + "\n";
 writeFileSync(join(ROOT, "sql/11_muskeln_sekundaer.sql"), sql11);
+
+// ---------- Muskelzuordnung v1.3 (sql/14) ----------
+// Nebenmuskeln für alle Übungen überarbeitet (Rudern mit Lat und hinterer Schulter, Klimmzüge mit Rhomboiden …).
+const sql14 = [
+  doc08("uebungsbibliothek", bib),
+  "select 'bibliothek ' || (daten->>'version') || ', mit sek: ' || (select count(*) from jsonb_each(daten->'uebungen') e where e.value ? 'sek') as ergebnis from content_docs where doc_id = 'uebungsbibliothek';",
+].join("\n") + "\n";
+writeFileSync(join(ROOT, "sql/14_muskelzuordnung.sql"), sql14);
 
 // ---------- Vorschau ----------
 // Klickbare Handy-Vorschau von "Mein Bereich" (src/PhonePreview.jsx) auf der Startseite und der Warteliste.

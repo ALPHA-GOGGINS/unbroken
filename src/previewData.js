@@ -46,7 +46,9 @@ export default {
         },
         "mg": "lat",
         "sek": [
-          "bizeps"
+          "bizeps",
+          "rhomboiden",
+          "unterarm"
         ]
       },
       {
@@ -86,7 +88,8 @@ export default {
         "mg": "rhomboiden",
         "sek": [
           "bizeps",
-          "schulter_hinten"
+          "schulter_hinten",
+          "lat"
         ]
       },
       {
@@ -104,7 +107,9 @@ export default {
           "en": "60–90 sec"
         },
         "mg": "brust",
-        "sek": []
+        "sek": [
+          "schulter_vorne"
+        ]
       },
       {
         "name": {
@@ -122,7 +127,8 @@ export default {
         },
         "mg": "schulter_hinten",
         "sek": [
-          "rhomboiden"
+          "rhomboiden",
+          "nacken_trapez"
         ]
       },
       {
@@ -159,7 +165,11 @@ export default {
           "en": "45–60 sec"
         },
         "mg": "bauch",
-        "sek": []
+        "sek": [
+          "lat",
+          "unterarm",
+          "obliquen"
+        ]
       }
     ]
   },
@@ -444,10 +454,10 @@ export default {
       "abduktoren": 4,
       "adduktoren": 7,
       "quadrizeps": 34,
-      "rotatoren": 3,
+      "rotatoren": 4,
       "lat": 18,
       "bizeps": 17,
-      "schulter_vorne": 23,
+      "schulter_vorne": 22,
       "po": 15,
       "schulter_hinten": 8,
       "rhomboiden": 18,
@@ -545,6 +555,10 @@ export default {
         {
           "de": "Außenrotation mit Band",
           "en": "Band External Rotation"
+        },
+        {
+          "de": "Innenrotation mit Band",
+          "en": "Band Internal Rotation"
         },
         {
           "de": "Cuban Press",
