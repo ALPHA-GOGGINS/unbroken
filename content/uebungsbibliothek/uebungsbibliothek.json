@@ -3,8 +3,8 @@
     "de": "WICHTIG: uebung_id (P6, BW31, CH14 …), muster (HPUSH …), muskelgruppe (quadrizeps …), level (1–3) und equipment-Tags sind reine Datenfelder. Sie werden dem Nutzer NIEMALS angezeigt. Im UI immer die Felder mit 'anzeige' im Namen verwenden, jeweils mit 'de' oder 'en' je nach Spracheinstellung.",
     "en": "IMPORTANT: uebung_id (P6, BW31, CH14 …), muster (HPUSH …), muskelgruppe (quadrizeps …), level (1–3) and equipment tags are internal data fields. They are NEVER shown to the user. In the UI always use the fields with 'anzeige' in the name, with 'de' or 'en' depending on the language setting."
   },
-  "version": "1.2",
-  "stand": "2026-12-16",
+  "version": "1.3",
+  "stand": "2026-12-22",
   "anzahl": 426,
   "hinweis": {
     "de": "Obermenge der Übungsdatenbank aus Content-Paket v4: alle 146 bisherigen IDs sind unverändert enthalten, 245 Übungen sind neu. Jede Übung trägt die Profile, zu denen sie passt – eine Übung kann in mehreren stehen.",
@@ -481,11 +481,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -545,10 +546,12 @@
       "muskeln_primaer": [
         "brust"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "schulter_vorne"
+      ],
       "muskeln_anzeige": {
-        "de": "Brust",
-        "en": "Chest"
+        "de": "Brust (mit Schulter vorne)",
+        "en": "Chest (plus Front Delts)"
       },
       "muster": "FLY",
       "muster_anzeige": {
@@ -742,10 +745,12 @@
       "muskeln_primaer": [
         "brust"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "schulter_vorne"
+      ],
       "muskeln_anzeige": {
-        "de": "Brust",
-        "en": "Chest"
+        "de": "Brust (mit Schulter vorne)",
+        "en": "Chest (plus Front Delts)"
       },
       "muster": "FLY",
       "muster_anzeige": {
@@ -925,11 +930,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -991,11 +997,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -1157,11 +1164,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -1283,11 +1291,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "schulter_vorne"
+        "schulter_vorne",
+        "trizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Schulter vorne)",
-        "en": "Chest (plus Front Delts)"
+        "de": "Brust (mit Schulter vorne, Trizeps)",
+        "en": "Chest (plus Front Delts, Triceps)"
       },
       "muster": "IPUSH",
       "muster_anzeige": {
@@ -1391,11 +1400,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -1531,10 +1541,12 @@
       "muskeln_primaer": [
         "brust"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "schulter_vorne"
+      ],
       "muskeln_anzeige": {
-        "de": "Brust",
-        "en": "Chest"
+        "de": "Brust (mit Schulter vorne)",
+        "en": "Chest (plus Front Delts)"
       },
       "muster": "FLY",
       "muster_anzeige": {
@@ -1579,11 +1591,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -1636,11 +1649,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "DIP",
       "muster_anzeige": {
@@ -1695,11 +1709,12 @@
       ],
       "muskeln_sekundaer": [
         "bauch",
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Bauch, Trizeps)",
-        "en": "Chest (plus Abs, Triceps)"
+        "de": "Brust (mit Bauch, Trizeps, Schulter vorne)",
+        "en": "Chest (plus Abs, Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -1754,11 +1769,12 @@
       ],
       "muskeln_sekundaer": [
         "trizeps",
-        "bauch"
+        "bauch",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps, Bauch)",
-        "en": "Chest (plus Triceps, Abs)"
+        "de": "Brust (mit Trizeps, Bauch, Schulter vorne)",
+        "en": "Chest (plus Triceps, Abs, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -1820,11 +1836,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -1886,11 +1903,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "bauch"
+        "bauch",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Bauch)",
-        "en": "Chest (plus Abs)"
+        "de": "Brust (mit Bauch, Schulter vorne)",
+        "en": "Chest (plus Abs, Front Delts)"
       },
       "muster": "FLY",
       "muster_anzeige": {
@@ -1953,11 +1971,12 @@
       ],
       "muskeln_sekundaer": [
         "schulter_vorne",
-        "bauch"
+        "bauch",
+        "trizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Schulter vorne, Bauch)",
-        "en": "Chest (plus Front Delts, Abs)"
+        "de": "Brust (mit Schulter vorne, Bauch, Trizeps)",
+        "en": "Chest (plus Front Delts, Abs, Triceps)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -2003,11 +2022,12 @@
       ],
       "muskeln_sekundaer": [
         "trizeps",
-        "bauch"
+        "bauch",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps, Bauch)",
-        "en": "Chest (plus Triceps, Abs)"
+        "de": "Brust (mit Trizeps, Bauch, Schulter vorne)",
+        "en": "Chest (plus Triceps, Abs, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -2060,10 +2080,12 @@
       "muskeln_primaer": [
         "brust"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "schulter_vorne"
+      ],
       "muskeln_anzeige": {
-        "de": "Brust",
-        "en": "Chest"
+        "de": "Brust (mit Schulter vorne)",
+        "en": "Chest (plus Front Delts)"
       },
       "muster": "FLY",
       "muster_anzeige": {
@@ -2116,10 +2138,12 @@
       "muskeln_primaer": [
         "brust"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "schulter_vorne"
+      ],
       "muskeln_anzeige": {
-        "de": "Brust",
-        "en": "Chest"
+        "de": "Brust (mit Schulter vorne)",
+        "en": "Chest (plus Front Delts)"
       },
       "muster": "FLY",
       "muster_anzeige": {
@@ -2231,11 +2255,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -2289,11 +2314,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -2415,11 +2441,12 @@
       ],
       "muskeln_sekundaer": [
         "schulter_vorne",
-        "trizeps"
+        "trizeps",
+        "obliquen"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Schulter vorne, Trizeps)",
-        "en": "Chest (plus Front Delts, Triceps)"
+        "de": "Brust (mit Schulter vorne, Trizeps, Obliquen)",
+        "en": "Chest (plus Front Delts, Triceps, Obliques)"
       },
       "muster": "IPUSH",
       "muster_anzeige": {
@@ -2473,11 +2500,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -2522,11 +2550,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "FLY",
       "muster_anzeige": {
@@ -2579,11 +2608,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -2637,11 +2667,12 @@
       ],
       "muskeln_sekundaer": [
         "bauch",
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Bauch, Trizeps)",
-        "en": "Chest (plus Abs, Triceps)"
+        "de": "Brust (mit Bauch, Trizeps, Schulter vorne)",
+        "en": "Chest (plus Abs, Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -2746,11 +2777,12 @@
       ],
       "muskeln_sekundaer": [
         "trizeps",
-        "bauch"
+        "bauch",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps, Bauch)",
-        "en": "Chest (plus Triceps, Abs)"
+        "de": "Brust (mit Trizeps, Bauch, Schulter vorne)",
+        "en": "Chest (plus Triceps, Abs, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -2803,10 +2835,12 @@
       "muskeln_primaer": [
         "brust"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "schulter_vorne"
+      ],
       "muskeln_anzeige": {
-        "de": "Brust",
-        "en": "Chest"
+        "de": "Brust (mit Schulter vorne)",
+        "en": "Chest (plus Front Delts)"
       },
       "muster": "FLY",
       "muster_anzeige": {
@@ -2868,11 +2902,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -2934,11 +2969,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -3009,11 +3045,12 @@
       ],
       "muskeln_sekundaer": [
         "trizeps",
-        "bauch"
+        "bauch",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps, Bauch)",
-        "en": "Chest (plus Triceps, Abs)"
+        "de": "Brust (mit Trizeps, Bauch, Schulter vorne)",
+        "en": "Chest (plus Triceps, Abs, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -3208,11 +3245,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -3275,11 +3313,12 @@
       ],
       "muskeln_sekundaer": [
         "lat",
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Lat, Trizeps)",
-        "en": "Chest (plus Lats, Triceps)"
+        "de": "Brust (mit Lat, Trizeps, Schulter vorne)",
+        "en": "Chest (plus Lats, Triceps, Front Delts)"
       },
       "muster": "FLY",
       "muster_anzeige": {
@@ -3341,11 +3380,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "lat"
+        "lat",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Lat)",
-        "en": "Chest (plus Lats)"
+        "de": "Brust (mit Lat, Schulter vorne)",
+        "en": "Chest (plus Lats, Front Delts)"
       },
       "muster": "FLY",
       "muster_anzeige": {
@@ -3399,11 +3439,13 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne",
+        "obliquen"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne, Obliquen)",
+        "en": "Chest (plus Triceps, Front Delts, Obliques)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -3448,11 +3490,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "schulter_vorne"
+        "schulter_vorne",
+        "trizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Schulter vorne)",
-        "en": "Chest (plus Front Delts)"
+        "de": "Brust (mit Schulter vorne, Trizeps)",
+        "en": "Chest (plus Front Delts, Triceps)"
       },
       "muster": "IPUSH",
       "muster_anzeige": {
@@ -3513,11 +3556,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "DIP",
       "muster_anzeige": {
@@ -3571,11 +3615,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -3620,11 +3665,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "schulter_vorne"
+        "schulter_vorne",
+        "trizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Schulter vorne)",
-        "en": "Chest (plus Front Delts)"
+        "de": "Brust (mit Schulter vorne, Trizeps)",
+        "en": "Chest (plus Front Delts, Triceps)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -3694,11 +3740,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "bauch"
+        "bauch",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Bauch)",
-        "en": "Chest (plus Abs)"
+        "de": "Brust (mit Bauch, Schulter vorne)",
+        "en": "Chest (plus Abs, Front Delts)"
       },
       "muster": "FLY",
       "muster_anzeige": {
@@ -3760,11 +3807,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -3809,11 +3857,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -3883,11 +3932,13 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "bauch"
+        "bauch",
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Bauch)",
-        "en": "Chest (plus Abs)"
+        "de": "Brust (mit Bauch, Trizeps, Schulter vorne)",
+        "en": "Chest (plus Abs, Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -4000,11 +4051,12 @@
       ],
       "muskeln_sekundaer": [
         "bauch",
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Bauch, Trizeps)",
-        "en": "Chest (plus Abs, Triceps)"
+        "de": "Brust (mit Bauch, Trizeps, Schulter vorne)",
+        "en": "Chest (plus Abs, Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -4058,11 +4110,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "bauch"
+        "bauch",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Bauch)",
-        "en": "Chest (plus Abs)"
+        "de": "Brust (mit Bauch, Schulter vorne)",
+        "en": "Chest (plus Abs, Front Delts)"
       },
       "muster": "FLY",
       "muster_anzeige": {
@@ -4116,11 +4169,12 @@
         "brust"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Brust (mit Trizeps)",
-        "en": "Chest (plus Triceps)"
+        "de": "Brust (mit Trizeps, Schulter vorne)",
+        "en": "Chest (plus Triceps, Front Delts)"
       },
       "muster": "HPUSH",
       "muster_anzeige": {
@@ -4190,11 +4244,13 @@
         "lat"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "rhomboiden",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Lat (mit Bizeps)",
-        "en": "Lats (plus Biceps)"
+        "de": "Lat (mit Bizeps, Rhomboiden, Unterarme & Griff)",
+        "en": "Lats (plus Biceps, Rhomboids, Forearms & Grip)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -4255,11 +4311,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -4313,11 +4371,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -4377,10 +4437,14 @@
       "muskeln_primaer": [
         "lat"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "bizeps",
+        "rhomboiden",
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Lat",
-        "en": "Lats"
+        "de": "Lat (mit Bizeps, Rhomboiden, Unterarme & Griff)",
+        "en": "Lats (plus Biceps, Rhomboids, Forearms & Grip)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -4441,11 +4505,13 @@
         "lat"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "rhomboiden",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Lat (mit Bizeps)",
-        "en": "Lats (plus Biceps)"
+        "de": "Lat (mit Bizeps, Rhomboiden, Unterarme & Griff)",
+        "en": "Lats (plus Biceps, Rhomboids, Forearms & Grip)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -4507,11 +4573,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -4566,11 +4634,12 @@
       ],
       "muskeln_sekundaer": [
         "bizeps",
-        "schulter_hinten"
+        "schulter_hinten",
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps, Schulter hinten)",
-        "en": "Rhomboids (plus Biceps, Rear Delts)"
+        "de": "Rhomboiden (mit Bizeps, Schulter hinten, Lat)",
+        "en": "Rhomboids (plus Biceps, Rear Delts, Lats)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -4624,11 +4693,13 @@
         "lat"
       ],
       "muskeln_sekundaer": [
-        "unterarm"
+        "unterarm",
+        "bizeps",
+        "rhomboiden"
       ],
       "muskeln_anzeige": {
-        "de": "Lat (mit Unterarme & Griff)",
-        "en": "Lats (plus Forearms & Grip)"
+        "de": "Lat (mit Unterarme & Griff, Bizeps, Rhomboiden)",
+        "en": "Lats (plus Forearms & Grip, Biceps, Rhomboids)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -4682,11 +4753,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -4748,11 +4821,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -4814,11 +4889,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -4938,11 +5015,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -4996,11 +5075,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -5054,11 +5135,13 @@
         "lat"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "rhomboiden",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Lat (mit Bizeps)",
-        "en": "Lats (plus Biceps)"
+        "de": "Lat (mit Bizeps, Rhomboiden, Unterarme & Griff)",
+        "en": "Lats (plus Biceps, Rhomboids, Forearms & Grip)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -5113,11 +5196,12 @@
       ],
       "muskeln_sekundaer": [
         "bizeps",
-        "schulter_hinten"
+        "schulter_hinten",
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps, Schulter hinten)",
-        "en": "Rhomboids (plus Biceps, Rear Delts)"
+        "de": "Rhomboiden (mit Bizeps, Schulter hinten, Lat)",
+        "en": "Rhomboids (plus Biceps, Rear Delts, Lats)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -5179,11 +5263,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -5237,11 +5323,13 @@
         "lat"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "rhomboiden",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Lat (mit Bizeps)",
-        "en": "Lats (plus Biceps)"
+        "de": "Lat (mit Bizeps, Rhomboiden, Unterarme & Griff)",
+        "en": "Lats (plus Biceps, Rhomboids, Forearms & Grip)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -5295,11 +5383,13 @@
         "lat"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "rhomboiden",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Lat (mit Bizeps)",
-        "en": "Lats (plus Biceps)"
+        "de": "Lat (mit Bizeps, Rhomboiden, Unterarme & Griff)",
+        "en": "Lats (plus Biceps, Rhomboids, Forearms & Grip)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -5353,11 +5443,13 @@
         "lat"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "rhomboiden",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Lat (mit Bizeps)",
-        "en": "Lats (plus Biceps)"
+        "de": "Lat (mit Bizeps, Rhomboiden, Unterarme & Griff)",
+        "en": "Lats (plus Biceps, Rhomboids, Forearms & Grip)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -5411,11 +5503,13 @@
         "lat"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "rhomboiden",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Lat (mit Bizeps)",
-        "en": "Lats (plus Biceps)"
+        "de": "Lat (mit Bizeps, Rhomboiden, Unterarme & Griff)",
+        "en": "Lats (plus Biceps, Rhomboids, Forearms & Grip)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -5469,11 +5563,13 @@
         "lat"
       ],
       "muskeln_sekundaer": [
-        "schulter_hinten"
+        "schulter_hinten",
+        "bizeps",
+        "rhomboiden"
       ],
       "muskeln_anzeige": {
-        "de": "Lat (mit Schulter hinten)",
-        "en": "Lats (plus Rear Delts)"
+        "de": "Lat (mit Schulter hinten, Bizeps, Rhomboiden)",
+        "en": "Lats (plus Rear Delts, Biceps, Rhomboids)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -5518,11 +5614,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -5577,11 +5675,12 @@
       ],
       "muskeln_sekundaer": [
         "bizeps",
-        "schulter_hinten"
+        "schulter_hinten",
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps, Schulter hinten)",
-        "en": "Rhomboids (plus Biceps, Rear Delts)"
+        "de": "Rhomboiden (mit Bizeps, Schulter hinten, Lat)",
+        "en": "Rhomboids (plus Biceps, Rear Delts, Lats)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -5634,10 +5733,14 @@
       "muskeln_primaer": [
         "lat"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "bizeps",
+        "rhomboiden",
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Lat",
-        "en": "Lats"
+        "de": "Lat (mit Bizeps, Rhomboiden, Unterarme & Griff)",
+        "en": "Lats (plus Biceps, Rhomboids, Forearms & Grip)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -5690,10 +5793,12 @@
       "muskeln_primaer": [
         "schulter_vorne"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "rhomboiden"
+      ],
       "muskeln_anzeige": {
-        "de": "Sägezahnmuskel (mit Schulter vorne)",
-        "en": "Serratus (plus Front Delts)"
+        "de": "Schulter vorne (mit Rhomboiden)",
+        "en": "Front Delts (plus Rhomboids)"
       },
       "muster": "MOB",
       "muster_anzeige": {
@@ -5739,11 +5844,12 @@
       ],
       "muskeln_sekundaer": [
         "bizeps",
-        "bauch"
+        "bauch",
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps, Bauch)",
-        "en": "Rhomboids (plus Biceps, Abs)"
+        "de": "Rhomboiden (mit Bizeps, Bauch, Lat)",
+        "en": "Rhomboids (plus Biceps, Abs, Lats)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -5797,11 +5903,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "schulter_hinten"
+        "schulter_hinten",
+        "bizeps",
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Schulter hinten)",
-        "en": "Rhomboids (plus Rear Delts)"
+        "de": "Rhomboiden (mit Schulter hinten, Bizeps, Lat)",
+        "en": "Rhomboids (plus Rear Delts, Biceps, Lats)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -5846,11 +5954,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -5904,11 +6014,13 @@
         "lat"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "rhomboiden",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Lat (mit Bizeps)",
-        "en": "Lats (plus Biceps)"
+        "de": "Lat (mit Bizeps, Rhomboiden, Unterarme & Griff)",
+        "en": "Lats (plus Biceps, Rhomboids, Forearms & Grip)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -5962,11 +6074,13 @@
         "lat"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "rhomboiden",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Lat (mit Bizeps)",
-        "en": "Lats (plus Biceps)"
+        "de": "Lat (mit Bizeps, Rhomboiden, Unterarme & Griff)",
+        "en": "Lats (plus Biceps, Rhomboids, Forearms & Grip)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -6020,11 +6134,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6086,11 +6202,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6144,11 +6262,13 @@
         "lat"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "rhomboiden",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Lat (mit Bizeps)",
-        "en": "Lats (plus Biceps)"
+        "de": "Lat (mit Bizeps, Rhomboiden, Unterarme & Griff)",
+        "en": "Lats (plus Biceps, Rhomboids, Forearms & Grip)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -6202,11 +6322,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6261,11 +6383,12 @@
       ],
       "muskeln_sekundaer": [
         "bizeps",
-        "schulter_hinten"
+        "schulter_hinten",
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps, Schulter hinten)",
-        "en": "Rhomboids (plus Biceps, Rear Delts)"
+        "de": "Rhomboiden (mit Bizeps, Schulter hinten, Lat)",
+        "en": "Rhomboids (plus Biceps, Rear Delts, Lats)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6319,11 +6442,13 @@
         "lat"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "rhomboiden",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Lat (mit Bizeps)",
-        "en": "Lats (plus Biceps)"
+        "de": "Lat (mit Bizeps, Rhomboiden, Unterarme & Griff)",
+        "en": "Lats (plus Biceps, Rhomboids, Forearms & Grip)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -6378,11 +6503,12 @@
       ],
       "muskeln_sekundaer": [
         "po",
-        "nacken_trapez"
+        "nacken_trapez",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Unterer Rücken (mit Gesäß, Trapez)",
-        "en": "Lower Back (plus Glutes, Traps)"
+        "de": "Unterer Rücken (mit Gesäß, Trapez, Unterarme & Griff)",
+        "en": "Lower Back (plus Glutes, Traps, Forearms & Grip)"
       },
       "muster": "HINGE",
       "muster_anzeige": {
@@ -6444,11 +6570,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6509,10 +6637,14 @@
       "muskeln_primaer": [
         "lat"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "bizeps",
+        "rhomboiden",
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Lat",
-        "en": "Lats"
+        "de": "Lat (mit Bizeps, Rhomboiden, Unterarme & Griff)",
+        "en": "Lats (plus Biceps, Rhomboids, Forearms & Grip)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -6567,11 +6699,12 @@
       ],
       "muskeln_sekundaer": [
         "bizeps",
-        "bauch"
+        "bauch",
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps, Bauch)",
-        "en": "Rhomboids (plus Biceps, Abs)"
+        "de": "Rhomboiden (mit Bizeps, Bauch, Lat)",
+        "en": "Rhomboids (plus Biceps, Abs, Lats)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6625,11 +6758,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "schulter_hinten"
+        "schulter_hinten",
+        "bizeps",
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Schulter hinten)",
-        "en": "Rhomboids (plus Rear Delts)"
+        "de": "Rhomboiden (mit Schulter hinten, Bizeps, Lat)",
+        "en": "Rhomboids (plus Rear Delts, Biceps, Lats)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6683,11 +6818,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6741,11 +6878,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6799,11 +6938,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6857,11 +6998,13 @@
         "lat"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "rhomboiden",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Lat (mit Bizeps)",
-        "en": "Lats (plus Biceps)"
+        "de": "Lat (mit Bizeps, Rhomboiden, Unterarme & Griff)",
+        "en": "Lats (plus Biceps, Rhomboids, Forearms & Grip)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -6915,11 +7058,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -6973,11 +7118,13 @@
         "lat"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "rhomboiden",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Lat (mit Bizeps)",
-        "en": "Lats (plus Biceps)"
+        "de": "Lat (mit Bizeps, Rhomboiden, Unterarme & Griff)",
+        "en": "Lats (plus Biceps, Rhomboids, Forearms & Grip)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -7031,11 +7178,13 @@
         "lat"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "rhomboiden",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Lat (mit Bizeps)",
-        "en": "Lats (plus Biceps)"
+        "de": "Lat (mit Bizeps, Rhomboiden, Unterarme & Griff)",
+        "en": "Lats (plus Biceps, Rhomboids, Forearms & Grip)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -7089,11 +7238,13 @@
         "lat"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "rhomboiden",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Lat (mit Bizeps)",
-        "en": "Lats (plus Biceps)"
+        "de": "Lat (mit Bizeps, Rhomboiden, Unterarme & Griff)",
+        "en": "Lats (plus Biceps, Rhomboids, Forearms & Grip)"
       },
       "muster": "VPULL",
       "muster_anzeige": {
@@ -7214,11 +7365,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -7272,11 +7425,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -7330,11 +7485,13 @@
         "rhomboiden"
       ],
       "muskeln_sekundaer": [
-        "bizeps"
+        "bizeps",
+        "lat",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps)",
-        "en": "Rhomboids (plus Biceps)"
+        "de": "Rhomboiden (mit Bizeps, Lat, Schulter hinten)",
+        "en": "Rhomboids (plus Biceps, Lats, Rear Delts)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -7397,11 +7554,12 @@
       ],
       "muskeln_sekundaer": [
         "bizeps",
-        "bauch"
+        "bauch",
+        "lat"
       ],
       "muskeln_anzeige": {
-        "de": "Rhomboiden (mit Bizeps, Bauch)",
-        "en": "Rhomboids (plus Biceps, Abs)"
+        "de": "Rhomboiden (mit Bizeps, Bauch, Lat)",
+        "en": "Rhomboids (plus Biceps, Abs, Lats)"
       },
       "muster": "HROW",
       "muster_anzeige": {
@@ -7456,11 +7614,12 @@
       ],
       "muskeln_sekundaer": [
         "unterarm",
-        "bauch"
+        "bauch",
+        "obliquen"
       ],
       "muskeln_anzeige": {
-        "de": "Trapez (mit Unterarme & Griff, Bauch)",
-        "en": "Traps (plus Forearms & Grip, Abs)"
+        "de": "Trapez (mit Unterarme & Griff, Bauch, Obliquen)",
+        "en": "Traps (plus Forearms & Grip, Abs, Obliques)"
       },
       "muster": "CARRY",
       "muster_anzeige": {
@@ -7513,10 +7672,12 @@
       "muskeln_primaer": [
         "nacken_trapez"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Trapez",
-        "en": "Traps"
+        "de": "Trapez (mit Unterarme & Griff)",
+        "en": "Traps (plus Forearms & Grip)"
       },
       "muster": "SHRUG",
       "muster_anzeige": {
@@ -7561,11 +7722,13 @@
         "nacken_trapez"
       ],
       "muskeln_sekundaer": [
-        "bauch"
+        "bauch",
+        "unterarm",
+        "obliquen"
       ],
       "muskeln_anzeige": {
-        "de": "Trapez (mit Bauch)",
-        "en": "Traps (plus Abs)"
+        "de": "Trapez (mit Bauch, Unterarme & Griff, Obliquen)",
+        "en": "Traps (plus Abs, Forearms & Grip, Obliques)"
       },
       "muster": "CARRY",
       "muster_anzeige": {
@@ -7674,10 +7837,12 @@
       "muskeln_primaer": [
         "nacken_trapez"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Trapez",
-        "en": "Traps"
+        "de": "Trapez (mit Unterarme & Griff)",
+        "en": "Traps (plus Forearms & Grip)"
       },
       "muster": "SHRUG",
       "muster_anzeige": {
@@ -7730,10 +7895,12 @@
       "muskeln_primaer": [
         "nacken_trapez"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Trapez",
-        "en": "Traps"
+        "de": "Trapez (mit Unterarme & Griff)",
+        "en": "Traps (plus Forearms & Grip)"
       },
       "muster": "SHRUG",
       "muster_anzeige": {
@@ -7786,10 +7953,12 @@
       "muskeln_primaer": [
         "nacken_trapez"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Trapez",
-        "en": "Traps"
+        "de": "Trapez (mit Unterarme & Griff)",
+        "en": "Traps (plus Forearms & Grip)"
       },
       "muster": "SHRUG",
       "muster_anzeige": {
@@ -7842,11 +8011,12 @@
         "nacken_trapez"
       ],
       "muskeln_sekundaer": [
-        "schulter_hinten"
+        "schulter_hinten",
+        "rhomboiden"
       ],
       "muskeln_anzeige": {
-        "de": "Trapez (mit Schulter hinten)",
-        "en": "Traps (plus Rear Delts)"
+        "de": "Trapez (mit Schulter hinten, Rhomboiden)",
+        "en": "Traps (plus Rear Delts, Rhomboids)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -8157,10 +8327,13 @@
       "muskeln_primaer": [
         "schulter_vorne"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "brust",
+        "schulter_seite"
+      ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne",
-        "en": "Front Delts"
+        "de": "Schulter vorne (mit Brust, Schulter seitlich)",
+        "en": "Front Delts (plus Chest, Side Delts)"
       },
       "muster": "LAT",
       "muster_anzeige": {
@@ -8214,11 +8387,13 @@
         "schulter_vorne"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_seite",
+        "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Trizeps)",
-        "en": "Front Delts (plus Triceps)"
+        "de": "Schulter vorne (mit Trizeps, Schulter seitlich, Trapez)",
+        "en": "Front Delts (plus Triceps, Side Delts, Traps)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -8271,10 +8446,13 @@
       "muskeln_primaer": [
         "schulter_vorne"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "brust",
+        "schulter_seite"
+      ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne",
-        "en": "Front Delts"
+        "de": "Schulter vorne (mit Brust, Schulter seitlich)",
+        "en": "Front Delts (plus Chest, Side Delts)"
       },
       "muster": "LAT",
       "muster_anzeige": {
@@ -8327,10 +8505,13 @@
       "muskeln_primaer": [
         "schulter_vorne"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "brust",
+        "schulter_seite"
+      ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne",
-        "en": "Front Delts"
+        "de": "Schulter vorne (mit Brust, Schulter seitlich)",
+        "en": "Front Delts (plus Chest, Side Delts)"
       },
       "muster": "LAT",
       "muster_anzeige": {
@@ -8375,18 +8556,21 @@
         "de": "Gegenstück zur Außenrotation, gleiche Technik nach innen.",
         "en": "Counterpart to the external rotation, same technique inward."
       },
-      "muskelgruppe": "schulter_vorne",
+      "muskelgruppe": "rotatoren",
       "muskelgruppe_anzeige": {
-        "de": "Schulter vorne",
-        "en": "Front Delts"
+        "de": "Rotatoren",
+        "en": "Rotator Cuff"
       },
       "muskeln_primaer": [
-        "schulter_vorne"
+        "rotatoren"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "brust",
+        "lat"
+      ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne",
-        "en": "Front Delts"
+        "de": "Rotatoren (mit Brust, Lat)",
+        "en": "Rotator Cuff (plus Chest, Lats)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -8441,11 +8625,12 @@
       ],
       "muskeln_sekundaer": [
         "schulter_seite",
-        "trizeps"
+        "trizeps",
+        "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Schulter seitlich, Trizeps)",
-        "en": "Front Delts (plus Side Delts, Triceps)"
+        "de": "Schulter vorne (mit Schulter seitlich, Trizeps, Trapez)",
+        "en": "Front Delts (plus Side Delts, Triceps, Traps)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -8567,11 +8752,13 @@
         "schulter_vorne"
       ],
       "muskeln_sekundaer": [
-        "bauch"
+        "bauch",
+        "trizeps",
+        "schulter_seite"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Bauch)",
-        "en": "Front Delts (plus Abs)"
+        "de": "Schulter vorne (mit Bauch, Trizeps, Schulter seitlich)",
+        "en": "Front Delts (plus Abs, Triceps, Side Delts)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -8616,11 +8803,13 @@
         "schulter_vorne"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_seite",
+        "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Trizeps)",
-        "en": "Front Delts (plus Triceps)"
+        "de": "Schulter vorne (mit Trizeps, Schulter seitlich, Trapez)",
+        "en": "Front Delts (plus Triceps, Side Delts, Traps)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -8664,10 +8853,13 @@
       "muskeln_primaer": [
         "schulter_vorne"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "brust",
+        "schulter_seite"
+      ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne",
-        "en": "Front Delts"
+        "de": "Schulter vorne (mit Brust, Schulter seitlich)",
+        "en": "Front Delts (plus Chest, Side Delts)"
       },
       "muster": "LAT",
       "muster_anzeige": {
@@ -8720,11 +8912,13 @@
         "schulter_vorne"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_seite",
+        "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Trizeps)",
-        "en": "Front Delts (plus Triceps)"
+        "de": "Schulter vorne (mit Trizeps, Schulter seitlich, Trapez)",
+        "en": "Front Delts (plus Triceps, Side Delts, Traps)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -8777,11 +8971,13 @@
         "schulter_vorne"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_seite",
+        "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Trizeps)",
-        "en": "Front Delts (plus Triceps)"
+        "de": "Schulter vorne (mit Trizeps, Schulter seitlich, Trapez)",
+        "en": "Front Delts (plus Triceps, Side Delts, Traps)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -8885,11 +9081,12 @@
       ],
       "muskeln_sekundaer": [
         "schulter_seite",
-        "trizeps"
+        "trizeps",
+        "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Schulter seitlich, Trizeps)",
-        "en": "Front Delts (plus Side Delts, Triceps)"
+        "de": "Schulter vorne (mit Schulter seitlich, Trizeps, Trapez)",
+        "en": "Front Delts (plus Side Delts, Triceps, Traps)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -8952,11 +9149,12 @@
       ],
       "muskeln_sekundaer": [
         "bauch",
-        "trizeps"
+        "trizeps",
+        "schulter_seite"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Bauch, Trizeps)",
-        "en": "Front Delts (plus Abs, Triceps)"
+        "de": "Schulter vorne (mit Bauch, Trizeps, Schulter seitlich)",
+        "en": "Front Delts (plus Abs, Triceps, Side Delts)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -9011,11 +9209,12 @@
       ],
       "muskeln_sekundaer": [
         "trizeps",
-        "bauch"
+        "bauch",
+        "schulter_seite"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Trizeps, Bauch)",
-        "en": "Front Delts (plus Triceps, Abs)"
+        "de": "Schulter vorne (mit Trizeps, Bauch, Schulter seitlich)",
+        "en": "Front Delts (plus Triceps, Abs, Side Delts)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -9069,11 +9268,13 @@
         "schulter_vorne"
       ],
       "muskeln_sekundaer": [
-        "bauch"
+        "bauch",
+        "trizeps",
+        "schulter_seite"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Bauch)",
-        "en": "Front Delts (plus Abs)"
+        "de": "Schulter vorne (mit Bauch, Trizeps, Schulter seitlich)",
+        "en": "Front Delts (plus Abs, Triceps, Side Delts)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -9127,11 +9328,13 @@
         "schulter_vorne"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_seite",
+        "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Trizeps)",
-        "en": "Front Delts (plus Triceps)"
+        "de": "Schulter vorne (mit Trizeps, Schulter seitlich, Trapez)",
+        "en": "Front Delts (plus Triceps, Side Delts, Traps)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -9185,11 +9388,13 @@
         "schulter_vorne"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_seite",
+        "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Trizeps)",
-        "en": "Front Delts (plus Triceps)"
+        "de": "Schulter vorne (mit Trizeps, Schulter seitlich, Trapez)",
+        "en": "Front Delts (plus Triceps, Side Delts, Traps)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -9260,11 +9465,12 @@
       ],
       "muskeln_sekundaer": [
         "trizeps",
-        "bauch"
+        "bauch",
+        "schulter_seite"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Trizeps, Bauch)",
-        "en": "Front Delts (plus Triceps, Abs)"
+        "de": "Schulter vorne (mit Trizeps, Bauch, Schulter seitlich)",
+        "en": "Front Delts (plus Triceps, Abs, Side Delts)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -9326,11 +9532,13 @@
         "schulter_vorne"
       ],
       "muskeln_sekundaer": [
-        "bauch"
+        "bauch",
+        "trizeps",
+        "schulter_seite"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Bauch)",
-        "en": "Front Delts (plus Abs)"
+        "de": "Schulter vorne (mit Bauch, Trizeps, Schulter seitlich)",
+        "en": "Front Delts (plus Abs, Triceps, Side Delts)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -9385,11 +9593,13 @@
         "schulter_vorne"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_seite",
+        "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Trizeps)",
-        "en": "Front Delts (plus Triceps)"
+        "de": "Schulter vorne (mit Trizeps, Schulter seitlich, Trapez)",
+        "en": "Front Delts (plus Triceps, Side Delts, Traps)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -9444,11 +9654,13 @@
         "schulter_vorne"
       ],
       "muskeln_sekundaer": [
-        "trizeps"
+        "trizeps",
+        "schulter_seite",
+        "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Trizeps)",
-        "en": "Front Delts (plus Triceps)"
+        "de": "Schulter vorne (mit Trizeps, Schulter seitlich, Trapez)",
+        "en": "Front Delts (plus Triceps, Side Delts, Traps)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -9504,11 +9716,12 @@
       ],
       "muskeln_sekundaer": [
         "trizeps",
-        "quadrizeps"
+        "quadrizeps",
+        "schulter_seite"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Trizeps, Quadrizeps)",
-        "en": "Front Delts (plus Triceps, Quads)"
+        "de": "Schulter vorne (mit Trizeps, Quadrizeps, Schulter seitlich)",
+        "en": "Front Delts (plus Triceps, Quads, Side Delts)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -9571,11 +9784,12 @@
       ],
       "muskeln_sekundaer": [
         "bauch",
-        "trizeps"
+        "trizeps",
+        "schulter_seite"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter vorne (mit Bauch, Trizeps)",
-        "en": "Front Delts (plus Abs, Triceps)"
+        "de": "Schulter vorne (mit Bauch, Trizeps, Schulter seitlich)",
+        "en": "Front Delts (plus Abs, Triceps, Side Delts)"
       },
       "muster": "VPUSH",
       "muster_anzeige": {
@@ -9628,10 +9842,12 @@
       "muskeln_primaer": [
         "schulter_seite"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "nacken_trapez"
+      ],
       "muskeln_anzeige": {
-        "de": "Schulter seitlich",
-        "en": "Side Delts"
+        "de": "Schulter seitlich (mit Trapez)",
+        "en": "Side Delts (plus Traps)"
       },
       "muster": "LAT",
       "muster_anzeige": {
@@ -9684,10 +9900,12 @@
       "muskeln_primaer": [
         "schulter_seite"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "nacken_trapez"
+      ],
       "muskeln_anzeige": {
-        "de": "Schulter seitlich",
-        "en": "Side Delts"
+        "de": "Schulter seitlich (mit Trapez)",
+        "en": "Side Delts (plus Traps)"
       },
       "muster": "LAT",
       "muster_anzeige": {
@@ -9740,10 +9958,12 @@
       "muskeln_primaer": [
         "schulter_seite"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "nacken_trapez"
+      ],
       "muskeln_anzeige": {
-        "de": "Schulter seitlich",
-        "en": "Side Delts"
+        "de": "Schulter seitlich (mit Trapez)",
+        "en": "Side Delts (plus Traps)"
       },
       "muster": "LAT",
       "muster_anzeige": {
@@ -9852,10 +10072,12 @@
       "muskeln_primaer": [
         "schulter_seite"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "nacken_trapez"
+      ],
       "muskeln_anzeige": {
-        "de": "Schulter seitlich",
-        "en": "Side Delts"
+        "de": "Schulter seitlich (mit Trapez)",
+        "en": "Side Delts (plus Traps)"
       },
       "muster": "LAT",
       "muster_anzeige": {
@@ -9907,10 +10129,12 @@
       "muskeln_primaer": [
         "schulter_seite"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "nacken_trapez"
+      ],
       "muskeln_anzeige": {
-        "de": "Schulter seitlich",
-        "en": "Side Delts"
+        "de": "Schulter seitlich (mit Trapez)",
+        "en": "Side Delts (plus Traps)"
       },
       "muster": "LAT",
       "muster_anzeige": {
@@ -10133,10 +10357,12 @@
       "muskeln_primaer": [
         "schulter_seite"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "nacken_trapez"
+      ],
       "muskeln_anzeige": {
-        "de": "Schulter seitlich",
-        "en": "Side Delts"
+        "de": "Schulter seitlich (mit Trapez)",
+        "en": "Side Delts (plus Traps)"
       },
       "muster": "LAT",
       "muster_anzeige": {
@@ -10189,10 +10415,12 @@
       "muskeln_primaer": [
         "schulter_seite"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "nacken_trapez"
+      ],
       "muskeln_anzeige": {
-        "de": "Schulter seitlich",
-        "en": "Side Delts"
+        "de": "Schulter seitlich (mit Trapez)",
+        "en": "Side Delts (plus Traps)"
       },
       "muster": "LAT",
       "muster_anzeige": {
@@ -10245,10 +10473,12 @@
       "muskeln_primaer": [
         "schulter_seite"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "nacken_trapez"
+      ],
       "muskeln_anzeige": {
-        "de": "Schulter seitlich",
-        "en": "Side Delts"
+        "de": "Schulter seitlich (mit Trapez)",
+        "en": "Side Delts (plus Traps)"
       },
       "muster": "LAT",
       "muster_anzeige": {
@@ -10367,10 +10597,12 @@
       "muskeln_primaer": [
         "rotatoren"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "schulter_hinten"
+      ],
       "muskeln_anzeige": {
-        "de": "Rotatoren",
-        "en": "Rotator Cuff"
+        "de": "Rotatoren (mit Schulter hinten)",
+        "en": "Rotator Cuff (plus Rear Delts)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -10423,10 +10655,12 @@
       "muskeln_primaer": [
         "rotatoren"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "schulter_hinten"
+      ],
       "muskeln_anzeige": {
-        "de": "Rotatoren",
-        "en": "Rotator Cuff"
+        "de": "Rotatoren (mit Schulter hinten)",
+        "en": "Rotator Cuff (plus Rear Delts)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -10480,11 +10714,12 @@
         "schulter_hinten"
       ],
       "muskeln_sekundaer": [
-        "rhomboiden"
+        "rhomboiden",
+        "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter hinten (mit Rhomboiden)",
-        "en": "Rear Delts (plus Rhomboids)"
+        "de": "Schulter hinten (mit Rhomboiden, Trapez)",
+        "en": "Rear Delts (plus Rhomboids, Traps)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -10545,11 +10780,12 @@
         "schulter_hinten"
       ],
       "muskeln_sekundaer": [
-        "rhomboiden"
+        "rhomboiden",
+        "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter hinten (mit Rhomboiden)",
-        "en": "Rear Delts (plus Rhomboids)"
+        "de": "Schulter hinten (mit Rhomboiden, Trapez)",
+        "en": "Rear Delts (plus Rhomboids, Traps)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -10603,11 +10839,12 @@
         "schulter_hinten"
       ],
       "muskeln_sekundaer": [
-        "rhomboiden"
+        "rhomboiden",
+        "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter hinten (mit Rhomboiden)",
-        "en": "Rear Delts (plus Rhomboids)"
+        "de": "Schulter hinten (mit Rhomboiden, Trapez)",
+        "en": "Rear Delts (plus Rhomboids, Traps)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -10661,11 +10898,12 @@
         "schulter_hinten"
       ],
       "muskeln_sekundaer": [
-        "rhomboiden"
+        "rhomboiden",
+        "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter hinten (mit Rhomboiden)",
-        "en": "Rear Delts (plus Rhomboids)"
+        "de": "Schulter hinten (mit Rhomboiden, Trapez)",
+        "en": "Rear Delts (plus Rhomboids, Traps)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -10719,11 +10957,12 @@
         "schulter_hinten"
       ],
       "muskeln_sekundaer": [
-        "rhomboiden"
+        "rhomboiden",
+        "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter hinten (mit Rhomboiden)",
-        "en": "Rear Delts (plus Rhomboids)"
+        "de": "Schulter hinten (mit Rhomboiden, Trapez)",
+        "en": "Rear Delts (plus Rhomboids, Traps)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -10777,11 +11016,12 @@
         "schulter_hinten"
       ],
       "muskeln_sekundaer": [
-        "rhomboiden"
+        "rhomboiden",
+        "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter hinten (mit Rhomboiden)",
-        "en": "Rear Delts (plus Rhomboids)"
+        "de": "Schulter hinten (mit Rhomboiden, Trapez)",
+        "en": "Rear Delts (plus Rhomboids, Traps)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -10843,11 +11083,12 @@
         "schulter_hinten"
       ],
       "muskeln_sekundaer": [
-        "rhomboiden"
+        "rhomboiden",
+        "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter hinten (mit Rhomboiden)",
-        "en": "Rear Delts (plus Rhomboids)"
+        "de": "Schulter hinten (mit Rhomboiden, Trapez)",
+        "en": "Rear Delts (plus Rhomboids, Traps)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -10959,11 +11200,12 @@
         "schulter_hinten"
       ],
       "muskeln_sekundaer": [
-        "rhomboiden"
+        "rhomboiden",
+        "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter hinten (mit Rhomboiden)",
-        "en": "Rear Delts (plus Rhomboids)"
+        "de": "Schulter hinten (mit Rhomboiden, Trapez)",
+        "en": "Rear Delts (plus Rhomboids, Traps)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -11007,10 +11249,13 @@
       "muskeln_primaer": [
         "rotatoren"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "rhomboiden",
+        "schulter_hinten"
+      ],
       "muskeln_anzeige": {
-        "de": "Rotatoren",
-        "en": "Rotator Cuff"
+        "de": "Rotatoren (mit Rhomboiden, Schulter hinten)",
+        "en": "Rotator Cuff (plus Rhomboids, Rear Delts)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -11071,11 +11316,12 @@
         "schulter_hinten"
       ],
       "muskeln_sekundaer": [
-        "rhomboiden"
+        "rhomboiden",
+        "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Schulter hinten (mit Rhomboiden)",
-        "en": "Rear Delts (plus Rhomboids)"
+        "de": "Schulter hinten (mit Rhomboiden, Trapez)",
+        "en": "Rear Delts (plus Rhomboids, Traps)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -11129,11 +11375,12 @@
         "rotatoren"
       ],
       "muskeln_sekundaer": [
-        "schulter_seite"
+        "schulter_seite",
+        "schulter_hinten"
       ],
       "muskeln_anzeige": {
-        "de": "Rotatoren (mit Schulter seitlich)",
-        "en": "Rotator Cuff (plus Side Delts)"
+        "de": "Rotatoren (mit Schulter seitlich, Schulter hinten)",
+        "en": "Rotator Cuff (plus Side Delts, Rear Delts)"
       },
       "muster": "REAR",
       "muster_anzeige": {
@@ -11186,10 +11433,12 @@
       "muskeln_primaer": [
         "bizeps"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Bizeps",
-        "en": "Biceps"
+        "de": "Bizeps (mit Unterarme & Griff)",
+        "en": "Biceps (plus Forearms & Grip)"
       },
       "muster": "BIC",
       "muster_anzeige": {
@@ -11358,10 +11607,12 @@
       "muskeln_primaer": [
         "bizeps"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Bizeps",
-        "en": "Biceps"
+        "de": "Bizeps (mit Unterarme & Griff)",
+        "en": "Biceps (plus Forearms & Grip)"
       },
       "muster": "BIC",
       "muster_anzeige": {
@@ -11414,10 +11665,12 @@
       "muskeln_primaer": [
         "bizeps"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Bizeps",
-        "en": "Biceps"
+        "de": "Bizeps (mit Unterarme & Griff)",
+        "en": "Biceps (plus Forearms & Grip)"
       },
       "muster": "BIC",
       "muster_anzeige": {
@@ -11470,10 +11723,12 @@
       "muskeln_primaer": [
         "bizeps"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Bizeps",
-        "en": "Biceps"
+        "de": "Bizeps (mit Unterarme & Griff)",
+        "en": "Biceps (plus Forearms & Grip)"
       },
       "muster": "BIC",
       "muster_anzeige": {
@@ -11526,10 +11781,12 @@
       "muskeln_primaer": [
         "bizeps"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Bizeps",
-        "en": "Biceps"
+        "de": "Bizeps (mit Unterarme & Griff)",
+        "en": "Biceps (plus Forearms & Grip)"
       },
       "muster": "BIC",
       "muster_anzeige": {
@@ -11582,10 +11839,12 @@
       "muskeln_primaer": [
         "bizeps"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Bizeps",
-        "en": "Biceps"
+        "de": "Bizeps (mit Unterarme & Griff)",
+        "en": "Biceps (plus Forearms & Grip)"
       },
       "muster": "BIC",
       "muster_anzeige": {
@@ -11696,10 +11955,12 @@
       "muskeln_primaer": [
         "bizeps"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Bizeps",
-        "en": "Biceps"
+        "de": "Bizeps (mit Unterarme & Griff)",
+        "en": "Biceps (plus Forearms & Grip)"
       },
       "muster": "BIC",
       "muster_anzeige": {
@@ -12105,10 +12366,12 @@
       "muskeln_primaer": [
         "bizeps"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Bizeps",
-        "en": "Biceps"
+        "de": "Bizeps (mit Unterarme & Griff)",
+        "en": "Biceps (plus Forearms & Grip)"
       },
       "muster": "BIC",
       "muster_anzeige": {
@@ -12161,10 +12424,12 @@
       "muskeln_primaer": [
         "bizeps"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Bizeps",
-        "en": "Biceps"
+        "de": "Bizeps (mit Unterarme & Griff)",
+        "en": "Biceps (plus Forearms & Grip)"
       },
       "muster": "BIC",
       "muster_anzeige": {
@@ -12217,10 +12482,12 @@
       "muskeln_primaer": [
         "bizeps"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Bizeps",
-        "en": "Biceps"
+        "de": "Bizeps (mit Unterarme & Griff)",
+        "en": "Biceps (plus Forearms & Grip)"
       },
       "muster": "BIC",
       "muster_anzeige": {
@@ -12273,10 +12540,12 @@
       "muskeln_primaer": [
         "bizeps"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Bizeps",
-        "en": "Biceps"
+        "de": "Bizeps (mit Unterarme & Griff)",
+        "en": "Biceps (plus Forearms & Grip)"
       },
       "muster": "BIC",
       "muster_anzeige": {
@@ -12329,10 +12598,12 @@
       "muskeln_primaer": [
         "bizeps"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Bizeps",
-        "en": "Biceps"
+        "de": "Bizeps (mit Unterarme & Griff)",
+        "en": "Biceps (plus Forearms & Grip)"
       },
       "muster": "BIC",
       "muster_anzeige": {
@@ -12393,10 +12664,12 @@
       "muskeln_primaer": [
         "bizeps"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Bizeps",
-        "en": "Biceps"
+        "de": "Bizeps (mit Unterarme & Griff)",
+        "en": "Biceps (plus Forearms & Grip)"
       },
       "muster": "BIC",
       "muster_anzeige": {
@@ -12449,10 +12722,12 @@
       "muskeln_primaer": [
         "bizeps"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "unterarm"
+      ],
       "muskeln_anzeige": {
-        "de": "Bizeps",
-        "en": "Biceps"
+        "de": "Bizeps (mit Unterarme & Griff)",
+        "en": "Biceps (plus Forearms & Grip)"
       },
       "muster": "BIC",
       "muster_anzeige": {
@@ -12514,11 +12789,12 @@
         "bizeps"
       ],
       "muskeln_sekundaer": [
-        "lat"
+        "lat",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Bizeps (mit Lat)",
-        "en": "Biceps (plus Lats)"
+        "de": "Bizeps (mit Lat, Unterarme & Griff)",
+        "en": "Biceps (plus Lats, Forearms & Grip)"
       },
       "muster": "BIC",
       "muster_anzeige": {
@@ -12748,10 +13024,13 @@
       "muskeln_primaer": [
         "trizeps"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "schulter_vorne",
+        "brust"
+      ],
       "muskeln_anzeige": {
-        "de": "Trizeps",
-        "en": "Triceps"
+        "de": "Trizeps (mit Schulter vorne, Brust)",
+        "en": "Triceps (plus Front Delts, Chest)"
       },
       "muster": "DIP",
       "muster_anzeige": {
@@ -12909,10 +13188,12 @@
       "muskeln_primaer": [
         "trizeps"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "schulter_hinten"
+      ],
       "muskeln_anzeige": {
-        "de": "Trizeps",
-        "en": "Triceps"
+        "de": "Trizeps (mit Schulter hinten)",
+        "en": "Triceps (plus Rear Delts)"
       },
       "muster": "TRI",
       "muster_anzeige": {
@@ -13492,11 +13773,12 @@
         "trizeps"
       ],
       "muskeln_sekundaer": [
-        "bauch"
+        "bauch",
+        "brust"
       ],
       "muskeln_anzeige": {
-        "de": "Trizeps (mit Bauch)",
-        "en": "Triceps (plus Abs)"
+        "de": "Trizeps (mit Bauch, Brust)",
+        "en": "Triceps (plus Abs, Chest)"
       },
       "muster": "TRI",
       "muster_anzeige": {
@@ -13550,11 +13832,12 @@
         "trizeps"
       ],
       "muskeln_sekundaer": [
-        "brust"
+        "brust",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Trizeps (mit Brust)",
-        "en": "Triceps (plus Chest)"
+        "de": "Trizeps (mit Brust, Schulter vorne)",
+        "en": "Triceps (plus Chest, Front Delts)"
       },
       "muster": "DIP",
       "muster_anzeige": {
@@ -13607,10 +13890,12 @@
       "muskeln_primaer": [
         "trizeps"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "brust"
+      ],
       "muskeln_anzeige": {
-        "de": "Trizeps",
-        "en": "Triceps"
+        "de": "Trizeps (mit Brust)",
+        "en": "Triceps (plus Chest)"
       },
       "muster": "TRI",
       "muster_anzeige": {
@@ -13786,11 +14071,12 @@
         "trizeps"
       ],
       "muskeln_sekundaer": [
-        "brust"
+        "brust",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Trizeps (mit Brust)",
-        "en": "Triceps (plus Chest)"
+        "de": "Trizeps (mit Brust, Schulter vorne)",
+        "en": "Triceps (plus Chest, Front Delts)"
       },
       "muster": "TRI",
       "muster_anzeige": {
@@ -13859,10 +14145,13 @@
       "muskeln_primaer": [
         "trizeps"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "brust",
+        "bauch"
+      ],
       "muskeln_anzeige": {
-        "de": "Trizeps",
-        "en": "Triceps"
+        "de": "Trizeps (mit Brust, Bauch)",
+        "en": "Triceps (plus Chest, Abs)"
       },
       "muster": "TRI",
       "muster_anzeige": {
@@ -14479,11 +14768,12 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "abduktoren"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Abduktoren)",
+        "en": "Quads (plus Glutes, Abductors)"
       },
       "muster": "LUNGE",
       "muster_anzeige": {
@@ -14528,11 +14818,12 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "abduktoren"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Abduktoren)",
+        "en": "Quads (plus Glutes, Abductors)"
       },
       "muster": "LUNGE",
       "muster_anzeige": {
@@ -14587,11 +14878,12 @@
       ],
       "muskeln_sekundaer": [
         "po",
-        "beinbeuger"
+        "beinbeuger",
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß, Beinbeuger)",
-        "en": "Quads (plus Glutes, Hamstrings)"
+        "de": "Quadrizeps (mit Gesäß, Beinbeuger, Bauch)",
+        "en": "Quads (plus Glutes, Hamstrings, Abs)"
       },
       "muster": "QUAD2",
       "muster_anzeige": {
@@ -14816,11 +15108,12 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Bauch)",
+        "en": "Quads (plus Glutes, Abs)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -14933,11 +15226,12 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Bauch)",
+        "en": "Quads (plus Glutes, Abs)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -14982,11 +15276,12 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Bauch)",
+        "en": "Quads (plus Glutes, Abs)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -15040,11 +15335,12 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Bauch)",
+        "en": "Quads (plus Glutes, Abs)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -15098,11 +15394,12 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "abduktoren"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Abduktoren)",
+        "en": "Quads (plus Glutes, Abductors)"
       },
       "muster": "LUNGE",
       "muster_anzeige": {
@@ -15164,11 +15461,12 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Bauch)",
+        "en": "Quads (plus Glutes, Abs)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -15221,11 +15519,13 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "bauch",
+        "abduktoren"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Bauch, Abduktoren)",
+        "en": "Quads (plus Glutes, Abs, Abductors)"
       },
       "muster": "QUAD2",
       "muster_anzeige": {
@@ -15270,11 +15570,12 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "abduktoren"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Abduktoren)",
+        "en": "Quads (plus Glutes, Abductors)"
       },
       "muster": "LUNGE",
       "muster_anzeige": {
@@ -15328,11 +15629,12 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Bauch)",
+        "en": "Quads (plus Glutes, Abs)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -15435,11 +15737,12 @@
       ],
       "muskeln_sekundaer": [
         "po",
-        "bauch"
+        "bauch",
+        "abduktoren"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß, Bauch)",
-        "en": "Quads (plus Glutes, Abs)"
+        "de": "Quadrizeps (mit Gesäß, Bauch, Abduktoren)",
+        "en": "Quads (plus Glutes, Abs, Abductors)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -15493,11 +15796,12 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "abduktoren"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Abduktoren)",
+        "en": "Quads (plus Glutes, Abductors)"
       },
       "muster": "LUNGE",
       "muster_anzeige": {
@@ -15551,11 +15855,12 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Bauch)",
+        "en": "Quads (plus Glutes, Abs)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -15609,11 +15914,13 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "bauch",
+        "abduktoren"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Bauch, Abduktoren)",
+        "en": "Quads (plus Glutes, Abs, Abductors)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -15667,11 +15974,13 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "bauch",
+        "abduktoren"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Bauch, Abduktoren)",
+        "en": "Quads (plus Glutes, Abs, Abductors)"
       },
       "muster": "QUAD2",
       "muster_anzeige": {
@@ -15733,11 +16042,13 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "bauch",
+        "abduktoren"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Bauch, Abduktoren)",
+        "en": "Quads (plus Glutes, Abs, Abductors)"
       },
       "muster": "QUAD2",
       "muster_anzeige": {
@@ -15791,11 +16102,13 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "bauch",
+        "abduktoren"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Bauch, Abduktoren)",
+        "en": "Quads (plus Glutes, Abs, Abductors)"
       },
       "muster": "QUAD2",
       "muster_anzeige": {
@@ -15857,11 +16170,12 @@
       ],
       "muskeln_sekundaer": [
         "adduktoren",
-        "po"
+        "po",
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Adduktoren, Gesäß)",
-        "en": "Quads (plus Adductors, Glutes)"
+        "de": "Quadrizeps (mit Adduktoren, Gesäß, Bauch)",
+        "en": "Quads (plus Adductors, Glutes, Abs)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -15906,11 +16220,12 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "abduktoren"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Abduktoren)",
+        "en": "Quads (plus Glutes, Abductors)"
       },
       "muster": "LUNGE",
       "muster_anzeige": {
@@ -15965,11 +16280,13 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "bauch",
+        "abduktoren"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Bauch, Abduktoren)",
+        "en": "Quads (plus Glutes, Abs, Abductors)"
       },
       "muster": "QUAD2",
       "muster_anzeige": {
@@ -16091,11 +16408,12 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Bauch)",
+        "en": "Quads (plus Glutes, Abs)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -16140,11 +16458,12 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Bauch)",
+        "en": "Quads (plus Glutes, Abs)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -16302,11 +16621,12 @@
       ],
       "muskeln_sekundaer": [
         "po",
-        "waden"
+        "waden",
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß, Waden)",
-        "en": "Quads (plus Glutes, Calves)"
+        "de": "Quadrizeps (mit Gesäß, Waden, Bauch)",
+        "en": "Quads (plus Glutes, Calves, Abs)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -16411,11 +16731,12 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "abduktoren"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Abduktoren)",
+        "en": "Quads (plus Glutes, Abductors)"
       },
       "muster": "LUNGE",
       "muster_anzeige": {
@@ -16469,11 +16790,13 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "bauch",
+        "abduktoren"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Bauch, Abduktoren)",
+        "en": "Quads (plus Glutes, Abs, Abductors)"
       },
       "muster": "QUAD2",
       "muster_anzeige": {
@@ -16535,11 +16858,12 @@
       ],
       "muskeln_sekundaer": [
         "bauch",
-        "po"
+        "po",
+        "unterer_ruecken"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Bauch, Gesäß)",
-        "en": "Quads (plus Abs, Glutes)"
+        "de": "Quadrizeps (mit Bauch, Gesäß, Unterer Rücken)",
+        "en": "Quads (plus Abs, Glutes, Lower Back)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -16602,11 +16926,12 @@
       ],
       "muskeln_sekundaer": [
         "po",
-        "bauch"
+        "bauch",
+        "unterer_ruecken"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß, Bauch)",
-        "en": "Quads (plus Glutes, Abs)"
+        "de": "Quadrizeps (mit Gesäß, Bauch, Unterer Rücken)",
+        "en": "Quads (plus Glutes, Abs, Lower Back)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -16669,11 +16994,12 @@
       ],
       "muskeln_sekundaer": [
         "po",
-        "bauch"
+        "bauch",
+        "abduktoren"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß, Bauch)",
-        "en": "Quads (plus Glutes, Abs)"
+        "de": "Quadrizeps (mit Gesäß, Bauch, Abduktoren)",
+        "en": "Quads (plus Glutes, Abs, Abductors)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -16718,11 +17044,13 @@
         "quadrizeps"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "bauch",
+        "abduktoren"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Gesäß)",
-        "en": "Quads (plus Glutes)"
+        "de": "Quadrizeps (mit Gesäß, Bauch, Abduktoren)",
+        "en": "Quads (plus Glutes, Abs, Abductors)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -16815,11 +17143,12 @@
       ],
       "muskeln_sekundaer": [
         "bauch",
-        "po"
+        "po",
+        "unterer_ruecken"
       ],
       "muskeln_anzeige": {
-        "de": "Quadrizeps (mit Bauch, Gesäß)",
-        "en": "Quads (plus Abs, Glutes)"
+        "de": "Quadrizeps (mit Bauch, Gesäß, Unterer Rücken)",
+        "en": "Quads (plus Abs, Glutes, Lower Back)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -16880,10 +17209,13 @@
       "muskeln_primaer": [
         "beinbeuger"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "po",
+        "waden"
+      ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger",
-        "en": "Hamstrings"
+        "de": "Beinbeuger (mit Gesäß, Waden)",
+        "en": "Hamstrings (plus Glutes, Calves)"
       },
       "muster": "HCURL",
       "muster_anzeige": {
@@ -16936,10 +17268,13 @@
       "muskeln_primaer": [
         "beinbeuger"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "po",
+        "waden"
+      ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger",
-        "en": "Hamstrings"
+        "de": "Beinbeuger (mit Gesäß, Waden)",
+        "en": "Hamstrings (plus Glutes, Calves)"
       },
       "muster": "HCURL",
       "muster_anzeige": {
@@ -17001,11 +17336,12 @@
       ],
       "muskeln_sekundaer": [
         "po",
-        "bauch"
+        "bauch",
+        "unterer_ruecken"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Gesäß, Bauch)",
-        "en": "Hamstrings (plus Glutes, Abs)"
+        "de": "Beinbeuger (mit Gesäß, Bauch, Unterer Rücken)",
+        "en": "Hamstrings (plus Glutes, Abs, Lower Back)"
       },
       "muster": "HINGE",
       "muster_anzeige": {
@@ -17050,11 +17386,12 @@
         "beinbeuger"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "waden"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Gesäß)",
-        "en": "Hamstrings (plus Glutes)"
+        "de": "Beinbeuger (mit Gesäß, Waden)",
+        "en": "Hamstrings (plus Glutes, Calves)"
       },
       "muster": "HCURL",
       "muster_anzeige": {
@@ -17116,11 +17453,12 @@
         "beinbeuger"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "waden"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Gesäß)",
-        "en": "Hamstrings (plus Glutes)"
+        "de": "Beinbeuger (mit Gesäß, Waden)",
+        "en": "Hamstrings (plus Glutes, Calves)"
       },
       "muster": "HCURL",
       "muster_anzeige": {
@@ -17215,11 +17553,13 @@
         "beinbeuger"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "unterer_ruecken",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Gesäß)",
-        "en": "Hamstrings (plus Glutes)"
+        "de": "Beinbeuger (mit Gesäß, Unterer Rücken, Unterarme & Griff)",
+        "en": "Hamstrings (plus Glutes, Lower Back, Forearms & Grip)"
       },
       "muster": "HINGE",
       "muster_anzeige": {
@@ -17273,11 +17613,12 @@
         "beinbeuger"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "waden"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Gesäß)",
-        "en": "Hamstrings (plus Glutes)"
+        "de": "Beinbeuger (mit Gesäß, Waden)",
+        "en": "Hamstrings (plus Glutes, Calves)"
       },
       "muster": "HCURL",
       "muster_anzeige": {
@@ -17330,10 +17671,13 @@
       "muskeln_primaer": [
         "beinbeuger"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "po",
+        "waden"
+      ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger",
-        "en": "Hamstrings"
+        "de": "Beinbeuger (mit Gesäß, Waden)",
+        "en": "Hamstrings (plus Glutes, Calves)"
       },
       "muster": "HCURL",
       "muster_anzeige": {
@@ -17388,11 +17732,12 @@
       ],
       "muskeln_sekundaer": [
         "po",
-        "bauch"
+        "bauch",
+        "unterer_ruecken"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Gesäß, Bauch)",
-        "en": "Hamstrings (plus Glutes, Abs)"
+        "de": "Beinbeuger (mit Gesäß, Bauch, Unterer Rücken)",
+        "en": "Hamstrings (plus Glutes, Abs, Lower Back)"
       },
       "muster": "HINGE",
       "muster_anzeige": {
@@ -17446,11 +17791,13 @@
         "beinbeuger"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "unterer_ruecken",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Gesäß)",
-        "en": "Hamstrings (plus Glutes)"
+        "de": "Beinbeuger (mit Gesäß, Unterer Rücken, Unterarme & Griff)",
+        "en": "Hamstrings (plus Glutes, Lower Back, Forearms & Grip)"
       },
       "muster": "HINGE",
       "muster_anzeige": {
@@ -17503,11 +17850,12 @@
         "beinbeuger"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "waden"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Gesäß)",
-        "en": "Hamstrings (plus Glutes)"
+        "de": "Beinbeuger (mit Gesäß, Waden)",
+        "en": "Hamstrings (plus Glutes, Calves)"
       },
       "muster": "HCURL",
       "muster_anzeige": {
@@ -17569,11 +17917,12 @@
         "beinbeuger"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "waden"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Gesäß)",
-        "en": "Hamstrings (plus Glutes)"
+        "de": "Beinbeuger (mit Gesäß, Waden)",
+        "en": "Hamstrings (plus Glutes, Calves)"
       },
       "muster": "HCURL",
       "muster_anzeige": {
@@ -17636,11 +17985,12 @@
       ],
       "muskeln_sekundaer": [
         "unterer_ruecken",
-        "po"
+        "po",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Unterer Rücken, Gesäß)",
-        "en": "Hamstrings (plus Lower Back, Glutes)"
+        "de": "Beinbeuger (mit Unterer Rücken, Gesäß, Unterarme & Griff)",
+        "en": "Hamstrings (plus Lower Back, Glutes, Forearms & Grip)"
       },
       "muster": "HINGE",
       "muster_anzeige": {
@@ -17694,11 +18044,12 @@
       ],
       "muskeln_sekundaer": [
         "po",
-        "unterer_ruecken"
+        "unterer_ruecken",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Gesäß, Unterer Rücken)",
-        "en": "Hamstrings (plus Glutes, Lower Back)"
+        "de": "Beinbeuger (mit Gesäß, Unterer Rücken, Unterarme & Griff)",
+        "en": "Hamstrings (plus Glutes, Lower Back, Forearms & Grip)"
       },
       "muster": "HINGE",
       "muster_anzeige": {
@@ -17752,11 +18103,12 @@
         "beinbeuger"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "waden"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Gesäß)",
-        "en": "Hamstrings (plus Glutes)"
+        "de": "Beinbeuger (mit Gesäß, Waden)",
+        "en": "Hamstrings (plus Glutes, Calves)"
       },
       "muster": "HCURL",
       "muster_anzeige": {
@@ -17801,11 +18153,13 @@
         "beinbeuger"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "unterer_ruecken",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Gesäß)",
-        "en": "Hamstrings (plus Glutes)"
+        "de": "Beinbeuger (mit Gesäß, Unterer Rücken, Unterarme & Griff)",
+        "en": "Hamstrings (plus Glutes, Lower Back, Forearms & Grip)"
       },
       "muster": "HINGE",
       "muster_anzeige": {
@@ -17859,11 +18213,13 @@
         "beinbeuger"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "unterer_ruecken",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Gesäß)",
-        "en": "Hamstrings (plus Glutes)"
+        "de": "Beinbeuger (mit Gesäß, Unterer Rücken, Unterarme & Griff)",
+        "en": "Hamstrings (plus Glutes, Lower Back, Forearms & Grip)"
       },
       "muster": "HINGE",
       "muster_anzeige": {
@@ -17917,11 +18273,12 @@
       ],
       "muskeln_sekundaer": [
         "unterer_ruecken",
-        "po"
+        "po",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger (mit Unterer Rücken, Gesäß)",
-        "en": "Hamstrings (plus Lower Back, Glutes)"
+        "de": "Beinbeuger (mit Unterer Rücken, Gesäß, Unterarme & Griff)",
+        "en": "Hamstrings (plus Lower Back, Glutes, Forearms & Grip)"
       },
       "muster": "HINGE",
       "muster_anzeige": {
@@ -17982,10 +18339,13 @@
       "muskeln_primaer": [
         "beinbeuger"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "po",
+        "waden"
+      ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger",
-        "en": "Hamstrings"
+        "de": "Beinbeuger (mit Gesäß, Waden)",
+        "en": "Hamstrings (plus Glutes, Calves)"
       },
       "muster": "HCURL",
       "muster_anzeige": {
@@ -18038,10 +18398,13 @@
       "muskeln_primaer": [
         "beinbeuger"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "po",
+        "waden"
+      ],
       "muskeln_anzeige": {
-        "de": "Beinbeuger",
-        "en": "Hamstrings"
+        "de": "Beinbeuger (mit Gesäß, Waden)",
+        "en": "Hamstrings (plus Glutes, Calves)"
       },
       "muster": "HCURL",
       "muster_anzeige": {
@@ -18150,10 +18513,12 @@
       "muskeln_primaer": [
         "po"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "beinbeuger"
+      ],
       "muskeln_anzeige": {
-        "de": "Gesäß",
-        "en": "Glutes"
+        "de": "Gesäß (mit Beinbeuger)",
+        "en": "Glutes (plus Hamstrings)"
       },
       "muster": "GLUTE",
       "muster_anzeige": {
@@ -18207,11 +18572,12 @@
         "po"
       ],
       "muskeln_sekundaer": [
-        "unterer_ruecken"
+        "unterer_ruecken",
+        "beinbeuger"
       ],
       "muskeln_anzeige": {
-        "de": "Gesäß (mit Unterer Rücken)",
-        "en": "Glutes (plus Lower Back)"
+        "de": "Gesäß (mit Unterer Rücken, Beinbeuger)",
+        "en": "Glutes (plus Lower Back, Hamstrings)"
       },
       "muster": "GLUTE",
       "muster_anzeige": {
@@ -18311,10 +18677,12 @@
       "muskeln_primaer": [
         "po"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "beinbeuger"
+      ],
       "muskeln_anzeige": {
-        "de": "Gesäß",
-        "en": "Glutes"
+        "de": "Gesäß (mit Beinbeuger)",
+        "en": "Glutes (plus Hamstrings)"
       },
       "muster": "GLUTE",
       "muster_anzeige": {
@@ -18583,11 +18951,12 @@
       ],
       "muskeln_sekundaer": [
         "beinbeuger",
-        "lat"
+        "lat",
+        "unterer_ruecken"
       ],
       "muskeln_anzeige": {
-        "de": "Gesäß (mit Beinbeuger, Lat)",
-        "en": "Glutes (plus Hamstrings, Lats)"
+        "de": "Gesäß (mit Beinbeuger, Lat, Unterer Rücken)",
+        "en": "Glutes (plus Hamstrings, Lats, Lower Back)"
       },
       "muster": "HINGE",
       "muster_anzeige": {
@@ -18927,11 +19296,13 @@
         "po"
       ],
       "muskeln_sekundaer": [
-        "quadrizeps"
+        "quadrizeps",
+        "bauch",
+        "unterer_ruecken"
       ],
       "muskeln_anzeige": {
-        "de": "Gesäß (mit Quadrizeps)",
-        "en": "Glutes (plus Quads)"
+        "de": "Gesäß (mit Quadrizeps, Bauch, Unterer Rücken)",
+        "en": "Glutes (plus Quads, Abs, Lower Back)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -19001,11 +19372,12 @@
         "po"
       ],
       "muskeln_sekundaer": [
-        "quadrizeps"
+        "quadrizeps",
+        "abduktoren"
       ],
       "muskeln_anzeige": {
-        "de": "Gesäß (mit Quadrizeps)",
-        "en": "Glutes (plus Quads)"
+        "de": "Gesäß (mit Quadrizeps, Abduktoren)",
+        "en": "Glutes (plus Quads, Abductors)"
       },
       "muster": "LUNGE",
       "muster_anzeige": {
@@ -19158,11 +19530,12 @@
       ],
       "muskeln_sekundaer": [
         "beinbeuger",
-        "lat"
+        "lat",
+        "unterer_ruecken"
       ],
       "muskeln_anzeige": {
-        "de": "Gesäß (mit Beinbeuger, Lat)",
-        "en": "Glutes (plus Hamstrings, Lats)"
+        "de": "Gesäß (mit Beinbeuger, Lat, Unterer Rücken)",
+        "en": "Glutes (plus Hamstrings, Lats, Lower Back)"
       },
       "muster": "HINGE",
       "muster_anzeige": {
@@ -19448,11 +19821,12 @@
       ],
       "muskeln_sekundaer": [
         "quadrizeps",
-        "po"
+        "po",
+        "abduktoren"
       ],
       "muskeln_anzeige": {
-        "de": "Adduktoren (mit Quadrizeps, Gesäß)",
-        "en": "Adductors (plus Quads, Glutes)"
+        "de": "Adduktoren (mit Quadrizeps, Gesäß, Abduktoren)",
+        "en": "Adductors (plus Quads, Glutes, Abductors)"
       },
       "muster": "LUNGE",
       "muster_anzeige": {
@@ -19545,11 +19919,12 @@
       ],
       "muskeln_sekundaer": [
         "quadrizeps",
-        "po"
+        "po",
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Adduktoren (mit Quadrizeps, Gesäß)",
-        "en": "Adductors (plus Quads, Glutes)"
+        "de": "Adduktoren (mit Quadrizeps, Gesäß, Bauch)",
+        "en": "Adductors (plus Quads, Glutes, Abs)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -19604,11 +19979,12 @@
       ],
       "muskeln_sekundaer": [
         "quadrizeps",
-        "po"
+        "po",
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Adduktoren (mit Quadrizeps, Gesäß)",
-        "en": "Adductors (plus Quads, Glutes)"
+        "de": "Adduktoren (mit Quadrizeps, Gesäß, Bauch)",
+        "en": "Adductors (plus Quads, Glutes, Abs)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -19653,11 +20029,13 @@
         "adduktoren"
       ],
       "muskeln_sekundaer": [
-        "quadrizeps"
+        "quadrizeps",
+        "po",
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Adduktoren (mit Quadrizeps)",
-        "en": "Adductors (plus Quads)"
+        "de": "Adduktoren (mit Quadrizeps, Gesäß, Bauch)",
+        "en": "Adductors (plus Quads, Glutes, Abs)"
       },
       "muster": "SQ",
       "muster_anzeige": {
@@ -19703,11 +20081,12 @@
       ],
       "muskeln_sekundaer": [
         "quadrizeps",
-        "po"
+        "po",
+        "abduktoren"
       ],
       "muskeln_anzeige": {
-        "de": "Adduktoren (mit Quadrizeps, Gesäß)",
-        "en": "Adductors (plus Quads, Glutes)"
+        "de": "Adduktoren (mit Quadrizeps, Gesäß, Abduktoren)",
+        "en": "Adductors (plus Quads, Glutes, Abductors)"
       },
       "muster": "LUNGE",
       "muster_anzeige": {
@@ -19761,11 +20140,12 @@
         "adduktoren"
       ],
       "muskeln_sekundaer": [
-        "bauch"
+        "bauch",
+        "po"
       ],
       "muskeln_anzeige": {
-        "de": "Adduktoren (mit Bauch)",
-        "en": "Adductors (plus Abs)"
+        "de": "Adduktoren (mit Bauch, Gesäß)",
+        "en": "Adductors (plus Abs, Glutes)"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -20397,10 +20777,12 @@
       "muskeln_primaer": [
         "obliquen"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "bauch"
+      ],
       "muskeln_anzeige": {
-        "de": "Obliquen",
-        "en": "Obliques"
+        "de": "Obliquen (mit Bauch)",
+        "en": "Obliques (plus Abs)"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -20460,10 +20842,12 @@
       "muskeln_primaer": [
         "obliquen"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "bauch"
+      ],
       "muskeln_anzeige": {
-        "de": "Obliquen",
-        "en": "Obliques"
+        "de": "Obliquen (mit Bauch)",
+        "en": "Obliques (plus Abs)"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -20523,10 +20907,13 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "schulter_vorne",
+        "po"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Schulter vorne, Gesäß)",
+        "en": "Abs (plus Front Delts, Glutes)"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -20570,10 +20957,12 @@
       "muskeln_primaer": [
         "obliquen"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "bauch"
+      ],
       "muskeln_anzeige": {
-        "de": "Obliquen",
-        "en": "Obliques"
+        "de": "Obliquen (mit Bauch)",
+        "en": "Obliques (plus Abs)"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -20617,10 +21006,12 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "obliquen"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Obliquen)",
+        "en": "Abs (plus Obliques)"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -20673,10 +21064,12 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "obliquen"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Obliquen)",
+        "en": "Abs (plus Obliques)"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -20720,10 +21113,12 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "obliquen"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Obliquen)",
+        "en": "Abs (plus Obliques)"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -20775,10 +21170,13 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "schulter_vorne",
+        "po"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Schulter vorne, Gesäß)",
+        "en": "Abs (plus Front Delts, Glutes)"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -20822,10 +21220,12 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "obliquen"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Obliquen)",
+        "en": "Abs (plus Obliques)"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -20869,10 +21269,13 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "schulter_vorne",
+        "po"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Schulter vorne, Gesäß)",
+        "en": "Abs (plus Front Delts, Glutes)"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -20926,10 +21329,14 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "lat",
+        "unterarm",
+        "obliquen"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Lat, Unterarme & Griff, Obliquen)",
+        "en": "Abs (plus Lats, Forearms & Grip, Obliques)"
       },
       "muster": "CORE_HANG",
       "muster_anzeige": {
@@ -20982,10 +21389,14 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "lat",
+        "unterarm",
+        "obliquen"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Lat, Unterarme & Griff, Obliquen)",
+        "en": "Abs (plus Lats, Forearms & Grip, Obliques)"
       },
       "muster": "CORE_HANG",
       "muster_anzeige": {
@@ -21039,11 +21450,12 @@
         "obliquen"
       ],
       "muskeln_sekundaer": [
-        "unterarm"
+        "unterarm",
+        "nacken_trapez"
       ],
       "muskeln_anzeige": {
-        "de": "Obliquen (mit Unterarme & Griff)",
-        "en": "Obliques (plus Forearms & Grip)"
+        "de": "Obliquen (mit Unterarme & Griff, Trapez)",
+        "en": "Obliques (plus Forearms & Grip, Traps)"
       },
       "muster": "CARRY",
       "muster_anzeige": {
@@ -21096,10 +21508,14 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "lat",
+        "unterarm",
+        "obliquen"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Lat, Unterarme & Griff, Obliquen)",
+        "en": "Abs (plus Lats, Forearms & Grip, Obliques)"
       },
       "muster": "CORE_HANG",
       "muster_anzeige": {
@@ -21143,10 +21559,12 @@
       "muskeln_primaer": [
         "obliquen"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "bauch"
+      ],
       "muskeln_anzeige": {
-        "de": "Obliquen",
-        "en": "Obliques"
+        "de": "Obliquen (mit Bauch)",
+        "en": "Obliques (plus Abs)"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -21199,10 +21617,14 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "schulter_vorne",
+        "po",
+        "obliquen"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Schulter vorne, Gesäß, Obliquen)",
+        "en": "Abs (plus Front Delts, Glutes, Obliques)"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -21246,10 +21668,12 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "obliquen"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Obliquen)",
+        "en": "Abs (plus Obliques)"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -21293,10 +21717,12 @@
       "muskeln_primaer": [
         "obliquen"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "bauch"
+      ],
       "muskeln_anzeige": {
-        "de": "Obliquen",
-        "en": "Obliques"
+        "de": "Obliquen (mit Bauch)",
+        "en": "Obliques (plus Abs)"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -21340,10 +21766,12 @@
       "muskeln_primaer": [
         "obliquen"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "bauch"
+      ],
       "muskeln_anzeige": {
-        "de": "Obliquen",
-        "en": "Obliques"
+        "de": "Obliquen (mit Bauch)",
+        "en": "Obliques (plus Abs)"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -21396,10 +21824,14 @@
       "muskeln_primaer": [
         "obliquen"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "bauch",
+        "po",
+        "schulter_vorne"
+      ],
       "muskeln_anzeige": {
-        "de": "Obliquen",
-        "en": "Obliques"
+        "de": "Obliquen (mit Bauch, Gesäß, Schulter vorne)",
+        "en": "Obliques (plus Abs, Glutes, Front Delts)"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -21443,10 +21875,12 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "obliquen"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Obliquen)",
+        "en": "Abs (plus Obliques)"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -21490,10 +21924,12 @@
       "muskeln_primaer": [
         "obliquen"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "bauch"
+      ],
       "muskeln_anzeige": {
-        "de": "Obliquen",
-        "en": "Obliques"
+        "de": "Obliquen (mit Bauch)",
+        "en": "Obliques (plus Abs)"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -21554,10 +21990,13 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "schulter_vorne",
+        "po"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Schulter vorne, Gesäß)",
+        "en": "Abs (plus Front Delts, Glutes)"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -21602,11 +22041,13 @@
         "bauch"
       ],
       "muskeln_sekundaer": [
-        "lat"
+        "lat",
+        "schulter_vorne",
+        "po"
       ],
       "muskeln_anzeige": {
-        "de": "Bauch (mit Lat)",
-        "en": "Abs (plus Lats)"
+        "de": "Bauch (mit Lat, Schulter vorne, Gesäß)",
+        "en": "Abs (plus Lats, Front Delts, Glutes)"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -21659,10 +22100,13 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "schulter_vorne",
+        "po"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Schulter vorne, Gesäß)",
+        "en": "Abs (plus Front Delts, Glutes)"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -21723,10 +22167,12 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "obliquen"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Obliquen)",
+        "en": "Abs (plus Obliques)"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -21780,11 +22226,13 @@
         "bauch"
       ],
       "muskeln_sekundaer": [
-        "lat"
+        "lat",
+        "schulter_vorne",
+        "po"
       ],
       "muskeln_anzeige": {
-        "de": "Bauch (mit Lat)",
-        "en": "Abs (plus Lats)"
+        "de": "Bauch (mit Lat, Schulter vorne, Gesäß)",
+        "en": "Abs (plus Lats, Front Delts, Glutes)"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -21845,10 +22293,12 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "obliquen"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Obliquen)",
+        "en": "Abs (plus Obliques)"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -21892,10 +22342,12 @@
       "muskeln_primaer": [
         "obliquen"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "bauch"
+      ],
       "muskeln_anzeige": {
-        "de": "Obliquen",
-        "en": "Obliques"
+        "de": "Obliquen (mit Bauch)",
+        "en": "Obliques (plus Abs)"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -21948,10 +22400,12 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "obliquen"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Obliquen)",
+        "en": "Abs (plus Obliques)"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -21996,11 +22450,13 @@
         "bauch"
       ],
       "muskeln_sekundaer": [
-        "lat"
+        "lat",
+        "schulter_vorne",
+        "po"
       ],
       "muskeln_anzeige": {
-        "de": "Bauch (mit Lat)",
-        "en": "Abs (plus Lats)"
+        "de": "Bauch (mit Lat, Schulter vorne, Gesäß)",
+        "en": "Abs (plus Lats, Front Delts, Glutes)"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -22053,10 +22509,13 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "schulter_vorne",
+        "po"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Schulter vorne, Gesäß)",
+        "en": "Abs (plus Front Delts, Glutes)"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -22100,10 +22559,14 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "schulter_vorne",
+        "po",
+        "obliquen"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Schulter vorne, Gesäß, Obliquen)",
+        "en": "Abs (plus Front Delts, Glutes, Obliques)"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -22147,10 +22610,13 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "schulter_vorne",
+        "po"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Schulter vorne, Gesäß)",
+        "en": "Abs (plus Front Delts, Glutes)"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -22202,10 +22668,13 @@
       "muskeln_primaer": [
         "obliquen"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "bauch",
+        "po"
+      ],
       "muskeln_anzeige": {
-        "de": "Obliquen",
-        "en": "Obliques"
+        "de": "Obliquen (mit Bauch, Gesäß)",
+        "en": "Obliques (plus Abs, Glutes)"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -22249,10 +22718,12 @@
       "muskeln_primaer": [
         "obliquen"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "bauch"
+      ],
       "muskeln_anzeige": {
-        "de": "Obliquen",
-        "en": "Obliques"
+        "de": "Obliquen (mit Bauch)",
+        "en": "Obliques (plus Abs)"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -22296,10 +22767,13 @@
       "muskeln_primaer": [
         "obliquen"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "bauch",
+        "po"
+      ],
       "muskeln_anzeige": {
-        "de": "Obliquen",
-        "en": "Obliques"
+        "de": "Obliquen (mit Bauch, Gesäß)",
+        "en": "Obliques (plus Abs, Glutes)"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -22351,10 +22825,12 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "obliquen"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Obliquen)",
+        "en": "Abs (plus Obliques)"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -22399,11 +22875,13 @@
         "bauch"
       ],
       "muskeln_sekundaer": [
-        "lat"
+        "lat",
+        "schulter_vorne",
+        "po"
       ],
       "muskeln_anzeige": {
-        "de": "Bauch (mit Lat)",
-        "en": "Abs (plus Lats)"
+        "de": "Bauch (mit Lat, Schulter vorne, Gesäß)",
+        "en": "Abs (plus Lats, Front Delts, Glutes)"
       },
       "muster": "CORE_AE",
       "muster_anzeige": {
@@ -22456,10 +22934,12 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "obliquen"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Obliquen)",
+        "en": "Abs (plus Obliques)"
       },
       "muster": "CORE_FL",
       "muster_anzeige": {
@@ -22503,10 +22983,14 @@
       "muskeln_primaer": [
         "bauch"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "lat",
+        "unterarm",
+        "obliquen"
+      ],
       "muskeln_anzeige": {
-        "de": "Bauch",
-        "en": "Abs"
+        "de": "Bauch (mit Lat, Unterarme & Griff, Obliquen)",
+        "en": "Abs (plus Lats, Forearms & Grip, Obliques)"
       },
       "muster": "CORE_HANG",
       "muster_anzeige": {
@@ -22559,10 +23043,13 @@
       "muskeln_primaer": [
         "obliquen"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "bauch",
+        "lat"
+      ],
       "muskeln_anzeige": {
-        "de": "Obliquen",
-        "en": "Obliques"
+        "de": "Obliquen (mit Bauch, Lat)",
+        "en": "Obliques (plus Abs, Lats)"
       },
       "muster": "CORE_ROT",
       "muster_anzeige": {
@@ -22616,11 +23103,13 @@
         "bauch"
       ],
       "muskeln_sekundaer": [
-        "lat"
+        "lat",
+        "unterarm",
+        "obliquen"
       ],
       "muskeln_anzeige": {
-        "de": "Bauch (mit Lat)",
-        "en": "Abs (plus Lats)"
+        "de": "Bauch (mit Lat, Unterarme & Griff, Obliquen)",
+        "en": "Abs (plus Lats, Forearms & Grip, Obliques)"
       },
       "muster": "CORE_HANG",
       "muster_anzeige": {
@@ -22674,11 +23163,12 @@
         "ganzkoerper"
       ],
       "muskeln_sekundaer": [
-        "bauch"
+        "bauch",
+        "quadrizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Bauch)",
-        "en": "Full Body & Conditioning (plus Abs)"
+        "de": "Ganzkörper & Kondition (mit Bauch, Quadrizeps)",
+        "en": "Full Body & Conditioning (plus Abs, Quads)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {
@@ -22723,11 +23213,12 @@
         "ganzkoerper"
       ],
       "muskeln_sekundaer": [
-        "quadrizeps"
+        "quadrizeps",
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Quadrizeps)",
-        "en": "Full Body & Conditioning (plus Quads)"
+        "de": "Ganzkörper & Kondition (mit Quadrizeps, Bauch)",
+        "en": "Full Body & Conditioning (plus Quads, Abs)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {
@@ -22771,10 +23262,13 @@
       "muskeln_primaer": [
         "ganzkoerper"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "quadrizeps",
+        "po"
+      ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition",
-        "en": "Full Body & Conditioning"
+        "de": "Ganzkörper & Kondition (mit Quadrizeps, Gesäß)",
+        "en": "Full Body & Conditioning (plus Quads, Glutes)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {
@@ -22828,11 +23322,12 @@
         "ganzkoerper"
       ],
       "muskeln_sekundaer": [
-        "quadrizeps"
+        "quadrizeps",
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Quadrizeps)",
-        "en": "Full Body & Conditioning (plus Quads)"
+        "de": "Ganzkörper & Kondition (mit Quadrizeps, Bauch)",
+        "en": "Full Body & Conditioning (plus Quads, Abs)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {
@@ -22877,11 +23372,12 @@
         "ganzkoerper"
       ],
       "muskeln_sekundaer": [
-        "waden"
+        "waden",
+        "schulter_seite"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Waden)",
-        "en": "Full Body & Conditioning (plus Calves)"
+        "de": "Ganzkörper & Kondition (mit Waden, Schulter seitlich)",
+        "en": "Full Body & Conditioning (plus Calves, Side Delts)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {
@@ -22925,10 +23421,14 @@
       "muskeln_primaer": [
         "ganzkoerper"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "quadrizeps",
+        "beinbeuger",
+        "waden"
+      ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition",
-        "en": "Full Body & Conditioning"
+        "de": "Ganzkörper & Kondition (mit Quadrizeps, Beinbeuger, Waden)",
+        "en": "Full Body & Conditioning (plus Quads, Hamstrings, Calves)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {
@@ -22973,11 +23473,13 @@
         "ganzkoerper"
       ],
       "muskeln_sekundaer": [
-        "lat"
+        "lat",
+        "rhomboiden",
+        "quadrizeps"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Lat)",
-        "en": "Full Body & Conditioning (plus Lats)"
+        "de": "Ganzkörper & Kondition (mit Lat, Rhomboiden, Quadrizeps)",
+        "en": "Full Body & Conditioning (plus Lats, Rhomboids, Quads)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {
@@ -23030,10 +23532,13 @@
       "muskeln_primaer": [
         "ganzkoerper"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "lat",
+        "schulter_hinten"
+      ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition",
-        "en": "Full Body & Conditioning"
+        "de": "Ganzkörper & Kondition (mit Lat, Schulter hinten)",
+        "en": "Full Body & Conditioning (plus Lats, Rear Delts)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {
@@ -23136,11 +23641,12 @@
         "ganzkoerper"
       ],
       "muskeln_sekundaer": [
-        "schulter_vorne"
+        "schulter_vorne",
+        "obliquen"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Schulter vorne)",
-        "en": "Full Body & Conditioning (plus Front Delts)"
+        "de": "Ganzkörper & Kondition (mit Schulter vorne, Obliquen)",
+        "en": "Full Body & Conditioning (plus Front Delts, Obliques)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {
@@ -23185,11 +23691,12 @@
         "ganzkoerper"
       ],
       "muskeln_sekundaer": [
-        "quadrizeps"
+        "quadrizeps",
+        "po"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Quadrizeps)",
-        "en": "Full Body & Conditioning (plus Quads)"
+        "de": "Ganzkörper & Kondition (mit Quadrizeps, Gesäß)",
+        "en": "Full Body & Conditioning (plus Quads, Glutes)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {
@@ -23243,10 +23750,13 @@
       "muskeln_primaer": [
         "ganzkoerper"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "quadrizeps",
+        "waden"
+      ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition",
-        "en": "Full Body & Conditioning"
+        "de": "Ganzkörper & Kondition (mit Quadrizeps, Waden)",
+        "en": "Full Body & Conditioning (plus Quads, Calves)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {
@@ -23299,10 +23809,13 @@
       "muskeln_primaer": [
         "ganzkoerper"
       ],
-      "muskeln_sekundaer": [],
+      "muskeln_sekundaer": [
+        "quadrizeps",
+        "nacken_trapez"
+      ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition",
-        "en": "Full Body & Conditioning"
+        "de": "Ganzkörper & Kondition (mit Quadrizeps, Trapez)",
+        "en": "Full Body & Conditioning (plus Quads, Traps)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {
@@ -23355,11 +23868,12 @@
         "ganzkoerper"
       ],
       "muskeln_sekundaer": [
-        "schulter_vorne"
+        "schulter_vorne",
+        "bauch"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Schulter vorne)",
-        "en": "Full Body & Conditioning (plus Front Delts)"
+        "de": "Ganzkörper & Kondition (mit Schulter vorne, Bauch)",
+        "en": "Full Body & Conditioning (plus Front Delts, Abs)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {
@@ -23413,11 +23927,12 @@
         "ganzkoerper"
       ],
       "muskeln_sekundaer": [
-        "bauch"
+        "bauch",
+        "schulter_vorne"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Bauch)",
-        "en": "Full Body & Conditioning (plus Abs)"
+        "de": "Ganzkörper & Kondition (mit Bauch, Schulter vorne)",
+        "en": "Full Body & Conditioning (plus Abs, Front Delts)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {
@@ -23463,11 +23978,12 @@
       ],
       "muskeln_sekundaer": [
         "quadrizeps",
-        "po"
+        "po",
+        "waden"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Quadrizeps, Gesäß)",
-        "en": "Full Body & Conditioning (plus Quads, Glutes)"
+        "de": "Ganzkörper & Kondition (mit Quadrizeps, Gesäß, Waden)",
+        "en": "Full Body & Conditioning (plus Quads, Glutes, Calves)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {
@@ -23572,11 +24088,12 @@
       ],
       "muskeln_sekundaer": [
         "unterarm",
-        "nacken_trapez"
+        "nacken_trapez",
+        "obliquen"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Unterarme & Griff, Trapez)",
-        "en": "Full Body & Conditioning (plus Forearms & Grip, Traps)"
+        "de": "Ganzkörper & Kondition (mit Unterarme & Griff, Trapez, Obliquen)",
+        "en": "Full Body & Conditioning (plus Forearms & Grip, Traps, Obliques)"
       },
       "muster": "CARRY",
       "muster_anzeige": {
@@ -23686,11 +24203,13 @@
         "ganzkoerper"
       ],
       "muskeln_sekundaer": [
-        "quadrizeps"
+        "quadrizeps",
+        "po",
+        "waden"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Quadrizeps)",
-        "en": "Full Body & Conditioning (plus Quads)"
+        "de": "Ganzkörper & Kondition (mit Quadrizeps, Gesäß, Waden)",
+        "en": "Full Body & Conditioning (plus Quads, Glutes, Calves)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {
@@ -23735,11 +24254,13 @@
         "ganzkoerper"
       ],
       "muskeln_sekundaer": [
-        "po"
+        "po",
+        "beinbeuger",
+        "unterarm"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Gesäß)",
-        "en": "Full Body & Conditioning (plus Glutes)"
+        "de": "Ganzkörper & Kondition (mit Gesäß, Beinbeuger, Unterarme & Griff)",
+        "en": "Full Body & Conditioning (plus Glutes, Hamstrings, Forearms & Grip)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {
@@ -23911,11 +24432,12 @@
       ],
       "muskeln_sekundaer": [
         "beinbeuger",
-        "po"
+        "po",
+        "waden"
       ],
       "muskeln_anzeige": {
-        "de": "Ganzkörper & Kondition (mit Beinbeuger, Gesäß)",
-        "en": "Full Body & Conditioning (plus Hamstrings, Glutes)"
+        "de": "Ganzkörper & Kondition (mit Beinbeuger, Gesäß, Waden)",
+        "en": "Full Body & Conditioning (plus Hamstrings, Glutes, Calves)"
       },
       "muster": "CARDIO",
       "muster_anzeige": {

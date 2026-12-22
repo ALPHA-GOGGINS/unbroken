@@ -184,8 +184,11 @@ function Defs({ gid }) {
       <linearGradient id={`${gid}-on`} x1="0" y1="0" x2="0.4" y2="1">
         <stop offset="0" stopColor="#FFB04A" /><stop offset="0.55" stopColor="#FF7A1F" /><stop offset="1" stopColor="#E0401E" />
       </linearGradient>
+      <linearGradient id={`${gid}-pri`} x1="0" y1="0" x2="0.4" y2="1">
+        <stop offset="0" stopColor="#FF7A3D" /><stop offset="0.55" stopColor="#F24A1E" /><stop offset="1" stopColor="#C42A17" />
+      </linearGradient>
       <linearGradient id={`${gid}-sek`} x1="0" y1="0" x2="0.4" y2="1">
-        <stop offset="0" stopColor="#B27243" /><stop offset="1" stopColor="#74462A" />
+        <stop offset="0" stopColor="#FFE36A" /><stop offset="0.55" stopColor="#F5C22E" /><stop offset="1" stopColor="#D49A14" />
       </linearGradient>
       <linearGradient id={`${gid}-part`} x1="0" y1="0" x2="0.3" y2="1">
         <stop offset="0" stopColor="#45433E" /><stop offset="1" stopColor="#2C2B28" />
@@ -292,11 +295,11 @@ export default function MuscleMap({ bib, value, counts, l, onChange }) {
 
 // ---------- Muskeln einer Übung ----------
 const MF_T = {
-  de: { front: "Vorne", back: "Hinten", primary: "Hauptmuskel", secondary: "Arbeitet mit", title: "Beanspruchte Muskeln" },
-  en: { front: "Front", back: "Back", primary: "Primary", secondary: "Assists", title: "Muscles worked" },
+  de: { front: "Vorne", back: "Hinten", primary: "Hauptmuskel", secondary: "Nebenmuskeln", title: "Beanspruchte Muskeln" },
+  en: { front: "Front", back: "Back", primary: "Primary", secondary: "Secondary", title: "Muscles worked" },
 };
 
-// Kleine Figur, vorne und hinten: Hauptmuskel in Flammen-Orange, mitarbeitende Muskeln gedämpft.
+// Kleine Figur, vorne und hinten: Hauptmuskel in Rot-Orange, Nebenmuskeln in Gelb.
 // u = Eintrag der Übungsbibliothek (mg, sek), gruppen = bib.muskelgruppen
 export function MuscleFocus({ u, gruppen, l }) {
   const t = MF_T[l] || MF_T.de;
@@ -304,7 +307,7 @@ export function MuscleFocus({ u, gruppen, l }) {
   if (!u?.mg || !gruppen) return null;
   const sek = (u.sek || []).filter((k) => k !== u.mg && gruppen[k]);
   const paint = (mg) => mg === u.mg
-    ? { cls: "mm-part is-on mf-part", fill: `url(#${gid}-on)` }
+    ? { cls: "mm-part is-on mf-part", fill: `url(#${gid}-pri)` }
     : sek.includes(mg)
       ? { cls: "mm-part mf-part is-sek", fill: `url(#${gid}-sek)` }
       : { cls: "mm-part mf-part", fill: `url(#${gid}-part)` };

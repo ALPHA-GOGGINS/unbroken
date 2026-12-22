@@ -53,6 +53,8 @@ Eine Übung steht in mehreren Profilen, wenn sie dort möglich ist: Liegestütze
 
 **v1.1 (15.12.2026):** 91 Übungen aus Gym entfernt (Möbel/Haushalt), 28 aus Körpergewicht (Zusatzgewicht). „Seitheben mit Wasserflaschen“ hatte keine Ausstattung eingetragen, jetzt Rucksack/Flaschen. „Defizit-Ausfallschritte“ jetzt auf einer Stufe statt auf Büchern. `scripts/build-content.mjs` bricht ab, wenn Bibliothek, Vorlagen oder Tausch gegen diese Regeln verstoßen. Die Übersichten `UEBERSICHT.md`/`nach_*` sind noch Stand v1.0.
 
+**v1.3 (22.12.2026):** Haupt- und Nebenmuskeln überarbeitet (299 von 426 Übungen). Rudern mit Lat und hinterer Schulter, Klimmzüge/Latzug mit Rhomboiden und Unterarmen, einseitige Übungen mit Obliquen, einbeinige mit Abduktoren u. a. „Innenrotation mit Band“ jetzt bei den Rotatoren. Supabase: `sql/14_muskelzuordnung.sql`.
+
 ---
 
 ## Felder einer Übung
