@@ -336,9 +336,15 @@
 .pp-wo { animation: pp-screen-in .5s cubic-bezier(.16, 1, .3, 1) both; }
 @media (prefers-reduced-motion: reduce) { .pp-dock .pp-wo-timer, .pp-wo, .pp-wo-row.is-fresh .pp-wo-check, .pp-wo-row.is-fresh .pp-wo-check::after { animation: none; } }
 
-/* Konto (Profilbild oben antippen). Spiegelt src/Konto.jsx und src/rang.css. */
-.pp-me { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px 2px 2px; margin-left: auto; border: 1px solid var(--line-strong); border-radius: 14px; background: none; cursor: pointer; }
-.pp-me:hover, .pp-me:focus-visible { border-color: color-mix(in srgb, var(--ra) 60%, transparent); outline: none; }
+/* Seitenkopf mit Konto-Knopf oben rechts (wie src/AppRouter.jsx + src/rang.css). Konto spiegelt src/Konto.jsx. */
+.pp-site { display: flex; align-items: center; gap: 6px; padding: 4px 16px 7px; border-bottom: 1px solid var(--line); }
+.pp-logo { margin-right: auto; font: 700 11px var(--font-display); letter-spacing: .08em; }
+.pp-me { display: inline-flex; align-items: center; gap: 4px; padding: 2px 5px 2px 2px; border: 1px solid var(--line-strong); border-radius: 14px; background: none; cursor: pointer; }
+.pp-me:hover, .pp-me:focus-visible, .pp-me.is-on { border-color: color-mix(in srgb, var(--ra) 60%, transparent); background: color-mix(in srgb, var(--ra) 8%, transparent); outline: none; }
+.pp-burger { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--line-strong); border-radius: 6px; }
+.pp-burger i, .pp-burger i::before, .pp-burger i::after { display: block; width: 10px; height: 1px; background: var(--text); position: relative; }
+.pp-burger i::before, .pp-burger i::after { content: ""; position: absolute; left: 0; }
+.pp-burger i::before { top: -3px; } .pp-burger i::after { top: 3px; }
 .pp-tabs.is-none .pp-tab-glow { opacity: 0; }
 .pp-acc { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; animation: pp-acc-in .6s cubic-bezier(.16, 1, .3, 1) both; }
 @keyframes pp-acc-in { from { opacity: 0; transform: translateY(10px); } }
