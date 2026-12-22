@@ -37,7 +37,7 @@
   /* Maße in em der Schrift: Fellrand liegt quer über dem oberen Rand des "U" */
   width: 0.85em;
   height: 0.708em;
-  left: -0.1em;
+  left: -0.14em;
   top: -0.47em;
   transform: rotate(-5deg);
   transform-origin: 55% 80%;
@@ -45,7 +45,7 @@
 .xm-hat svg { display: block; overflow: visible; }
 
 /* Navigation und Handy-Menü */
-.ub-logo .xm-hat { width: 1.1em; height: 0.917em; left: -0.18em; top: -0.44em; }
+.ub-logo .xm-hat { width: 1.1em; height: 0.917em; left: -0.23em; top: -0.44em; }
 
 /* Großes UNBROKEN auf der Startseite: legt sich auf das "U",
    nachdem die Buchstaben aufgestiegen sind */
@@ -60,7 +60,7 @@
 }
 
 /* Intro: fällt von oben auf "UNBROKEN." */
-.intro-line.is-final .xm-hat { left: -0.09em; top: -0.11em; }
+.intro-line.is-final .xm-hat { left: -0.13em; top: -0.11em; }
 .intro-line.is-final .xm-hat.is-fall { opacity: 0; }
 .intro-line.is-final.is-on .xm-hat.is-fall {
   animation: xm-fallen 1.05s cubic-bezier(0.3, 0, 0.6, 1) .45s forwards;
