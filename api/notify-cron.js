@@ -11,7 +11,7 @@ import { createClient } from "@supabase/supabase-js";
 import { addDays, diffDays, weekdayIdx, weekStart, dayNrOf } from "../src/engine/dates.js";
 import { computeMetrics } from "../src/engine/metrics.js";
 import { moduleStatus, weeklySuggestion } from "../src/engine/mental.js";
-import { layout, para, label, stats, card, plain, sendMail, mdPlain, SITE } from "./_mail.js";
+import { layout, para, label, stats, card, plain, sendMail, mdPlain, SITE, motto, mottoPlain } from "./_mail.js";
 import { buildEmail as waitlistMail } from "./send-confirmation.js";
 import { buildFeedbackMail } from "./send-feedback.js";
 export { weeklyMail, reminderMail }; // für scripts/mail-preview.mjs
@@ -21,7 +21,7 @@ const berlinToday = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Eu
 
 const fmtDay = (iso, l) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(l === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
-function weeklyMail({ l, userId, mods, status, metrics, sugg, week }) {
+function weeklyMail({ l, userId, mods, status, metrics, sugg, week, mottoText }) {
   const de = l === "de";
   const neu = status.filter((s) => s.neu && s.id !== sugg?.id);
   const done = Number(metrics["woche.erledigt"]) || 0;
@@ -37,6 +37,8 @@ function weeklyMail({ l, userId, mods, status, metrics, sugg, week }) {
     { caption: de ? "Einheiten" : "Sessions", value: `${done}/${plan}`, bar: plan ? done / plan : 0 },
     { caption: de ? "Serie" : "Streak", value: String(streak), unit: de ? (streak === 1 ? "Tag" : "Tage") : (streak === 1 ? "day" : "days") },
   ]));
+  const mottoHtml = motto({ text: mottoText, lang: l });
+  blocks.push(mottoHtml);
   if (sugg) {
     blocks.push(label(de ? "Dein Vorschlag" : "Your pick"));
     blocks.push(card({
@@ -57,18 +59,18 @@ function weeklyMail({ l, userId, mods, status, metrics, sugg, week }) {
   const preheader = de ? `${done} von ${plan} Einheiten, Serie ${streak} ${streak === 1 ? "Tag" : "Tage"}.` : `${done} of ${plan} sessions, streak ${streak} ${streak === 1 ? "day" : "days"}.`;
   const cta = { href: "/plan", label: de ? "Mein Bereich öffnen" : "Open My Area" };
   const html = layout({ lang: l, heading, eyebrow: range, tag: de ? "Wochenrückblick" : "Weekly review", preheader, blocks, cta, userId });
-  const text = plain(heading, range, ...blocks, `${cta.label}: ${SITE}${cta.href}`);
+  const text = plain(heading, range, ...blocks.filter((b) => b !== mottoHtml), mottoPlain({ text: mottoText, lang: l }), `${cta.label}: ${SITE}${cta.href}`);
   return { subject, html, text, mods: mods.length };
 }
 
 // Erinnerung nach 5 Tagen ohne Öffnen (Text aus dem Textbaustein)
-function reminderMail({ l, userId, body, away }) {
+function reminderMail({ l, userId, body, away, mottoText }) {
   const de = l === "de";
   const heading = de ? "Dein Plan wartet." : "Your plan is waiting.";
   const cta = { href: "/plan", label: de ? "Weitermachen" : "Pick it back up" };
-  const blocks = [para(body), stats([{ caption: de ? "Seit dem letzten Besuch" : "Since your last visit", value: String(away), unit: de ? "Tage" : "days" }])];
+  const blocks = [para(body), stats([{ caption: de ? "Seit dem letzten Besuch" : "Since your last visit", value: String(away), unit: de ? "Tage" : "days" }]), motto({ text: mottoText, lang: l })];
   const html = layout({ lang: l, heading, eyebrow: de ? "Erinnerung" : "Reminder", tag: de ? "Mein Bereich" : "My Area", preheader: mdPlain(body), blocks, cta, userId });
-  return { subject: heading, html, text: plain(heading, mdPlain(body), `${cta.label}: ${SITE}${cta.href}`) };
+  return { subject: heading, html, text: plain(heading, mdPlain(body), mottoPlain({ text: mottoText, lang: l }), `${cta.label}: ${SITE}${cta.href}`) };
 }
 
 // Montag verpasst (Cron ausgefallen, Resend-Fehler)? Bis Mittwoch nachholen, solange die Mail dieser Woche fehlt.
@@ -122,7 +124,7 @@ export default async function handler(req, res) {
 
 // Eine Person: Wochenmail (Montag, bis Mittwoch nachholen) und Erinnerung nach 5 Tagen Pause.
 // force: Testmail, unabhängig von Wochentag, Schalter und bisherigem Versand; schreibt kein mail_log.
-async function processUser({ db, p, today, mods, bausteine, dry = false, force = false, lang }) {
+async function processUser({ db, p, today, mods, bausteine, dry = false, force = false, lang, mottoText }) {
   try {
     const { data: profile, error: profErr } = await db.from("profiles").select("tier, is_admin, tone").eq("id", p.user_id).maybeSingle();
     if (profErr) throw new Error(`profiles: ${profErr.message}`);
@@ -131,6 +133,7 @@ async function processUser({ db, p, today, mods, bausteine, dry = false, force =
     if (tier < 2 && !force) return { user: p.user_id, skip: "tier" };
     const l = lang || (p.sprache === "en" ? "en" : "de");
     const log = p.mail_log || {};
+    const mot = mottoText !== undefined ? mottoText : p.konto?.motto || "";
     const wahl = p.plan_wahl || {};
     const { data: planRow } = wahl.modus === "eigen" && p.eigener_plan ? { data: { daten: p.eigener_plan } }
       : await db.from("training_plans").select("daten")
@@ -149,7 +152,7 @@ async function processUser({ db, p, today, mods, bausteine, dry = false, force =
       const metrics = computeMetrics(ctx, { typ: "woche_endet", woche: addDays(week, -7) });
       const status = moduleStatus({ mods, dayNr: dayNrOf(p.start_datum, today), start: p.start_datum, today, events: p.module_freigeschaltet || {}, gelesen: p.module_gelesen || {} });
       const sugg = weeklySuggestion(status);
-      const mail = weeklyMail({ l, userId: p.user_id, mods, status, metrics, sugg, week: addDays(week, -7) });
+      const mail = weeklyMail({ l, userId: p.user_id, mods, status, metrics, sugg, week: addDays(week, -7), mottoText: mot });
       if (!dry) {
         await sendMail({ to: email, subject: mail.subject, html: mail.html, text: mail.text });
         if (sugg && !force) {
@@ -171,7 +174,7 @@ async function processUser({ db, p, today, mods, bausteine, dry = false, force =
       const b = bausteine.find((x) => x.baustein_id === "DH04");
       const v = b && (b[profile?.tone === "knallhart" ? "knallhart" : "standard"] || b.standard);
       if (v) {
-        const mail = reminderMail({ l, userId: p.user_id, body: v[l], away });
+        const mail = reminderMail({ l, userId: p.user_id, body: v[l], away, mottoText: mot });
         if (!dry) await sendMail({ to: email, subject: mail.subject, html: mail.html, text: mail.text });
         patch.r23 = today;
         out.mail = out.mail || "erinnerung";
@@ -191,6 +194,7 @@ async function processUser({ db, p, today, mods, bausteine, dry = false, force =
 
 // GET /api/notify-cron?test=1&mail=<art>&lang=de|en mit "Authorization: Bearer <Supabase-Login-Token>": nur für Admins.
 // Schickt eine Mail sofort an die eigene Adresse (nie an andere) und sagt, was fehlt oder was Resend antwortet.
+// motto=mit|ohne (nur woche/erinnerung): Mail mit oder ohne Motto ansehen.
 // Arten: woche (Wochenmail mit echten Daten), erinnerung (5 Tage Pause), warteliste (Bestätigung), kontakt (Weiterleitung).
 // Neue Mail = neue Art hier + Knopf in src/MailTest.jsx (Regel in CLAUDE.md).
 export const TEST_MAILS = ["woche", "erinnerung", "warteliste", "kontakt"];
@@ -210,11 +214,14 @@ async function testMail(req, res, token) {
     db.from("content_docs").select("doc_id, daten").in("doc_id", ["mental_module", "textbausteine"]),
   ]);
   const l = qLang || (p?.sprache === "en" ? "en" : "de");
+  // motto=mit|ohne: beide Fälle ansehen. "mit" nimmt dein Motto, sonst ein Beispiel. Ohne Angabe: wie im Konto.
+  const eigenes = p?.konto?.motto || "";
+  const mottoText = req.query?.motto === "ohne" ? "" : req.query?.motto === "mit" ? (eigenes || (l === "de" ? "Kein Puder. Keine Ausreden." : "No sugarcoat. No excuses.")) : eigenes;
 
   if (art === "woche") {
     if (error || !p) return res.status(500).json({ error: error?.message || "user_progress" });
     const mods = docs?.find((d) => d.doc_id === "mental_module")?.daten?.module || [];
-    const r = await processUser({ db, p, today: berlinToday(), mods, bausteine: [], force: true, lang: l });
+    const r = await processUser({ db, p, today: berlinToday(), mods, bausteine: [], force: true, lang: l, mottoText });
     return res.status(r.error ? 502 : 200).json({
       ok: !r.error && r.mail === "woche", art, error: r.error, to,
       schalter: !!p.mail_woechentlich, cronSecret: !!process.env.CRON_SECRET, mailLog: p.mail_log || {},
@@ -228,7 +235,7 @@ async function testMail(req, res, token) {
     const v = b && (b[prof?.tone === "knallhart" ? "knallhart" : "standard"] || b.standard);
     if (!v) return res.status(500).json({ error: "content" });
     const away = p?.letzte_oeffnung ? Math.max(5, diffDays(berlinToday(), p.letzte_oeffnung.slice(0, 10))) : 5;
-    mail = reminderMail({ l, userId: uid, body: v[l], away });
+    mail = reminderMail({ l, userId: uid, body: v[l], away, mottoText });
   } else if (art === "warteliste") {
     const { data: pos } = await db.rpc("waitlist_position", { p_email: to });
     mail = waitlistMail(l, typeof pos === "number" && pos > 0 ? pos : 128);

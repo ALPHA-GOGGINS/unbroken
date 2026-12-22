@@ -136,6 +136,34 @@ export const card = ({ title, sub, badge, meta, accent }) => `<table role="prese
     ${meta ? `<div style="font-family:${MONO};font-size:11px;letter-spacing:0.08em;color:${C.muted};margin-top:12px;">${esc(meta)}</div>` : ""}
   </td></tr></table>`;
 
+// Motto aus dem Konto (user_progress.konto.motto, Nutzereingabe → maskiert). Ohne Motto: Anregung mit Link ins Konto.
+export const KONTO_HREF = "/plan?ansicht=konto";
+export function motto({ text, lang }) {
+  const de = lang === "de";
+  const m = String(text ?? "").trim().slice(0, 140);
+  if (m) {
+    const q = de ? `„${m}“` : `“${m}”`;
+    return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 6px;"><tr>
+      <td width="3" bgcolor="${C.flameA}" style="width:3px;background:${C.flameA};background-image:linear-gradient(180deg,${C.flameB},${C.flameA});font-size:0;line-height:0;">&nbsp;</td>
+      <td style="padding:4px 0 4px 18px;">
+        <div style="font-family:${MONO};font-size:10px;letter-spacing:0.18em;color:${C.muted};text-transform:uppercase;margin:0 0 8px;">${de ? "Dein Motto" : "Your motto"}</div>
+        <div style="font-family:${DISPLAY};font-weight:700;font-size:22px;line-height:1.3;letter-spacing:-0.01em;color:${C.text};">${esc(q)}</div>
+      </td></tr></table>`;
+  }
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 6px;border:1px dashed ${C.lineStrong};border-radius:6px;"><tr>
+    <td style="padding:16px 20px;">
+      <div style="font-family:${MONO};font-size:10px;letter-spacing:0.18em;color:${C.muted};text-transform:uppercase;margin:0 0 8px;">${de ? "Dein Motto" : "Your motto"}</div>
+      <div style="font-family:${BODY};font-size:15px;line-height:1.55;color:${C.text2};margin:0 0 10px;">${de ? "Noch kein Motto. Schreib eins, das du jeden Tag lesen musst. Es steht dann in deinen Mails." : "No motto yet. Write one you have to read every day. It then shows up in your emails."}</div>
+      <a href="${esc(SITE + KONTO_HREF)}" style="font-family:${BODY};font-weight:600;font-size:14px;color:${C.flameB};text-decoration:none;">${de ? "Motto festlegen" : "Set your motto"}&nbsp;&rarr;</a>
+    </td></tr></table>`;
+}
+export const mottoPlain = ({ text, lang }) => {
+  const m = String(text ?? "").trim().slice(0, 140);
+  const de = lang === "de";
+  if (m) return `${de ? "Dein Motto" : "Your motto"}: ${de ? `„${m}“` : `“${m}”`}`;
+  return de ? `Noch kein Motto. Leg eins fest: ${SITE}${KONTO_HREF}` : `No motto yet. Set one: ${SITE}${KONTO_HREF}`;
+};
+
 // Liste mit nummerierten Punkten (01, 02, …)
 export const steps = (items) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 4px;">${items.map((t, i) => `<tr>
   <td valign="top" width="40" style="padding:12px 0;border-top:1px solid ${C.line};font-family:${MONO};font-size:11px;letter-spacing:0.1em;color:${C.flameA};">${String(i + 1).padStart(2, "0")}</td>
