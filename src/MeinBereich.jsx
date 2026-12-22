@@ -3,6 +3,7 @@ import { supabase } from "./supabase";
 import { tx } from "./tx";
 import Md from "./Md";
 import AdminContent from "./AdminContent";
+import MailTest from "./MailTest";
 import Progress from "./Progress";
 import { useProgress } from "./useProgress";
 import { isoDay, addDays, diffDays, weekdayIdx, weekStart, dayNrOf } from "./engine/dates.js";
@@ -942,6 +943,7 @@ export default function MeinBereich({ lang, setLang, profile }) {
                     <button type="button" className="btn btn-ghost btn-sm" onClick={() => runEngine(pendingTriggers({ today, start, letzterLauf: progress?.letzter_lauf }), engineCtx)}>{t.engineRun}</button>
                   </div>
                 </details>
+                <MailTest lang={l} />
                 <details className="mb-admin">
                   <summary>{t.admin}</summary>
                   <div style={{ marginTop: 16 }}><AdminContent lang={lang} /></div>
