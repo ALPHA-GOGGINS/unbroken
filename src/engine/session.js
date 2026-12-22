@@ -44,6 +44,8 @@ export const volumeOf = (sess) => sess.uebungen.reduce((a, u) => a + u.saetze.re
 // Dauer in Sekunden (nur bei live gestarteten Einheiten bekannt)
 export function durationOf(sess, now = Date.now()) {
   if (!sess?.gestartet) return null;
+  // Abgeschlossen ohne Endzeit (z. B. ältere Einheit): keine Zeit hochzählen lassen
+  if (sess.abgeschlossen && !sess.beendet) return null;
   const end = sess.beendet ? Date.parse(sess.beendet) : now;
   return Math.max(0, Math.round((end - Date.parse(sess.gestartet)) / 1000));
 }

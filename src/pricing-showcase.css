@@ -3,8 +3,9 @@
 
 .px {
   position: relative;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+  /* --sbw = Breite des Scrollbalkens (src/main.jsx), sonst ist die Seite um ihn zu breit */
+  width: calc(100vw - var(--sbw, 0px));
+  margin-left: calc(50% - 50vw + var(--sbw, 0px) / 2);
   margin-top: clamp(72px, 10vw, 140px);
   padding: clamp(40px, 6vw, 90px) 0 clamp(60px, 8vw, 120px);
   isolation: isolate;

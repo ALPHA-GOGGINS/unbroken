@@ -3,8 +3,9 @@
 
 .ps {
   position: relative;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+  /* --sbw = Breite des Scrollbalkens (src/main.jsx), sonst ist die Seite um ihn zu breit */
+  width: calc(100vw - var(--sbw, 0px));
+  margin-left: calc(50% - 50vw + var(--sbw, 0px) / 2);
   margin-top: clamp(72px, 10vw, 140px);
   transition: --ps-c 1s cubic-bezier(.16, 1, .3, 1);
 }

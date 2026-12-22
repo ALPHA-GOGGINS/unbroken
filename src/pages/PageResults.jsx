@@ -58,6 +58,27 @@ function ResultBlock({ title, rows, empty }) {
   );
 }
 
+// Ladezustand: statt "…" ein Satz, der zeigt, was gerade passiert
+const LOAD_STEPS = {
+  de: ["Gesammelte Daten werden sortiert", "Antworten werden gezählt", "Auswertung wird aufgebaut"],
+  en: ["Sorting the collected data", "Counting the answers", "Building the results"],
+};
+
+function ResultsLoading({ lang }) {
+  const steps = LOAD_STEPS[lang === "de" ? "de" : "en"];
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setI(n => (n + 1) % steps.length), 1600);
+    return () => clearInterval(id);
+  }, [steps.length]);
+  return (
+    <div className="results-loading" role="status" aria-live="polite">
+      <div className="results-loading-bar" aria-hidden="true"><i /></div>
+      <p key={i} className="results-loading-text">{steps[i]}<span className="results-loading-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p>
+    </div>
+  );
+}
+
 export default function PageResults({ lang }) {
   const [counts, setCounts] = useState({});
   const [loading, setLoading] = useState(true);
@@ -77,7 +98,7 @@ export default function PageResults({ lang }) {
         </p>
         <div className="rule" />
       </div>
-      {loading ? <div className="loading-dots">…</div> : failed ? (
+      {loading ? <ResultsLoading lang={lang} /> : failed ? (
         <p className="t-body">{de?"Die Auswertung ist gerade nicht erreichbar. Lade die Seite gleich noch mal.":"The results can't be reached right now. Reload the page in a moment."}</p>
       ) : (
         <div className="results-grid">

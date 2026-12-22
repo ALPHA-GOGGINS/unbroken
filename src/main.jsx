@@ -101,6 +101,17 @@ if ("serviceWorker" in navigator) {
 
 // Vercel Web Analytics + Speed Insights: laden ihr Skript von /_vercel/...
 // und senden nur auf der Vercel-Domain, lokal passiert nichts.
+// Breite des senkrechten Scrollbalkens (Windows: ~17px, Handy/Mac: 0) als --sbw.
+// 100vw zählt den Balken mit; vollbreite Abschnitte ziehen ihn ab, sonst wird die Seite zu breit.
+function scrollbarBreite() {
+  const de = document.documentElement;
+  const sbw = Math.max(0, window.innerWidth - de.clientWidth);
+  if (de.style.getPropertyValue("--sbw") !== `${sbw}px`) de.style.setProperty("--sbw", `${sbw}px`);
+}
+scrollbarBreite();
+window.addEventListener("resize", scrollbarBreite);
+if ("ResizeObserver" in window) new ResizeObserver(scrollbarBreite).observe(document.documentElement);
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <Root />
