@@ -2,6 +2,7 @@ import { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react
 import { Routes, Route, NavLink, Navigate, useNavigate, useLocation } from "react-router-dom";
 import { supabase } from "./supabase";
 import CinematicIntro from "./CinematicIntro";
+import { Muetze } from "./Winter";
 import LanguagePrompt, { storedLang, storeLang } from "./LanguagePrompt";
 import { Avatar, RankEmblem, useMe } from "./Rang";
 import { RAENGE } from "./engine/rang.js";
@@ -211,7 +212,7 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
         <header className="ub-header">
           <div className="ub-container ub-header-inner">
             <NavLink to="/" className="ub-brand" onClick={() => setMenu(false)}>
-              <span className="ub-logo">UNBROKEN</span>
+              <span className="ub-logo xm-host"><Muetze />UNBROKEN</span>
               <span className="ub-brand-tag">{tagline}</span>
             </NavLink>
 
@@ -250,7 +251,7 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
         <aside className={`ub-drawer${menuOpen ? " is-open" : ""}`} aria-hidden={!menuOpen}>
           <div className="ub-drawer-head">
             <div>
-              <div className="ub-logo" style={{ cursor:"pointer" }} onClick={() => { navigate("/"); setMenu(false); }}>UNBROKEN</div>
+              <div className="ub-logo xm-host" style={{ cursor:"pointer" }} onClick={() => { navigate("/"); setMenu(false); }}><Muetze />UNBROKEN</div>
               <div className="ub-drawer-tag">{tagline}</div>
             </div>
             <button className="ub-close" onClick={() => setMenu(false)} aria-label="Schließen">

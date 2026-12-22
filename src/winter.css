@@ -1,0 +1,82 @@
+/* ==========================================================================
+   Winterzeit: Schnee + Weihnachtsmütze (1. Dez. bis 6. Jan., siehe winter.js)
+   Nur transform/opacity animiert, keine Filter, keine Klicks.
+   ========================================================================== */
+
+.xm-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 90;               /* über Seite und Kopf, unter Menü (100) und Intro (999) */
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+.xm-fall {
+  position: absolute;
+  top: -12px;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFFFF 0 45%, rgba(255,255,255,0) 72%);
+  will-change: transform;
+  /* eine Ebene pro Flocke: Fallen über transform, Wiegen über translate */
+  animation-name: xm-fall, xm-wiegen;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: normal, alternate;
+}
+@keyframes xm-fall   { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, calc(100vh + 24px), 0); } }
+@keyframes xm-wiegen { from { translate: calc(var(--w) * -0.5) 0; } to { translate: calc(var(--w) * 0.5) 0; } }
+
+/* ---------- Mütze ---------- */
+
+.xm-host { position: relative; display: inline-block; }
+.xm-hat {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;               /* vor den Buchstaben, nicht dahinter */
+  /* Maße in em der Schrift: Fellrand liegt quer über dem oberen Rand des "U" */
+  width: 0.85em;
+  height: 0.708em;
+  left: -0.14em;
+  top: -0.47em;
+  transform: rotate(-5deg);
+  transform-origin: 55% 80%;
+}
+.xm-hat svg { display: block; overflow: visible; }
+
+/* Navigation und Handy-Menü */
+.ub-logo .xm-hat { width: 0.75em; height: 0.625em; left: -0.05em; top: -0.2em; }
+
+/* Großes UNBROKEN auf der Startseite: legt sich auf das "U",
+   nachdem die Buchstaben aufgestiegen sind */
+.hero-title.xm-host { display: block; overflow: visible; }
+.hero-title .xm-hat {
+  opacity: 0;
+  animation: xm-setzen .7s cubic-bezier(0.2, 0.8, 0.2, 1) .75s forwards;
+}
+@keyframes xm-setzen {
+  from { opacity: 0; transform: translate3d(0, -0.25em, 0) rotate(-14deg); }
+  to   { opacity: 1; transform: rotate(-5deg); }
+}
+
+/* Intro: fällt von oben auf "UNBROKEN." */
+.intro-line.is-final .xm-hat { left: -0.13em; top: -0.11em; }
+.intro-line.is-final .xm-hat.is-fall { opacity: 0; }
+.intro-line.is-final.is-on .xm-hat.is-fall {
+  animation: xm-fallen 1.05s cubic-bezier(0.3, 0, 0.6, 1) .45s forwards;
+}
+@keyframes xm-fallen {
+  0%   { opacity: 0; transform: translate3d(0.3em, -4.5em, 0) rotate(-50deg); }
+  12%  { opacity: 1; }
+  62%  { transform: translate3d(0, 0, 0) rotate(4deg); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  78%  { transform: translate3d(0, -0.06em, 0) rotate(-9deg); }
+  90%  { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  100% { opacity: 1; transform: rotate(-5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xm-snow { display: none; }
+  .hero-title .xm-hat,
+  .intro-line.is-final .xm-hat.is-fall,
+  .intro-line.is-final.is-on .xm-hat.is-fall { animation: none; opacity: 1; transform: rotate(-5deg); }
+}

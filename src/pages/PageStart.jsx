@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import PreviewShowcase from "../PreviewShowcase";
 import InstallPrompt from "../InstallPrompt";
+import { Muetze } from "../Winter";
 
 export default function PageStart({ lang }) {
   const navigate = useNavigate();
@@ -11,7 +12,8 @@ export default function PageStart({ lang }) {
   return (
     <>
     <section className="hero">
-      <h1 className="hero-title" aria-label="UNBROKEN">
+      <h1 className="hero-title xm-host" aria-label="UNBROKEN">
+        <Muetze />
         {"UNBROKEN".split("").map((ch, i) => (
           <span key={i} className="hero-char" aria-hidden="true" style={{ "--i": i }}><span>{ch}</span></span>
         ))}

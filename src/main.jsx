@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { supabase } from "./supabase";
 import AppRouter from "./AppRouter";
+import { Schnee } from "./Winter";
 import Onboarding from "./Onboarding";
 import "./styles.css";
 
@@ -103,6 +104,7 @@ if ("serviceWorker" in navigator) {
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <Root />
+    <Schnee />
     <Analytics />
     <SpeedInsights />
   </StrictMode>
