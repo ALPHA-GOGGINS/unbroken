@@ -1725,7 +1725,9 @@ ol.md-list li::before { content: counter(md) "."; position: absolute; left: 0; f
 /* Mails testen (Admin): eine Zeile pro Mail mit Senden-Knopf */
 .mt-wrap { align-items: stretch; width: 100%; }
 .mt-lang { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.mt-lang .segmented button { min-width: 52px; }
+.mt-lang .segmented { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: auto; }
+.mt-lang .segmented button { min-width: 52px; padding: 0 14px; white-space: nowrap; }
+@media (max-width: 480px) { .mt-lang .segmented button { padding: 0 10px; font-size: 13px; } }
 .mb-engine ul.mt-list { gap: 0; width: 100%; border-top: 1px solid var(--line); }
 .mt-row { padding: 14px 0; border-bottom: 1px solid var(--line); }
 .mt-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }

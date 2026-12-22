@@ -15,6 +15,9 @@ const T = {
     title: "Mails testen",
     hint: "Jeder Knopf schickt die Mail sofort an deine eigene Adresse. Nie an andere.",
     langLabel: "Sprache der Mail",
+    mottoLabel: "Motto (Wochenmail, Erinnerung)",
+    mottoOpts: [["konto", "Wie im Konto"], ["mit", "Mit"], ["ohne", "Ohne"]],
+    mottoHint: "„Mit“ nimmt dein Motto, ohne eigenes ein Beispiel. „Ohne“ zeigt die Anregung, eins festzulegen.",
     send: "Senden",
     sending: "Wird gesendet …",
     sent: (to) => `Gesendet an ${to}. Schau in dein Postfach, auch im Spam-Ordner.`,
@@ -34,6 +37,9 @@ const T = {
     title: "Test emails",
     hint: "Each button sends the email to your own address right now. Never to anyone else.",
     langLabel: "Email language",
+    mottoLabel: "Motto (weekly email, reminder)",
+    mottoOpts: [["konto", "As in account"], ["mit", "With"], ["ohne", "Without"]],
+    mottoHint: "“With” uses your motto, or a sample if you have none. “Without” shows the prompt to set one.",
     send: "Send",
     sending: "Sending …",
     sent: (to) => `Sent to ${to}. Check your inbox, including spam.`,
@@ -55,6 +61,7 @@ export default function MailTest({ lang }) {
   const l = lang === "en" ? "en" : "de";
   const t = T[l];
   const [mailLang, setMailLang] = useState(l);
+  const [mottoMode, setMottoMode] = useState("konto");
   const [busy, setBusy] = useState(null);
   const [res, setRes] = useState({});
 
@@ -64,7 +71,7 @@ export default function MailTest({ lang }) {
     let out;
     try {
       const { data } = await supabase.auth.getSession();
-      const r = await fetch(`/api/notify-cron?test=1&mail=${id}&lang=${mailLang}`, { headers: { Authorization: `Bearer ${data?.session?.access_token || ""}` } });
+      const r = await fetch(`/api/notify-cron?test=1&mail=${id}&lang=${mailLang}${mottoMode !== "konto" ? `&motto=${mottoMode}` : ""}`, { headers: { Authorization: `Bearer ${data?.session?.access_token || ""}` } });
       const body = await r.json().catch(() => ({}));
       out = { status: r.status, ...body };
     } catch (e) {
@@ -88,6 +95,15 @@ export default function MailTest({ lang }) {
             ))}
           </div>
         </div>
+        <div className="mt-lang">
+          <span className="mb-dim mb-small">{t.mottoLabel}</span>
+          <div className="segmented" role="group" aria-label={t.mottoLabel}>
+            {t.mottoOpts.map(([id, lab]) => (
+              <button key={id} type="button" className={mottoMode === id ? "is-on" : ""} aria-pressed={mottoMode === id} onClick={() => setMottoMode(id)}>{lab}</button>
+            ))}
+          </div>
+        </div>
+        <p className="mb-dim mb-small">{t.mottoHint}</p>
         <ul className="mt-list">
           {MAILS.map((m) => {
             const [name, desc] = m[l];

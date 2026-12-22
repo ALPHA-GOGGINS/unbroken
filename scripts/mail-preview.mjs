@@ -20,9 +20,10 @@ const status = [sugg, { id: "x2", neu: true, ...mod("Die 40-Prozent-Regel", "The
 const userId = "00000000-0000-0000-0000-000000000000";
 
 for (const l of ["de", "en"]) {
-  write(`wochenmail-${l}`, weeklyMail({ l, userId, mods: [], status, sugg, week: "2026-12-14", metrics: { "woche.erledigt": 3, "woche.geplant": 4, streak_tage: 12 } }).html);
+  const mottoText = l === "de" ? "Kein Puder. Keine Ausreden." : "No sugarcoat. No excuses.";
+  write(`wochenmail-${l}`, weeklyMail({ l, userId, mottoText, mods: [], status, sugg, week: "2026-12-14", metrics: { "woche.erledigt": 3, "woche.geplant": 4, streak_tage: 12 } }).html);
   write(`wochenmail-voll-${l}`, weeklyMail({ l, userId, mods: [], status: [], sugg: null, week: "2026-12-14", metrics: { "woche.erledigt": 4, "woche.geplant": 4, streak_tage: 26 } }).html);
-  write(`erinnerung-${l}`, reminderMail({ l, userId, away: 5, body: l === "de" ? "Fünf Tage weg. Der Plan hat gewartet. Die Frage ist, worauf du wartest." : "Five days gone. The plan waited. The question is what you're waiting for." }).html);
+  write(`erinnerung-${l}`, reminderMail({ l, userId, mottoText, away: 5, body: l === "de" ? "Fünf Tage weg. Der Plan hat gewartet. Die Frage ist, worauf du wartest." : "Five days gone. The plan waited. The question is what you're waiting for." }).html);
   write(`warteliste-${l}`, buildEmail(l, 128).html);
 }
 write("kontakt-intern", buildFeedbackMail({
