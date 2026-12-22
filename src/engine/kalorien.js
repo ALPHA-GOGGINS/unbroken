@@ -8,7 +8,8 @@
 //     370 + 21,6 · fettfreie Masse (kg)
 // - Unter 18: Schofield (1985, Grundlage der FAO/WHO/UNU-Werte), Altersgruppe 10–18 Jahre:
 //     Junge: 17,686·kg + 658,2                  Mädchen: 13,384·kg + 692,6
-//   Unter 18 gibt es kein Defizit: wer noch wächst, braucht die Energie. Nur Halten oder Aufbauen.
+//   Unter 18 gibt es kein Defizit: wer noch wächst, braucht die Energie. Statt "Abnehmen" gibt es "Lean werden":
+//   Kalorien auf Erhaltung, mehr Eiweiß. Gewicht halten und hineinwachsen senkt den Körperfettanteil.
 //
 // Alltag = PAL-Faktor ohne Sport (DGE-Stufen). Training kommt einzeln dazu:
 // Krafttraining ≈ 5 MET (Compendium of Physical Activities), netto (MET − 1) · kg · Stunden.
@@ -37,13 +38,15 @@ const UNTERGRENZE = { m: 1500, w: 1200 };
 const PLUS_ANTEIL = 0.1;
 const PLUS_MAX = 350;
 
+export const EIWEISS = { abnehmen: 2.2, lean: 2.0, halten: 1.8, aufbauen: 2.0 };
+
 export function istJugendlich(alter) {
   return Number(alter) < 18;
 }
 
 // Ziele, die für dieses Alter erlaubt sind
 export function ziele(alter) {
-  return istJugendlich(alter) ? ["halten", "aufbauen"] : ["abnehmen", "halten", "aufbauen"];
+  return istJugendlich(alter) ? ["lean", "halten", "aufbauen"] : ["abnehmen", "halten", "aufbauen"];
 }
 
 const num = (v) => (v === "" || v == null ? NaN : Number(String(v).replace(",", ".")));
@@ -90,7 +93,7 @@ export function berechne(e) {
   const bedarf = alltag + trainingTag;
 
   const erlaubt = ziele(alter);
-  const ziel = erlaubt.includes(e.ziel) ? e.ziel : "halten";
+  const ziel = erlaubt.includes(e.ziel) ? e.ziel : e.ziel === "abnehmen" && jung ? "lean" : "halten";
   let anpassung = 0;
   let untergrenzeGreift = false;
   if (ziel === "abnehmen") {
@@ -107,7 +110,8 @@ export function berechne(e) {
   const trainingstag = einheiten ? ruhetag + proEinheit : null;
 
   // Makros: Eiweiß nach Körpergewicht (im Defizit mehr), Fett 25 %, Rest Kohlenhydrate
-  const eiweissProKg = ziel === "abnehmen" ? 2.2 : ziel === "aufbauen" ? 2.0 : 1.8;
+  // "lean" (nur unter 18) bleibt bei anpassung = 0: Tagesziel = Erhaltung, nur mehr Eiweiß
+  const eiweissProKg = EIWEISS[ziel];
   const bezug = kfa != null && !jung ? Math.max(kg * (1 - kfa / 100) * 1.25, kg * 0.75) : kg;
   const eiweiss = Math.round(Math.min(bezug, kg) * eiweissProKg);
   const fett = Math.round((tagesziel * 0.25) / 9);

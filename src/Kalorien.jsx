@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "./Icons.jsx";
-import { ALLTAG, DAUER, berechne, istJugendlich, pruefe, ziele } from "./engine/kalorien.js";
+import { ALLTAG, DAUER, EIWEISS, berechne, istJugendlich, pruefe, ziele } from "./engine/kalorien.js";
 
 // Kalorienrechner in "Mein Bereich". Rechnet live, speichert die Eingaben lokal.
 // Formeln und Grenzen stehen in src/engine/kalorien.js.
@@ -36,14 +36,15 @@ const T = {
       koerperlich: ["Körperlich hart", "Bau, Lager, Handwerk"],
     },
     goal: "Ziel",
-    goals: { abnehmen: ["Abnehmen", "Fett runter, Muskeln halten"], halten: ["Halten", "Gewicht stabil"], aufbauen: ["Aufbauen", "Muskeln drauf"] },
-    teen: "Unter 18 rechnen wir kein Defizit. Du wächst noch, dein Körper braucht die Energie. Halten oder aufbauen.",
+    goals: { abnehmen: ["Abnehmen", "Fett runter, Muskeln halten"], lean: ["Lean werden", "Fett runter, ohne Hunger"], halten: ["Halten", "Gewicht stabil"], aufbauen: ["Aufbauen", "Muskeln drauf"] },
+    teen: "Unter 18 gibt es kein Defizit. Du wächst noch, dein Körper braucht die Energie.",
+    teenLean: "So wirst du lean: Gewicht halten, hart trainieren, genug Eiweiß. Du wirst größer und baust Muskeln auf, bei gleichem Gewicht sinkt dein Fettanteil. Weg mit Süßgetränken und Snacks, viel gehen, genug schlafen.",
     resultKicker: "Dein Tagesziel",
     perDay: "kcal pro Tag",
     fill: "Trag Geschlecht, Alter, Gewicht und Größe ein.",
     bad: { alter: "Alter zwischen 12 und 90.", gewicht: "Gewicht zwischen 30 und 250 kg.", groesse: "Größe zwischen 120 und 230 cm.", kfa: "Körperfett zwischen 3 und 60 %." },
     parts: { grund: "Grundumsatz", alltag: "Alltag", training: "Training", anpassung: "Ziel" },
-    partsHint: { grund: "Was dein Körper in Ruhe verbrennt", alltag: "Bewegung ohne Training", training: "Im Wochenschnitt", anpassung: { abnehmen: "Defizit", halten: "Kein Aufschlag", aufbauen: "Überschuss" } },
+    partsHint: { grund: "Was dein Körper in Ruhe verbrennt", alltag: "Bewegung ohne Training", training: "Im Wochenschnitt", anpassung: { abnehmen: "Defizit", lean: "Erhaltung, mehr Eiweiß", halten: "Kein Aufschlag", aufbauen: "Überschuss" } },
     need: "Bedarf zum Halten",
     split: "Nach Tagen",
     trainDay: "Trainingstag", restDay: "Ruhetag",
@@ -92,14 +93,15 @@ const T = {
       koerperlich: ["Hard physical work", "Construction, warehouse, trades"],
     },
     goal: "Goal",
-    goals: { abnehmen: ["Lose fat", "Fat down, keep the muscle"], halten: ["Maintain", "Weight stays stable"], aufbauen: ["Build", "Put on muscle"] },
-    teen: "Under 18 we don't calculate a deficit. You're still growing and your body needs the energy. Maintain or build.",
+    goals: { abnehmen: ["Lose fat", "Fat down, keep the muscle"], lean: ["Get lean", "Fat down, no starving"], halten: ["Maintain", "Weight stays stable"], aufbauen: ["Build", "Put on muscle"] },
+    teen: "Under 18 there's no deficit. You're still growing and your body needs the energy.",
+    teenLean: "How you get lean: hold your weight, train hard, eat enough protein. You grow taller and build muscle, so at the same weight your body fat drops. Cut sugary drinks and snacks, walk a lot, sleep enough.",
     resultKicker: "Your daily target",
     perDay: "kcal per day",
     fill: "Enter sex, age, weight and height.",
     bad: { alter: "Age between 12 and 90.", gewicht: "Weight between 30 and 250 kg.", groesse: "Height between 120 and 230 cm.", kfa: "Body fat between 3 and 60%." },
     parts: { grund: "Basal rate", alltag: "Daily life", training: "Training", anpassung: "Goal" },
-    partsHint: { grund: "What your body burns at rest", alltag: "Movement outside training", training: "Weekly average", anpassung: { abnehmen: "Deficit", halten: "No change", aufbauen: "Surplus" } },
+    partsHint: { grund: "What your body burns at rest", alltag: "Movement outside training", training: "Weekly average", anpassung: { abnehmen: "Deficit", lean: "Maintenance, more protein", halten: "No change", aufbauen: "Surplus" } },
     need: "Needed to maintain",
     split: "By day",
     trainDay: "Training day", restDay: "Rest day",
@@ -186,8 +188,10 @@ export default function Kalorien({ lang, planTage }) {
 
   const jung = e.alter !== "" && istJugendlich(e.alter);
   const erlaubt = ziele(e.alter === "" ? 30 : e.alter);
-  // Ein gespeichertes "Abnehmen" fällt unter 18 auf "Halten" zurück
-  useEffect(() => { if (!erlaubt.includes(e.ziel)) setE((x) => ({ ...x, ziel: "halten" })); }, [erlaubt.join(), e.ziel]);
+  // Unter 18 wird aus "Abnehmen" "Lean werden" (Erhaltung), ab 18 umgekehrt
+  useEffect(() => {
+    if (!erlaubt.includes(e.ziel)) setE((x) => ({ ...x, ziel: x.ziel === "abnehmen" ? "lean" : x.ziel === "lean" ? "abnehmen" : "halten" }));
+  }, [erlaubt.join(), e.ziel]);
 
   const fehler = pruefe(e);
   const filled = e.geschlecht && e.alter !== "" && e.gewicht !== "" && e.groesse !== "";
@@ -212,7 +216,7 @@ export default function Kalorien({ lang, planTage }) {
   ] : [];
   const total = r ? Math.max(r.bedarf, r.tagesziel) : 1;
   const kgFett = r && r.anpassung < 0 ? (Math.abs(r.anpassung) * 7 / 7700).toFixed(1).replace(".", l === "de" ? "," : ".") : null;
-  const proKg = r ? { abnehmen: 2.2, halten: 1.8, aufbauen: 2.0 }[r.ziel] : 0;
+  const proKg = r ? EIWEISS[r.ziel] : 0;
   const mk = r ? [["protein", r.makros.eiweiss, 4], ["carbs", r.makros.kh, 4], ["fat", r.makros.fett, 9]] : [];
   const mkTotal = mk.reduce((s, [, g, f]) => s + g * f, 0) || 1;
 
@@ -296,12 +300,12 @@ export default function Kalorien({ lang, planTage }) {
             <div className={`kc-choice is-${erlaubt.length}`} role="radiogroup" aria-label={t.goal}>
               {erlaubt.map((g) => (
                 <button key={g} type="button" role="radio" aria-checked={e.ziel === g} className={`${e.ziel === g ? "is-on" : ""} is-goal-${g}`} onClick={() => set("ziel")(g)}>
-                  <Icon name={{ abnehmen: "runter", halten: "ziel", aufbauen: "hoch" }[g]} size={16} />
+                  <Icon name={{ abnehmen: "runter", lean: "runter", halten: "ziel", aufbauen: "hoch" }[g]} size={16} />
                   <b>{t.goals[g][0]}</b><span>{t.goals[g][1]}</span>
                 </button>
               ))}
             </div>
-            {jung && <p className="kc-teen"><Icon name="info" size={14} />{t.teen}</p>}
+            {jung && <p className="kc-teen"><Icon name="info" size={14} /><span>{t.teen}{e.ziel === "lean" && <> {t.teenLean}</>}</span></p>}
           </div>
           <p className="kc-saved">{t.saved}</p>
         </section>
