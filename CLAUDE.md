@@ -128,6 +128,15 @@ Mein Bereich (neuer Reiter, Farben, Flamme, Satzarten, Texte) muss im selben PR
 auch in der Vorschau nachgezogen werden.** Beispielzahlen bleiben als
 Beispieldaten gekennzeichnet.
 
+## Mails: Testknopf für jede Mail
+
+Alle Mails über Resend nutzen das gemeinsame Layout in `api/_mail.js`.
+**Jede neue oder geänderte Mail bekommt im selben PR einen Testknopf** im
+Admin-Bereich (Konto → „Mails testen“, `src/MailTest.jsx`) und eine Art in
+`TEST_MAILS` / `testMail()` in `api/notify-cron.js`. Testmails gehen immer nur
+an die eigene Adresse des eingeloggten Admins, nie an andere. Vorschau ohne
+Versand: `node scripts/mail-preview.mjs`.
+
 ## Offene, noch nicht entschiedene Punkte
 
 - Freischalt-Kadenz der Mental-Module: README sagt "alle 3 Tage", aber 12 von
