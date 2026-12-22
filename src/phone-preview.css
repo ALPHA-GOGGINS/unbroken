@@ -138,7 +138,7 @@
 /* Plan */
 
 /* Reiter unten */
-.pp-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin: 0 10px 14px; padding: 4px; border: 1px solid var(--line-strong); border-radius: 20px; background: var(--bg-raised); }
+.pp-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; margin: 0 10px 14px; padding: 4px; border: 1px solid var(--line-strong); border-radius: 20px; background: var(--bg-raised); }
 .pp-tabs button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0 5px; border: 0; border-radius: 15px; background: none; color: var(--muted); font: 600 8px var(--font-body); cursor: pointer; min-width: 0; }
 .pp-tabs button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pp-tabs button .ub-icon { color: var(--tc); opacity: .85; }
@@ -147,6 +147,7 @@
 .pp-tabs button[data-tab="fortschritt"] { --tc: var(--c-progress); }
 .pp-tabs button[data-tab="kopf"] { --tc: var(--c-mind); }
 .pp-tabs button[data-tab="plan"] { --tc: var(--c-plan); }
+.pp-tabs button[data-tab="kalorien"] { --tc: #FF6B6B; }
 .pp-tabs button.is-on { background: color-mix(in srgb, var(--tc) 18%, transparent); color: var(--text); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 55%, transparent); }
 .pp-tabs button.is-on .ub-icon { opacity: 1; }
 .pp-tabs button:focus-visible { outline: 2px solid var(--tc); outline-offset: 1px; }
@@ -255,7 +256,7 @@
 
 /* Reiterleiste: wandernder Lichtpunkt unter dem aktiven Reiter */
 .pp-tabs { position: relative; }
-.pp-tab-glow { position: absolute; left: 4px; bottom: 2px; width: calc((100% - 8px) / 4); height: 2px; pointer-events: none;
+.pp-tab-glow { position: absolute; left: 4px; bottom: 2px; width: calc((100% - 8px) / 5); height: 2px; pointer-events: none;
   transform: translateX(calc(var(--ti, 0) * 100%)); transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
 .pp-tab-glow::before { content: ""; position: absolute; left: 30%; right: 30%; top: 0; height: 2px; border-radius: 2px; background: #FFB46B; box-shadow: 0 0 10px 2px rgba(255, 122, 31, .8); }
 .pp-tabs button { position: relative; z-index: 1; transition: background .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease); }
@@ -364,3 +365,39 @@
 .pp-acc-badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 4px; }
 .pp-acc-badges div { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font: 600 8px/1.2 var(--font-body); color: var(--text-2, #B9B6AF); animation: kt-pop .5s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.25s + var(--i) * 40ms); }
 @media (prefers-reduced-motion: reduce) { .pp-acc, .pp-acc-aura, .pp-acc-hero::after, .pp-acc-bar i, .pp-acc-badges div { animation: none; } }
+
+/* Kalorien-Reiter (Spiegel von src/Kalorien.jsx) */
+.pp-c-kcal .ub-icon { color: #FF6B6B; }
+.pp-kcal { position: relative; overflow: hidden; }
+.pp-kcal::before { content: ""; position: absolute; right: -60px; top: -70px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 107, 107, .2), transparent); pointer-events: none; }
+.pp-kcal > * { position: relative; }
+.pp-kcal-big { display: flex; align-items: baseline; gap: 6px; margin-top: 6px; }
+.pp-kcal-big b { font: 800 34px/1 var(--font-display); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.pp-kcal-big span { font: 7.5px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.pp-kcal-who { margin-top: 5px; font-size: 9px; color: var(--muted); }
+.pp-kcal-goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 10px; }
+.pp-kcal-goals button { padding: 6px 2px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--bg-raised); color: var(--text-2); font: 600 9px var(--font-body); cursor: pointer; }
+.pp-kcal-goals button.is-on { border-color: #FF6B6B; background: rgba(255, 107, 107, .12); color: var(--text); }
+.pp-kcal-stack { position: relative; display: flex; gap: 1px; height: 7px; margin: 12px 0 8px; border-radius: 4px; overflow: hidden; background: var(--bg-raised); }
+.pp-kcal-stack i { flex: 0 0 calc(var(--w) * 100%); transition: flex-basis .45s var(--ease); }
+.pp-kcal-cut { position: absolute; top: 0; bottom: 0; right: 0; width: calc(var(--w) * 100%); background: repeating-linear-gradient(135deg, rgba(10,10,10,.82) 0 3px, rgba(10,10,10,.55) 3px 6px); border-left: 1px solid var(--bg); transition: width .45s var(--ease); }
+.pp-kcal .is-grund { background: #8C8A85; } .pp-kcal .is-alltag { background: #4DA3FF; } .pp-kcal .is-training { background: #FF7A1F; } .pp-kcal .is-plus { background: #3DDC84; }
+.pp-kcal .is-adj { border: 1px solid var(--line-hover); }
+.pp-kcal-parts { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 9.5px; color: var(--text-2); }
+.pp-kcal-parts li { display: grid; grid-template-columns: 7px 1fr auto; gap: 6px; align-items: center; }
+.pp-kcal-parts i { width: 7px; height: 7px; border-radius: 2px; }
+.pp-kcal-parts b { font-variant-numeric: tabular-nums; color: var(--text); }
+.pp-kcal-days { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.pp-kcal-days > div { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 5px; padding: 9px 10px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); font-size: 9px; color: var(--text-2); }
+.pp-kcal-days > div:first-child .ub-icon { color: #FF7A1F; }
+.pp-kcal-days > div .ub-icon { color: var(--muted); }
+.pp-kcal-days b { grid-column: 1 / -1; font: 700 16px var(--font-display); color: var(--text); font-variant-numeric: tabular-nums; }
+.pp-kcal-mbar { display: flex; gap: 1px; height: 5px; border-radius: 3px; overflow: hidden; margin-bottom: 9px; }
+.pp-kcal-mbar i { flex: 0 0 calc(var(--w) * 100% - 1px); transition: flex-basis .45s var(--ease); }
+.pp-kcal-macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.pp-kcal-macros > div { display: grid; gap: 1px; font-size: 8.5px; color: var(--text-2); }
+.pp-kcal-macros i { width: 12px; height: 2px; border-radius: 1px; margin-bottom: 3px; }
+.pp-kcal-macros b { font: 700 13px var(--font-display); color: var(--text); font-variant-numeric: tabular-nums; }
+.pp-kcal-mbar .is-protein, .pp-kcal-macros .is-protein i { background: #FF6B6B; }
+.pp-kcal-mbar .is-carbs, .pp-kcal-macros .is-carbs i { background: #FFC247; }
+.pp-kcal-mbar .is-fat, .pp-kcal-macros .is-fat i { background: #A78BFA; }

@@ -10,9 +10,10 @@ import MuscleMap, { MuscleFocus } from "./MuscleMap";
 import { useReorder, moveItem, followIndex } from "./useReorder";
 import { Avatar, RankEmblem, Medal } from "./Rang";
 import { RAENGE } from "./engine/rang.js";
+import { berechne } from "./engine/kalorien.js";
 
 // Klickbare Handy-Vorschau von "Mein Bereich" (Startseite und Warteliste).
-// Spiegelt den echten Bereich: Flamme, Wochenpunkte, vier Reiter (Heute, Plan, Fortschritt, Kopf), Konto mit Rang und Abzeichen, Satzarten,
+// Spiegelt den echten Bereich: Flamme, Wochenpunkte, fünf Reiter (Heute, Plan, Fortschritt, Kopf, Kalorien), Konto mit Rang und Abzeichen, Satzarten,
 // Plan direkt bearbeiten mit Muskel-Figur.
 // Plan, Übungen, Wochenmuster, Tagesaufgabe und Mental-Module kommen echt aus content/v4
 // (über src/previewData.js, erzeugt mit node scripts/build-content.mjs). Zahlen zu Flamme und Fortschritt sind Beispielwerte.
@@ -34,7 +35,14 @@ const TEXT = {
     days: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
     daysLong: ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"],
     legTrain: "Training", legFlame: "Flamme",
-    tabs: ["Heute", "Plan", "Fortschritt", "Kopf"],
+    tabs: ["Heute", "Plan", "Fortschritt", "Kopf", "Kalorien"],
+    kcal: {
+      label: "KALORIENBEDARF", target: "Dein Tagesziel", perDay: "kcal pro Tag",
+      who: "82 kg · 181 cm · 28 Jahre · 4× Training",
+      goals: { abnehmen: "Abnehmen", halten: "Halten", aufbauen: "Aufbauen" },
+      parts: { grund: "Grundumsatz", alltag: "Alltag", training: "Training", anpassung: "Ziel" },
+      train: "Trainingstag", rest: "Ruhetag", protein: "Eiweiß", carbs: "Kohlenh.", fat: "Fett",
+    },
     todayLabel: "HEUTE",
     sets: (a, b) => `${a}/${b} Sätze`,
     meta: (n, min) => `${n} Übungen · ca. ${min} Min`,
@@ -94,7 +102,14 @@ const TEXT = {
     days: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
     daysLong: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     legTrain: "Training", legFlame: "Flame",
-    tabs: ["Today", "Plan", "Progress", "Mind"],
+    tabs: ["Today", "Plan", "Progress", "Mind", "Calories"],
+    kcal: {
+      label: "CALORIE NEEDS", target: "Your daily target", perDay: "kcal per day",
+      who: "82 kg · 181 cm · 28 years · 4× training",
+      goals: { abnehmen: "Lose fat", halten: "Maintain", aufbauen: "Build" },
+      parts: { grund: "Basal rate", alltag: "Daily life", training: "Training", anpassung: "Goal" },
+      train: "Training day", rest: "Rest day", protein: "Protein", carbs: "Carbs", fat: "Fat",
+    },
     todayLabel: "TODAY",
     sets: (a, b) => `${a}/${b} sets`,
     meta: (n, min) => `${n} exercises · approx. ${min} min`,
@@ -207,7 +222,7 @@ function CountUp({ to, l, ms = 1100 }) {
   return <>{v.toLocaleString(l === "de" ? "de-DE" : "en-US")}</>;
 }
 
-const TABS = [["heute", "heute"], ["plan", "plan"], ["fortschritt", "fortschritt"], ["kopf", "kopf"]];
+const TABS = [["heute", "heute"], ["plan", "plan"], ["fortschritt", "fortschritt"], ["kopf", "kopf"], ["kalorien", "teller"]];
 const BENCH = [62.5, 62.5, 65, 65, 67.5, 70, 70, 72.5];
 const WEEKS = [3, 4, 4, 2, 4, 3, 4, 2];
 
@@ -416,6 +431,54 @@ function ScreenProgress({ t, l }) {
   );
 }
 
+// Kalorien-Reiter: Beispielperson, Ziel antippbar, gleiche Rechnung wie im echten Rechner (src/engine/kalorien.js)
+export const KCAL_BEISPIEL = { geschlecht: "m", alter: 28, gewicht: 82, groesse: 181, kfa: "", alltag: "etwas", einheiten: 4, dauer: 60 };
+function ScreenCalories({ t, l }) {
+  const [ziel, setZiel] = useState("abnehmen");
+  const k = t.kcal;
+  const r = berechne({ ...KCAL_BEISPIEL, ziel });
+  const nf = (n) => n.toLocaleString(l === "de" ? "de-DE" : "en-US");
+  const total = Math.max(r.bedarf, r.tagesziel);
+  const mk = [["protein", r.makros.eiweiss, 4], ["carbs", r.makros.kh, 4], ["fat", r.makros.fett, 9]];
+  const mkSum = mk.reduce((s, [, g, f]) => s + g * f, 0);
+  return (
+    <>
+      <div className="pp-section pp-c-kcal"><Icon name="teller" size={11} />{k.label}</div>
+      <div className="pp-card pp-kcal">
+        <span className="pp-label">{k.target}</span>
+        <div className="pp-kcal-big"><b><CountUp key={ziel} to={r.tagesziel} l={l} ms={700} /></b><span>{k.perDay}</span></div>
+        <div className="pp-kcal-who">{k.who}</div>
+        <div className="pp-kcal-goals" role="group">
+          {["abnehmen", "halten", "aufbauen"].map((g) => (
+            <button key={g} type="button" aria-pressed={ziel === g} className={ziel === g ? "is-on" : ""} onClick={() => setZiel(g)}>{k.goals[g]}</button>
+          ))}
+        </div>
+        <div className="pp-kcal-stack" aria-hidden="true">
+          <i className="is-grund" style={{ "--w": r.grund / total }} />
+          <i className="is-alltag" style={{ "--w": r.alltag / total }} />
+          <i className="is-training" style={{ "--w": r.training / total }} />
+          {r.anpassung > 0 && <i className="is-plus" style={{ "--w": r.anpassung / total }} />}
+          {r.anpassung < 0 && <span className="pp-kcal-cut" style={{ "--w": -r.anpassung / total }} />}
+        </div>
+        <ul className="pp-kcal-parts">
+          {["grund", "alltag", "training"].map((p) => <li key={p}><i className={`is-${p}`} />{k.parts[p]}<b>{nf(r[p])}</b></li>)}
+          <li><i className="is-adj" />{k.parts.anpassung}<b>{r.anpassung > 0 ? "+" : r.anpassung < 0 ? "−" : "±"}{nf(Math.abs(r.anpassung))}</b></li>
+        </ul>
+      </div>
+      <div className="pp-kcal-days pp-gap">
+        <div><Icon name="hantel" size={11} /><span>{k.train}</span><b>{nf(r.trainingstag)}</b></div>
+        <div><Icon name="mond" size={11} /><span>{k.rest}</span><b>{nf(r.ruhetag)}</b></div>
+      </div>
+      <div className="pp-card pp-gap">
+        <div className="pp-kcal-mbar" aria-hidden="true">{mk.map(([n, g, f]) => <i key={n} className={`is-${n}`} style={{ "--w": (g * f) / mkSum }} />)}</div>
+        <div className="pp-kcal-macros">
+          {mk.map(([n, g]) => <div key={n} className={`is-${n}`}><i /><span>{k[n]}</span><b>{nf(g)} g</b></div>)}
+        </div>
+      </div>
+    </>
+  );
+}
+
 function ScreenMind({ t, l }) {
   const [open, setOpen] = useState(0);
   const mods = PREVIEW.module;
@@ -525,7 +588,7 @@ function ScreenPlan({ t, l }) {
   );
 }
 
-const SCREENS = { heute: ScreenToday, plan: ScreenPlan, fortschritt: ScreenProgress, kopf: ScreenMind, konto: ScreenAccount };
+const SCREENS = { heute: ScreenToday, plan: ScreenPlan, fortschritt: ScreenProgress, kopf: ScreenMind, kalorien: ScreenCalories, konto: ScreenAccount };
 
 // Ohne Props ist die Vorschau frei klickbar. Die Inszenierung (src/PreviewShowcase.jsx) steuert Reiter und Flamme von außen
 // (tab/onTabChange, flameOpen/onFlameChange) und lässt mit `demo` Sätze von selbst abhaken.

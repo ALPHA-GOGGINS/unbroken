@@ -37,6 +37,7 @@ const P = {
   person: <><circle cx="12" cy="8.5" r="4" /><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" /></>,
   sprache: <><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z" /></>,
   mail: <><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" /><path d="m4.5 7 7.5 6 7.5-6" /></>,
+  teller: <><circle cx="12.5" cy="12.5" r="6.5" /><circle cx="12.5" cy="12.5" r="3.2" opacity=".55" /><path d="M3.5 3.5v5.5a1.5 1.5 0 0 0 3 0V3.5M5 9v11.5M21 3.5c-1.6 1-2 3-2 5s.6 2.5 2 2.5v9.5" /></>,
   pfeil: <><path d="M5 12h14M13 6l6 6-6 6" /></>,
   einstellungen: <><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></>,
 };

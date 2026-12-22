@@ -24,6 +24,8 @@ import { plannedSets, logEntry, countDone, countPlanned, logFor, editSets, addSe
 import Workout, { fmtKg, setText } from "./Workout";
 import { useSearchParams } from "react-router-dom";
 import Konto from "./Konto";
+import Kalorien from "./Kalorien";
+import "./kalorien.css";
 import { Avatar, RankEmblem } from "./Rang";
 import { konto as kontoStand } from "./engine/rang.js";
 
@@ -38,11 +40,11 @@ const PLAN_KEY = "ub_plan_wahl";
 const FLAMME_KEY = "ub_flamme";
 const WORKOUT_KEY = "ub_workout_open";
 const KONTO_KEY = "ub_konto";
-const TAB_ICON = { heute: "heute", fortschritt: "fortschritt", kopf: "kopf", plan: "plan" };
+const TAB_ICON = { heute: "heute", fortschritt: "fortschritt", kopf: "kopf", plan: "plan", kalorien: "teller" };
 
 const T = {
   de: {
-    tabs: [["heute", "Heute"], ["plan", "Plan"], ["fortschritt", "Fortschritt"], ["kopf", "Kopf"]],
+    tabs: [["heute", "Heute"], ["plan", "Plan"], ["fortschritt", "Fortschritt"], ["kopf", "Kopf"], ["kalorien", "Kalorien"]],
     greet: (h) => (h < 11 ? "Guten Morgen" : h < 18 ? "Hallo" : "Guten Abend"),
     day: (n) => `Tag ${n}`,
     today: "HEUTE",
@@ -142,7 +144,7 @@ const T = {
     lastRun: (d) => `Letzter Lauf: ${d}`,
   },
   en: {
-    tabs: [["heute", "Today"], ["plan", "Plan"], ["fortschritt", "Progress"], ["kopf", "Mind"]],
+    tabs: [["heute", "Today"], ["plan", "Plan"], ["fortschritt", "Progress"], ["kopf", "Mind"], ["kalorien", "Calories"]],
     greet: (h) => (h < 11 ? "Good morning" : h < 18 ? "Hello" : "Good evening"),
     day: (n) => `Day ${n}`,
     today: "TODAY",
@@ -1034,8 +1036,8 @@ export default function MeinBereich({ lang, setLang, profile }) {
         ))}
       </nav>
 
-      {state === "loading" && tab !== "kopf" && <p className="mb-dim">{t.loading}</p>}
-      {state === "missing" && tab !== "kopf" && <p className="mb-dim">{t.noPlan}</p>}
+      {state === "loading" && tab !== "kopf" && tab !== "kalorien" && <p className="mb-dim">{t.loading}</p>}
+      {state === "missing" && tab !== "kopf" && tab !== "kalorien" && <p className="mb-dim">{t.noPlan}</p>}
 
       {state === "ok" && tab === "heute" && (
         <div className="mb-grid">
@@ -1086,6 +1088,10 @@ export default function MeinBereich({ lang, setLang, profile }) {
             ? <ModuleReader mod={currentMod} l={l} t={t} tier={tier} onBack={() => setOpenId(null)} />
             : <Modules status={status} tierOk={tier >= 2} l={l} t={t} onOpen={openModule} />}
         </div>
+      )}
+
+      {tab === "kalorien" && (
+        <Kalorien lang={l} planTage={muster ? muster.filter((w) => isTrainingTpl(w?.vorlage)).length || null : null} />
       )}
 
       {setupOpen && setupSheet}

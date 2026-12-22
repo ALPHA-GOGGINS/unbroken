@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 
-import PhonePreview from "./PhonePreview";
+import PhonePreview, { KCAL_BEISPIEL } from "./PhonePreview";
+import { berechne } from "./engine/kalorien.js";
 import PREVIEW from "./previewData";
 import { Icon, FlameIcon } from "./Icons";
 import "./preview-showcase.css";
 
 // Inszenierung der Handy-Vorschau (Startseite und Coming-Soon-Seite).
 // Die Bühne bleibt beim Scrollen stehen; jeder Scroll-Abschnitt schaltet das Handy in einen anderen Bereich
-// (Heute, Plan, Flamme, Fortschritt, Kopf). Das Handy kippt in 3D mit Maus/Scroll, Licht und Funken folgen der Kapitel-Farbe.
+// (Heute, Plan, Flamme, Fortschritt, Kopf, Kalorien, Konto). Das Handy kippt in 3D mit Maus/Scroll, Licht und Funken folgen der Kapitel-Farbe.
 // Inhalte des Handys: src/PhonePreview.jsx. Zahlen zu Flamme und Fortschritt sind Beispielwerte.
 
 const tx = (v, l) => (v && typeof v === "object" ? v[l] ?? v.de : v);
@@ -84,6 +85,24 @@ const CHAPTERS = [
       { icon: "kopf", value: `${offen}/${PREVIEW.modulAnzahl}`, label: l === "de" ? "Module offen" : "modules open" },
       { icon: "stern", value: tx(PREVIEW.module[0].lesezeit, l) + (l === "de" ? " Min" : " min"), label: tx(PREVIEW.module[0].titel, l) },
     ],
+  },
+  {
+    id: "kalorien", tab: "kalorien", flame: false, color: "#FF6B6B", icon: "teller", yaw: -11,
+    word: { de: "KALORIEN", en: "CALORIES" },
+    label: { de: "Kalorien", en: "Calories" },
+    title: { de: "Training ohne Essen ist halbe Arbeit.", en: "Training without food is half the work." },
+    body: {
+      de: "Dein Tagesbedarf nach bewährten Formeln, abgestimmt auf deinen Plan: mehr an Trainingstagen, weniger an Ruhetagen. Dazu Eiweiß, Kohlenhydrate und Fett in Gramm.",
+      en: "Your daily needs from proven equations, matched to your plan: more on training days, less on rest days. Plus protein, carbs and fat in grams.",
+    },
+    chips: (l) => {
+      const r = berechne({ ...KCAL_BEISPIEL, ziel: "abnehmen" });
+      const nf = (n) => n.toLocaleString(l === "de" ? "de-DE" : "en-US");
+      return [
+        { icon: "teller", value: `${nf(r.tagesziel)} kcal`, label: l === "de" ? "Tagesziel beim Abnehmen" : "daily target to lose fat" },
+        { icon: "hantel", value: `${nf(r.makros.eiweiss)} g`, label: l === "de" ? "Eiweiß pro Tag" : "protein per day" },
+      ];
+    },
   },
   {
     id: "konto", tab: "konto", flame: false, color: "#FF9A3D", icon: "rang", yaw: 12,

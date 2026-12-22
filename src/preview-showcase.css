@@ -140,8 +140,8 @@
   .ps-cap-title { font-size: clamp(36px, 3.9vw, 58px); margin-top: 20px; }
   .ps-cap-body { font-size: clamp(15px, 1.25vw, 17px); margin-top: 18px; }
   .ps-device { height: 100%; padding: 4svh 0; }
-  .ps-rail { max-width: 640px; }
-  .ps-rail button { letter-spacing: .06em; }
+  .ps-rail { max-width: 720px; }
+  .ps-rail button { letter-spacing: .04em; }
   .ps-rail-label { display: block; opacity: .55; transition: opacity .4s; }
   .ps-rail button.is-on .ps-rail-label { opacity: 1; }
   .ps-rail button:hover .ps-rail-label { opacity: 1; }
