@@ -113,9 +113,9 @@
 @media (min-width: 960px) { .mb-kopf .mb-modlist { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .mb-kopf .mb-suggest { max-width: 640px; } }
 .mb-kopf .mb-article { margin: 0 auto; }
 
-/* Vier Reiter auf schmalen Handys: Symbol über Text, gleich breit, nichts abgeschnitten */
+/* Fünf Reiter auf schmalen Handys: Symbol über Text, gleich breit, nichts abgeschnitten */
 @media (max-width: 600px) {
-  .mb .mb-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; overflow: visible; border-radius: 18px; }
+  .mb .mb-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; overflow: visible; border-radius: 18px; }
   .mb .mb-tabs button { flex-direction: column; justify-content: center; padding: 9px 2px 8px; gap: 4px; min-width: 0; border-radius: 13px; }
   .mb .mb-tabs button .mb-tab-txt { font-size: 12px; letter-spacing: 0; }
 }
