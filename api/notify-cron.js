@@ -11,33 +11,62 @@ import { createClient } from "@supabase/supabase-js";
 import { addDays, diffDays, weekdayIdx, weekStart, dayNrOf } from "../src/engine/dates.js";
 import { computeMetrics } from "../src/engine/metrics.js";
 import { moduleStatus, weeklySuggestion } from "../src/engine/mental.js";
-import { layout, para, label, sendMail, mdPlain } from "./_mail.js";
+import { layout, para, label, stats, card, plain, sendMail, mdPlain, SITE } from "./_mail.js";
+export { weeklyMail, reminderMail }; // für scripts/mail-preview.mjs
 
 const tx = (v, l) => (v && typeof v === "object" ? v[l] ?? v.de ?? "" : v ?? "");
 const berlinToday = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
 
-function weeklyMail({ l, userId, mods, status, metrics, sugg }) {
+const fmtDay = (iso, l) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(l === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+
+function weeklyMail({ l, userId, mods, status, metrics, sugg, week }) {
   const de = l === "de";
-  const neu = status.filter((s) => s.neu);
+  const neu = status.filter((s) => s.neu && s.id !== sugg?.id);
+  const done = Number(metrics["woche.erledigt"]) || 0;
+  const plan = Number(metrics["woche.geplant"]) || 0;
+  const streak = Number(metrics.streak_tage) || 0;
+  const offen = Math.max(0, plan - done);
   const blocks = [];
-  blocks.push(para(de
-    ? `Letzte Woche: ${metrics["woche.erledigt"]} von ${metrics["woche.geplant"]} Einheiten. Streak: ${metrics.streak_tage} Tage.`
-    : `Last week: ${metrics["woche.erledigt"]} of ${metrics["woche.geplant"]} sessions. Streak: ${metrics.streak_tage} days.`));
-  if (neu.length) {
-    blocks.push(label(de ? "Neu diese Woche" : "New this week"));
-    neu.forEach((s) => blocks.push(para(`${tx(s.modul.anzeige?.titel, l)}. ${tx(s.modul.anzeige?.untertitel, l)}`)));
-  }
+  blocks.push(para(offen === 0
+    ? (de ? "Plan erfüllt. Diese Woche dasselbe." : "Plan done. Same again this week.")
+    : (de ? (offen === 1 ? "1 Einheit ist offen geblieben. Sie rückt nach, diese Woche holst du sie dir." : `${offen} Einheiten sind offen geblieben. Sie rücken nach, diese Woche holst du sie dir.`)
+      : (offen === 1 ? "1 session left open. It moves up, this week you take it." : `${offen} sessions left open. They move up, this week you take them.`))));
+  blocks.push(stats([
+    { caption: de ? "Einheiten" : "Sessions", value: `${done}/${plan}`, bar: plan ? done / plan : 0 },
+    { caption: de ? "Serie" : "Streak", value: String(streak), unit: de ? (streak === 1 ? "Tag" : "Tage") : (streak === 1 ? "day" : "days") },
+  ]));
   if (sugg) {
-    blocks.push(label(de ? "Dein Vorschlag" : "Your suggestion"));
-    blocks.push(para(`${tx(sugg.modul.anzeige?.titel, l)} · ${tx(sugg.modul.lesezeit_min, l)} ${de ? "Min lesen" : "min read"}`));
+    blocks.push(label(de ? "Dein Vorschlag" : "Your pick"));
+    blocks.push(card({
+      accent: true, badge: de ? "Mental Modul" : "Mental module",
+      title: tx(sugg.modul.anzeige?.titel, l), sub: tx(sugg.modul.anzeige?.untertitel, l),
+      meta: sugg.modul.lesezeit_min ? `${tx(sugg.modul.lesezeit_min, l)} ${de ? "Min lesen" : "min read"}` : "",
+    }));
+  }
+  if (neu.length) {
+    blocks.push(label(de ? "Neu freigeschaltet" : "Newly unlocked"));
+    neu.forEach((s) => blocks.push(card({ badge: de ? "Neu" : "New", title: tx(s.modul.anzeige?.titel, l), sub: tx(s.modul.anzeige?.untertitel, l) })));
   }
   const heading = de ? "Deine Woche." : "Your week.";
   const subject = sugg
     ? (de ? `Diese Woche: ${tx(sugg.modul.anzeige?.titel, l)}` : `This week: ${tx(sugg.modul.anzeige?.titel, l)}`)
     : (de ? "Dein Wochenrückblick" : "Your weekly review");
-  const html = layout({ lang: l, heading, blocks, cta: { href: "/plan", label: de ? "Mein Bereich öffnen" : "Open My Area" }, userId });
-  const text = [heading, ...blocks.map((b) => b.replace(/<[^>]+>/g, ""))].join("\n\n");
+  const range = week ? `${fmtDay(week, l)} – ${fmtDay(addDays(week, 6), l)}` : "";
+  const preheader = de ? `${done} von ${plan} Einheiten, Serie ${streak} ${streak === 1 ? "Tag" : "Tage"}.` : `${done} of ${plan} sessions, streak ${streak} ${streak === 1 ? "day" : "days"}.`;
+  const cta = { href: "/plan", label: de ? "Mein Bereich öffnen" : "Open My Area" };
+  const html = layout({ lang: l, heading, eyebrow: range, tag: de ? "Wochenrückblick" : "Weekly review", preheader, blocks, cta, userId });
+  const text = plain(heading, range, ...blocks, `${cta.label}: ${SITE}${cta.href}`);
   return { subject, html, text, mods: mods.length };
+}
+
+// Erinnerung nach 5 Tagen ohne Öffnen (Text aus dem Textbaustein)
+function reminderMail({ l, userId, body, away }) {
+  const de = l === "de";
+  const heading = de ? "Dein Plan wartet." : "Your plan is waiting.";
+  const cta = { href: "/plan", label: de ? "Weitermachen" : "Pick it back up" };
+  const blocks = [para(body), stats([{ caption: de ? "Seit dem letzten Besuch" : "Since your last visit", value: String(away), unit: de ? "Tage" : "days" }])];
+  const html = layout({ lang: l, heading, eyebrow: de ? "Erinnerung" : "Reminder", tag: de ? "Mein Bereich" : "My Area", preheader: mdPlain(body), blocks, cta, userId });
+  return { subject: heading, html, text: plain(heading, mdPlain(body), `${cta.label}: ${SITE}${cta.href}`) };
 }
 
 // Montag verpasst (Cron ausgefallen, Resend-Fehler)? Bis Mittwoch nachholen, solange die Mail dieser Woche fehlt.
@@ -118,7 +147,7 @@ async function processUser({ db, p, today, mods, bausteine, dry = false, force =
       const metrics = computeMetrics(ctx, { typ: "woche_endet", woche: addDays(week, -7) });
       const status = moduleStatus({ mods, dayNr: dayNrOf(p.start_datum, today), start: p.start_datum, today, events: p.module_freigeschaltet || {}, gelesen: p.module_gelesen || {} });
       const sugg = weeklySuggestion(status);
-      const mail = weeklyMail({ l, userId: p.user_id, mods, status, metrics, sugg });
+      const mail = weeklyMail({ l, userId: p.user_id, mods, status, metrics, sugg, week: addDays(week, -7) });
       if (!dry) {
         await sendMail({ to: email, subject: mail.subject, html: mail.html, text: mail.text });
         if (sugg && !force) {
@@ -140,10 +169,8 @@ async function processUser({ db, p, today, mods, bausteine, dry = false, force =
       const b = bausteine.find((x) => x.baustein_id === "DH04");
       const v = b && (b[profile?.tone === "knallhart" ? "knallhart" : "standard"] || b.standard);
       if (v) {
-        const de = l === "de";
-        const heading = de ? "Dein Plan wartet." : "Your plan is waiting.";
-        const html = layout({ lang: l, heading, blocks: [para(v[l])], cta: { href: "/plan", label: de ? "Weitermachen" : "Pick it back up" }, userId: p.user_id });
-        if (!dry) await sendMail({ to: email, subject: heading, html, text: `${heading}\n\n${mdPlain(v[l])}` });
+        const mail = reminderMail({ l, userId: p.user_id, body: v[l], away });
+        if (!dry) await sendMail({ to: email, subject: mail.subject, html: mail.html, text: mail.text });
         patch.r23 = today;
         out.mail = out.mail || "erinnerung";
       }
