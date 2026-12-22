@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import PreviewShowcase from "../PreviewShowcase";
 import InstallPrompt from "../InstallPrompt";
+import WaitlistFinale from "../WaitlistFinale";
 import { Muetze } from "../Winter";
 
 export default function PageStart({ lang }) {
@@ -59,17 +60,10 @@ export default function PageStart({ lang }) {
         ? "Training, Plan, Flamme, Fortschritt und Kopf. Scroll durch oder tipp dich direkt im Handy durch."
         : "Training, plan, flame, progress and mind. Scroll through it or tap your way around the phone."}
     >
-      <button className="hero-cta" onClick={() => navigate("/warteliste")}>
-        <span>
-          <span className="hero-cta-title" style={{ display:"block" }}>{de ? "AUF DIE WARTELISTE" : "JOIN THE WAITLIST"}</span>
-          <span className="hero-cta-sub" style={{ display:"block" }}>{de ? "Kostenlos · Platz sichern zum Start" : "Free · Secure your spot for launch"}</span>
-        </span>
-        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-          <path d="M3 11h15M12 5l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-        </svg>
-      </button>
       <p className="pp-disclaimer">{de ? "Beispieldaten. Mein Bereich ist noch in Entwicklung." : "Sample data. My Area is still in development."}</p>
     </PreviewShowcase>
+
+    <WaitlistFinale lang={lang} />
 
     <section className="hs-strip">
       <div className="hs-icon" aria-hidden="true">

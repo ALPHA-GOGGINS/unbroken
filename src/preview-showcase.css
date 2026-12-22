@@ -29,7 +29,9 @@
 
 /* Bühne */
 .ps-track { position: relative; height: calc(100svh + var(--n) * 72svh); }
-.ps-stage { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); overflow: clip; isolation: isolate; }
+.ps-stage { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); overflow-x: clip; overflow-y: visible; isolation: isolate; }
+/* Nur seitlich abschneiden: Licht unter dem Handy (Schatten, Boden, Halo) darf unten weich auslaufen,
+   statt an der Unterkante der Bühne eine harte Linie zu ziehen. Die Hintergrund-Ebenen begrenzt ihre eigene Maske. */
 .ps-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
 .ps-aura { position: absolute; inset: -10%;
   background:
@@ -181,3 +183,4 @@
   .ps-chip { transform: translateZ(var(--z)); }
   .ps-cap, .ps-word { transition: opacity .2s linear; transform: none; filter: none; }
 }
+
