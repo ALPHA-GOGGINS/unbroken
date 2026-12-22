@@ -15,12 +15,14 @@
 import { addDays, diffDays, weekStart } from "./dates.js";
 import { parseWdh } from "./metrics.js";
 import { swapPool, isWarmup, fits } from "./bibliothek.js";
-import { belastung, entlastet, STELLE_DEIN } from "./gelenke.js";
+import { belastung, entlastet, STELLE_DEIN, AUSWEICH_MUSTER, BEVORZUGT } from "./gelenke.js";
 
 export const UNTERKOERPER = new Set(["SQ", "QUAD2", "LUNGE", "QISO", "HCURL", "HINGE", "GLUTE", "CALF"]);
 // Assistierte Übungen: mehr kg heißt hier leichter. Gewichtsregeln lassen sie aus.
 const ASSISTIERT = new Set(["P8", "L6"]);
 const ZUSATZGEWICHT = ["A2", "A7"];
+// Geräte, mit denen Last aufgelegt wird
+const GEWICHT = ["langhantel", "kurzhanteln", "kettlebell", "gym", "trap_bar", "rucksack"];
 const TECHNIK_REIHE = ["tempo_3_1_1", "pause_2_sek", "wdh_spanne_plus_5"];
 export const TECHNIK = {
   tempo_3_1_1: { de: "Tempo 3-1-1: drei Sekunden ablassen, kurz halten, kontrolliert hoch", en: "Tempo 3-1-1: three seconds down, short hold, controlled up" },
@@ -279,7 +281,14 @@ export function planOps(fired, metrics, anpIn, ctx) {
   // passt zur Ausstattung und steht möglichst nicht schon an einem anderen Tag im Plan.
   // Reihenfolge: Rotation des Slots, gleiches Bewegungsmuster, dann gleiche Muskelgruppe.
   const planIds = new Set(Object.keys(idx).map((b) => eff(b).uebung_id));
+  // Übungen, die an denselben Tagen schon drankommen (dürfen nicht doppelt rein)
+  const tagIds = (basis) => new Set(Object.values(plan.trainingstage || {})
+    .filter((t) => (t.uebungen || []).some((e) => (e.basis || e.uebung_id) === basis))
+    .flatMap((t) => (t.uebungen || []).map((e) => eff(e.basis || e.uebung_id).uebung_id)));
+  // Übungen, die in den Vorlagen als Rotation vorkommen: erprobte Hauptübungen, beim Ausweichen bevorzugt
+  const kuratiert = new Set(Object.values(db?.slots || {}).flatMap((p) => Object.values(p || {}).flat()));
   const painSwap = (ex, currentId, stelle) => {
+    const sameDay = tagIds(ex.basis || ex.uebung_id);
     const bibU = db?.bib?.uebungen || {};
     const alt = bibU[currentId];
     const avoid = new Set([currentId, ...(anp.uebung[ex.uebung_id] || []).map((x) => x.weg).filter(Boolean)]);
@@ -296,12 +305,14 @@ export function planOps(fired, metrics, anpIn, ctx) {
       if (stelle && stelle !== "sonstiges") {
         // Gleiches Bewegungsmuster mit anderem Schwerpunkt (z. B. Sumo statt klassischer Kniebeuge), dann gleiche Muskelgruppe
         Object.entries(bibU).forEach(([id, u]) => { if (u.muster === alt.muster && u.level <= maxLevel) add(id, 200); });
-        swapPool(db.bib, currentId, { ...opt, breit: true }).forEach((x, k) => { if (x.u.level <= maxLevel) add(x.id, 300 + k); });
+        // Ausweichmuster für die Stelle (z. B. Knie: hüftdominant statt Kniebeuge)
+        const aus = AUSWEICH_MUSTER[stelle]?.[alt.muster] || [];
+        Object.entries(bibU).forEach(([id, u]) => { if (aus.includes(u.muster) && u.level <= maxLevel) add(id, 220 + 10 * aus.indexOf(u.muster)); });
       }
     }
     let best = null;
     for (const [id, s0] of kand) {
-      if (avoid.has(id)) continue;
+      if (avoid.has(id) || sameDay.has(id)) continue;
       const u = bibU[id];
       if (u && !fits(u, ctx.equipment, ctx.ausstattung)) continue;
       // Mobilität und Ausdauer ersetzen keine Kraftübung
@@ -310,7 +321,14 @@ export function planOps(fired, metrics, anpIn, ctx) {
       // Stärkere Entlastung zuerst, doppelte Übungen im Plan nach hinten
       const b = belastung(u), a = belastung(alt);
       // Gleiche Art (Wiederholungen statt Halten) bevorzugen
-      const s = s0 + (planIds.has(id) ? 60 : 0) + (u && alt && (u.einheit || "wdh") !== (alt.einheit || "wdh") ? 80 : 0) - (stelle && a && b && a[stelle] !== undefined ? 15 * (a[stelle] - b[stelle]) : 0);
+      const s = s0 + (planIds.has(id) ? 60 : 0) + (u && alt && (u.einheit || "wdh") !== (alt.einheit || "wdh") ? 80 : 0) - (stelle && a && b && a[stelle] !== undefined ? 40 * (a[stelle] - b[stelle]) : 0)
+        // Mit Gewicht trainiert: keine reine Körpergewichts-Leichtvariante (z. B. Liegestütze an der Wand statt Bankdrücken)
+        + (alt && u && (alt.equipment || []).some((t) => GEWICHT.includes(t)) && !(u.equipment || []).some((t) => GEWICHT.includes(t) || t === "baender") ? 100 : 0)
+        - (kuratiert.has(id) ? 40 : 0)
+        - (BEVORZUGT[stelle]?.includes(id) ? 90 - 5 * BEVORZUGT[stelle].indexOf(id) : 0)
+        - (u && alt ? 10 * (u.equipment || []).filter((t) => (alt.equipment || []).includes(t)).length : 0)
+        // Belastung nicht einfach auf eine andere Stelle schieben
+        + (a && b ? 25 * Object.keys(a).filter((k) => k !== stelle).reduce((x, k) => x + Math.max(0, b[k] - a[k]), 0) : 0);
       if (!best || s < best.s) best = { id, s };
     }
     return best?.id || null;

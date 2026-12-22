@@ -74,6 +74,7 @@ const REGELN = [
   { re: /kniend/, set: { k: 1 } },
   // Drücken schulterfreundlicher
   { re: /floor[- ]press|neutral|landmine|squeeze/, muster: ["HPUSH", "IPUSH", "VPUSH"], add: { s: -1 } },
+  { re: /neutral/, muster: ["HPUSH", "IPUSH", "VPUSH"], add: { e: -1 } },
   { re: /maschine|kabel|band/, muster: ["HPUSH", "IPUSH", "VPUSH", "FLY"], add: { h: -1 } },
   { re: /stehend|push press/, muster: ["VPUSH"], set: { r: 2 } },
   { re: /maschine/, muster: ["VPUSH"], set: { r: 0 } },
@@ -96,7 +97,6 @@ const REGELN = [
   { re: /isometri/, add: { s: -1, e: -1, h: -1, k: -1 } },
   // Beine
   { re: /pistol|sissy|shrimp|cossack|sprung|reverse nordic|vorwärts|walking|curtsy/, muster: ["SQ", "QISO", "LUNGE", "QUAD2"], set: { k: 3 } },
-  { re: /box squat|sumo|breite/, muster: ["SQ"], add: { k: -1 } },
   { re: /langhantel|front|zercher|multipresse/, muster: ["SQ"], set: { r: 2 } },
   { re: /belt|hackenschmidt|pendel|goblet|körpergewicht|tempo/, muster: ["SQ"], set: { r: 1 } },
   { re: /belt/, muster: ["SQ"], set: { r: 0 } },
@@ -164,3 +164,22 @@ export function entlastet(u, alt, stelle) {
   if (!a || !b) return false;
   return b[stelle] < a[stelle];
 }
+
+// Andere Bewegungsmuster, die bei Schmerz an einer Stelle als Ersatz taugen, weil sie dieselbe Region
+// trainieren, die Stelle aber anders belasten. Beispiel Knie: statt Kniebeuge hüftdominant (Kreuzheben-Varianten, Hip Thrust).
+const BEIN = ["SQ", "QUAD2", "LUNGE", "QISO"];
+export const AUSWEICH_MUSTER = {
+  knie: Object.fromEntries(BEIN.map((m) => [m, ["GLUTE", "HINGE", "HCURL"]])),
+  unterer_ruecken: { SQ: ["QUAD2", "LUNGE", "GLUTE"], HINGE: ["GLUTE", "HCURL"] },
+  huefte: { SQ: ["QUAD2"], LUNGE: ["QUAD2"] },
+  schulter: { DIP: ["HPUSH"], VPULL: ["HROW"] },
+  handgelenk: { DIP: ["HPUSH"] },
+};
+
+// Bevorzugte Ersatzübungen je Stelle (in dieser Reihenfolge, sofern Ausstattung und Level passen):
+// richtige Grundübungen statt Kleinkram wie Kickbacks. Knie: hüftdominant, Knie bleibt fast still.
+// Unterer Rücken: Hüfte arbeitet, Rücken liegt auf (Hip Thrust, Glute Bridge, Reverse Hyper).
+export const BEVORZUGT = {
+  knie: ["B8", "H26", "B7", "H25", "BW73", "BW72", "BW69", "LG25", "BW74"],
+  unterer_ruecken: ["B8", "H26", "BW73", "BW72", "BA34", "B6"],
+};
