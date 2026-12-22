@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Routes, Route, NavLink, Navigate, useNavigate, useLocation } from "react-router-dom";
 import { supabase } from "./supabase";
 import CinematicIntro from "./CinematicIntro";
@@ -125,28 +125,6 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
   const showMe = !!(session && profile?.is_admin);
   const tagline = lang==="de" ? "Disziplin. Kein Puder." : "Discipline. No Sugarcoat.";
 
-  // ---- Gleitender Unterstrich in der Desktop-Navigation ----
-  // Position wird aus dem echten Link gemessen (statt fester Pixel-Offsets),
-  // folgt beim Hovern der Maus und springt danach zur aktiven Seite zurück.
-  const navRef = useRef(null);
-  const [ink, setInk] = useState({ x:0, w:0, on:false });
-
-  const moveInk = useCallback((el) => {
-    const nav = navRef.current;
-    if (!nav) return;
-    const target = el || nav.querySelector("a.active");
-    if (!target) { setInk(i => ({ ...i, on:false })); return; }
-    setInk({ x: target.offsetLeft + 12, w: target.offsetWidth - 24, on:true });
-  }, []);
-
-  useLayoutEffect(() => { moveInk(); }, [location.pathname, lang, moveInk]);
-
-  useEffect(() => {
-    const again = () => moveInk();
-    window.addEventListener("resize", again);
-    document.fonts?.ready?.then(again);
-    return () => window.removeEventListener("resize", again);
-  }, [moveInk]);
 
   // ---- Einblend-Animationen beim Scrollen ----
   useEffect(() => {
@@ -215,15 +193,12 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
               <span className="ub-brand-tag">{tagline}</span>
             </NavLink>
 
-            <nav className="ub-topnav" aria-label="Hauptnavigation" ref={navRef} onMouseLeave={() => moveInk()}>
+            <nav className="ub-topnav" aria-label="Hauptnavigation">
               {navItems.map(item => (
-                <NavLink key={item.path} to={item.path} end={!!item.exact} className={linkClass(item)}
-                         onMouseEnter={e => moveInk(e.currentTarget)} onFocus={e => moveInk(e.currentTarget)}>
+                <NavLink key={item.path} to={item.path} end={!!item.exact} className={linkClass(item)}>
                   {item.label}
                 </NavLink>
               ))}
-              <span className="ub-ink" aria-hidden="true"
-                    style={{ width: ink.w, transform:`translateX(${ink.x}px)`, opacity: ink.on ? 1 : 0 }} />
             </nav>
 
             <div className={`ub-header-actions${showMe ? " has-me" : ""}`}>

@@ -387,15 +387,6 @@ button:disabled { cursor: not-allowed; }
 }
 .ub-topnav a:hover { color: var(--text); }
 .ub-topnav a.active { color: var(--text); }
-.ub-ink {
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  height: 2px;
-  background: var(--accent);
-  pointer-events: none;
-  transition: transform .35s var(--ease), width .35s var(--ease), opacity .2s var(--ease);
-}
 .ub-topnav a.is-highlight { color: var(--accent); }
 .ub-topnav a.is-highlight:hover { color: var(--accent-hover); }
 
@@ -1254,10 +1245,36 @@ body, #root, .ub-shell { background: transparent; }
   background: linear-gradient(90deg, #FF4B3A, #FF7A1F 45%, #FFC247);
   box-shadow: 0 1px 10px rgba(255, 122, 31, 0.28);
 }
+/* Weißer Blitz: alle 30 s zieht ein kurzer Lichtstrich durch die Flammenlinie.
+   Nur transform/opacity (flüssig auf dem iPhone), gleiche Höhe wie die Linie. */
+.ub-header { overflow-x: clip; }
+.ub-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  z-index: 1;
+  width: 16%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.95) 60%, #fff 85%, rgba(255,255,255,0));
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
+  opacity: 0;
+  transform: translateX(-100%);
+  animation: ub-blitz 30s linear 4s infinite;
+  will-change: transform;
+}
+@keyframes ub-blitz {
+  0%    { transform: translateX(-100%); opacity: 0; }
+  0.4%  { opacity: 1; }
+  4.2%  { opacity: 1; }
+  4.6%  { transform: translateX(625%); opacity: 0; }
+  100%  { transform: translateX(625%); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ub-header::before { animation: none; display: none; } }
 .ub-logo { font-family: var(--font-display); font-weight: 800; letter-spacing: 0.14em; font-size: 18px; }
 .ub-brand:hover .ub-logo { color: var(--text); opacity: 0.75; }
 .ub-topnav a { font-weight: 500; white-space: nowrap; }
-.ub-ink { height: 1px; background: var(--text); z-index: 1; }
 .ub-topnav a.is-highlight, .ub-drawer-nav a.is-highlight { color: var(--text); }
 .ub-topnav a.is-highlight:hover { color: var(--accent-hover); }
 /* Kleiner roter Live-Punkt: signalisiert "hier passiert etwas" */
