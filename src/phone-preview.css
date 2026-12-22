@@ -337,7 +337,9 @@
 @media (prefers-reduced-motion: reduce) { .pp-dock .pp-wo-timer, .pp-wo, .pp-wo-row.is-fresh .pp-wo-check, .pp-wo-row.is-fresh .pp-wo-check::after { animation: none; } }
 
 /* Seitenkopf mit Konto-Knopf oben rechts (wie src/AppRouter.jsx + src/rang.css). Konto spiegelt src/Konto.jsx. */
-.pp-site { display: flex; align-items: center; gap: 6px; padding: 4px 16px 7px; border-bottom: 1px solid var(--line); }
+.pp-site { position: relative; display: flex; align-items: center; gap: 6px; padding: 4px 16px 7px; }
+/* Flammenlinie unter dem Seitenkopf (wie .ub-header::after in styles.css) */
+.pp-site::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; pointer-events: none; background: linear-gradient(90deg, #FF4B3A, #FF7A1F 45%, #FFC247); }
 .pp-logo { margin-right: auto; font: 700 11px var(--font-display); letter-spacing: .08em; }
 .pp-me { display: inline-flex; align-items: center; gap: 4px; padding: 2px 5px 2px 2px; border: 1px solid var(--line-strong); border-radius: 14px; background: none; cursor: pointer; }
 .pp-me:hover, .pp-me:focus-visible, .pp-me.is-on { border-color: color-mix(in srgb, var(--ra) 60%, transparent); background: color-mix(in srgb, var(--ra) 8%, transparent); outline: none; }
