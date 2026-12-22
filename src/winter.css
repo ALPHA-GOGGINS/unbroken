@@ -33,6 +33,7 @@
 .xm-hat {
   position: absolute;
   pointer-events: none;
+  z-index: 2;               /* vor den Buchstaben, nicht dahinter */
   /* Standard: Schriftzug in normaler Größe (Navigation) */
   width: 0.95em;
   height: 0.74em;
@@ -45,14 +46,14 @@
 .xm-hat svg { display: block; overflow: visible; }
 
 /* Navigation: Logo 18px, Mütze etwas kräftiger */
-.ub-logo .xm-hat { width: 1.15em; height: 0.9em; left: -0.42em; top: -0.66em; }
+.ub-logo .xm-hat { width: 1.15em; height: 0.9em; left: -0.2em; top: -0.62em; }
 
 /* Großes UNBROKEN auf der Startseite: legt sich auf das "U",
    nachdem die Buchstaben aufgestiegen sind */
 .hero-title.xm-host { display: block; overflow: visible; }
 .hero-title .xm-hat {
   width: 0.5em; height: 0.39em;
-  left: -0.07em; top: -0.12em;
+  left: 0.06em; top: -0.2em;
   transform: rotate(-14deg);
   opacity: 0;
   animation: xm-setzen .7s cubic-bezier(0.2, 0.8, 0.2, 1) .75s forwards;
@@ -63,7 +64,7 @@
 }
 
 /* Intro: fällt von oben auf "UNBROKEN." */
-.intro-line.is-final .xm-hat { width: 0.62em; height: 0.48em; left: -0.1em; top: 0.03em; }
+.intro-line.is-final .xm-hat { width: 0.58em; height: 0.45em; left: 0.03em; top: 0.01em; }
 .intro-line.is-final .xm-hat.is-fall { opacity: 0; }
 .intro-line.is-final.is-on .xm-hat.is-fall {
   animation: xm-fallen 1.05s cubic-bezier(0.3, 0, 0.6, 1) .45s forwards;
