@@ -241,7 +241,7 @@ const pauseOptions = (ex) => {
 };
 
 // Eine Übung im Plan-Reiter: zugeklappt Name + Sätze, aufgeklappt Sätze, Wiederholungen, Aufwärmen, Pause.
-export function BuilderExercise({ ex, i, n, l, t, open, onToggle, onPatch, onMove, onSwap, onRemove, grip }) {
+export function BuilderExercise({ ex, i, n, l, t, open, onToggle, onPatch, onMove, onSwap, onRemove, grip, flag }) {
   const unit = ex.einheit === "sek" ? t.sek : ex.einheit === "min" ? t.min : t.reps;
   return (
     <li className={`pb-ex${open ? " is-open" : ""}`}>
@@ -249,7 +249,8 @@ export function BuilderExercise({ ex, i, n, l, t, open, onToggle, onPatch, onMov
         {grip}
         <span className="pb-ex-nr">{String(i + 1).padStart(2, "0")}</span>
         <button type="button" className="pb-ex-name" aria-expanded={open} onClick={onToggle}>
-          <b>{tx(ex.anzeige?.uebung, l)}</b>
+          <b>{tx(flag?.name || ex.anzeige?.uebung, l)}</b>
+          {flag?.text && <span className="pb-ex-flag"><Icon name="verlauf" size={13} />{flag.text}</span>}
           <span className="pb-ex-sum">{tx(ex.anzeige?.saetze_wdh, l)} · {t.rest} {tx(ex.pause?.anzeige || pauseTxt(ex.pause?.sekunden || 90), l)}</span>
         </button>
         <span className="pb-ex-actions">

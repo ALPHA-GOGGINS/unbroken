@@ -242,6 +242,7 @@ export function computeMetrics(ctx, event = {}) {
       "uebung.feedback_zu_leicht_in_folge": u.uebung_id ? feedbackInFolge(sessions, u.uebung_id, "zu_leicht") : undefined,
       "uebung.feedback_zu_schwer_in_folge": u.uebung_id ? feedbackInFolge(sessions, u.uebung_id, "zu_schwer") : undefined,
       _ref: u.uebung_id ? refOf(u) : undefined,
+      _stelle: event.stelle || null,
     }];
     if (event.stelle) m.schmerzmeldungen_14t = pains.filter((x) => x.stelle === event.stelle).length;
   }

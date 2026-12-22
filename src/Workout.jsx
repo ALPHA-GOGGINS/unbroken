@@ -184,7 +184,7 @@ function setLabel(sets, i, l) {
   return sets.slice(0, i + 1).filter((x) => !isWarmup(x) && x?.art !== "drop" && x?.art !== "backoff").length;
 }
 
-function ExerciseCard({ ex, idx, log, sess, sessions, l, t, showKg, readOnly, current, timer, onSet, onAdd, onRemove, onCheck, onWork, onFeedback, onSwap, cardRef }) {
+function ExerciseCard({ ex, idx, log, sess, sessions, l, t, showKg, stellen, readOnly, current, timer, onSet, onAdd, onRemove, onCheck, onWork, onFeedback, onSwap, cardRef }) {
   const [menu, setMenu] = useState(null);
   const [info, setInfo] = useState(false);
   const [askArea, setAskArea] = useState(false);
@@ -296,7 +296,7 @@ function ExerciseCard({ ex, idx, log, sess, sessions, l, t, showKg, readOnly, cu
           {askArea && (
             <div className="wo-pills">
               <span className="wo-fb-q">{t.where}</span>
-              {t.areas.map(([id, label]) => (
+              {t.areas.filter(([id]) => !stellen || stellen.includes(id)).map(([id, label]) => (
                 <button key={id} type="button" className={`wo-pill${log?.stelle === id ? " is-on" : ""}`} onClick={() => { setAskArea(false); onFeedback("schmerz", id); }}>{label}</button>
               ))}
             </div>
@@ -363,7 +363,7 @@ function Summary({ tag, sess, sessions, l, t, onClose }) {
   );
 }
 
-export default function Workout({ tag, sess, sessions, l, showKg, onChange, onFinish, onDiscard, onClose, onFeedback, onSwap }) {
+export default function Workout({ tag, sess, sessions, l, showKg, stellenOf, onChange, onFinish, onDiscard, onClose, onFeedback, onSwap }) {
   const t = WT[l] || WT.de;
   const [summary, setSummary] = useState(false);
   const [confirm, setConfirm] = useState(false);
@@ -511,7 +511,7 @@ export default function Workout({ tag, sess, sessions, l, showKg, onChange, onFi
           <div className="wo-scroll">
             <ol className="wo-list">
               {tag.uebungen.map((ex, k) => (
-                <ExerciseCard key={`${ex.nr}_${ex.uebung_id}`} ex={ex} idx={k} log={logs[k]} sess={sess} sessions={sessions} l={l} t={t} showKg={showKg}
+                <ExerciseCard key={`${ex.nr}_${ex.uebung_id}`} ex={ex} idx={k} log={logs[k]} sess={sess} sessions={sessions} l={l} t={t} showKg={showKg} stellen={stellenOf?.(ex)}
                   readOnly={readOnly} current={k === curIdx} timer={timer} cardRef={(el) => { cards.current[k] = el; }}
                   onSet={(i, patch) => patchSet(ex, i, patch)}
                   onAdd={(art) => change(editSets(sessRef.current, tag, ex.nr, (s) => addSet(s, art)))}

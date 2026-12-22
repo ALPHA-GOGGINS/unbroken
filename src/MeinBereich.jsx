@@ -14,6 +14,7 @@ import { normAnp, effectiveDay, effectiveMuster, effectiveIndex, answerProposal 
 import { PlanCard, ExerciseChanges } from "./PlanAnpassungen";
 import { SwapSheet, EquipmentPicker, Sheet } from "./PlanBuilder";
 import PlanTab from "./PlanTab";
+import { schmerzStellen } from "./engine/gelenke.js";
 import { ExerciseMuscles } from "./MuscleMap";
 import { SATZARTEN, SATZART_TEXT, SATZART_KURZ, SATZART_OPTION, FAILURE_TEXT, isWarmup, PROFIL, editableCopy } from "./engine/bibliothek.js";
 import { Icon, FlameIcon } from "./Icons";
@@ -265,7 +266,7 @@ function chipText(st, i, sets, l) {
   return sets.slice(0, i + 1).filter((x) => !isWarmup(x)).length;
 }
 
-function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onAddSet, onRemoveSet, onFeedback, onSwap }) {
+function Exercise({ ex, log, l, t, readOnly, showKg, stellen, onSet, onAddSet, onRemoveSet, onFeedback, onSwap }) {
   const [open, setOpen] = useState(false);
   const [askArea, setAskArea] = useState(false);
   const a = ex.anzeige || {};
@@ -343,7 +344,7 @@ function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onAddSet, onRemoveSe
                 <>
                   <div className="mb-dim mb-small">{t.where}</div>
                   <div className="mb-fb">
-                    {t.areas.map(([id, label]) => (
+                    {t.areas.filter(([id]) => !stellen || stellen.includes(id)).map(([id, label]) => (
                       <button key={id} type="button" className={`mb-pill${log?.stelle === id ? " is-on" : ""}`} onClick={() => { setAskArea(false); onFeedback("schmerz", id); }}>{label}</button>
                     ))}
                   </div>
@@ -374,7 +375,7 @@ function Exercise({ ex, log, l, t, readOnly, showKg, onSet, onAddSet, onRemoveSe
   );
 }
 
-function Session({ tag, sess, l, t, label, note, noteAction, readOnly, showKg, onChange, onFinish, onReopen, onFeedback, onSwap }) {
+function Session({ tag, sess, l, t, label, note, noteAction, readOnly, showKg, stellenOf, onChange, onFinish, onReopen, onFeedback, onSwap }) {
   // Gezählt wird gegen die Übungen, die heute im Plan stehen (der Plan kann nach dem Loggen bearbeitet werden)
   const logs = tag.uebungen.map((ex) => logFor(sess, ex));
   const total = tag.uebungen.reduce((a, ex, i) => a + (logs[i]?.saetze || plannedSets(ex)).filter((x) => !isWarmup(x)).length, 0);
@@ -409,7 +410,7 @@ function Session({ tag, sess, l, t, label, note, noteAction, readOnly, showKg, o
         {tag.uebungen.map((ex) => {
           const log = logFor(sess, ex);
           return (
-            <Exercise key={`${ex.nr}_${ex.uebung_id}`} ex={ex} log={log} l={l} t={t} readOnly={readOnly || sess.abgeschlossen} showKg={showKg}
+            <Exercise key={`${ex.nr}_${ex.uebung_id}`} ex={ex} log={log} l={l} t={t} readOnly={readOnly || sess.abgeschlossen} showKg={showKg} stellen={stellenOf?.(ex)}
               onSet={(i, patch) => setPatch(ex.nr, i, patch)} onAddSet={(art) => addSetTo(ex.nr, art)} onRemoveSet={(i) => removeSet(ex.nr, i)}
               onFeedback={(fb, stelle) => onFeedback(ex, fb, stelle)}
               onSwap={onSwap && !sess.abgeschlossen ? () => onSwap(ex, log) : null} />
@@ -834,7 +835,9 @@ export default function MeinBereich({ lang, setLang, profile }) {
   // Andere Vorlage im Setup: gilt sofort als Plan. Ein angepasster Plan bleibt gespeichert (Zurück-Knopf).
   const pickTemplate = (k, v) => patchProgress({ plan_wahl: { ...choice, [k]: v, modus: "vorlage", ...(k === "equipment" ? { ausstattung: null } : {}) } });
   // Tauschen ändert den Plan ab heute, deshalb nicht beim Nachtragen
-  const sessionProps = (sess, past = false) => ({ l, t, showKg, onChange: (s) => saveSession(s), onFinish: () => finish(sess),
+  // „Wo?“ beim Schmerz: nur Stellen, die die Übung belastet (src/engine/gelenke.js)
+  const stellenOf = (ex) => schmerzStellen(bib?.uebungen?.[ex.uebung_id]);
+  const sessionProps = (sess, past = false) => ({ l, t, showKg, stellenOf, onChange: (s) => saveSession(s), onFinish: () => finish(sess),
     onReopen: () => saveSession({ ...sess, abgeschlossen: false }, { now: true }), onFeedback: (ex, fb, stelle) => feedback(sess, ex, fb, stelle),
     onSwap: bib && !past ? (ex) => setSwapFor({ ex, datum: today }) : null });
 
@@ -1075,6 +1078,7 @@ export default function MeinBereich({ lang, setLang, profile }) {
         <PlanTab plan={plan} isOwn={useOwn} choiceText={choiceText} bib={bib} profil={profil} ausstattung={ausstattung} l={l}
           todayIdx={todayIdx} sel={planSel} onSel={(i, o) => { setPlanSel(i); if (!o?.quiet && window.innerWidth < 900) requestAnimationFrame(() => document.getElementById("pt-detail")?.scrollIntoView({ behavior: "smooth", block: "start" })); }}
           doneDays={doneDays} runningId={todayStarted ? todaySess.vorlage : null} shiftedWeek={shiftedWeek} anp={anp}
+          db={db} datum={todayStarted ? addDays(today, 1) : today}
           onEdit={editPlan} onRestore={restoreTemplate} onSetup={() => setSetupOpen(true)} onResetAnp={() => saveAnp(normAnp(null))} />
       )}
 
@@ -1118,7 +1122,7 @@ export default function MeinBereich({ lang, setLang, profile }) {
       )}
 
       {workoutOpen && todayTag && todaySess && (
-        <Workout tag={todayTag} sess={todaySess} sessions={sessions} l={l} showKg={showKg}
+        <Workout tag={todayTag} sess={todaySess} sessions={sessions} l={l} showKg={showKg} stellenOf={stellenOf}
           onChange={(x) => saveSession(x)} onFinish={(x) => finish(x)} onDiscard={discardWorkout}
           onClose={() => setWorkoutOpen(false)} onFeedback={(ex, fb, stelle) => feedback(todaySess, ex, fb, stelle)}
           onSwap={bib ? (ex) => setSwapFor({ ex, datum: today }) : null} />
