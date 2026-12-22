@@ -1,27 +1,36 @@
 import { WINTERZEIT } from "./winter";
 import "./winter.css";
 
-// Weihnachtsmütze für den Schriftzug. Sitzt schräg auf dem "U".
+// Weihnachtsmütze für den Schriftzug. Sitzt gerade auf dem "U", Spitze und
+// Bommel hängen nach links unten.
 // fall: im Intro fällt sie von oben auf den Schriftzug.
 export function Muetze({ fall = false, className = "" }) {
   if (!WINTERZEIT) return null;
   return (
     <span className={`xm-hat${fall ? " is-fall" : ""}${className ? ` ${className}` : ""}`} aria-hidden="true">
-      <svg viewBox="0 0 100 78" width="100%" height="100%">
+      <svg viewBox="0 0 120 100" width="100%" height="100%">
         <defs>
           <linearGradient id="xmRot" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#F0413A" />
             <stop offset="1" stopColor="#A5161C" />
+          </linearGradient>
+          <linearGradient id="xmRotDunkel" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#8E1117" />
+            <stop offset="1" stopColor="#C8221F" />
           </linearGradient>
           <radialGradient id="xmFell" cx="0.4" cy="0.35" r="0.75">
             <stop offset="0" stopColor="#FFFFFF" />
             <stop offset="1" stopColor="#D9D6CF" />
           </radialGradient>
         </defs>
-        <path d="M14 60 C 15 34, 36 10, 62 10 C 76 10, 88 20, 93 36 C 85 31, 77 31, 72 36 C 74 44, 77 52, 80 60 Z" fill="url(#xmRot)" />
-        <path d="M30 56 C 33 38, 46 22, 62 16" stroke="rgba(255,255,255,0.16)" strokeWidth="3" fill="none" strokeLinecap="round" />
-        <rect x="6" y="55" width="82" height="19" rx="9.5" fill="url(#xmFell)" />
-        <circle cx="92" cy="40" r="8.5" fill="url(#xmFell)" />
+        {/* Kopfteil, sitzt auf dem Buchstaben */}
+        <path d="M28 70 C 28 38, 52 10, 78 10 C 102 10, 116 38, 114 70 Z" fill="url(#xmRot)" />
+        {/* Fellrand über die ganze Breite des Buchstabens */}
+        <rect x="20" y="64" width="100" height="22" rx="11" fill="url(#xmFell)" />
+        {/* Spitze kippt nach links und hängt nach unten */}
+        <path d="M80 10 C 58 9, 34 20, 21 40 C 14 50, 10 62, 9 78 L 19 79 C 21 60, 29 45, 42 35 C 54 26, 68 22, 84 21 Z" fill="url(#xmRotDunkel)" />
+        <path d="M74 14 C 56 15, 38 25, 27 41" stroke="rgba(255,255,255,0.18)" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+        <circle cx="13" cy="86" r="10" fill="url(#xmFell)" />
       </svg>
     </span>
   );
