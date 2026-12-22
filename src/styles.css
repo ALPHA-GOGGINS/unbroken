@@ -1193,6 +1193,9 @@ body, #root, .ub-shell { background: transparent; }
   position: absolute;
   inset: 0 0 auto 0;
   height: 900px;
+  /* Nie höher als die Seite selbst: sonst ragt das Licht bei kurzen Seiten
+     (Umfrage, Ergebnisse) unter den Footer und macht die Seite länger – leere Fläche unten */
+  max-height: 100%;
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(60% 55% at 50% -8%, rgba(255,255,255,0.075), transparent 70%);
@@ -1236,11 +1239,25 @@ body, #root, .ub-shell { background: transparent; }
   /* Deckender Hintergrund: ein Live-Blur dahinter wäre unsichtbar, kostet beim Scrollen aber jedes Bild Rechenzeit */
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+/* Flammenlinie als Trennung zwischen Navigation und Seite (wie oben in den Mails, api/_mail.js).
+   Bewusst statisch: kein Dauer-Effekt, damit das Scrollen auf dem iPhone flüssig bleibt. */
+.ub-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #FF4B3A, #FF7A1F 45%, #FFC247);
+  box-shadow: 0 1px 10px rgba(255, 122, 31, 0.28);
 }
 .ub-logo { font-family: var(--font-display); font-weight: 800; letter-spacing: 0.14em; font-size: 18px; }
 .ub-brand:hover .ub-logo { color: var(--text); opacity: 0.75; }
 .ub-topnav a { font-weight: 500; white-space: nowrap; }
-.ub-ink { height: 1px; background: var(--text); }
+.ub-ink { height: 1px; background: var(--text); z-index: 1; }
 .ub-topnav a.is-highlight, .ub-drawer-nav a.is-highlight { color: var(--text); }
 .ub-topnav a.is-highlight:hover { color: var(--accent-hover); }
 /* Kleiner roter Live-Punkt: signalisiert "hier passiert etwas" */

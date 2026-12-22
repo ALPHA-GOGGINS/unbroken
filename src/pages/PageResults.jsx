@@ -17,8 +17,12 @@ function fetchCounts() {
   return new Promise(resolve => {
     const cb = "ubCb" + Date.now();
     const s = document.createElement("script");
-    window[cb] = d => { resolve(d||{}); delete window[cb]; s.remove(); };
-    s.onerror = () => { resolve({}); delete window[cb]; s.remove(); };
+    let fertig = false;
+    const ende = d => { if (fertig) return; fertig = true; clearTimeout(t); resolve(d); window[cb] = () => {}; s.remove(); };
+    // Antwortet die Tabelle nicht (Blocker, Netz, Google hängt), nicht ewig "…" zeigen
+    const t = setTimeout(() => ende(null), 15000);
+    window[cb] = d => ende(d || {});
+    s.onerror = () => ende(null);
     s.src = `${SHEET_URL}?callback=${cb}`;
     document.body.appendChild(s);
   });
@@ -57,10 +61,11 @@ function ResultBlock({ title, rows, empty }) {
 export default function PageResults({ lang }) {
   const [counts, setCounts] = useState({});
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
   const de = lang === "de";
 
   useEffect(() => {
-    fetchCounts().then(d => { setCounts(d); setLoading(false); });
+    fetchCounts().then(d => { setCounts(d || {}); setFailed(!d); setLoading(false); });
   }, []);
 
   return (
@@ -72,7 +77,9 @@ export default function PageResults({ lang }) {
         </p>
         <div className="rule" />
       </div>
-      {loading ? <div className="loading-dots">…</div> : (
+      {loading ? <div className="loading-dots">…</div> : failed ? (
+        <p className="t-body">{de?"Die Auswertung ist gerade nicht erreichbar. Lade die Seite gleich noch mal.":"The results can't be reached right now. Reload the page in a moment."}</p>
+      ) : (
         <div className="results-grid">
           <ResultBlock title={de?"GRÖSSTES HINDERNIS":"BIGGEST OBSTACLE"} rows={computePct(counts,"hindernis:",lang)} empty={de?"Noch keine Antworten.":"No answers yet."} />
           <ResultBlock title={de?"KONSISTENZ":"CONSISTENCY"} rows={computePct(counts,"konsistenz:",lang)} empty={de?"Noch keine Antworten.":"No answers yet."} />
