@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Muetze } from "./Winter";
 
 export default function CinematicIntro({ onDone }) {
   const [phase,   setPhase]   = useState(0);
@@ -22,7 +23,7 @@ export default function CinematicIntro({ onDone }) {
     <div className={`intro${leaving ? " is-leaving" : ""}`}>
       {lines.map((line, i) => (
         <div key={i} className={`intro-line${i === 2 ? " is-final" : ""}${phase > i ? " is-on" : ""}`}>
-          {line}
+          {i === 2 ? <span className="xm-host"><Muetze fall />{line}</span> : line}
         </div>
       ))}
       <button className={`intro-btn${ready ? " is-on" : ""}`} onClick={handleClick} aria-label="Weiter">
