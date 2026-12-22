@@ -68,6 +68,8 @@ export const WT = {
     record: (name, kg, alt) => `${name}: ${fmtKg(kg, "de")} kg${alt ? ` (vorher ${fmtKg(alt, "de")} kg)` : ""}`,
     close: "Fertig",
     readOnly: "Diese Einheit ist abgeschlossen.",
+    durTitle: "So lange hat die Einheit gedauert.",
+    elapsedTitle: "Laufende Trainingszeit",
   },
   en: {
     live: "WORKOUT RUNNING",
@@ -119,6 +121,8 @@ export const WT = {
     record: (name, kg, alt) => `${name}: ${fmtKg(kg, "en")} kg${alt ? ` (was ${fmtKg(alt, "en")} kg)` : ""}`,
     close: "Done",
     readOnly: "This session is finished.",
+    durTitle: "How long the session took.",
+    elapsedTitle: "Workout time running",
   },
 };
 
@@ -372,7 +376,7 @@ export default function Workout({ tag, sess, sessions, l, showKg, stellenOf, onC
   const [timer, setTimerState] = useState(() => { const x = readTimer(); return x?.key === key && x.end > Date.now() - 5000 ? x : null; });
   const setTimer = useCallback((v) => { setTimerState(v); writeTimer(v); }, []);
   const readOnly = !!sess.abgeschlossen;
-  const now = useNow(true);
+  const now = useNow(!sess.abgeschlossen || !!timer);
   useWakeLock(!sess.abgeschlossen);
   const cards = useRef({});
   const sessRef = useRef(sess);
@@ -485,7 +489,11 @@ export default function Workout({ tag, sess, sessions, l, showKg, stellenOf, onC
               <span className="wo-head-label">{!sess.abgeschlossen && <span className="mb-live" />}{sess.abgeschlossen ? t.readOnly : t.live}</span>
               <b className="wo-head-title">{tx(tag.anzeige, l)}</b>
             </div>
-            <span className="wo-elapsed" aria-label="elapsed">{elapsed != null ? clock(elapsed) : ""}</span>
+            {sess.abgeschlossen ? (
+              elapsed != null ? <span className="wo-elapsed is-final" title={t.durTitle}><small>{t.sumDur}</small>{clock(elapsed)}</span> : <span />
+            ) : (
+              <span className="wo-elapsed" aria-label={t.elapsedTitle} title={t.elapsedTitle}>{elapsed != null ? clock(elapsed) : ""}</span>
+            )}
             {!sess.abgeschlossen && <button type="button" className="btn btn-primary btn-sm wo-endbtn" onClick={() => setConfirm(true)}>{t.end}</button>}
           </header>
           <div className="wo-progress">

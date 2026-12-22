@@ -125,9 +125,10 @@
   background: linear-gradient(100deg, var(--ra), var(--rb)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .kt-rank-line { margin: 10px 0 0; color: var(--text-2); font-size: 15px; line-height: 1.5; max-width: 40ch; }
 
-.kt-ladder { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(84px, 1fr)); margin: 18px 0 0; padding: 0 0 6px; list-style: none; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; }
+/* overflow-x: auto schneidet auch oben ab: Polster lässt Platz fürs Hüpfen und den Schein des aktuellen Rangs */
+.kt-ladder { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(84px, 1fr)); margin: 0; padding: 24px 0 16px; list-style: none; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; }
 .kt-ladder::-webkit-scrollbar { display: none; }
-.kt-ladder-line { position: absolute; top: 26px; left: calc(100% / var(--n) / 2); right: calc(100% / var(--n) / 2); height: 2px; background: rgba(255, 255, 255, .08); min-width: calc(84px * (var(--n) - 1)); }
+.kt-ladder-line { position: absolute; top: 50px; left: max(calc(100% / var(--n) / 2), 42px); right: calc(100% / var(--n) / 2); height: 2px; background: rgba(255, 255, 255, .08); min-width: calc(84px * (var(--n) - 1)); }
 .kt-ladder-line i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(calc((var(--done) + var(--part)) / (var(--n) - 1)));
   background: linear-gradient(90deg, #FF4B3A, #FF8A1F, var(--ra)); box-shadow: 0 0 10px color-mix(in srgb, var(--ra) 70%, transparent); animation: kt-grow 1.8s var(--ease-out) .5s both; }
 .kt-ladder li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 0 4px; }

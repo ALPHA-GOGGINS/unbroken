@@ -12,6 +12,8 @@
 .wo-head-label { display: inline-flex; align-items: center; gap: 7px; font: 600 10px var(--font-mono); letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
 .wo-head-title { font: 700 18px/1.2 var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wo-elapsed { font: 600 20px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--c-live); }
+.wo-elapsed.is-final { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; color: var(--text); }
+.wo-elapsed.is-final small { font: 600 9px var(--font-mono); letter-spacing: .16em; color: var(--muted); }
 .wo .wo-endbtn { border-radius: 999px; }
 
 .wo-progress { padding: 10px 14px 12px; border-bottom: 1px solid var(--line); }
