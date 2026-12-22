@@ -1705,6 +1705,16 @@ ol.md-list li::before { content: counter(md) "."; position: absolute; left: 0; f
 .mb-engine { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; font-size: 13px; }
 .mb-engine ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; color: var(--text-2); }
 .mb-engine code { font-family: var(--font-mono); color: var(--text); }
+/* Mails testen (Admin): eine Zeile pro Mail mit Senden-Knopf */
+.mt-wrap { align-items: stretch; width: 100%; }
+.mt-lang { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mt-lang .segmented button { min-width: 52px; }
+.mb-engine ul.mt-list { gap: 0; width: 100%; border-top: 1px solid var(--line); }
+.mt-row { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.mt-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.mt-name { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--text); margin-bottom: 2px; }
+.mt-head .btn { flex: 0 0 auto; }
+.mb-engine ul.mt-res { margin-top: 10px; }
 @media (max-width: 700px) { .mb-top-right { align-items: flex-start; width: 100%; } }
 
 /* Schloss vor Stellen, die nur im Unbroken-Paket gelten (Md: [[unbroken]]) */

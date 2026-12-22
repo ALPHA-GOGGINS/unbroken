@@ -1,12 +1,21 @@
 import { useState } from "react";
 import { supabase } from "./supabase";
 
-// Admin: Wochenmail sofort an die eigene Adresse schicken und sehen, woran der Versand scheitert.
+// Admin: jede Mail, die über Resend rausgeht, sofort an die eigene Adresse schicken und sehen, woran der Versand scheitert.
+// Regel (CLAUDE.md): Jede neue Mail bekommt hier im selben PR einen Knopf und in api/notify-cron.js (TEST_MAILS) eine Art.
+const MAILS = [
+  { id: "woche", de: ["Wochenmail", "Montags, mit deinen echten Zahlen der letzten Woche."], en: ["Weekly email", "Mondays, with your real numbers from last week."] },
+  { id: "erinnerung", de: ["Erinnerung nach 5 Tagen", "Kommt, wenn Mein Bereich 5 Tage nicht geöffnet wurde."], en: ["5-day reminder", "Sent when My Area hasn't been opened for 5 days."] },
+  { id: "warteliste", de: ["Warteliste-Bestätigung", "Kommt direkt nach dem Eintragen auf die Warteliste."], en: ["Waitlist confirmation", "Sent right after joining the waitlist."] },
+  { id: "kontakt", de: ["Kontakt-Weiterleitung", "So landet eine Nachricht aus dem Kontaktformular bei dir."], en: ["Contact forward", "How a contact form message reaches you."] },
+];
+
 const T = {
   de: {
-    title: "Wochenmail testen",
-    hint: "Schickt dir die Wochenmail jetzt an deine Adresse. Geht nur an dich.",
-    send: "Testmail an mich senden",
+    title: "Mails testen",
+    hint: "Jeder Knopf schickt die Mail sofort an deine eigene Adresse. Nie an andere.",
+    langLabel: "Sprache der Mail",
+    send: "Senden",
     sending: "Wird gesendet …",
     sent: (to) => `Gesendet an ${to}. Schau in dein Postfach, auch im Spam-Ordner.`,
     failed: "Versand fehlgeschlagen.",
@@ -22,9 +31,10 @@ const T = {
     noAccess: "Kein Zugriff. Bitte neu anmelden.",
   },
   en: {
-    title: "Test weekly email",
-    hint: "Sends the weekly email to your address right now. Goes to you only.",
-    send: "Send test email to me",
+    title: "Test emails",
+    hint: "Each button sends the email to your own address right now. Never to anyone else.",
+    langLabel: "Email language",
+    send: "Send",
     sending: "Sending …",
     sent: (to) => `Sent to ${to}. Check your inbox, including spam.`,
     failed: "Sending failed.",
@@ -44,43 +54,70 @@ const T = {
 export default function MailTest({ lang }) {
   const l = lang === "en" ? "en" : "de";
   const t = T[l];
-  const [busy, setBusy] = useState(false);
-  const [res, setRes] = useState(null);
+  const [mailLang, setMailLang] = useState(l);
+  const [busy, setBusy] = useState(null);
+  const [res, setRes] = useState({});
 
-  async function send() {
-    setBusy(true);
-    setRes(null);
+  async function send(id) {
+    setBusy(id);
+    setRes((r) => ({ ...r, [id]: null }));
+    let out;
     try {
       const { data } = await supabase.auth.getSession();
-      const r = await fetch("/api/notify-cron?test=1", { headers: { Authorization: `Bearer ${data?.session?.access_token || ""}` } });
+      const r = await fetch(`/api/notify-cron?test=1&mail=${id}&lang=${mailLang}`, { headers: { Authorization: `Bearer ${data?.session?.access_token || ""}` } });
       const body = await r.json().catch(() => ({}));
-      setRes({ status: r.status, ...body });
+      out = { status: r.status, ...body };
     } catch (e) {
-      setRes({ status: 0, error: String(e.message || e) });
+      out = { status: 0, error: String(e.message || e) };
     }
-    setBusy(false);
+    setRes((r) => ({ ...r, [id]: out }));
+    setBusy(null);
   }
 
   const date = (d) => new Date(d + "T00:00:00").toLocaleDateString(l === "de" ? "de-DE" : "en-GB");
   return (
     <details className="mb-admin">
       <summary>{t.title}</summary>
-      <div className="mb-engine">
+      <div className="mb-engine mt-wrap">
         <p className="mb-dim mb-small">{t.hint}</p>
-        <button type="button" className="btn btn-ghost btn-sm" disabled={busy} onClick={send}>{busy ? t.sending : t.send}</button>
-        {res && (
-          <ul className="mb-small" style={{ marginTop: 12 }}>
-            {res.ok && <li>{t.sent(res.to)}</li>}
-            {res.status === 401 || res.status === 403 ? <li>{t.noAccess}</li> : null}
-            {res.missing?.length ? <li>{t.envMissing} {res.missing.map((k) => t.env[k] || k).join(", ")}</li> : null}
-            {!res.ok && res.status !== 401 && res.status !== 403 && !res.missing?.length && (
-              <li>{t.failed}{res.error ? <> {t.service} <span className="mb-dim">{res.error}</span></> : null}</li>
-            )}
-            {"schalter" in res && <li className="mb-dim">{res.schalter ? t.switchOn : t.switchOff}</li>}
-            {"cronSecret" in res && <li className="mb-dim">{res.cronSecret ? t.cronOn : t.cronOff}</li>}
-            {res.mailLog && <li className="mb-dim">{res.mailLog.woche ? t.lastWeek(date(res.mailLog.woche)) : t.never}</li>}
-          </ul>
-        )}
+        <div className="mt-lang">
+          <span className="mb-dim mb-small">{t.langLabel}</span>
+          <div className="segmented" role="group" aria-label={t.langLabel}>
+            {[["de", "DE"], ["en", "EN"]].map(([id, lab]) => (
+              <button key={id} type="button" className={mailLang === id ? "is-on" : ""} aria-pressed={mailLang === id} onClick={() => setMailLang(id)}>{lab}</button>
+            ))}
+          </div>
+        </div>
+        <ul className="mt-list">
+          {MAILS.map((m) => {
+            const [name, desc] = m[l];
+            const r = res[m.id];
+            return (
+              <li key={m.id} className="mt-row">
+                <div className="mt-head">
+                  <div>
+                    <div className="mt-name">{name}</div>
+                    <div className="mb-dim mb-small">{desc}</div>
+                  </div>
+                  <button type="button" className="btn btn-ghost btn-sm" disabled={!!busy} onClick={() => send(m.id)}>{busy === m.id ? t.sending : t.send}</button>
+                </div>
+                {r && (
+                  <ul className="mb-small mt-res">
+                    {r.ok && <li>{t.sent(r.to)}</li>}
+                    {r.status === 401 || r.status === 403 ? <li>{t.noAccess}</li> : null}
+                    {r.missing?.length ? <li>{t.envMissing} {r.missing.map((k) => t.env[k] || k).join(", ")}</li> : null}
+                    {!r.ok && r.status !== 401 && r.status !== 403 && !r.missing?.length && (
+                      <li>{t.failed}{r.error ? <> {t.service} <span className="mb-dim">{r.error}</span></> : null}</li>
+                    )}
+                    {"schalter" in r && <li className="mb-dim">{r.schalter ? t.switchOn : t.switchOff}</li>}
+                    {"cronSecret" in r && <li className="mb-dim">{r.cronSecret ? t.cronOn : t.cronOff}</li>}
+                    {r.mailLog && <li className="mb-dim">{r.mailLog.woche ? t.lastWeek(date(r.mailLog.woche)) : t.never}</li>}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </details>
   );

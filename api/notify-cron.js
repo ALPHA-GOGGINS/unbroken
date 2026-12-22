@@ -12,6 +12,8 @@ import { addDays, diffDays, weekdayIdx, weekStart, dayNrOf } from "../src/engine
 import { computeMetrics } from "../src/engine/metrics.js";
 import { moduleStatus, weeklySuggestion } from "../src/engine/mental.js";
 import { layout, para, label, stats, card, plain, sendMail, mdPlain, SITE } from "./_mail.js";
+import { buildEmail as waitlistMail } from "./send-confirmation.js";
+import { buildFeedbackMail } from "./send-feedback.js";
 export { weeklyMail, reminderMail }; // für scripts/mail-preview.mjs
 
 const tx = (v, l) => (v && typeof v === "object" ? v[l] ?? v.de ?? "" : v ?? "");
@@ -120,14 +122,14 @@ export default async function handler(req, res) {
 
 // Eine Person: Wochenmail (Montag, bis Mittwoch nachholen) und Erinnerung nach 5 Tagen Pause.
 // force: Testmail, unabhängig von Wochentag, Schalter und bisherigem Versand; schreibt kein mail_log.
-async function processUser({ db, p, today, mods, bausteine, dry = false, force = false }) {
+async function processUser({ db, p, today, mods, bausteine, dry = false, force = false, lang }) {
   try {
     const { data: profile, error: profErr } = await db.from("profiles").select("tier, is_admin, tone").eq("id", p.user_id).maybeSingle();
     if (profErr) throw new Error(`profiles: ${profErr.message}`);
     // Wie in der App (MeinBereich sessionTier): Admin ohne Tier zählt als 3
     const tier = profile?.tier || (profile?.is_admin ? 3 : 0);
     if (tier < 2 && !force) return { user: p.user_id, skip: "tier" };
-    const l = p.sprache === "en" ? "en" : "de";
+    const l = lang || (p.sprache === "en" ? "en" : "de");
     const log = p.mail_log || {};
     const wahl = p.plan_wahl || {};
     const { data: planRow } = wahl.modus === "eigen" && p.eigener_plan ? { data: { daten: p.eigener_plan } }
@@ -187,24 +189,63 @@ async function processUser({ db, p, today, mods, bausteine, dry = false, force =
   }
 }
 
-// GET /api/notify-cron?test=1 mit "Authorization: Bearer <Supabase-Login-Token>": nur für Admins,
-// schickt die Wochenmail sofort an die eigene Adresse und sagt, was fehlt oder was Resend antwortet.
+// GET /api/notify-cron?test=1&mail=<art>&lang=de|en mit "Authorization: Bearer <Supabase-Login-Token>": nur für Admins.
+// Schickt eine Mail sofort an die eigene Adresse (nie an andere) und sagt, was fehlt oder was Resend antwortet.
+// Arten: woche (Wochenmail mit echten Daten), erinnerung (5 Tage Pause), warteliste (Bestätigung), kontakt (Weiterleitung).
+// Neue Mail = neue Art hier + Knopf in src/MailTest.jsx (Regel in CLAUDE.md).
+export const TEST_MAILS = ["woche", "erinnerung", "warteliste", "kontakt"];
+
 async function testMail(req, res, token) {
   const db = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
   const { data: who, error: whoErr } = await db.auth.getUser(token);
   if (whoErr || !who?.user) return res.status(401).json({ error: "unauthorized" });
   const uid = who.user.id;
-  const { data: prof } = await db.from("profiles").select("is_admin").eq("id", uid).maybeSingle();
+  const to = who.user.email;
+  const { data: prof } = await db.from("profiles").select("is_admin, tone").eq("id", uid).maybeSingle();
   if (!prof?.is_admin) return res.status(403).json({ error: "forbidden" });
+  const art = TEST_MAILS.includes(req.query?.mail) ? req.query.mail : "woche";
+  const qLang = req.query?.lang === "en" ? "en" : req.query?.lang === "de" ? "de" : null;
   const [{ data: p, error }, { data: docs }] = await Promise.all([
     db.from("user_progress").select("*").eq("user_id", uid).maybeSingle(),
     db.from("content_docs").select("doc_id, daten").in("doc_id", ["mental_module", "textbausteine"]),
   ]);
-  if (error || !p) return res.status(500).json({ error: error?.message || "user_progress" });
-  const mods = docs?.find((d) => d.doc_id === "mental_module")?.daten?.module || [];
-  const r = await processUser({ db, p, today: berlinToday(), mods, bausteine: [], force: true });
-  return res.status(r.error ? 502 : 200).json({
-    ok: !r.error && r.mail === "woche", error: r.error, to: who.user.email,
-    schalter: !!p.mail_woechentlich, cronSecret: !!process.env.CRON_SECRET, mailLog: p.mail_log || {},
-  });
+  const l = qLang || (p?.sprache === "en" ? "en" : "de");
+
+  if (art === "woche") {
+    if (error || !p) return res.status(500).json({ error: error?.message || "user_progress" });
+    const mods = docs?.find((d) => d.doc_id === "mental_module")?.daten?.module || [];
+    const r = await processUser({ db, p, today: berlinToday(), mods, bausteine: [], force: true, lang: l });
+    return res.status(r.error ? 502 : 200).json({
+      ok: !r.error && r.mail === "woche", art, error: r.error, to,
+      schalter: !!p.mail_woechentlich, cronSecret: !!process.env.CRON_SECRET, mailLog: p.mail_log || {},
+    });
+  }
+
+  let mail;
+  if (art === "erinnerung") {
+    const bausteine = docs?.find((d) => d.doc_id === "textbausteine")?.daten?.bausteine || [];
+    const b = bausteine.find((x) => x.baustein_id === "DH04");
+    const v = b && (b[prof?.tone === "knallhart" ? "knallhart" : "standard"] || b.standard);
+    if (!v) return res.status(500).json({ error: "content" });
+    const away = p?.letzte_oeffnung ? Math.max(5, diffDays(berlinToday(), p.letzte_oeffnung.slice(0, 10))) : 5;
+    mail = reminderMail({ l, userId: uid, body: v[l], away });
+  } else if (art === "warteliste") {
+    const { data: pos } = await db.rpc("waitlist_position", { p_email: to });
+    mail = waitlistMail(l, typeof pos === "number" && pos > 0 ? pos : 128);
+  } else {
+    const text = l === "de" ? "Testnachricht aus dem Kontaktformular.\nSo sieht eine weitergeleitete Nachricht in deinem Postfach aus." : "Test message from the contact form.\nThis is how a forwarded message looks in your inbox.";
+    const rows = [["Art", "Support"], ["Von", to], ["Sprache", l === "de" ? "Deutsch" : "Englisch"], ["Seite", "/kontakt"], ["Konto", uid]];
+    mail = {
+      subject: `[Test · Support] ${text.split("\n")[0]}`,
+      html: buildFeedbackMail({ label: "Support", rows, text, mail: to }),
+      text: `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${text}`,
+    };
+  }
+  try {
+    await sendMail({ to, subject: art === "kontakt" ? mail.subject : `[Test] ${mail.subject}`, html: mail.html, text: mail.text });
+    return res.status(200).json({ ok: true, art, to });
+  } catch (err) {
+    console.error("notify-cron test", art, err);
+    return res.status(502).json({ ok: false, art, error: String(err.message || err), to });
+  }
 }
