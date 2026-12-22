@@ -72,6 +72,9 @@
 .pt .pb-ex-name { padding: 2px 0; border: 0; background: none; color: inherit; text-align: left; font: inherit; cursor: pointer; }
 .pt .pb-ex-name b { font-size: 15px; }
 .pt .pb-ex-sum { font-size: 13px; color: var(--muted); }
+/* Anpassung des flexiblen Plans (z. B. getauscht nach Schmerz) */
+.pb-ex-flag { display: inline-flex; align-items: center; gap: 6px; width: fit-content; max-width: 100%; margin: 3px 0; padding: 4px 9px; border: 1px solid color-mix(in srgb, var(--c-plan) 40%, transparent); border-radius: 9px; background: color-mix(in srgb, var(--c-plan) 10%, transparent); color: var(--c-plan); font-size: 12px; line-height: 1.35; }
+.pb-ex-flag .ub-icon { flex: none; }
 .pt .pb-icon { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--text-2); transition: border-color .15s var(--ease), color .15s var(--ease); }
 .pt .pb-icon:hover { border-color: var(--line-hover); color: var(--text); }
 .pt .pb-ex.is-open .pb-ex-name b { color: var(--c-plan); }

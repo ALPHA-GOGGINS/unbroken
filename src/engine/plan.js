@@ -14,7 +14,8 @@
 
 import { addDays, diffDays, weekStart } from "./dates.js";
 import { parseWdh } from "./metrics.js";
-import { swapPool, isWarmup } from "./bibliothek.js";
+import { swapPool, isWarmup, fits } from "./bibliothek.js";
+import { belastung, entlastet, STELLE_DEIN } from "./gelenke.js";
 
 export const UNTERKOERPER = new Set(["SQ", "QUAD2", "LUNGE", "QISO", "HCURL", "HINGE", "GLUTE", "CALF"]);
 // Assistierte Übungen: mehr kg heißt hier leichter. Gewichtsregeln lassen sie aus.
@@ -274,6 +275,49 @@ export function planOps(fired, metrics, anpIn, ctx) {
     }
     return null;
   };
+  // Ersatz nach einer Schmerzmeldung: muss die gemeldete Stelle weniger belasten als die bisherige Übung,
+  // passt zur Ausstattung und steht möglichst nicht schon an einem anderen Tag im Plan.
+  // Reihenfolge: Rotation des Slots, gleiches Bewegungsmuster, dann gleiche Muskelgruppe.
+  const planIds = new Set(Object.keys(idx).map((b) => eff(b).uebung_id));
+  const painSwap = (ex, currentId, stelle) => {
+    const bibU = db?.bib?.uebungen || {};
+    const alt = bibU[currentId];
+    const avoid = new Set([currentId, ...(anp.uebung[ex.uebung_id] || []).map((x) => x.weg).filter(Boolean)]);
+    if (ctx.level !== "fortgeschritten" || ex.rolle !== "main" || ASSISTIERT.has(currentId)) [...(db?.fortgeschritten || []), ...ZUSATZGEWICHT].forEach((id) => avoid.add(id));
+    const maxLevel = ctx.level === "fortgeschritten" ? 2 : 1;
+    const rot = (db?.slots?.[ex.slot]?.[ctx.equipment] || []).filter((id) => db?.uebungen?.[id]);
+    const i0 = Math.max(rot.indexOf(currentId), -1);
+    const kand = new Map();
+    const add = (id, s) => { if (!kand.has(id) || kand.get(id) > s) kand.set(id, s); };
+    rot.forEach((id, k) => add(id, ((k - i0 - 1 + rot.length) % rot.length)));
+    if (alt) {
+      const opt = { profil: ctx.equipment, ausstattung: ctx.ausstattung, ohne: [...avoid] };
+      swapPool(db.bib, currentId, opt).forEach((x, k) => { if (x.u.level <= maxLevel) add(x.id, 100 + k); });
+      if (stelle && stelle !== "sonstiges") {
+        // Gleiches Bewegungsmuster mit anderem Schwerpunkt (z. B. Sumo statt klassischer Kniebeuge), dann gleiche Muskelgruppe
+        Object.entries(bibU).forEach(([id, u]) => { if (u.muster === alt.muster && u.level <= maxLevel) add(id, 200); });
+        swapPool(db.bib, currentId, { ...opt, breit: true }).forEach((x, k) => { if (x.u.level <= maxLevel) add(x.id, 300 + k); });
+      }
+    }
+    let best = null;
+    for (const [id, s0] of kand) {
+      if (avoid.has(id)) continue;
+      const u = bibU[id];
+      if (u && !fits(u, ctx.equipment, ctx.ausstattung)) continue;
+      // Mobilität und Ausdauer ersetzen keine Kraftübung
+      if (u && alt && ["MOB", "CARDIO"].includes(u.muster) && u.muster !== alt.muster) continue;
+      if (!entlastet(u, alt, stelle)) continue;
+      // Stärkere Entlastung zuerst, doppelte Übungen im Plan nach hinten
+      const b = belastung(u), a = belastung(alt);
+      // Gleiche Art (Wiederholungen statt Halten) bevorzugen
+      const s = s0 + (planIds.has(id) ? 60 : 0) + (u && alt && (u.einheit || "wdh") !== (alt.einheit || "wdh") ? 80 : 0) - (stelle && a && b && a[stelle] !== undefined ? 15 * (a[stelle] - b[stelle]) : 0);
+      if (!best || s < best.s) best = { id, s };
+    }
+    return best?.id || null;
+  };
+  // Trainingstage, in denen die Übung vorkommt (für die Mitteilung)
+  const tageMit = (basis) => Object.values(plan.trainingstage || {})
+    .filter((t) => (t.uebungen || []).some((e) => (e.basis || e.uebung_id) === basis)).map((t) => t.anzeige).filter(Boolean);
   const allWeights = (r, faktor, ab) => {
     for (const basis of Object.keys(idx)) {
       const cur = eff(basis, ab);
@@ -305,33 +349,35 @@ export function planOps(fired, metrics, anpIn, ctx) {
       case "uebung_tauschen": {
         for (const h of hits) {
           const basis = h._ref.basis, ex = idx[basis], cur = eff(basis);
+          const stelle = h._stelle && STELLE_DEIN[h._stelle] ? h._stelle : null;
           const sperre = addDays(today, a.progression_sperren_tage || 14);
-          const base = { ab: morgen, regel: r.regel_id, prio: r.prioritaet, sperre_bis: sperre };
-          if (a.eskalation_bei_wiederholung && (metrics.schmerzmeldungen_14t || 0) >= 2) {
+          const base = { ab: morgen, regel: r.regel_id, prio: r.prioritaet, sperre_bis: sperre, stelle };
+          // Wo die Übung vorkommt, z. B. „Oberkörper: “
+          const tage = tageMit(basis);
+          const wo = (l) => (tage.length ? `${tage.map((t) => (typeof t === "string" ? t : t[l] || t.de)).join(", ")}: ` : "");
+          const schont = (l) => (stelle ? (l === "de" ? ` Das schont ${STELLE_DEIN[stelle].de}.` : ` That spares ${STELLE_DEIN[stelle].en}.`) : "");
+          const pause = () => {
             push(basis, { ...base, pausiert_bis: sperre });
             lines.push(both((l) => l === "de"
-              ? `${nm(cur).de} pausiert bis ${dateTxt(sperre, l)}${l === "de" ? "" : "."} Die anderen Übungen machst du normal weiter.`
-              : `${nm(cur).en} is paused until ${dateTxt(sperre, l)}. Keep doing the other exercises as usual.`));
-            continue;
-          }
-          const neu = nextRotation(ex, cur.uebung_id);
+              ? `${wo(l)}${nm(cur).de} pausiert bis ${dateTxt(sperre, l)} Die anderen Übungen machst du normal weiter.`
+              : `${wo(l)}${nm(cur).en} is paused until ${dateTxt(sperre, l)}. Keep doing the other exercises as usual.`));
+          };
+          if (a.eskalation_bei_wiederholung && (metrics.schmerzmeldungen_14t || 0) >= 2) { pause(); continue; }
+          const neu = painSwap(ex, cur.uebung_id, stelle);
           if (neu) {
             push(basis, { ...base, tausch: neu, stufe: null, technik: null, kg_ziel: null, weg: cur.uebung_id });
             const n = db.uebungen[neu].anzeige;
             lines.push(both((l) => l === "de"
-              ? `Ab der nächsten Einheit machst du ${n.de} statt ${nm(cur).de}. Hier steigern wir bis ${dateTxt(sperre, l)} nicht.`
-              : `From your next session you do ${n.en} instead of ${nm(cur).en}. No increases here until ${dateTxt(sperre, l)}.`));
+              ? `${wo(l)}Ab der nächsten Einheit machst du ${n.de} statt ${nm(cur).de}.${schont(l)} Hier steigern wir bis ${dateTxt(sperre, l)} nicht.`
+              : `${wo(l)}From your next session you do ${n.en} instead of ${nm(cur).en}.${schont(l)} No increases here until ${dateTxt(sperre, l)}.`));
           } else if (cur.stufen?.length && !cur.getauscht && (cur.start_stufe || 1) > 1) {
             push(basis, { ...base, stufe: cur.start_stufe - 1 });
             const s = cur.stufen.find((x) => x.stufe === cur.start_stufe - 1);
             lines.push(both((l) => l === "de"
-              ? `Ab der nächsten Einheit eine Stufe leichter: ${s.anzeige.de}. Hier steigern wir bis ${dateTxt(sperre, l)} nicht.`
-              : `From your next session one stage easier: ${s.anzeige.en}. No increases here until ${dateTxt(sperre, l)}.`));
+              ? `${wo(l)}Ab der nächsten Einheit eine Stufe leichter: ${s.anzeige.de}. Hier steigern wir bis ${dateTxt(sperre, l)} nicht.`
+              : `${wo(l)}From your next session one stage easier: ${s.anzeige.en}. No increases here until ${dateTxt(sperre, l)}.`));
           } else {
-            push(basis, { ...base, pausiert_bis: sperre });
-            lines.push(both((l) => l === "de"
-              ? `${nm(cur).de} pausiert bis ${dateTxt(sperre, l)}${l === "de" ? "" : "."} Die anderen Übungen machst du normal weiter.`
-              : `${nm(cur).en} is paused until ${dateTxt(sperre, l)}. Keep doing the other exercises as usual.`));
+            pause();
           }
         }
         if (lines.length) note(r, { de: lines.map((x) => x.de).join(" "), en: lines.map((x) => x.en).join(" ") });

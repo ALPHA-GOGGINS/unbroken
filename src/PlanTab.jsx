@@ -6,6 +6,7 @@ import { Icon } from "./Icons";
 import { PlanHistory } from "./PlanAnpassungen";
 import { ExercisePicker, SwapSheet, BuilderExercise, pbT } from "./PlanBuilder";
 import { libExercise, normalizeDay, syncMuster, setWeekday, addTrainingDay, swapWeekdays } from "./engine/bibliothek.js";
+import { effectiveExercise, stateOf, dateTxt } from "./engine/plan.js";
 
 // Plan-Reiter in "Mein Bereich": deine Woche. Tag antippen und direkt bearbeiten.
 // Egal ob Vorlage oder eigener Plan: die erste Änderung an einer Vorlage macht daraus still eine eigene Kopie
@@ -49,6 +50,10 @@ const T = {
     shiftText: "Eine Einheit ist offen geblieben. Dein Plan läuft als Reihenfolge weiter, so kommen die nächsten Tage:",
     nextWeek: "nächste Woche",
     shiftFoot: "Die Wochenansicht unten ist deine Grundwoche. Tage bearbeitest du dort.",
+    statt: (n) => `Statt ${n}`,
+    keineSteigerung: (d) => `keine Steigerung bis ${d}`,
+    pausiert: (d) => `Pausiert bis ${d}`,
+    abNaechste: "ab der nächsten Einheit",
   },
   en: {
     label: "YOUR PLAN",
@@ -87,6 +92,10 @@ const T = {
     shiftText: "A session stayed open. Your plan continues in order, so the next days look like this:",
     nextWeek: "next week",
     shiftFoot: "The week below is your base week. Edit days there.",
+    statt: (n) => `Instead of ${n}`,
+    keineSteigerung: (d) => `no increases until ${d}`,
+    pausiert: (d) => `Paused until ${d}`,
+    abNaechste: "from your next session",
   },
 };
 
@@ -142,7 +151,21 @@ function WeekList({ plan, dayOf, sel, todayIdx, doneDays, l, t, onSel, onEdit })
   );
 }
 
-function DayEditor({ plan, dayId, wd, isToday, running, bib, profil, ausstattung, l, t, onEdit }) {
+// Was die Anpassungen (z. B. nach einer Schmerzmeldung) an einer Übung ändern: anderer Name, Hinweiszeile.
+// datum: Tag der nächsten Einheit. Die Grundwerte (Sätze, Wdh.) bleiben bearbeitbar wie im Plan.
+function flagOf(ex, anp, db, datum, l, t, running) {
+  if (!anp || !db) return null;
+  const eff = effectiveExercise(ex, anp, { datum, db });
+  const st = stateOf(anp, eff.basis, datum);
+  const sperre = st.sperre_bis && st.sperre_bis >= datum ? t.keineSteigerung(dateTxt(st.sperre_bis, l)) : null;
+  const ab = running && Object.values(anp.uebung?.[eff.basis] || []).some((r) => r.ab === datum) ? t.abNaechste : null;
+  if (eff.pausiert) return { text: [t.pausiert(dateTxt(eff.pausiert, l)), ab].filter(Boolean).join(" · ") };
+  if (eff.getauscht) return { name: eff.anzeige.uebung, text: [t.statt(tx(ex.anzeige?.uebung, l)), ab, sperre].filter(Boolean).join(" · ") };
+  if (eff.anzeige?.stufe && eff.uebung_id !== ex.uebung_id) return { name: eff.anzeige.uebung, text: [tx(eff.anzeige.stufe, l), ab, sperre].filter(Boolean).join(" · ") };
+  return null;
+}
+
+function DayEditor({ plan, dayId, wd, isToday, running, bib, profil, ausstattung, l, t, onEdit, anp, db, datum }) {
   const pt = pbT(l);
   const [openEx, setOpenEx] = useState(null);
   const [picker, setPicker] = useState(false);
@@ -172,7 +195,7 @@ function DayEditor({ plan, dayId, wd, isToday, running, bib, profil, ausstattung
       {list.length > 1 && <p className="pt-drag-tip"><Icon name="griff" size={14} />{t.dragTip}</p>}
       <ol className="pb-exlist pt-sortable" ref={listRef}>
         {list.map((ex, i) => (
-          <BuilderExercise key={`${ex.uebung_id}_${i}`} ex={ex} i={i} n={list.length} l={l} t={pt}
+          <BuilderExercise key={`${ex.uebung_id}_${i}`} ex={ex} i={i} n={list.length} l={l} t={pt} flag={flagOf(ex, anp, db, datum, l, t, running)}
             grip={list.length > 1 && (
               <button type="button" className="pt-grip" aria-label={t.drag(tx(ex.anzeige?.uebung, l))} title={t.dragTip} {...handleProps(i, list.length)}>
                 <Icon name="griff" size={18} />
@@ -241,7 +264,7 @@ function RestPanel({ plan, wd, isToday, l, t, onEdit }) {
   );
 }
 
-export default function PlanTab({ plan, isOwn, choiceText, bib, profil, ausstattung, l, todayIdx, sel, onSel, doneDays, runningId, shiftedWeek, anp,
+export default function PlanTab({ plan, isOwn, choiceText, bib, profil, ausstattung, l, todayIdx, sel, onSel, doneDays, runningId, shiftedWeek, anp, db, datum,
   onEdit, onRestore, onSetup, onResetAnp }) {
   const t = T[l] || T.de;
   const [ask, setAsk] = useState(false);
@@ -304,7 +327,7 @@ export default function PlanTab({ plan, isOwn, choiceText, bib, profil, ausstatt
         <section className="pt-detail" id="pt-detail">
           {selDay
             ? <DayEditor key={`${selW.vorlage}_${sel}`} plan={plan} dayId={selW.vorlage} wd={sel} isToday={sel === todayIdx} running={!!runningId && runningId === selW.vorlage}
-                bib={bib} profil={profil} ausstattung={ausstattung} l={l} t={t} onEdit={onEdit} />
+                bib={bib} profil={profil} ausstattung={ausstattung} l={l} t={t} onEdit={onEdit} anp={anp} db={db} datum={datum} />
             : <RestPanel plan={plan} wd={sel} isToday={sel === todayIdx} l={l} t={t} onEdit={onEdit} />}
         </section>
       </div>
