@@ -1,0 +1,117 @@
+/* Abschluss der Startseite (src/WaitlistFinale.jsx): Glut sammelt sich, 40 Tage glühen auf, Knopf mit Feuerrand.
+   Dauer-Animationen nur per transform/opacity (siehe Regeln zur Scroll-Performance). */
+
+.wf {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: clamp(-40px, -3vw, -16px);
+  padding: clamp(72px, 9vw, 128px) 0 clamp(64px, 8vw, 112px);
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* Hintergrund: Glutbecken + aufsteigende Funken, oben und unten weich ausgeblendet */
+.wf-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 78%, transparent); }
+.wf-pool { position: absolute; inset: 0;
+  background:
+    radial-gradient(46% 34% at 50% 64%, rgba(255, 110, 30, .20), transparent 70%),
+    radial-gradient(70% 40% at 50% 100%, rgba(255, 75, 58, .16), transparent 70%),
+    radial-gradient(30% 22% at 50% 20%, rgba(255, 194, 71, .07), transparent 70%);
+  opacity: .55; transition: opacity 1.6s cubic-bezier(.16, 1, .3, 1); }
+.wf.is-lit .wf-pool { opacity: 1; animation: wf-breathe 6s ease-in-out 1.6s infinite; }
+@keyframes wf-breathe { 50% { opacity: .78; } }
+.wf .ps-embers { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.wf-inner { position: relative; max-width: 980px; margin: 0 auto; padding: 0 var(--gutter); display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+/* Lunte: 40 Tage glühen nacheinander auf */
+.wf-fuse { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 720px; margin-bottom: clamp(40px, 5vw, 64px);
+  font: 500 10px var(--font-mono); letter-spacing: .2em; color: var(--muted); }
+.wf-fuse-end { flex: none; }
+.wf-ticks { flex: 1; display: flex; align-items: flex-end; justify-content: space-between; height: 22px; }
+.wf-ticks i { position: relative; display: block; width: 2px; height: 10px; border-radius: 1px; background: rgba(255, 255, 255, .14); }
+.wf-ticks i.is-mark { height: 18px; }
+.wf-ticks i::after { content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(180deg, #FFC247, #FF7A1F 55%, #FF4B3A); box-shadow: 0 0 8px rgba(255, 122, 31, .9);
+  opacity: 0; transform: scaleY(.3); transform-origin: 50% 100%;
+  transition: opacity .35s ease-out, transform .5s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i) * 32ms + .2s); }
+.wf.is-lit .wf-ticks i::after { opacity: 1; transform: none; }
+.wf.is-lit .wf-fuse-end:last-child { color: #FFC247; transition: color .4s 1.5s; }
+
+/* Text */
+.wf-kicker { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border: 1px solid rgba(255, 122, 31, .35); border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 122, 31, .12), rgba(255, 194, 71, .04)); font: 500 11px var(--font-mono); letter-spacing: .18em; color: #FFC79A; }
+.wf-dot { width: 7px; height: 7px; border-radius: 50%; background: #FF7A1F; box-shadow: 0 0 10px #FF7A1F; }
+.wf-h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(38px, 6vw, 84px); line-height: 1; letter-spacing: -0.045em; margin: 24px 0 0;
+  background: linear-gradient(180deg, #FFFFFF 35%, #8E8A83); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.wf-h2 em { font-style: normal; background: linear-gradient(100deg, #FF4B3A 0%, #FF8A1F 40%, #FFC247 70%, #FF8A1F 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 28px rgba(255, 110, 30, .35)); }
+.wf-lead { max-width: 48ch; font-size: clamp(15px, 1.35vw, 18px); line-height: 1.6; color: var(--text-2); margin: 22px 0 0; }
+
+/* Drei echte Eckdaten */
+.wf-facts { list-style: none; margin: clamp(40px, 5vw, 60px) 0 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; text-align: left; }
+.wf-fact { position: relative; padding: 22px 22px 20px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, .09);
+  background: linear-gradient(160deg, rgba(30, 30, 30, .85), rgba(14, 14, 14, .85)); overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 30px 60px -30px rgba(0, 0, 0, .9); }
+.wf-fact::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 138, 31, .7), transparent); }
+.wf-fact-top { display: flex; align-items: baseline; gap: 10px; }
+.wf-fact-top b { font: 800 clamp(40px, 4.4vw, 56px)/1 var(--font-display); letter-spacing: -0.04em;
+  background: linear-gradient(180deg, #FFD28A, #FF7A1F 70%, #E2321F); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.wf-fact-top span { font: 500 11px var(--font-mono); letter-spacing: .18em; color: var(--text); }
+.wf-fact p { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+
+/* Knopf mit umlaufendem Feuerrand */
+.wf-cta-wrap { position: relative; margin-top: clamp(44px, 5vw, 64px); width: 100%; max-width: 440px; padding: 2px; border-radius: calc(var(--radius) + 2px); }
+.wf-cta-ring { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; background: rgba(255, 122, 31, .28); }
+.wf-cta-ring span { position: absolute; left: 50%; top: 50%; width: 200%; aspect-ratio: 1; translate: -50% -50%;
+  background: conic-gradient(from 0deg, transparent 0deg, transparent 200deg, #FF4B3A 270deg, #FF8A1F 315deg, #FFE2A8 350deg, transparent 360deg);
+  animation: wf-spin 3.6s linear infinite; }
+@keyframes wf-spin { to { transform: rotate(360deg); } }
+.wf-cta-glow { position: absolute; inset: -30px -40px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 110, 30, .38), transparent); opacity: .7; animation: wf-pulse 3.2s ease-in-out infinite; }
+@keyframes wf-pulse { 50% { opacity: 1; transform: scale(1.06); } }
+.wf .wf-cta { position: relative; max-width: none; padding: 24px 26px 24px 30px; }
+.wf .wf-cta .hero-cta-title { font-size: 21px; }
+
+/* Ablauf */
+.wf-steps { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px;
+  font-size: 13px; color: var(--text-2); }
+.wf-steps li { display: inline-flex; align-items: center; gap: 9px; }
+.wf-steps li span { font: 500 10.5px var(--font-mono); letter-spacing: .12em; color: #FF8A1F; }
+.wf-steps li + li::before { content: ""; width: 18px; height: 1px; margin-right: 17px; background: rgba(255, 255, 255, .16); }
+
+/* Auftauchen beim Reinscrollen */
+.wf-rise { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.16, 1, .3, 1), transform 1s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--d) * 90ms + .1s); }
+.wf.is-lit .wf-rise { opacity: 1; transform: none; }
+
+@media (max-width: 760px) {
+  .wf-facts { grid-template-columns: 1fr; gap: 10px; }
+  .wf-fact { display: grid; grid-template-columns: 112px 1fr; align-items: center; gap: 14px; padding: 16px 18px; }
+  .wf-fact-top { flex-direction: column; gap: 6px; }
+  .wf-fact-top b { font-size: 40px; }
+  .wf-fact-top span { font-size: 9.5px; letter-spacing: .14em; }
+  .wf-fact p { margin: 0; font-size: 13.5px; }
+  .wf-fuse { gap: 10px; font-size: 9px; letter-spacing: .14em; }
+  .wf-ticks i { width: 1.5px; }
+  .wf { padding-bottom: 8px; }
+  .wf-steps { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .wf-steps li + li::before { display: none; }
+  .wf .wf-cta { padding: 20px 20px 20px 24px; }
+  .wf .wf-cta .hero-cta-title { font-size: 19px; }
+}
+
+/* Touch: keine weichgezeichneten Flächen */
+@media (hover: none) and (pointer: coarse) {
+  .wf-h2 em { filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-rise, .wf-ticks i::after { transition: none; transform: none; }
+  .wf-rise { opacity: 1; }
+  .wf-ticks i::after { opacity: 1; }
+  .wf-pool, .wf.is-lit .wf-pool { opacity: 1; animation: none; transition: none; }
+  .wf-cta-ring span { animation: none; transform: rotate(135deg); }
+  .wf-cta-glow { animation: none; opacity: .85; }
+}
