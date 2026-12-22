@@ -3,6 +3,8 @@ import { Routes, Route, NavLink, Navigate, useNavigate, useLocation } from "reac
 import { supabase } from "./supabase";
 import CinematicIntro from "./CinematicIntro";
 import LanguagePrompt, { storedLang, storeLang } from "./LanguagePrompt";
+import { Avatar, RankEmblem, useMe } from "./Rang";
+import { RAENGE } from "./engine/rang.js";
 import PageStart     from "./pages/PageStart";
 import PageConcept   from "./pages/PageConcept";
 import PageSurvey    from "./pages/PageSurvey";
@@ -114,10 +116,13 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
   const contactPath  = lang==="de" ? "/kontakt" : "/contact";
   const contactLabel = lang==="de" ? "Kontakt" : "Contact";
   // Konto liegt in Mein Bereich (src/Konto.jsx) und ist wie dieser vorerst nur für Admins sichtbar.
-  // Am Desktop öffnet es das Profilbild oben in Mein Bereich, im Handy-Menü steht es zusätzlich als Eintrag.
+  // Geöffnet wird es über den Konto-Knopf oben rechts im Seitenkopf (Desktop und Handy), Abmelden steht im Konto.
   const kontoPath = "/plan?ansicht=konto";
-  const kontoLabel = lang==="de" ? "Konto" : "Account";
   const kontoOn = current === "/plan" && new URLSearchParams(location.search).get("ansicht") === "konto";
+  const me = useMe();
+  const meName = me.name || session?.user?.email?.split("@")[0] || "";
+  const meRang = RAENGE[me.idx] || RAENGE[0];
+  const showMe = !!(session && profile?.is_admin);
   const tagline = lang==="de" ? "Disziplin. Kein Puder." : "Discipline. No Sugarcoat.";
 
   // ---- Gleitender Unterstrich in der Desktop-Navigation ----
@@ -221,9 +226,17 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
                     style={{ width: ink.w, transform:`translateX(${ink.x}px)`, opacity: ink.on ? 1 : 0 }} />
             </nav>
 
-            <div className="ub-header-actions">
-              {/* Einstellungen nur noch unten im Footer (und im Handy-Menü), Sprache für Angemeldete im Konto */}
-              {authButton(false)}
+            <div className={`ub-header-actions${showMe ? " has-me" : ""}`}>
+              {/* Einstellungen nur noch unten im Footer (und im Handy-Menü), Sprache für Angemeldete im Konto.
+                  Mit Konto steht oben rechts der Konto-Knopf, Abmelden liegt dann im Konto. */}
+              {showMe ? (
+                <NavLink to={kontoPath} className={() => `ub-me${kontoOn ? " is-on" : ""}`} style={{ "--ra": meRang.farbe[0] }}
+                  aria-label={lang==="de" ? "Konto öffnen" : "Open account"} aria-current={kontoOn ? "page" : undefined}
+                  onClick={() => { setMenu(false); window.scrollTo(0, 0); }}>
+                  <Avatar name={meName} bild={me.bild} idx={me.idx} anteil={me.anteil} size={30} />
+                  <RankEmblem idx={me.idx} size={18} /><span className="ub-me-txt">{meRang.name[lang==="de" ? "de" : "en"]}</span>
+                </NavLink>
+              ) : authButton(false)}
             </div>
 
             <button className="ub-burger" onClick={() => setMenu(m => !m)} aria-label="Menü" aria-expanded={menuOpen}>
@@ -253,9 +266,6 @@ export default function AppRouter({ session, profile, showIntro, onIntroDone }) 
                 {item.label}
               </NavLink>
             ))}
-            {profile?.is_admin && (
-              <NavLink to={kontoPath} className={() => `is-secondary${kontoOn ? " active" : ""}`}>{kontoLabel}</NavLink>
-            )}
             <NavLink to={settingsPath} className={() => `is-secondary${isOn(settingsPath) ? " active" : ""}`}>
               {settingsLabel}
             </NavLink>

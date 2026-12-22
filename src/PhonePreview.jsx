@@ -617,6 +617,14 @@ export default function PhonePreview({ lang, tab: tabProp, onTabChange, flameOpe
           <span className="pp-island" />
           <span className="pp-icons"><i /><i /><i /></span>
         </div>
+        {/* Seitenkopf wie auf der echten Seite: Konto-Knopf oben rechts neben dem Menü */}
+        <div className="pp-site">
+          <span className="pp-logo">UNBROKEN</span>
+          <button type="button" className={`pp-me${tab === "konto" ? " is-on" : ""}`} aria-label={t.meOpen} onClick={() => { setFlame(false); setTab("konto"); }} style={{ "--ra": RAENGE[ACC.idx].farbe[0] }}>
+            <Avatar name="Jonas" idx={ACC.idx} anteil={ACC.anteil} size={18} /><RankEmblem idx={ACC.idx} size={12} />
+          </button>
+          <span className="pp-burger" aria-hidden="true"><i /></span>
+        </div>
         <div className="pp-body" key={`${tab}-${demo ? 1 : 0}`} ref={bodyRef}>
           {tab === "konto" ? <ScreenAccount t={t} l={l} onBack={() => setTab("heute")} /> : <>
           <div className="pp-top">
@@ -628,9 +636,6 @@ export default function PhonePreview({ lang, tab: tabProp, onTabChange, flameOpe
                 <FlameIcon an stufe={flammenStufe(FLAMME)} size={13} /><b>{FLAMME}</b><span>{t.unit(FLAMME)}</span>
               </button>
               <span className="pp-bell"><Icon name="glocke" size={11} />{t.inbox}</span>
-              <button type="button" className="pp-me" aria-label={t.meOpen} onClick={() => { setFlame(false); setTab("konto"); }} style={{ "--ra": RAENGE[ACC.idx].farbe[0] }}>
-                <Avatar name="Jonas" idx={ACC.idx} anteil={ACC.anteil} size={18} ring={false} /><RankEmblem idx={ACC.idx} size={12} />
-              </button>
             </div>
             <WeekStrip t={t} />
           </div>

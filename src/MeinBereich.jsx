@@ -26,7 +26,7 @@ import { useSearchParams } from "react-router-dom";
 import Konto from "./Konto";
 import Kalorien from "./Kalorien";
 import "./kalorien.css";
-import { Avatar, RankEmblem } from "./Rang";
+import { publishMe } from "./Rang";
 import { konto as kontoStand } from "./engine/rang.js";
 
 // "Mein Bereich" im Mattschwarz-Design. Liest Plan und Inhalte aus Supabase (Content-Paket v4).
@@ -860,7 +860,7 @@ export default function MeinBereich({ lang, setLang, profile }) {
   const flameDays = useMemo(() => new Set(flame?.tage || []), [flame]);
   const closeIgnite = useCallback(() => setIgnite(null), []);
 
-  // Konto (src/Konto.jsx): erreichbar über das Profilbild oben oder /plan?ansicht=konto.
+  // Konto (src/Konto.jsx): erreichbar über den Konto-Knopf oben rechts in der Navigation (/plan?ansicht=konto).
   // Name, Motto und Bild in user_progress.konto (sql/13_konto.sql), lokale Kopie als Rückfall. Der neuere Stand gilt.
   const [params, setParams] = useSearchParams();
   const kontoOpen = params.get("ansicht") === "konto";
@@ -892,6 +892,10 @@ export default function MeinBereich({ lang, setLang, profile }) {
     flamme: flame || progress?.flamme, progress: progress || {}, modulAnzahl: mods.length }),
   [sessions, muster, start, today, choice.equipment, flame, progress, mods.length]);
   const meName = kontoDaten.name || (email ? email.split("@")[0] : "");
+  // Konto-Knopf sitzt oben rechts in der Navigation (src/AppRouter.jsx): Stand dorthin melden
+  useEffect(() => {
+    if (ready) publishMe({ name: meName, bild: kontoDaten.bild || null, idx: acc.idx, anteil: acc.anteil });
+  }, [ready, meName, kontoDaten.bild, acc.idx, acc.anteil]);
 
   if (!ready) return <div className="mb"><p className="mb-dim">{t.loading}</p></div>;
 
@@ -992,11 +996,6 @@ export default function MeinBereich({ lang, setLang, profile }) {
             <button type="button" className={`mb-bell${unread ? " has-unread" : ""}`} aria-expanded={inbox}
               onClick={() => { setInbox((v) => !v); setFlameOpen(false); if (!inbox) markNotesRead(); }}>
               <Icon name="glocke" size={16} /><span className="mb-bell-txt">{t.inbox}</span>{unread > 0 && <span className="mb-count">{unread}</span>}
-            </button>
-            <button type="button" className="mb-me" style={{ "--ra": acc.rang.farbe[0] }} aria-label={l === "de" ? "Konto öffnen" : "Open account"}
-              onClick={() => { setKontoOpen(true); setInbox(false); setFlameOpen(false); }}>
-              <Avatar name={meName} bild={kontoDaten.bild} idx={acc.idx} anteil={acc.anteil} size={30} />
-              <RankEmblem idx={acc.idx} size={18} /><span className="mb-me-txt">{acc.rang.name[l]}</span>
             </button>
           </div>
           {/* Kreis = Training (grün erledigt, gepunktet verpasst, gestrichelt Ruhetag), kleine Flamme = an dem Tag da gewesen.
