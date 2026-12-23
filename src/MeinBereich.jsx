@@ -880,6 +880,15 @@ export default function MeinBereich({ lang, setLang, profile }) {
     if (!b) return a;
     return (a.geaendert || "") >= (b.geaendert || "") ? a : b;
   }, [progress?.konto, kontoLokal]);
+  // Liegt im Browser ein neuerer Stand als in Supabase (z. B. weil ein Speichern scheiterte oder die Spalte
+  // aus sql/13 fehlte), einmal nachreichen. Sonst fehlen Name, Motto und Bild auf anderen Geräten.
+  const kontoSync = useRef(false);
+  useEffect(() => {
+    if (!ready || !progress || kontoSync.current) return;
+    kontoSync.current = true;
+    const a = progress.konto, b = kontoLokal;
+    if (b && (!a || (b.geaendert || "") > (a.geaendert || ""))) patchProgress({ konto: b });
+  }, [ready, progress, kontoLokal, patchProgress]);
   const saveKonto = (k) => {
     const next = { ...kontoDaten, ...k, geaendert: new Date().toISOString() };
     setKontoLokal(next);
