@@ -431,10 +431,7 @@
 .pp-rec-stufen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; width: 100%; margin-top: 10px; padding: 2px; border-radius: 9px; background: var(--bg-raised); border: 1px solid var(--line); }
 .pp-rec-stufen button { border: 0; border-radius: 7px; background: none; padding: 5px 0; color: var(--muted); font: 600 10px var(--font-body); cursor: pointer; }
 .pp-rec-stufen button.is-on { background: #26282A; color: var(--text); }
-.pp-rec-bar { width: 100%; max-width: 200px; height: auto; margin-top: 6px; }
-.pp-rec-plate { fill: #222426; stroke: #46494C; stroke-width: .6; animation: pp-plate .5s var(--ease) both; animation-delay: calc(.1s + var(--i) * .06s); }
-.pp-rec-plate.is-new { stroke: var(--c-progress); }
-@keyframes pp-plate { from { opacity: 0; transform: translateX(var(--dx)); } }
+.pp-rec-bar { width: 100%; display: flex; justify-content: center; margin-top: 4px; }
 .pp-rec-label { font: 8px var(--font-mono); letter-spacing: .16em; color: var(--muted); margin-top: 2px; }
 .pp-rec-val { display: flex; align-items: baseline; gap: 4px; line-height: 1; margin-top: 2px; }
 .pp-rec-val b { font: 800 40px var(--font-display); letter-spacing: -0.04em; color: var(--text); font-variant-numeric: tabular-nums; }
@@ -445,4 +442,3 @@
 .pp-rec-tn span { font: 8.5px var(--font-mono); letter-spacing: .16em; color: var(--muted); }
 .pp-rec-tn b { font: 700 12px var(--font-display); color: var(--text-2); }
 .pp-rec-tn.is-now span, .pp-rec-tn.is-now b { color: var(--c-progress); }
-@media (prefers-reduced-motion: reduce) { .pp-lifts li, .pp-rec-plate { animation: none; } }

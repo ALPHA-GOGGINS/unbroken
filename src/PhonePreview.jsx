@@ -11,7 +11,7 @@ import { useReorder, moveItem, followIndex } from "./useReorder";
 import { Avatar, RankEmblem, Medal } from "./Rang";
 import { RAENGE } from "./engine/rang.js";
 import { berechne } from "./engine/kalorien.js";
-import { scheibenJeSeite } from "./engine/stats.js";
+import { Barbell } from "./Gear";
 
 // Klickbare Handy-Vorschau von "Mein Bereich" (Startseite und Warteliste).
 // Spiegelt den echten Bereich: Flamme, Wochenpunkte, fünf Reiter (Heute, Plan, Fortschritt, Kopf, Kalorien), Konto mit Rang und Abzeichen, Satzarten,
@@ -453,11 +453,6 @@ function PreviewRecords({ t, l }) {
     );
   }
   const [a, b] = LIFTS[sel].stufen[stufe];
-  const side = scheibenJeSeite(b), start = scheibenJeSeite(a);
-  const same = start.every((p, i) => side[i] === p);
-  const H = { 25: 44, 20: 44, 15: 38, 10: 32, 5: 24, 2.5: 19, 1.25: 16 }, Wd = { 25: 6, 20: 5, 15: 4.5, 10: 4, 5: 3, 2.5: 2.5, 1.25: 2 };
-  let x = 34;
-  const plates = side.map((p, i) => { const r = { p, x, h: H[p], w: Wd[p], neu: same && i >= start.length, i }; x += Wd[p] + 1; return r; });
   return (
     <div className="pp-card pp-gap pp-rec">
       <div className="pp-card-top">
@@ -467,13 +462,7 @@ function PreviewRecords({ t, l }) {
       <div className="pp-rec-stufen">
         {[1, 3, 5].map((n) => <button key={n} type="button" className={stufe === n ? "is-on" : ""} onClick={() => setStufe(n)}>{t.reps(n)}</button>)}
       </div>
-      <svg className="pp-rec-bar" viewBox="0 0 160 56" aria-hidden="true" key={`${sel}_${stufe}`}>
-        <rect x="14" y="26.5" width="132" height="3" rx="1.5" fill="#bdbab3" />
-        {plates.map((r) => [-1, 1].map((dir) => (
-          <rect key={`${dir}_${r.i}`} className={`pp-rec-plate${r.neu ? " is-new" : ""}`} style={{ "--i": r.i, "--dx": `${dir * 14}px` }}
-            x={dir > 0 ? 80 + r.x : 80 - r.x - r.w} y={28 - r.h / 2} width={r.w} height={r.h} rx="1.2" />
-        )))}
-      </svg>
+      <div className="pp-rec-bar"><Barbell key={`${sel}_${stufe}`} kg={b} startKg={a} compact /></div>
       <div className="pp-rec-label">{t.best}</div>
       <div className="pp-rec-val"><b><CountUp key={`${sel}_${stufe}`} to={b} l={l} ms={800} /></b><small>kg</small></div>
       <div className="pp-rec-up">+{nf(b - a)} kg <span>{t.sinceStart}</span></div>

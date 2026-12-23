@@ -4,6 +4,7 @@ import { UEBUNGEN } from "./engine/uebungsnamen.js";
 import { liftHistory, naechstesZiel, scheibenJeSeite, WDH_STUFEN } from "./engine/stats.js";
 import { diffDays } from "./engine/dates.js";
 import { Icon } from "./Icons";
+import { Barbell, Dumbbell, Kettlebell, newPlates, STANGE } from "./Gear";
 import "./record-view.css";
 
 // Rekord-Ansicht einer Übung: Bestwert je Wiederholungsbereich, beladene Hantel, Verlauf,
@@ -26,7 +27,8 @@ export const RT = {
     shareImg: "Als Bild teilen", shareBusy: "Wird erstellt …", shared: "Bild gespeichert",
     history: "REKORDLISTE", showAll: (n) => `Alle ${n} anzeigen`, showLess: "Weniger anzeigen",
     start: "Start",
-    plates: "Pro Seite auf der 20-kg-Stange", platesNew: "seit dem ersten Wert dazugekommen",
+    plates: "Pro Seite auf der 20-kg-Stange", platesTrap: "Pro Seite auf einer üblichen 25-kg-Trap-Bar",
+    perDumbbell: "Gewicht je Kurzhantel, so wie du es im Training einträgst.", perBell: "Gewicht der Kettlebell, so wie du es im Training einträgst.", platesNew: "seit dem ersten Wert dazugekommen",
     auto: "Rekorde musst du nicht eintragen. Jeder abgehakte Satz zählt, und sobald du einen Bestwert schlägst, steht er hier.",
     rangeHint: "Ein Satz zählt für jeden Bereich, den er erreicht: 100 kg × 5 ist auch dein Bestwert für 1 und 3 Wdh.",
     noRange: "In diesem Bereich hast du noch keinen Satz.",
@@ -50,7 +52,8 @@ export const RT = {
     shareImg: "Share as image", shareBusy: "Creating …", shared: "Image saved",
     history: "RECORD LOG", showAll: (n) => `Show all ${n}`, showLess: "Show less",
     start: "Start",
-    plates: "Per side on a 20 kg bar", platesNew: "added since your first entry",
+    plates: "Per side on a 20 kg bar", platesTrap: "Per side on a standard 25 kg trap bar",
+    perDumbbell: "Weight per dumbbell, as you log it in training.", perBell: "Kettlebell weight, as you log it in training.", platesNew: "added since your first entry",
     auto: "You don't log records. Every set you tick counts, and the moment you beat a best it shows up here.",
     rangeHint: "A set counts for every range it reaches: 100 kg × 5 is also your best for 1 and 3 reps.",
     noRange: "No set in this range yet.",
@@ -83,80 +86,6 @@ function CountUp({ to, fmt, ms = 900 }) {
 }
 
 // ---------- Geräte-Bühne ----------
-const PL = { 25: [124, 15], 20: [124, 12], 15: [108, 11], 10: [92, 9], 5: [66, 7], 2.5: [52, 6], 1.25: [44, 5] };
-
-// Neue Scheiben: nur wenn die Beladung vom ersten Wert innen noch genauso steckt, ist der Rest außen „dazugekommen“.
-function newPlates(now, then) {
-  const same = then.length <= now.length && then.every((p, i) => now[i] === p);
-  return now.map((_, i) => same && i >= then.length);
-}
-
-const GearDefs = () => (
-  <defs>
-    <linearGradient id="rk-bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8d8b86" /><stop offset=".5" stopColor="#d9d6cf" /><stop offset="1" stopColor="#5d5b57" /></linearGradient>
-    <linearGradient id="rk-plate" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#0f1011" /><stop offset=".45" stopColor="#2a2c2e" /><stop offset="1" stopColor="#141516" /></linearGradient>
-  </defs>
-);
-
-function Barbell({ kg, startKg }) {
-  const side = scheibenJeSeite(kg);
-  const isNew = newPlates(side, scheibenJeSeite(startKg));
-  const W = 360, H = 150, cy = H / 2, inner = 112;
-  let x = inner;
-  const plates = side.map((p, i) => { const [h, w] = PL[p]; const r = { p, x, h, w, i, neu: isNew[i] }; x += w + 2; return r; });
-  const sleeve = Math.max(x + 14, inner + 40);
-  const draw = (dir) => plates.map((r) => {
-    const px = dir > 0 ? W / 2 + r.x : W / 2 - r.x - r.w;
-    return (
-      <g key={`${dir}_${r.i}`} className={`rk-plate${r.neu ? " is-new" : ""}`} style={{ "--i": r.i, "--dx": `${dir * 40}px` }}>
-        <rect x={px} y={cy - r.h / 2} width={r.w} height={r.h} rx={Math.min(3, r.w / 2)} />
-        <rect className="rk-plate-rim" x={px + 0.5} y={cy - r.h / 2 + 4} width={r.w - 1} height={r.h - 8} rx="1.5" />
-        {r.w >= 9 && <text className="rk-plate-kg" x={px + r.w / 2} y={cy - r.h / 2 + 16} transform={`rotate(-90 ${px + r.w / 2} ${cy - r.h / 2 + 16})`}>{String(r.p).replace(".", ",")}</text>}
-      </g>
-    );
-  });
-  return (
-    <svg className="rk-gear" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
-      <GearDefs />
-      <rect x={W / 2 - inner} y={cy - 3} width={inner * 2} height="6" rx="3" fill="url(#rk-bar)" opacity=".9" />
-      <rect x={W / 2 - sleeve} y={cy - 5.5} width={sleeve - inner + 6} height="11" rx="3" fill="url(#rk-bar)" />
-      <rect x={W / 2 + inner - 6} y={cy - 5.5} width={sleeve - inner + 6} height="11" rx="3" fill="url(#rk-bar)" />
-      <rect x={W / 2 - inner - 8} y={cy - 9} width="6" height="18" rx="2" fill="#6f6d68" />
-      <rect x={W / 2 + inner + 2} y={cy - 9} width="6" height="18" rx="2" fill="#6f6d68" />
-      {draw(-1)}{draw(1)}
-    </svg>
-  );
-}
-
-function Dumbbell({ kg }) {
-  const n = Math.max(1, Math.min(4, Math.ceil(kg / 10)));
-  const W = 360, H = 150, cy = H / 2;
-  const plates = Array.from({ length: n }, (_, i) => ({ i, h: 96 - i * 10, x: 46 + i * 14 }));
-  return (
-    <svg className="rk-gear" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
-      <GearDefs />
-      <rect x={W / 2 - 60} y={cy - 6} width="120" height="12" rx="5" fill="#bcb9b2" />
-      {plates.map((p) => [-1, 1].map((d) => (
-        <g key={`${d}_${p.i}`} className="rk-plate" style={{ "--i": p.i, "--dx": `${d * 30}px` }}>
-          <rect x={d > 0 ? W / 2 + p.x : W / 2 - p.x - 12} y={cy - p.h / 2} width="12" height={p.h} rx="4" />
-        </g>
-      )))}
-    </svg>
-  );
-}
-
-function Kettlebell() {
-  return (
-    <svg className="rk-gear" viewBox="0 0 360 150" aria-hidden="true">
-      <GearDefs />
-      <g className="rk-plate" style={{ "--i": 0, "--dx": "0px" }}>
-        <path d="M152 52c0-22 12-34 28-34s28 12 28 34" fill="none" stroke="#bcb9b2" strokeWidth="10" strokeLinecap="round" />
-        <ellipse cx="180" cy="92" rx="46" ry="44" />
-      </g>
-    </svg>
-  );
-}
-
 function Ring({ wert, ziel }) {
   const k = ziel ? Math.min(1, wert / ziel) : 1;
   const r = 56, c = 2 * Math.PI * r;
@@ -293,12 +222,13 @@ export default function RecordView({ id, lifts, sessions, lang, today, onPick, o
   };
 
   const gear = !s ? null
-    : h.geraet === "lh" || h.geraet === "th" ? <Barbell key={`${id}_${stufe}`} kg={s.best.kg} startKg={s.start.kg} />
+    : h.geraet === "lh" || h.geraet === "th" ? <Barbell key={`${id}_${stufe}`} kg={s.best.kg} startKg={s.start.kg} geraet={h.geraet} />
     : h.geraet === "kh" ? <Dumbbell key={`${id}_${stufe}`} kg={s.best.kg} />
-    : h.geraet === "kb" ? <Kettlebell key={`${id}_${stufe}`} />
+    : h.geraet === "kb" ? <Kettlebell key={`${id}_${stufe}`} kg={s.best.kg} />
     : <Ring key={`${id}_${stufe}`} wert={h.mitKg ? s.best.kg : s.best.wdh} ziel={ziel ? (h.mitKg ? ziel.kg : ziel.wdh) : 0} />;
-  const barbell = s && (h.geraet === "lh" || h.geraet === "th") && s.best.kg >= 20;
-  const anyNew = barbell && newPlates(scheibenJeSeite(s.best.kg), scheibenJeSeite(s.start.kg)).some(Boolean);
+  const stange = STANGE[h.geraet];
+  const barbell = s && stange && s.best.kg >= stange;
+  const anyNew = barbell && newPlates(scheibenJeSeite(s.best.kg, stange), scheibenJeSeite(s.start.kg, stange)).some(Boolean);
 
   return createPortal(
     <div className="rk-overlay" role="presentation" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
@@ -385,7 +315,8 @@ export default function RecordView({ id, lifts, sessions, lang, today, onPick, o
                 {recs.length > 5 && <button type="button" className="mb-link" onClick={() => setAll((v) => !v)}>{all ? t.showLess : t.showAll(recs.length)}</button>}
               </section>
 
-              {barbell && <p className="rk-dim rk-small rk-foot">{t.plates}: {scheibenJeSeite(s.best.kg).map((p) => nf.format(p)).join(" + ") || "–"} kg</p>}
+              {barbell && <p className="rk-dim rk-small rk-foot">{h.geraet === "th" ? t.platesTrap : t.plates}: {scheibenJeSeite(s.best.kg, stange).map((p) => nf.format(p)).join(" + ") || "–"} kg</p>}
+              {s && h.mitKg && (h.geraet === "kh" || h.geraet === "kb") && <p className="rk-dim rk-small rk-foot">{h.geraet === "kh" ? t.perDumbbell : t.perBell}</p>}
               {h.mitKg && <p className="rk-dim rk-small rk-foot">{t.rangeHint}</p>}
               <p className="rk-dim rk-small rk-foot">{t.auto}</p>
             </>
