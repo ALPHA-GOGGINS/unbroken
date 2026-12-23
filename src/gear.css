@@ -8,3 +8,5 @@
 @keyframes rk-plate { from { opacity: 0; transform: translateX(var(--dx)); } }
 .rk-gear.is-compact { max-width: 220px; }
 @media (prefers-reduced-motion: reduce) { .rk-plate { animation: none !important; } }
+.rk-db-num { fill: #3c3d40; font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; }
+.rk-db-unit { fill: #343537; font-family: var(--font-mono); font-weight: 600; letter-spacing: .14em; }

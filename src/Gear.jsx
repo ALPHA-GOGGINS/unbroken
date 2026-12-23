@@ -112,32 +112,57 @@ export function Barbell({ kg, startKg = kg, geraet = "lh", compact = false }) {
   );
 }
 
-// Hex-Kurzhantel in Seitenansicht: Griff in der Mitte, Köpfe wachsen mit dem Gewicht (Gewicht je Hantel)
+// Hex-Kurzhantel in Seitenansicht, Maße nach üblichen Gummi-Hexhanteln: Griff 135 mm (Ø 34 mm),
+// Kopf über die Ecken etwa 120 mm + 2,6 mm je kg, Kopflänge etwa 60 mm + 1,9 mm je kg (Gewicht je Hantel).
+// Eine flache Seite zeigt zum Betrachter: darüber und darunter je eine schräge Facette.
 export function Dumbbell({ kg }) {
   const u = useId().replace(/:/g, "");
-  const W = 400, H = 176, cx = W / 2, cy = 80;
-  const k = 0.62;
-  const across = Math.max(110, Math.min(250, 95 + 36 * Math.pow(Math.max(kg, 1), 0.45))); // mm
-  const len = Math.max(55, Math.min(165, 28 + kg * 3.1)); // mm Kopflänge
-  const hh = across * k, hl = len * k, grip = 66, gr = 16 * k;
+  const W = 400, H = 176, cx = W / 2, cy = 84;
+  const kk = Math.max(2, Math.min(60, kg));
+  const k = 0.66; // Pixel je mm
+  const hh = (120 + 2.6 * kk) * k, hl = (60 + 1.9 * kk) * k;
+  const grip = (135 / 2) * k, gr = 17 * k, ring = 3.2;
+  const f = hh / 4; // Höhe einer schrägen Facette (Ecke oben/unten)
   const head = (d) => {
-    const x = d > 0 ? cx + grip : cx - grip - hl;
+    const x0 = d > 0 ? cx + grip + ring : cx - grip - ring - hl;
+    const x1 = x0 + hl, b = 2.4; // b = Fase an der Stirnkante
+    const top = cy - hh / 2, bot = cy + hh / 2;
     return (
-      <g key={d} className="rk-plate" style={{ "--i": 0, "--dx": `${d * 24}px` }}>
-        <rect x={d > 0 ? x - 4 : x + hl} y={cy - hh * 0.22} width="4" height={hh * 0.44} rx="1" fill={`url(#${u}chrome)`} />
-        <rect x={x} y={cy - hh / 2} width={hl} height={hh} rx="3" fill={`url(#${u}rubber)`} stroke="rgba(0,0,0,.85)" strokeWidth=".8" />
-        <path d={`M${x + 1} ${cy - hh * 0.25} H${x + hl - 1}`} stroke="rgba(255,255,255,.1)" strokeWidth="1" />
-        <path d={`M${x + 1} ${cy + hh * 0.25} H${x + hl - 1}`} stroke="rgba(0,0,0,.75)" strokeWidth="1" />
-        <text className="rk-plate-num" x={x + hl / 2} y={cy + 1} textAnchor="middle" dominantBaseline="central" fontSize={Math.min(hl * 0.3, hh * 0.15)}>{fmt(kg)}</text>
+      <g key={d} className="rk-plate" style={{ "--i": 0, "--dx": `${d * 22}px` }}>
+        {/* obere Facette */}
+        <polygon points={`${x0 + b},${top} ${x1 - b},${top} ${x1},${top + f} ${x0},${top + f}`} fill={`url(#${u}dbTop)`} />
+        {/* vordere flache Seite */}
+        <rect x={x0} y={top + f} width={hl} height={hh / 2} fill={`url(#${u}dbFront)`} />
+        {/* untere Facette */}
+        <polygon points={`${x0},${bot - f} ${x1},${bot - f} ${x1 - b},${bot} ${x0 + b},${bot}`} fill={`url(#${u}dbBot)`} />
+        {/* Kanten */}
+        <path d={`M${x0} ${top + f} H${x1}`} stroke="rgba(255,255,255,.16)" strokeWidth=".8" />
+        <path d={`M${x0} ${bot - f} H${x1}`} stroke="rgba(0,0,0,.8)" strokeWidth=".8" />
+        <path d={`M${x0 + b} ${top} L${x0} ${top + f} V${bot - f} L${x0 + b} ${bot} M${x1 - b} ${top} L${x1} ${top + f} V${bot - f} L${x1 - b} ${bot}`}
+          fill="none" stroke="rgba(0,0,0,.9)" strokeWidth="1" />
+        <path d={`M${x0 + b} ${top} H${x1 - b}`} stroke="rgba(255,255,255,.22)" strokeWidth=".8" />
+        {/* eingeprägtes Gewicht auf der flachen Seite */}
+        <text className="rk-db-num" x={x0 + hl / 2} y={cy - 1} textAnchor="middle" dominantBaseline="central" fontSize={Math.min(hl * 0.26, hh * 0.13)}>{fmt(kg)}</text>
+        <text className="rk-db-unit" x={x0 + hl / 2} y={cy + Math.min(hl * 0.26, hh * 0.13) * 0.9} textAnchor="middle" dominantBaseline="central" fontSize={Math.min(hl * 0.1, 7)}>KG</text>
       </g>
     );
   };
   return (
     <svg className="rk-gear" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
       <Defs u={u} />
-      <ellipse cx={cx} cy={cy + hh / 2 + 8} rx={grip + hl + 6} ry="7" fill={`url(#${u}shadow)`} />
-      <rect x={cx - grip} y={cy - gr} width={grip * 2} height={gr * 2} fill={`url(#${u}shaft)`} />
-      <rect x={cx - grip + 10} y={cy - gr} width={grip * 2 - 20} height={gr * 2} fill={`url(#${u}knurl)`} />
+      <defs>
+        <linearGradient id={`${u}dbTop`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3d3e40" /><stop offset="1" stopColor="#26272a" /></linearGradient>
+        <linearGradient id={`${u}dbFront`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#222326" /><stop offset=".5" stopColor="#1a1b1d" /><stop offset="1" stopColor="#131415" /></linearGradient>
+        <linearGradient id={`${u}dbBot`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0e0f10" /><stop offset="1" stopColor="#050505" /></linearGradient>
+      </defs>
+      <ellipse cx={cx} cy={cy + hh / 2 + 7} rx={grip + hl + 10} ry="6" fill={`url(#${u}shadow)`} />
+      {/* Griff mit Rändelung, an den Enden glatt */}
+      <rect x={cx - grip} y={cy - gr} width={grip * 2} height={gr * 2} fill={`url(#${u}chrome)`} />
+      <rect x={cx - grip + 9} y={cy - gr} width={grip * 2 - 18} height={gr * 2} fill={`url(#${u}knurl)`} />
+      {/* Stahlringe zwischen Griff und Kopf */}
+      {[-1, 1].map((d) => (
+        <rect key={d} x={d > 0 ? cx + grip : cx - grip - ring} y={cy - hh * 0.2} width={ring} height={hh * 0.4} rx="1" fill={`url(#${u}chrome)`} />
+      ))}
       {head(-1)}{head(1)}
     </svg>
   );
