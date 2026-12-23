@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { tx } from "./tx";
 import Md from "./Md";
 import { Icon } from "./Icons";
+import { lk } from "./lokal.js";
 import { ExerciseMuscles } from "./MuscleMap";
 import { SATZARTEN, SATZART_TEXT, SATZART_KURZ, SATZART_OPTION, FAILURE_TEXT, isWarmup } from "./engine/bibliothek.js";
 import {
@@ -137,8 +138,8 @@ export function setText(x, unit, l = "de") {
   return x.kg ? `${fmtKg(x.kg, l)} × ${r || "–"}` : r;
 }
 
-const readTimer = () => { try { return JSON.parse(localStorage.getItem(TIMER_KEY) || "null"); } catch { return null; } };
-const writeTimer = (v) => { try { if (v) localStorage.setItem(TIMER_KEY, JSON.stringify(v)); else localStorage.removeItem(TIMER_KEY); } catch { /* egal */ } };
+const readTimer = () => { try { return JSON.parse(localStorage.getItem(lk(TIMER_KEY)) || "null"); } catch { return null; } };
+const writeTimer = (v) => { try { if (v) localStorage.setItem(lk(TIMER_KEY), JSON.stringify(v)); else localStorage.removeItem(lk(TIMER_KEY)); } catch { /* egal */ } };
 
 // Kurzer Ton am Ende der Pause (nur nach einer Berührung erlaubt, daher beim ersten Abhaken vorbereitet)
 let audio = null;

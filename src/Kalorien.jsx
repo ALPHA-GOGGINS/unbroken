@@ -2,8 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "./Icons.jsx";
 import { ALLTAG, DAUER, EIWEISS, berechne, istJugendlich, pruefe, ziele } from "./engine/kalorien.js";
+import { lk } from "./lokal.js";
 
-// Kalorienrechner in "Mein Bereich". Rechnet live, speichert die Eingaben lokal.
+// Kalorienrechner in "Mein Bereich". Rechnet live. Die Eingaben liegen in Supabase (user_progress.kalorien,
+// sql/15_kalorien.sql), damit sie auf jedem Gerät da sind, und als Kopie im Browser des Kontos (src/lokal.js).
+// Der neuere Stand gilt; fehlt die Spalte noch, bleiben sie nur im Browser.
 // Formeln und Grenzen stehen in src/engine/kalorien.js.
 
 const KEY = "ub_kalorien";
@@ -132,8 +135,10 @@ function bfMid(p) {
 }
 
 function load() {
-  try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; }
+  try { return JSON.parse(localStorage.getItem(lk(KEY)) || "null"); } catch { return null; }
 }
+const neuer = (a, b) => (!a ? b : !b ? a : (b.geaendert || "") > (a.geaendert || "") ? b : a);
+const ausgefuellt = (e) => !!(e.geschlecht || e.alter !== "" || e.gewicht !== "" || e.groesse !== "" || e.kfa !== "");
 
 function useCountTo(to, ms = 650) {
   const [v, setV] = useState(to || 0);
@@ -168,23 +173,39 @@ function NumField({ id, label, unit, value, onChange, bad, step = 1, inputMode =
   );
 }
 
-export default function Kalorien({ lang, planTage }) {
+export default function Kalorien({ lang, planTage, gespeichert, onSave }) {
   const l = lang === "de" ? "de" : "en";
   const t = T[l];
   const nf = useMemo(() => new Intl.NumberFormat(l === "de" ? "de-DE" : "en-US"), [l]);
   const fmt = (n) => nf.format(n);
-  const [e, setE] = useState(() => {
-    const s = load();
+  const [start] = useState(() => {
+    const s = neuer(gespeichert || null, load());
     return {
       geschlecht: "", alter: "", gewicht: "", groesse: "", kfa: "",
       alltag: "etwas", einheiten: planTage || 3, dauer: 60, ziel: "halten",
       ...(s || {}),
     };
   });
+  const [e, setE] = useState(start);
   const [bfOpen, setBfOpen] = useState(false);
-  const set = (k) => (v) => setE((x) => ({ ...x, [k]: v }));
+  const set = (k) => (v) => setE((x) => ({ ...x, [k]: v, geaendert: new Date().toISOString() }));
 
-  useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(e)); } catch { /* voll oder privat */ } }, [e]);
+  // Lokal sofort, in Supabase leicht verzögert. Lokale Werte, die Supabase noch nicht hat, werden beim Öffnen nachgereicht.
+  // Kam der Startstand aus Supabase, gilt er als gespeichert (kein erneutes Hochladen beim Öffnen).
+  const [schonDa] = useState(() => (gespeichert && neuer(gespeichert, load()) === gespeichert ? JSON.stringify(start) : null));
+  const remote = useRef(schonDa);
+  const pending = useRef(null);
+  const saveRef = useRef(onSave);
+  saveRef.current = onSave;
+  useEffect(() => {
+    try { localStorage.setItem(lk(KEY), JSON.stringify(e)); } catch { /* voll oder privat */ }
+    const json = JSON.stringify(e);
+    if (!saveRef.current || json === remote.current || !ausgefuellt(e)) return;
+    clearTimeout(pending.current?.t);
+    const send = () => { pending.current = null; remote.current = json; saveRef.current?.(e); };
+    pending.current = { t: setTimeout(send, 800), send };
+  }, [e]);
+  useEffect(() => () => { if (pending.current) { clearTimeout(pending.current.t); pending.current.send(); } }, []);
 
   const jung = e.alter !== "" && istJugendlich(e.alter);
   const erlaubt = ziele(e.alter === "" ? 30 : e.alter);
