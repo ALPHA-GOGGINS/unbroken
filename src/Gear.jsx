@@ -2,17 +2,15 @@ import { useId } from "react";
 import { scheibenJeSeite } from "./engine/stats.js";
 import "./gear.css";
 
-// Realistische Geräte für die Rekord-Ansicht (und die Handy-Vorschau), leicht von schräg rechts gesehen.
-// Maße nach echten Geräten: Stange 2,2 m mit 50-mm-Hülsen, Bumper-Scheiben 450 mm (10 bis 25 kg),
+// Realistische Geräte für die Rekord-Ansicht (und die Handy-Vorschau) in Seitenansicht wie beim Beladen.
+// Maße nach echten Geräten: 29-mm-Stange, Bund, 50-mm-Hülse (415 mm), Bumper-Scheiben 450 mm (10 bis 25 kg),
 // Wechselscheiben aus Stahl kleiner. Kurzhantel als Hex-Hantel, Kettlebell aus Guss.
 // Bewegung nur über transform/opacity.
 
 export const STANGE = { lh: 20, th: 25 };
 
-const MM = 0.29; // Pixel je Millimeter
 // Gewicht -> [Durchmesser mm, Dicke mm, Stahl?]
 const PLATE = { 25: [450, 72, false], 20: [450, 60, false], 15: [450, 48, false], 10: [450, 36, false], 5: [228, 26, true], 2.5: [190, 20, true], 1.25: [160, 15, true] };
-const SKEW = 0.24; // Ellipse der Stirnseite: Breite / Höhe
 
 const fmt = (p) => String(p).replace(".", ",");
 
@@ -35,9 +33,9 @@ function Defs({ u }) {
       <pattern id={`${u}knurl`} width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
         <rect width="3" height="3" fill="none" /><path d="M0 0H3M0 0V3" stroke="#1a1a19" strokeWidth=".6" opacity=".55" />
       </pattern>
-      <linearGradient id={`${u}rubber`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#0c0c0c" /><stop offset=".18" stopColor="#3a3b3c" /><stop offset=".32" stopColor="#1d1e1f" />
-        <stop offset=".75" stopColor="#141515" /><stop offset="1" stopColor="#060606" />
+      <linearGradient id={`${u}rubber`} x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stopColor="#0d0d0d" /><stop offset=".22" stopColor="#2f3031" /><stop offset=".5" stopColor="#202122" />
+        <stop offset=".85" stopColor="#141515" /><stop offset="1" stopColor="#080808" />
       </linearGradient>
       <radialGradient id={`${u}face`} cx=".42" cy=".38" r=".75">
         <stop offset="0" stopColor="#2c2d2e" /><stop offset=".7" stopColor="#171818" /><stop offset="1" stopColor="#0b0b0b" />
@@ -58,130 +56,88 @@ function Defs({ u }) {
   );
 }
 
-// Ein Zylinder entlang der x-Achse von x0 bis x1 (x1 > x0), sichtbare Stirnseite bei `face`.
-function Cyl({ x0, x1, cy, ry, band, face, faceX, children, className, style }) {
-  const rx = ry * SKEW;
-  return (
-    <g className={className} style={style}>
-      <path d={`M${x0} ${cy - ry} H${x1} A${rx} ${ry} 0 0 1 ${x1} ${cy + ry} H${x0} A${rx} ${ry} 0 0 1 ${x0} ${cy - ry} Z`} fill={band} />
-      <ellipse cx={faceX} cy={cy} rx={rx} ry={ry} fill={face} />
-      {children}
-    </g>
-  );
-}
-
+// Langhantel in Seitenansicht, eine Seite groß (wie beim Beladen): Stange kommt von links, dann Bund,
+// dann die 50-mm-Hülse. Die Scheiben stecken auf der Hülse, die Hülse schaut hinten wieder heraus.
+// Maße: Scheiben 450 mm (Bumper, 10–25 kg), Wechselscheiben aus Stahl kleiner, Hülse 415 mm.
 export function Barbell({ kg, startKg = kg, geraet = "lh", compact = false }) {
   const u = useId().replace(/:/g, "");
   const stange = STANGE[geraet] || 20;
   const side = scheibenJeSeite(kg, stange);
   const isNew = newPlates(side, scheibenJeSeite(startKg, stange));
-  const W = 400, H = 190, cx = W / 2, cy = 92;
-  const collar = 64, sleeveLen = 415 * MM; // innerer Bund, Hülsenlänge
-  const total = side.reduce((a, p) => a + PLATE[p][1] * MM + 1, 0);
-  const squeeze = total > sleeveLen - 10 ? (sleeveLen - 10) / total : 1;
-  let off = collar + 6;
+  const k = 0.31; // Pixel je mm
+  const W = 400, H = 176, cy = 80;
+  const sleeveLen = 415 * k, sleeveR = 25 * k, shaftR = 14.5 * k, collarR = 37 * k, collarW = 30 * k;
+  const total = side.reduce((a, p) => a + PLATE[p][1] * k + 1.2, 0);
+  const squeeze = total > sleeveLen - 12 ? (sleeveLen - 12) / total : 1;
+  const sleeveX = 128, end = sleeveX + sleeveLen;
+  let x = sleeveX + 1;
   const plates = side.map((p, i) => {
     const [d, t, steel] = PLATE[p];
-    const r = { p, i, ry: (d / 2) * MM, w: t * MM * squeeze, steel, neu: isNew[i], off };
-    off += r.w + 1;
+    const r = { p, i, x, w: t * k * squeeze, h: d * k, steel, neu: isNew[i] };
+    x += r.w + 1.2;
     return r;
   });
-  const sleeveR = 25 * MM, shaftR = 14 * MM;
-  const end = collar + sleeveLen;
-  const outer = plates[plates.length - 1];
-  const plate = (r, dir) => {
-    const a = dir > 0 ? cx + r.off : cx - r.off - r.w;
-    const b = a + r.w;
-    // Rechte Seite: Stirn außen (b). Linke Seite: Stirn zur Mitte (b) – beide Seiten zeigen nach rechts.
-    const rx = r.ry * SKEW;
-    const label = dir > 0 && r === outer && !r.steel;
-    return (
-      <Cyl key={`${dir}_${r.i}`} x0={a} x1={b} cy={cy} ry={r.ry} band={`url(#${u}${r.steel ? "steel" : "rubber"})`}
-        face={`url(#${u}${r.steel ? "steelface" : "face"})`} faceX={b} className="rk-plate" style={{ "--i": r.i, "--dx": `${dir * 46}px` }}>
-        {!r.steel && <ellipse cx={b} cy={cy} rx={rx * 0.9} ry={r.ry * 0.9} fill="none" stroke="rgba(255,255,255,.07)" strokeWidth="1.2" />}
-        {!r.steel && <ellipse cx={b} cy={cy} rx={rx * 0.34} ry={r.ry * 0.34} fill="none" stroke="rgba(255,255,255,.06)" strokeWidth="1" />}
-        <ellipse cx={b} cy={cy} rx={rx * (r.steel ? 0.42 : 0.22)} ry={r.ry * (r.steel ? 0.42 : 0.22)} fill={`url(#${u}chrome)`} opacity=".85" />
-        {r.neu && <ellipse className="rk-plate-new" cx={b} cy={cy} rx={rx * 0.97} ry={r.ry * 0.97} />}
-        {label && (
-          <g transform={`translate(${b} ${cy}) scale(${SKEW} 1)`}>
-            <text className="rk-plate-num" x="0" y={-r.ry * 0.5} textAnchor="middle" dominantBaseline="middle" fontSize={r.ry * 0.36}>{fmt(r.p)}</text>
-            <text className="rk-plate-unit" x="0" y={r.ry * 0.56} textAnchor="middle" dominantBaseline="middle" fontSize={r.ry * 0.17}>KG</text>
-          </g>
-        )}
-        {!label && !r.steel && r.w > 8 && (
-          <text className="rk-plate-edge" x={a + r.w / 2} y={cy - r.ry * 0.62} textAnchor="middle" dominantBaseline="middle"
-            transform={`rotate(-90 ${a + r.w / 2} ${cy - r.ry * 0.62})`}>{fmt(r.p)}</text>
-        )}
-      </Cyl>
-    );
-  };
-  const trap = geraet === "th";
   return (
     <svg className={`rk-gear${compact ? " is-compact" : ""}`} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
       <Defs u={u} />
-      <ellipse cx={cx} cy={cy + 70} rx={end + 6} ry="9" fill={`url(#${u}shadow)`} />
-      {trap ? (
-        <g>
-          <path d={`M${cx - collar} ${cy} L${cx - 34} ${cy - 22} H${cx + 34} L${cx + collar} ${cy} L${cx + 34} ${cy + 22} H${cx - 34} Z`}
-            fill="none" stroke={`url(#${u}shaft)`} strokeWidth="7" strokeLinejoin="round" />
-          {[-1, 1].map((d) => <rect key={d} x={cx + d * 22 - 3.5} y={cy - 22} width="7" height="44" rx="3" fill={`url(#${u}shaft)`} />)}
-          {[-1, 1].map((d) => <rect key={`k${d}`} x={cx + d * 22 - 3.5} y={cy - 14} width="7" height="28" fill={`url(#${u}knurl)`} />)}
-        </g>
-      ) : (
-        <>
-          <rect x={cx - collar} y={cy - shaftR} width={collar * 2} height={shaftR * 2} fill={`url(#${u}shaft)`} />
-          <rect x={cx - collar + 12} y={cy - shaftR} width={collar * 2 - 24} height={shaftR * 2} fill={`url(#${u}knurl)`} />
-        </>
-      )}
-      {/* Hülsen mit Bund */}
-      {[-1, 1].map((d) => (
-        <g key={`s${d}`}>
-          <rect x={d > 0 ? cx + collar : cx - end} y={cy - sleeveR} width={sleeveLen} height={sleeveR * 2} fill={`url(#${u}chrome)`} />
-          <Cyl x0={d > 0 ? cx + collar - 4 : cx - collar - 2} x1={d > 0 ? cx + collar + 2 : cx - collar + 4} cy={cy} ry={sleeveR * 1.9}
-            band={`url(#${u}chrome)`} face={`url(#${u}steelface)`} faceX={d > 0 ? cx + collar + 2 : cx - collar + 4} />
+      <defs>
+        <linearGradient id={`${u}fade`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".55" stopColor="#fff" stopOpacity="1" /></linearGradient>
+        <mask id={`${u}m`}><rect x="0" y="0" width={sleeveX} height={H} fill={`url(#${u}fade)`} /><rect x={sleeveX} y="0" width={W} height={H} fill="#fff" /></mask>
+      </defs>
+      <ellipse cx={(sleeveX + end) / 2 + 6} cy={cy + 225 * k + 8} rx={sleeveLen * 0.75} ry="7" fill={`url(#${u}shadow)`} />
+      <g mask={`url(#${u}m)`}>
+        {/* Stange mit Rändelung */}
+        <rect x="-4" y={cy - shaftR} width={sleeveX - collarW + 6} height={shaftR * 2} fill={`url(#${u}shaft)`} />
+        {geraet !== "th" && <rect x="-4" y={cy - shaftR} width={sleeveX - collarW - 26} height={shaftR * 2} fill={`url(#${u}knurl)`} />}
+      </g>
+      {/* Bund */}
+      <rect x={sleeveX - collarW} y={cy - collarR} width={collarW} height={collarR * 2} rx="2" fill={`url(#${u}chrome)`} />
+      <rect x={sleeveX - collarW} y={cy - collarR} width="1.2" height={collarR * 2} fill="rgba(0,0,0,.45)" />
+      {/* Hülse bis zur Endkappe */}
+      <rect x={sleeveX} y={cy - sleeveR} width={sleeveLen} height={sleeveR * 2} fill={`url(#${u}chrome)`} />
+      <rect x={end - 3} y={cy - sleeveR} width="3" height={sleeveR * 2} rx="1.2" fill="#3a3936" />
+      {/* Scheiben */}
+      {plates.map((r) => (
+        <g key={r.i} className="rk-plate" style={{ "--i": r.i, "--dx": "42px" }}>
+          <rect x={r.x} y={cy - r.h / 2} width={r.w} height={r.h} rx={Math.min(3, r.w / 3)} fill={`url(#${u}${r.steel ? "steel" : "rubber"})`} stroke="rgba(0,0,0,.85)" strokeWidth=".8" />
+          <rect x={r.x + 0.8} y={cy - r.h / 2 + 1} width={Math.max(0.6, r.w * 0.14)} height={r.h - 2} rx=".6" fill="rgba(255,255,255,.08)" />
+          {r.neu && <rect className="rk-plate-new" x={r.x - 0.6} y={cy - r.h / 2 - 0.6} width={r.w + 1.2} height={r.h + 1.2} rx={Math.min(3.4, r.w / 3)} />}
+          {!r.steel && r.w >= 10 && (
+            <text className="rk-plate-edge" x={r.x + r.w / 2} y={cy - r.h * 0.3} textAnchor="middle" dominantBaseline="central"
+              transform={`rotate(-90 ${r.x + r.w / 2} ${cy - r.h * 0.3})`}>{fmt(r.p)} KG</text>
+          )}
         </g>
       ))}
-      {[...plates].reverse().map((r) => plate(r, -1))}
-      {plates.map((r) => plate(r, 1))}
-      <ellipse cx={cx + end} cy={cy} rx={sleeveR * SKEW * 1.4} ry={sleeveR} fill={`url(#${u}steelface)`} />
     </svg>
   );
 }
 
-// Hex-Kurzhantel: Kopfgröße wächst mit dem Gewicht, Zahl auf dem Kopf (Gewicht je Hantel)
+// Hex-Kurzhantel in Seitenansicht: Griff in der Mitte, Köpfe wachsen mit dem Gewicht (Gewicht je Hantel)
 export function Dumbbell({ kg }) {
   const u = useId().replace(/:/g, "");
-  const W = 400, H = 190, cx = W / 2, cy = 92;
-  const across = Math.max(110, Math.min(260, 95 + 36 * Math.pow(Math.max(kg, 1), 0.45))); // mm über die Ecken
-  const len = Math.max(60, Math.min(170, 30 + kg * 3.1)); // mm Kopflänge
-  const hy = (across / 2) * MM * 1.35, hl = len * MM * 1.35, grip = 62;
-  const rx = hy * SKEW;
+  const W = 400, H = 176, cx = W / 2, cy = 80;
+  const k = 0.62;
+  const across = Math.max(110, Math.min(250, 95 + 36 * Math.pow(Math.max(kg, 1), 0.45))); // mm
+  const len = Math.max(55, Math.min(165, 28 + kg * 3.1)); // mm Kopflänge
+  const hh = across * k, hl = len * k, grip = 66, gr = 16 * k;
   const head = (d) => {
-    const a = d > 0 ? cx + grip : cx - grip - hl;
-    const b = a + hl;
-    const hex = (x) => [[0, -1], [0.87, -0.5], [0.87, 0.5], [0, 1], [-0.87, 0.5], [-0.87, -0.5]].map(([px, py]) => `${x + px * rx},${cy + py * hy}`).join(" ");
+    const x = d > 0 ? cx + grip : cx - grip - hl;
     return (
-      <g key={d} className="rk-plate" style={{ "--i": 0, "--dx": `${d * 30}px` }}>
-        <polygon fill={`url(#${u}rubber)`} points={[[a, -1, 0], [b, -1, 0], [b, -0.5, 0.87], [b, 0.5, 0.87], [b, 1, 0], [a, 1, 0], [a, 0.5, -0.87], [a, -0.5, -0.87]]
-          .map(([x, py, px]) => `${x + px * rx},${cy + py * hy}`).join(" ")} />
-        <path d={`M${a - 0.87 * rx} ${cy - hy * 0.5} H${b}`} stroke="rgba(255,255,255,.1)" strokeWidth="1" />
-        <path d={`M${a - 0.87 * rx} ${cy + hy * 0.5} H${b}`} stroke="rgba(0,0,0,.7)" strokeWidth="1" />
-        <polygon points={hex(b)} fill={`url(#${u}face)`} stroke="rgba(255,255,255,.06)" />
-        <ellipse cx={b} cy={cy} rx={rx * 0.42} ry={hy * 0.42} fill={`url(#${u}chrome)`} opacity=".9" />
-        {d > 0 && (
-          <g transform={`translate(${b} ${cy}) scale(${SKEW} 1)`}>
-            <text className="rk-plate-num" x="0" y={-hy * 0.62} textAnchor="middle" dominantBaseline="middle" fontSize={hy * 0.36}>{fmt(kg)}</text>
-          </g>
-        )}
+      <g key={d} className="rk-plate" style={{ "--i": 0, "--dx": `${d * 24}px` }}>
+        <rect x={d > 0 ? x - 4 : x + hl} y={cy - hh * 0.22} width="4" height={hh * 0.44} rx="1" fill={`url(#${u}chrome)`} />
+        <rect x={x} y={cy - hh / 2} width={hl} height={hh} rx="3" fill={`url(#${u}rubber)`} stroke="rgba(0,0,0,.85)" strokeWidth=".8" />
+        <path d={`M${x + 1} ${cy - hh * 0.25} H${x + hl - 1}`} stroke="rgba(255,255,255,.1)" strokeWidth="1" />
+        <path d={`M${x + 1} ${cy + hh * 0.25} H${x + hl - 1}`} stroke="rgba(0,0,0,.75)" strokeWidth="1" />
+        <text className="rk-plate-num" x={x + hl / 2} y={cy + 1} textAnchor="middle" dominantBaseline="central" fontSize={Math.min(hl * 0.3, hh * 0.15)}>{fmt(kg)}</text>
       </g>
     );
   };
   return (
     <svg className="rk-gear" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
       <Defs u={u} />
-      <ellipse cx={cx} cy={cy + hy + 8} rx={grip + hl + 10} ry="8" fill={`url(#${u}shadow)`} />
-      <rect x={cx - grip - 2} y={cy - 6} width={grip * 2 + 4} height="12" rx="2" fill={`url(#${u}chrome)`} />
-      <rect x={cx - grip + 12} y={cy - 6} width={grip * 2 - 24} height="12" fill={`url(#${u}knurl)`} />
+      <ellipse cx={cx} cy={cy + hh / 2 + 8} rx={grip + hl + 6} ry="7" fill={`url(#${u}shadow)`} />
+      <rect x={cx - grip} y={cy - gr} width={grip * 2} height={gr * 2} fill={`url(#${u}shaft)`} />
+      <rect x={cx - grip + 10} y={cy - gr} width={grip * 2 - 20} height={gr * 2} fill={`url(#${u}knurl)`} />
       {head(-1)}{head(1)}
     </svg>
   );
