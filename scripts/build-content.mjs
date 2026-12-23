@@ -162,12 +162,18 @@ const kompakt = sql06.split("\n").filter((z) => z.trim() && !z.trim().startsWith
   .replace(/\n(?!(alter|INSERT|select) )/g, " ") + "\n";
 writeFileSync(join(ROOT, "sql/07_eigene_plaene_kompakt.sql"), kompakt);
 
+// Gerät für die Rekord-Ansicht: lh = Langhantel (Scheiben werden gezeichnet), th = Trap-Bar,
+// kh = Kurzhanteln, kb = Kettlebell, leer = sonstiges/Körpergewicht.
+const geraetOf = (u) => {
+  const eq = u.equipment || [];
+  return eq.includes("langhantel") ? "lh" : eq.includes("trap_bar") ? "th" : eq.includes("kurzhanteln") ? "kh" : eq.includes("kettlebell") ? "kb" : "";
+};
 const namen = Object.entries(bib.uebungen)
   .sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true }))
-  .map(([id, u]) => `  ${JSON.stringify(id)}: [${JSON.stringify(u.anzeige.de)}, ${JSON.stringify(u.anzeige.en)}, ${JSON.stringify(u.einheit)}],`);
+  .map(([id, u]) => `  ${JSON.stringify(id)}: [${JSON.stringify(u.anzeige.de)}, ${JSON.stringify(u.anzeige.en)}, ${JSON.stringify(u.einheit)}, ${JSON.stringify(geraetOf(u))}],`);
 writeFileSync(join(ROOT, "src/engine/uebungsnamen.js"),
 `// Automatisch erzeugt mit: node scripts/build-content.mjs (Quelle: content/uebungsbibliothek)
-// uebung_id: [Name DE, Name EN, Einheit (wdh | sek | min)]. IDs nie anzeigen, nur die Namen.
+// uebung_id: [Name DE, Name EN, Einheit (wdh | sek | min), Gerät (lh | th | kh | kb | leer)]. IDs nie anzeigen, nur die Namen.
 export const UEBUNGEN = {
 ${namen.join("\n")}
 };

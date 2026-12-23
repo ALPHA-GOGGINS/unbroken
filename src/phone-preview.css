@@ -413,3 +413,32 @@
 .pp-kcal-mbar .is-protein, .pp-kcal-macros .is-protein i { background: #FF6B6B; }
 .pp-kcal-mbar .is-carbs, .pp-kcal-macros .is-carbs i { background: #FFC247; }
 .pp-kcal-mbar .is-fat, .pp-kcal-macros .is-fat i { background: #A78BFA; }
+
+/* Rekorde: Liste mit Verlauf, antippen zeigt die kleine Rekord-Ansicht (spiegelt src/RecordView.jsx) */
+.pp-lifts { list-style: none; margin: 8px 0 0; padding: 0; }
+.pp-lifts li { border-top: 1px solid var(--line); animation: pp-rise .5s var(--ease) both; animation-delay: calc(.2s + var(--i, 0) * .07s); }
+.pp-lifts li:first-child { border-top: 0; }
+.pp-lifts button { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 44px auto; align-items: center; gap: 8px; padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pp-lift-name { display: flex; flex-direction: column; font-size: 11.5px; font-weight: 600; color: var(--text); min-width: 0; }
+.pp-lift-name small { font-size: 9.5px; font-weight: 400; color: var(--muted); }
+.pp-lifts svg { width: 44px; height: 18px; }
+.pp-lifts path { fill: none; stroke: var(--c-progress); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.pp-lifts b { font: 700 11.5px var(--font-display); color: var(--c-progress); white-space: nowrap; }
+.pp-rec { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.pp-rec .pp-card-top { width: 100%; }
+.pp-rec-back { display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; padding: 0; color: var(--text-2); font: 600 10px var(--font-body); cursor: pointer; }
+.pp-flip { transform: scaleX(-1); }
+.pp-rec-stufen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; width: 100%; margin-top: 10px; padding: 2px; border-radius: 9px; background: var(--bg-raised); border: 1px solid var(--line); }
+.pp-rec-stufen button { border: 0; border-radius: 7px; background: none; padding: 5px 0; color: var(--muted); font: 600 10px var(--font-body); cursor: pointer; }
+.pp-rec-stufen button.is-on { background: #26282A; color: var(--text); }
+.pp-rec-bar { width: 100%; display: flex; justify-content: center; margin-top: 4px; }
+.pp-rec-label { font: 8px var(--font-mono); letter-spacing: .16em; color: var(--muted); margin-top: 2px; }
+.pp-rec-val { display: flex; align-items: baseline; gap: 4px; line-height: 1; margin-top: 2px; }
+.pp-rec-val b { font: 800 40px var(--font-display); letter-spacing: -0.04em; color: var(--text); font-variant-numeric: tabular-nums; }
+.pp-rec-val small { font: 600 13px var(--font-display); color: var(--muted); }
+.pp-rec-up { margin-top: 4px; font: 700 10.5px var(--font-display); color: var(--c-progress); }
+.pp-rec-up span { font: 400 10px var(--font-body); color: var(--text-2); }
+.pp-rec-tn { width: 100%; display: flex; justify-content: space-between; align-items: baseline; padding-top: 6px; margin-top: 6px; border-top: 1px solid var(--line); }
+.pp-rec-tn span { font: 8.5px var(--font-mono); letter-spacing: .16em; color: var(--muted); }
+.pp-rec-tn b { font: 700 12px var(--font-display); color: var(--text-2); }
+.pp-rec-tn.is-now span, .pp-rec-tn.is-now b { color: var(--c-progress); }

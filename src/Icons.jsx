@@ -39,6 +39,7 @@ const P = {
   mail: <><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" /><path d="m4.5 7 7.5 6 7.5-6" /></>,
   teller: <><circle cx="12.5" cy="12.5" r="6.5" /><circle cx="12.5" cy="12.5" r="3.2" opacity=".55" /><path d="M3.5 3.5v5.5a1.5 1.5 0 0 0 3 0V3.5M5 9v11.5M21 3.5c-1.6 1-2 3-2 5s.6 2.5 2 2.5v9.5" /></>,
   pfeil: <><path d="M5 12h14M13 6l6 6-6 6" /></>,
+  teilen: <><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8" /><path d="M8 11H6v9.5h12V11h-2" /></>,
   einstellungen: <><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></>,
 };
 

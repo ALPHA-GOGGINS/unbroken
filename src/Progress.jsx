@@ -1,8 +1,10 @@
 import { useMemo, useState } from "react";
 import { UEBUNGEN } from "./engine/uebungsnamen.js";
-import { periodStats, personalRecords, milestones, consistencyGrid } from "./engine/stats.js";
+import { periodStats, personalRecords, milestones, consistencyGrid, liftOverview } from "./engine/stats.js";
 import { diffDays } from "./engine/dates.js";
 import { Medal } from "./Rang";
+import { Icon } from "./Icons";
+import RecordView from "./RecordView";
 import "./progress.css";
 
 // Fortschritts-Dashboard: Woche/Monat, Verlauf, Beständigkeit, persönliche Rekorde, Abzeichen-Stand (Details im Konto).
@@ -29,12 +31,14 @@ const T = {
     legend: [["erledigt", "Erledigt"], ["verpasst", "Verpasst"], ["ruhe", "Ruhetag"]],
     cell: { erledigt: (n) => `erledigt, ${n} Sätze`, verpasst: "verpasst", ruhe: "Ruhetag", offen: "heute offen", zukunft: "", vor_start: "vor dem Start" },
     records: "PERSÖNLICHE REKORDE",
-    recordsHint: "Ein Rekord zählt, wenn du deinen bisherigen Bestwert schlägst.",
-    recordsEmpty: "Nach zwei Einheiten mit derselben Übung siehst du hier deine Bestwerte.",
-    best: "Bestwert", maxReps: "Meiste Wdh.",
+    recordsHint: "Ein Rekord zählt, wenn du deinen bisherigen Bestwert schlägst. Tipp eine Übung an für alle Bestwerte.",
+    recordsEmpty: "Nach deiner ersten Einheit siehst du hier deine Bestwerte, je Übung mit Verlauf.",
+    biggestJump: "GRÖSSTER SPRUNG",
+    rangeReps: (n) => `${n} Wdh.`,
+    startValue: "Startwert",
+    maxReps: "Meiste Wdh.",
     repsShort: "Wdh.",
     newRec: "Neu",
-    since: (kg, d) => `Start: ${kg} · ${d}`,
     showAll: (n) => `Alle ${n} anzeigen`, showLess: "Weniger anzeigen",
     recentPR: (n) => `${n} ${n === 1 ? "neuer Rekord" : "neue Rekorde"} in den letzten 7 Tagen`,
     badgesTitle: "ABZEICHEN",
@@ -63,12 +67,14 @@ const T = {
     legend: [["erledigt", "Done"], ["verpasst", "Missed"], ["ruhe", "Rest day"]],
     cell: { erledigt: (n) => `done, ${n} sets`, verpasst: "missed", ruhe: "rest day", offen: "open today", zukunft: "", vor_start: "before your start" },
     records: "PERSONAL RECORDS",
-    recordsHint: "A record counts when you beat your previous best.",
-    recordsEmpty: "After two sessions with the same exercise you'll see your bests here.",
-    best: "Best", maxReps: "Most reps",
+    recordsHint: "A record counts when you beat your previous best. Tap an exercise for all its bests.",
+    recordsEmpty: "After your first session you'll see your bests here, each exercise with its history.",
+    biggestJump: "BIGGEST JUMP",
+    rangeReps: (n) => `${n} ${n === 1 ? "rep" : "reps"}`,
+    startValue: "Start value",
+    maxReps: "Most reps",
     repsShort: "reps",
     newRec: "New",
-    since: (kg, d) => `Start: ${kg} · ${d}`,
     showAll: (n) => `Show all ${n}`, showLess: "Show less",
     recentPR: (n) => `${n} new ${n === 1 ? "record" : "records"} in the last 7 days`,
     badgesTitle: "BADGES",
@@ -174,40 +180,63 @@ function Consistency({ grid, t, l }) {
   );
 }
 
-function Records({ records, today, t, l, showKg, fmtDate }) {
+// Gleichmäßig verteilte Punkte über den ganzen Verlauf, letzter Punkt immer dabei
+const sample = (pts, n) => (pts.length <= n ? pts : Array.from({ length: n }, (_, i) => pts[Math.round((i / (n - 1)) * (pts.length - 1))]));
+
+function Spark({ pts }) {
+  if (pts.length < 2) return <svg className="pg-lift-spark is-flat" viewBox="0 0 64 26" aria-hidden="true"><path d="M2 13H62" /></svg>;
+  const v = pts.map((p) => p.wert), lo = Math.min(...v), hi = Math.max(...v);
+  const y = (x) => (hi === lo ? 13 : 23 - ((x - lo) / (hi - lo)) * 20);
+  const d = pts.map((p, i) => `${i ? "L" : "M"}${(2 + (i / (pts.length - 1)) * 60).toFixed(1)},${y(p.wert).toFixed(1)}`).join(" ");
+  return <svg className={`pg-lift-spark${hi === lo ? " is-flat" : ""}`} viewBox="0 0 64 26" aria-hidden="true"><path d={d} /></svg>;
+}
+
+// Rekorde je Übung: Damals/Heute-Kachel für den größten Sprung, darunter jede Übung mit Verlauf.
+// Antippen öffnet die Rekord-Ansicht (src/RecordView.jsx).
+function Records({ lifts, events, today, t, l, onOpen }) {
   const [all, setAll] = useState(false);
-  const { list, events } = records;
   const recent = events.filter((e) => diffDays(today, e.datum) <= 6);
   const recentIds = new Set(recent.map((e) => e.id));
   const name = (id) => UEBUNGEN[id]?.[l === "de" ? 0 : 1] || "–";
-  const shown = all ? list : list.slice(0, 6);
-  const kgTxt = (kg) => `${String(kg).replace(".", l === "de" ? "," : ".")} kg`;
+  const shown = all ? lifts : lifts.slice(0, 6);
+  const nf = new Intl.NumberFormat(l === "de" ? "de-DE" : "en-GB", { maximumFractionDigits: 2 });
+  const val = (h, r) => (h.mitKg ? `${nf.format(r.kg)} kg` : `${r.wdh} ${t.repsShort}`);
+  const plusTxt = (h) => (h.mitKg ? `+${nf.format(h.plus)} kg` : `+${h.plus} ${t.repsShort}`);
+  const jump = lifts.filter((h) => h.plus > 0).sort((a, b) => (b.mitKg && b.s.start.kg ? b.plus / b.s.start.kg : 0) - (a.mitKg && a.s.start.kg ? a.plus / a.s.start.kg : 0))[0];
+  const range = (h) => (h.mitKg ? t.rangeReps(Number(h.standard)) : t.maxReps);
   return (
     <div className="mb-card pg-card">
       <div className="mb-label">{t.records}</div>
       <p className="mb-dim mb-small pg-sub">{recent.length ? <b className="pg-hl">{t.recentPR(recent.length)}</b> : t.recordsHint}</p>
-      {!list.length ? <p className="mb-dim mb-small">{t.recordsEmpty}</p> : (
+      {jump && (
+        <button type="button" className="pg-jump" onClick={() => onOpen(jump.id)}>
+          <span className="pg-jump-k">{t.biggestJump}</span>
+          <span className="pg-jump-name">{name(jump.id)} <span className="mb-dim mb-small">· {range(jump)}</span></span>
+          <span className="pg-jump-row">
+            <span className="pg-jump-then">{val(jump, jump.s.start)}</span>
+            <span className="pg-jump-now">{val(jump, jump.s.best)}</span>
+            <span className="pg-jump-plus">{plusTxt(jump)}</span>
+          </span>
+        </button>
+      )}
+      {!lifts.length ? <p className="mb-dim mb-small">{t.recordsEmpty}</p> : (
         <ul className="pg-reclist">
-          {shown.map((r) => {
-            const weighted = showKg && r.kg > 0;
-            return (
-              <li key={r.id} className="pg-rec">
-                <div className="pg-rec-main">
-                  <span className="pg-rec-name">{name(r.id)}{recentIds.has(r.id) && <span className="mb-badge">{t.newRec}</span>}</span>
-                  <span className="mb-dim mb-small">
-                    {weighted ? t.since(kgTxt(r.start.kg), fmtDate(r.start.datum)) : t.since(`${r.start.wdh} ${t.repsShort}`, fmtDate(r.start.datum))}
-                  </span>
-                </div>
-                <div className="pg-rec-val">
-                  <b>{weighted ? kgTxt(r.kg) : `${r.wdh}`}</b>
-                  <span className="mb-dim mb-small">{weighted ? `× ${r.kgWdh} · ${fmtDate(r.kgDatum)}` : `${t.repsShort} · ${fmtDate(r.wdhDatum)}`}</span>
-                </div>
-              </li>
-            );
-          })}
+          {shown.map((h) => (
+            <li key={h.id}>
+              <button type="button" className="pg-lift" onClick={() => onOpen(h.id)} aria-label={`${name(h.id)}: ${val(h, h.s.start)} → ${val(h, h.s.best)}`}>
+                <span className="pg-rec-main">
+                  <span className="pg-rec-name">{name(h.id)}{recentIds.has(h.id) && <span className="mb-badge">{t.newRec}</span>}</span>
+                  <span className="mb-dim mb-small">{h.plus > 0 ? `${val(h, h.s.start)} → ${val(h, h.s.best)}` : val(h, h.s.best)} · {range(h)}</span>
+                </span>
+                <Spark pts={sample(h.s.punkte, 16)} />
+                <span className={`pg-lift-plus${h.plus > 0 ? "" : " is-zero"}`}>{h.plus > 0 ? plusTxt(h) : t.startValue}</span>
+                <Icon name="pfeil" size={14} />
+              </button>
+            </li>
+          ))}
         </ul>
       )}
-      {list.length > 6 && <button type="button" className="mb-link" style={{ marginTop: 12 }} onClick={() => setAll((v) => !v)}>{all ? t.showLess : t.showAll(list.length)}</button>}
+      {lifts.length > 6 && <button type="button" className="mb-link" style={{ marginTop: 12 }} onClick={() => setAll((v) => !v)}>{all ? t.showLess : t.showAll(lifts.length)}</button>}
     </div>
   );
 }
@@ -240,10 +269,11 @@ export default function Progress({ lang, sessions, muster, start, today, showKg,
   const nf = useMemo(() => new Intl.NumberFormat(loc, { maximumFractionDigits: 1 }), [loc]);
   const fmtNum = (n) => nf.format(n);
   const fmtKg = (kg) => (kg >= 10000 ? `${nf.format(kg / 1000)} t` : `${nf.format(Math.round(kg))} kg`);
-  const fmtDate = (iso) => new Date(iso + "T00:00:00").toLocaleDateString(loc, { day: "numeric", month: "short" });
 
   const ps = useMemo(() => periodStats({ sessions, muster, start, today, period }), [sessions, muster, start, today, period]);
   const records = useMemo(() => personalRecords(sessions), [sessions]);
+  const lifts = useMemo(() => liftOverview(sessions), [sessions]);
+  const [liftId, setLiftId] = useState(null);
   const ms = useMemo(() => milestones({ sessions, muster, start, today, withKg: showKg }), [sessions, muster, start, today, showKg]);
   const grid = useMemo(() => consistencyGrid({ sessions, muster, start, today }), [sessions, muster, start, today]);
   const any = sessions.some((s) => s.abgeschlossen);
@@ -307,10 +337,11 @@ export default function Progress({ lang, sessions, muster, start, today, showKg,
           <Consistency grid={grid} t={t} l={l} />
         </section>
         <aside className="pg-col-side">
-          <Records records={records} today={today} t={t} l={l} showKg={showKg} fmtDate={fmtDate} />
+          <Records lifts={lifts} events={records.events} today={today} t={t} l={l} onOpen={setLiftId} />
           <BadgeTeaser abzeichen={abzeichen} t={t} onKonto={onKonto} />
         </aside>
       </div>
+      {liftId && <RecordView id={liftId} lifts={lifts} sessions={sessions} lang={l} today={today} onPick={setLiftId} onClose={() => setLiftId(null)} />}
     </div>
   );
 }

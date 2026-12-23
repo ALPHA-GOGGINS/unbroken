@@ -1,0 +1,12 @@
+/* Geräte-Grafiken (src/Gear.jsx): Rekord-Ansicht und Handy-Vorschau. Nur transform/opacity animiert. */
+.rk-gear { position: relative; width: 100%; max-width: 420px; height: auto; display: block; }
+.rk-plate { animation: rk-plate .55s var(--ease) both; animation-delay: calc(var(--i) * 70ms + 120ms); }
+.rk-plate-new { fill: none; stroke: var(--c-progress); stroke-width: 1.6; opacity: .9; }
+.rk-plate-num { fill: #EDEAE3; font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; }
+.rk-plate-unit { fill: #9a978f; font-family: var(--font-mono); font-weight: 600; letter-spacing: .12em; }
+.rk-plate-edge { fill: #a9a69e; font: 700 7px var(--font-mono); letter-spacing: .08em; }
+@keyframes rk-plate { from { opacity: 0; transform: translateX(var(--dx)); } }
+.rk-gear.is-compact { max-width: 220px; }
+@media (prefers-reduced-motion: reduce) { .rk-plate { animation: none !important; } }
+.rk-db-num { fill: #3c3d40; font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; }
+.rk-db-unit { fill: #343537; font-family: var(--font-mono); font-weight: 600; letter-spacing: .14em; }
