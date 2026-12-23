@@ -95,7 +95,7 @@ export default function PagePlan({ lang, setLang, session, profile }) {
 
   // Admin sieht den echten Bereich, alle anderen weiterhin Coming Soon
   if (isAdmin) {
-    return <MeinBereich lang={lang} setLang={setLang} profile={profile} />;
+    return <MeinBereich key={profile.id} lang={lang} setLang={setLang} profile={profile} />;
   }
 
   return <ComingSoonPage lang={lang} />;

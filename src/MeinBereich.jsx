@@ -6,6 +6,7 @@ import AdminContent from "./AdminContent";
 import MailTest from "./MailTest";
 import Progress from "./Progress";
 import { useProgress } from "./useProgress";
+import { lk } from "./lokal.js";
 import { isoDay, addDays, diffDays, weekdayIdx, weekStart, dayNrOf } from "./engine/dates.js";
 import { moduleStatus, weeklySuggestion } from "./engine/mental.js";
 import { pendingTriggers } from "./engine/run.js";
@@ -247,7 +248,7 @@ const T = {
   },
 };
 
-const read = (k, fallback) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch { return fallback; } };
+const read = (k, fallback) => { try { const v = localStorage.getItem(lk(k)); return v ? JSON.parse(v) : fallback; } catch { return fallback; } };
 
 const sessionTier = (profile) => profile?.tier || (profile?.is_admin ? 3 : 0);
 
@@ -652,8 +653,8 @@ export default function MeinBereich({ lang, setLang, profile }) {
   const [pastOpen, setPastOpen] = useState(false);
   const [pastDay, setPastDay] = useState(null);
   // Trainingsansicht offen? Bleibt über ein Neuladen erhalten, solange das Training läuft.
-  const [workoutOpen, setWorkoutOpenState] = useState(() => { try { return localStorage.getItem(WORKOUT_KEY) === today; } catch { return false; } });
-  const setWorkoutOpen = useCallback((v) => { setWorkoutOpenState(v); try { if (v) localStorage.setItem(WORKOUT_KEY, today); else localStorage.removeItem(WORKOUT_KEY); } catch { /* egal */ } }, [today]);
+  const [workoutOpen, setWorkoutOpenState] = useState(() => { try { return localStorage.getItem(lk(WORKOUT_KEY)) === today; } catch { return false; } });
+  const setWorkoutOpen = useCallback((v) => { setWorkoutOpenState(v); try { if (v) localStorage.setItem(lk(WORKOUT_KEY), today); else localStorage.removeItem(lk(WORKOUT_KEY)); } catch { /* egal */ } }, [today]);
   const choiceKey = `${choice.equipment}_${choice.level}_${choice.tage}`;
 
   // Vorlage immer laden: als Plan oder als Startpunkt für den Baukasten
@@ -855,7 +856,7 @@ export default function MeinBereich({ lang, setLang, profile }) {
     const spuren = spurenTage({ progress, sessions, notes, today, lokalerTag: (ts) => isoDay(new Date(ts)) });
     const res = besuch(vereinen([progress.flamme, lokal], spuren), today);
     setFlame(res.flamme);
-    try { localStorage.setItem(FLAMME_KEY, JSON.stringify(res.flamme)); } catch { /* egal */ }
+    try { localStorage.setItem(lk(FLAMME_KEY), JSON.stringify(res.flamme)); } catch { /* egal */ }
     // Immer abgleichen, wenn Supabase etwas anderes hat (z. B. weil ein Speichern vorher scheiterte).
     if (JSON.stringify(normFlamme(progress.flamme)) !== JSON.stringify(res.flamme)) saveFlame(res.flamme);
     if (res.neu) setIgnite(res);
@@ -882,7 +883,7 @@ export default function MeinBereich({ lang, setLang, profile }) {
   const saveKonto = (k) => {
     const next = { ...kontoDaten, ...k, geaendert: new Date().toISOString() };
     setKontoLokal(next);
-    try { localStorage.setItem(KONTO_KEY, JSON.stringify(next)); } catch { /* zu groß oder privat: bleibt in Supabase */ }
+    try { localStorage.setItem(lk(KONTO_KEY), JSON.stringify(next)); } catch { /* zu groß oder privat: bleibt in Supabase */ }
     patchProgress({ konto: next });
   };
   // Sprache direkt im Konto umschalten (wie auf der Einstellungsseite: lokal + im Profil)
@@ -1096,7 +1097,8 @@ export default function MeinBereich({ lang, setLang, profile }) {
       )}
 
       {tab === "kalorien" && (
-        <Kalorien lang={l} planTage={muster ? muster.filter((w) => isTrainingTpl(w?.vorlage)).length || null : null} />
+        <Kalorien lang={l} planTage={muster ? muster.filter((w) => isTrainingTpl(w?.vorlage)).length || null : null}
+          gespeichert={progress?.kalorien || null} onSave={(k) => patchProgress({ kalorien: k })} />
       )}
 
       {setupOpen && setupSheet}

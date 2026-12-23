@@ -5,30 +5,31 @@ import { evaluate } from "./engine/run.js";
 import { normAnp } from "./engine/plan.js";
 import { mergeDb } from "./engine/bibliothek.js";
 import { setMuskelBib } from "./muskelBib";
+import { lk } from "./lokal.js";
 
 // Daten für "Mein Bereich" in Supabase: Fortschritt, Einheiten, Mitteilungen.
-// Ältere Werte aus localStorage (Startdatum, Planwahl) werden beim ersten Laden übernommen.
+// Ältere Werte aus dem Browser-Speicher des Kontos (Startdatum, Planwahl, src/lokal.js) werden beim ersten Laden übernommen.
 
 const TIMES_KEY = "ub_einheit_zeiten";
 function writeTimes(k, gestartet, beendet) {
   try {
-    const all = JSON.parse(localStorage.getItem(TIMES_KEY) || "{}");
+    const all = JSON.parse(localStorage.getItem(lk(TIMES_KEY)) || "{}");
     all[k] = { gestartet, beendet };
     const keys = Object.keys(all).sort().slice(-60);
-    localStorage.setItem(TIMES_KEY, JSON.stringify(Object.fromEntries(keys.map((x) => [x, all[x]]))));
+    localStorage.setItem(lk(TIMES_KEY), JSON.stringify(Object.fromEntries(keys.map((x) => [x, all[x]]))));
   } catch { /* egal */ }
 }
 // Lokal gemerkte Start-/Endzeiten in Einheiten ohne diese Felder einsetzen
 function withTimes(list) {
   let all = {};
-  try { all = JSON.parse(localStorage.getItem(TIMES_KEY) || "{}"); } catch { /* egal */ }
+  try { all = JSON.parse(localStorage.getItem(lk(TIMES_KEY)) || "{}"); } catch { /* egal */ }
   return list.map((s) => {
     const z = all[`${s.datum}_${s.vorlage}`];
     return z && !s.gestartet ? { ...s, gestartet: z.gestartet, beendet: s.beendet || z.beendet } : s;
   });
 }
 
-const readLocal = (k) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch { return null; } };
+const readLocal = (k) => { try { const v = localStorage.getItem(lk(k)); return v ? JSON.parse(v) : null; } catch { return null; } };
 
 export function useProgress(userId) {
   const [progress, setProgress] = useState(null);
