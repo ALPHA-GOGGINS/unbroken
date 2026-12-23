@@ -11,6 +11,7 @@ import { useReorder, moveItem, followIndex } from "./useReorder";
 import { Avatar, RankEmblem, Medal } from "./Rang";
 import { RAENGE } from "./engine/rang.js";
 import { berechne } from "./engine/kalorien.js";
+import { scheibenJeSeite } from "./engine/stats.js";
 
 // Klickbare Handy-Vorschau von "Mein Bereich" (Startseite und Warteliste).
 // Spiegelt den echten Bereich: Flamme, Wochenpunkte, fünf Reiter (Heute, Plan, Fortschritt, Kopf, Kalorien), Konto mit Rang und Abzeichen, Satzarten,
@@ -69,7 +70,13 @@ const TEXT = {
     history: "VERLAUF",
     last8: "Letzte 8 Wochen",
     records: "REKORDE",
-    lift: "Bankdrücken · 8 Wochen",
+    tapLift: "Tipp eine Übung an",
+    lifts: [["Bankdrücken", "Bench press"], ["Kniebeuge", "Back squat"], ["Kreuzheben", "Deadlift"]],
+    best: "PERSÖNLICHER BESTWERT",
+    sinceStart: "seit deinem ersten Wert",
+    reps: (n) => `${n} Wdh.`,
+    then: "DAMALS", now: "HEUTE",
+    recBack: "Alle Rekorde",
     modules: "MENTAL-MODULE",
     modCount: (a, b) => `${a} von ${b} offen · alle 3 Tage ein neues`,
     fromDay: (n) => `ab Tag ${n}`,
@@ -136,7 +143,13 @@ const TEXT = {
     history: "HISTORY",
     last8: "Last 8 weeks",
     records: "RECORDS",
-    lift: "Bench press · 8 weeks",
+    tapLift: "Tap an exercise",
+    lifts: [["Bankdrücken", "Bench press"], ["Kniebeuge", "Back squat"], ["Kreuzheben", "Deadlift"]],
+    best: "PERSONAL BEST",
+    sinceStart: "since your first entry",
+    reps: (n) => `${n} ${n === 1 ? "rep" : "reps"}`,
+    then: "THEN", now: "NOW",
+    recBack: "All records",
     modules: "MENTAL MODULES",
     modCount: (a, b) => `${a} of ${b} open · a new one every 3 days`,
     fromDay: (n) => `from day ${n}`,
@@ -223,7 +236,12 @@ function CountUp({ to, l, ms = 1100 }) {
 }
 
 const TABS = [["heute", "heute"], ["plan", "plan"], ["fortschritt", "fortschritt"], ["kopf", "kopf"], ["kalorien", "teller"]];
-const BENCH = [62.5, 62.5, 65, 65, 67.5, 70, 70, 72.5];
+// Beispiel-Rekorde je Übung: Bestwert für 1, 3 und 5 Wdh. als [Start, heute], dazu ein kurzer Verlauf
+const LIFTS = [
+  { stufen: { 1: [62.5, 85], 3: [57.5, 80], 5: [52.5, 75] }, verlauf: [62.5, 65, 67.5, 70, 72.5, 77.5, 80, 85] },
+  { stufen: { 1: [80, 115], 3: [72.5, 105], 5: [70, 100] }, verlauf: [80, 85, 87.5, 92.5, 97.5, 102.5, 110, 115] },
+  { stufen: { 1: [100, 150], 3: [92.5, 140], 5: [85, 130] }, verlauf: [100, 107.5, 112.5, 120, 127.5, 135, 142.5, 150] },
+];
 const WEEKS = [3, 4, 4, 2, 4, 3, 4, 2];
 
 function WeekStrip({ t }) {
@@ -406,8 +424,66 @@ function LiveWorkout({ t, l, demo, onClose }) {
   );
 }
 
+// Rekord-Ansicht in klein (spiegelt src/RecordView.jsx): Liste mit Verlauf, antippen zeigt Hantel, Bestwert, Damals/Heute.
+function PreviewRecords({ t, l }) {
+  const [sel, setSel] = useState(null);
+  const [stufe, setStufe] = useState(1);
+  const nf = (v) => v.toLocaleString(l === "de" ? "de-DE" : "en-US");
+  const name = (i) => t.lifts[i][l === "de" ? 0 : 1];
+  if (sel === null) {
+    return (
+      <div className="pp-card pp-gap">
+        <div className="pp-card-top"><span className="pp-label"><Icon name="pokal" size={11} />{t.records}</span><span className="pp-count">{t.tapLift}</span></div>
+        <ul className="pp-lifts">
+          {LIFTS.map((x, i) => {
+            const v = x.verlauf, lo = v[0], hi = v[v.length - 1];
+            const d = v.map((y, k) => `${k ? "L" : "M"}${(2 + (k / (v.length - 1)) * 40).toFixed(1)},${(16 - ((y - lo) / (hi - lo)) * 13).toFixed(1)}`).join(" ");
+            return (
+              <li key={i} style={{ "--i": i }}>
+                <button type="button" onClick={() => { setSel(i); setStufe(1); }}>
+                  <span className="pp-lift-name">{name(i)}<small>{nf(x.stufen[1][0])} → {nf(x.stufen[1][1])} kg</small></span>
+                  <svg viewBox="0 0 44 18" aria-hidden="true"><path d={d} /></svg>
+                  <b>+{nf(x.stufen[1][1] - x.stufen[1][0])} kg</b>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    );
+  }
+  const [a, b] = LIFTS[sel].stufen[stufe];
+  const side = scheibenJeSeite(b), start = scheibenJeSeite(a);
+  const same = start.every((p, i) => side[i] === p);
+  const H = { 25: 44, 20: 44, 15: 38, 10: 32, 5: 24, 2.5: 19, 1.25: 16 }, Wd = { 25: 6, 20: 5, 15: 4.5, 10: 4, 5: 3, 2.5: 2.5, 1.25: 2 };
+  let x = 34;
+  const plates = side.map((p, i) => { const r = { p, x, h: H[p], w: Wd[p], neu: same && i >= start.length, i }; x += Wd[p] + 1; return r; });
+  return (
+    <div className="pp-card pp-gap pp-rec">
+      <div className="pp-card-top">
+        <button type="button" className="pp-rec-back" onClick={() => setSel(null)}><Icon name="pfeil" size={11} className="pp-flip" />{t.recBack}</button>
+        <span className="pp-count">{name(sel)}</span>
+      </div>
+      <div className="pp-rec-stufen">
+        {[1, 3, 5].map((n) => <button key={n} type="button" className={stufe === n ? "is-on" : ""} onClick={() => setStufe(n)}>{t.reps(n)}</button>)}
+      </div>
+      <svg className="pp-rec-bar" viewBox="0 0 160 56" aria-hidden="true" key={`${sel}_${stufe}`}>
+        <rect x="14" y="26.5" width="132" height="3" rx="1.5" fill="#bdbab3" />
+        {plates.map((r) => [-1, 1].map((dir) => (
+          <rect key={`${dir}_${r.i}`} className={`pp-rec-plate${r.neu ? " is-new" : ""}`} style={{ "--i": r.i, "--dx": `${dir * 14}px` }}
+            x={dir > 0 ? 80 + r.x : 80 - r.x - r.w} y={28 - r.h / 2} width={r.w} height={r.h} rx="1.2" />
+        )))}
+      </svg>
+      <div className="pp-rec-label">{t.best}</div>
+      <div className="pp-rec-val"><b><CountUp key={`${sel}_${stufe}`} to={b} l={l} ms={800} /></b><small>kg</small></div>
+      <div className="pp-rec-up">+{nf(b - a)} kg <span>{t.sinceStart}</span></div>
+      <div className="pp-rec-tn"><span>{t.then}</span><b>{nf(a)} kg × {stufe}</b></div>
+      <div className="pp-rec-tn is-now"><span>{t.now}</span><b>{nf(b)} kg × {stufe}</b></div>
+    </div>
+  );
+}
+
 function ScreenProgress({ t, l }) {
-  const min = 60, max = 75;
   return (
     <>
       <div className="pp-section pp-c-progress"><Icon name="fortschritt" size={11} />{t.progress}</div>
@@ -420,13 +496,7 @@ function ScreenProgress({ t, l }) {
           {WEEKS.map((v, i) => <span key={i} style={{ height: `${(v / 4) * 100}%`, "--i": i }} className={i === WEEKS.length - 1 ? "is-last" : ""} />)}
         </div>
       </div>
-      <div className="pp-card pp-gap">
-        <div className="pp-card-top"><span className="pp-label"><Icon name="pokal" size={11} />{t.records}</span><span className="pp-delta">+10 kg</span></div>
-        <div className="pp-meta">{t.lift}</div>
-        <div className="pp-chart pp-chart-small" aria-hidden="true">
-          {BENCH.map((v, i) => <span key={i} style={{ height: `${((v - min) / (max - min)) * 100}%`, "--i": i }} className={i === BENCH.length - 1 ? "is-last" : ""} />)}
-        </div>
-      </div>
+      <PreviewRecords t={t} l={l} />
     </>
   );
 }

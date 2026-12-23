@@ -196,3 +196,93 @@ export function consistencyGrid({ sessions, muster, start, today, weeks = 12 }) 
   }
   return cols;
 }
+
+// ---------- Rekord-Ansicht je Übung ----------
+// Wiederholungsbereiche wie bei einer Rekordtafel: Bestwert für 1, 3, 5, 8 und 10 Wiederholungen.
+// Ein Satz zählt für jeden Bereich, den er erreicht (100 kg × 5 ist auch der Bestwert für 1 und 3 Wdh.).
+export const WDH_STUFEN = [1, 3, 5, 8, 10];
+const SCHRITT = { lh: 2.5, th: 2.5, kh: 2, kb: 4 };
+// Geschätztes Maximum für 1 Wdh. (Epley), nur bis 12 Wdh. halbwegs belastbar
+export const e1rm = (kg, wdh) => (wdh <= 1 ? kg : kg * (1 + Math.min(wdh, 12) / 30));
+const r25 = (x) => Math.round(x * 2) / 2;
+
+const setsOf = (s, id) => (s.uebungen || []).filter((u) => u.uebung_id === id).flatMap((u) => doneSets(u))
+  .map((x) => ({ kg: num(x.kg), wdh: num(x.wdh) })).filter((x) => x.wdh > 0);
+
+// Verlauf einer Übung: je Bereich Startwert, Bestwert, Rekorde (älteste zuerst) und Punkte fürs Diagramm.
+// Ohne Zusatzgewicht (Körpergewicht) zählt nur ein Bereich: die meisten Wiederholungen in einem Satz.
+export function liftHistory(sessions, id) {
+  const tage = [...finished(sessions)].sort((a, b) => (a.datum < b.datum ? -1 : 1))
+    .map((s) => ({ datum: s.datum, sets: setsOf(s, id) })).filter((t) => t.sets.length);
+  const geraet = UEBUNGEN[id]?.[3] || "";
+  const mitKg = tage.some((t) => t.sets.some((x) => x.kg > 0));
+  const verlauf = (wert) => {
+    const punkte = [], rekorde = [];
+    let best = null;
+    tage.forEach((t) => {
+      const v = wert(t.sets);
+      if (!v) return;
+      punkte.push({ datum: t.datum, ...v });
+      if (!best || v.wert > best.wert) { rekorde.push({ datum: t.datum, ...v, erster: !best }); best = v; }
+    });
+    if (!rekorde.length) return null;
+    return { start: rekorde[0], best: rekorde[rekorde.length - 1], rekorde, punkte };
+  };
+  const stufen = {};
+  if (mitKg) {
+    WDH_STUFEN.forEach((n) => {
+      const v = verlauf((sets) => {
+        const ok = sets.filter((x) => x.wdh >= n && x.kg > 0);
+        if (!ok.length) return null;
+        const top = ok.reduce((a, x) => (x.kg > a.kg || (x.kg === a.kg && x.wdh > a.wdh) ? x : a));
+        return { wert: top.kg, kg: top.kg, wdh: top.wdh };
+      });
+      if (v) stufen[n] = v;
+    });
+  } else {
+    const v = verlauf((sets) => { const w = Math.max(...sets.map((x) => x.wdh)); return { wert: w, kg: 0, wdh: w }; });
+    if (v) stufen.max = v;
+  }
+  const schaetz = mitKg ? verlauf((sets) => {
+    const top = sets.filter((x) => x.kg > 0).reduce((a, x) => (e1rm(x.kg, x.wdh) > e1rm(a.kg, a.wdh) ? x : a), { kg: 0, wdh: 0 });
+    return top.kg ? { wert: r25(e1rm(top.kg, top.wdh)), kg: top.kg, wdh: top.wdh } : null;
+  }) : null;
+  // Standard-Bereich: der größte Bereich, den die üblichen Arbeitssätze erreichen (Median der Top-Sätze)
+  const keys = Object.keys(stufen);
+  let standard = keys[0] || null;
+  if (mitKg && keys.length) {
+    const tops = tage.map((t) => t.sets.reduce((a, x) => (x.kg > a.kg ? x : a)).wdh).sort((a, b) => a - b);
+    const med = tops[Math.floor(tops.length / 2)];
+    standard = String(WDH_STUFEN.filter((n) => n <= med && stufen[n]).pop() || keys[0]);
+  }
+  return { id, geraet, mitKg, stufen, schaetz, standard, einheiten: tage.length, schritt: SCHRITT[geraet] || 2.5 };
+}
+
+// Nächstes Ziel für einen Bereich: ein Schritt mehr Gewicht (oder eine Wiederholung mehr ohne Gewicht).
+export function naechstesZiel(h, stufe) {
+  const s = h?.stufen?.[stufe];
+  if (!s) return null;
+  return h.mitKg ? { kg: s.best.kg + h.schritt, wdh: Number(stufe) } : { kg: 0, wdh: s.best.wdh + 1 };
+}
+
+// Scheiben je Seite für eine Langhantel (20 kg Stange). Rest unter 1,25 kg wird nicht gezeichnet.
+export const SCHEIBEN = [25, 20, 15, 10, 5, 2.5, 1.25];
+export function scheibenJeSeite(kg, stange = 20) {
+  let rest = Math.max(0, (kg - stange) / 2);
+  const out = [];
+  SCHEIBEN.forEach((p) => { while (rest + 1e-9 >= p && out.length < 12) { out.push(p); rest -= p; } });
+  return out;
+}
+
+// Übersicht für die Rekordliste: je Übung Start, Bestwert und Verlauf im Standard-Bereich.
+export function liftOverview(sessions) {
+  const ids = new Set();
+  finished(sessions).forEach((s) => (s.uebungen || []).forEach((u) => { if (u.uebung_id && unitOf(u) === "wdh" && doneSets(u).length) ids.add(u.uebung_id); }));
+  return [...ids].map((id) => liftHistory(sessions, id)).filter((h) => h.standard && h.einheiten >= 1)
+    .map((h) => {
+      const s = h.stufen[h.standard];
+      const plus = h.mitKg ? s.best.kg - s.start.kg : s.best.wdh - s.start.wdh;
+      return { ...h, s, plus, zuletzt: s.best.datum };
+    })
+    .sort((a, b) => (b.plus > 0) - (a.plus > 0) || (a.zuletzt < b.zuletzt ? 1 : a.zuletzt > b.zuletzt ? -1 : 0) || b.plus - a.plus);
+}
