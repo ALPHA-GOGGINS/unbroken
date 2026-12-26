@@ -7,6 +7,7 @@ import { supabase } from "./supabase";
 import AppRouter from "./AppRouter";
 import { Schnee } from "./Winter";
 import Onboarding from "./Onboarding";
+import { setLokalKonto } from "./lokal.js";
 import "./styles.css";
 
 const SHOW_INTRO = !sessionStorage.getItem("introSeen");
@@ -15,6 +16,8 @@ function Root() {
   const [session, setSession] = useState(undefined);
   const [profile, setProfile] = useState(undefined);
   const [introGone, setIntroGone] = useState(!SHOW_INTRO);
+  // Browser-Speicher auf das angemeldete Konto umstellen (src/lokal.js), bevor Mein Bereich daraus liest.
+  if (session !== undefined) setLokalKonto(session?.user?.id);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));

@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from "react";
 import { Icon, FlameIcon } from "./Icons";
 import { RAENGE } from "./engine/rang.js";
+import { lk } from "./lokal.js";
 import "./rang.css";
 
 // Rangabzeichen: Schild mit Metallverlauf. Winkel und Sterne wachsen mit dem Rang, der letzte trägt die Flamme.
@@ -100,9 +101,9 @@ const ME_KEY = "ub_me";
 const ME_EVENT = "ub-me";
 const readMe = () => {
   try {
-    const me = JSON.parse(localStorage.getItem(ME_KEY) || "null");
+    const me = JSON.parse(localStorage.getItem(lk(ME_KEY)) || "null");
     if (me) return me;
-    const k = JSON.parse(localStorage.getItem("ub_konto") || "null");
+    const k = JSON.parse(localStorage.getItem(lk("ub_konto")) || "null");
     return { name: k?.name || "", bild: k?.bild || null, idx: 0, anteil: 0 };
   } catch { return { name: "", bild: null, idx: 0, anteil: 0 }; }
 };
@@ -110,8 +111,8 @@ const readMe = () => {
 export function publishMe(me) {
   const prev = readMe();
   if (prev && prev.name === me.name && prev.bild === me.bild && prev.idx === me.idx && Math.abs((prev.anteil || 0) - (me.anteil || 0)) < 0.001) return;
-  try { localStorage.setItem(ME_KEY, JSON.stringify(me)); } catch { /* Bild zu groß: ohne Bild merken */
-    try { localStorage.setItem(ME_KEY, JSON.stringify({ ...me, bild: null })); } catch { /* egal */ }
+  try { localStorage.setItem(lk(ME_KEY), JSON.stringify(me)); } catch { /* Bild zu groß: ohne Bild merken */
+    try { localStorage.setItem(lk(ME_KEY), JSON.stringify({ ...me, bild: null })); } catch { /* egal */ }
   }
   window.dispatchEvent(new CustomEvent(ME_EVENT, { detail: me }));
 }
@@ -120,7 +121,7 @@ export function useMe() {
   const [me, setMe] = useState(readMe);
   useEffect(() => {
     const on = (e) => setMe(e.detail || readMe());
-    const onStore = (e) => { if (e.key === ME_KEY) setMe(readMe()); };
+    const onStore = (e) => { if (e.key === lk(ME_KEY)) setMe(readMe()); };
     window.addEventListener(ME_EVENT, on);
     window.addEventListener("storage", onStore);
     return () => { window.removeEventListener(ME_EVENT, on); window.removeEventListener("storage", onStore); };
