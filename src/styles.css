@@ -55,6 +55,11 @@ html, body, #root {
 
 html { -webkit-text-size-adjust: 100%; }
 
+/* Keine Browser-Scrollbalken auf der Seite (Scrollen per Rad, Tastatur, Touch bleibt).
+   overflow-x: clip als Netz: ragt doch mal etwas über den Rand, entsteht kein waagerechter Balken. */
+html { scrollbar-width: none; overflow-x: clip; }
+html::-webkit-scrollbar { display: none; }
+
 body {
   color: var(--text);
   font-family: var(--font-body);
